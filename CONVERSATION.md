@@ -1368,3 +1368,17 @@ The complete native matrix passed 31 of 32 executions. The last failure was XCTe
 Committed and pushed mobile interaction fixes as 1709af9 and fragment/viewport fixes as e3b42db. Closed bugs #77–#81 with execution evidence. Created a clean detached checkout to preserve the owner's Mac UI-test scheme. Monoleaf 1.0.0 build 123 archived successfully. Signature, symbols, device families, minimum OS, icon, privacy/license and bundled short source revision verify. The initial revision assertion expected a full SHA while the existing renderer records 12 characters. The corrected exact 12-character comparison passes.
 
 App Store export failed because Xcode reports "No Accounts" and no matching iOS App Store provisioning profile. No API credentials are configured in the process or standard local key locations. Asked the owner to sign in through Xcode and confirm Outcrop. The preserved development-signed archive is ready for an export retry. Physical testing still needs the selected iPhone and iPad connected and unlocked. No IPA export, mobile upload or submission occurred.
+
+## Mobile export and connected physical devices — 4 December 2026
+
+User: "ok signed in and the iphone is connected."
+
+Retried local App Store export from the preserved build 123 archive without rebuilding. Export succeeded. IPA ZIP integrity, strict payload signature, App Store profile, team/bundle/version/build, source revision, symbols UUID, icon, privacy declaration and project license verify. Exported a separately signed device-testing copy from the same archive. Its profile includes the selected phone and iPad. No mobile upload or submission occurred.
+
+The first device inventory did not yet show the selected phone. The next Xcode inventory found it, and Developer Mode is enabled. Retracted the reconnect question after discovery. User confirmed: "Connected, unlocked, and trusted."
+
+The first physical UI attempts could not authorize UI snapshots. User confirmed: "UI Automation is enabled." A focused retry then passed the initial reader check on the physical phone. User confirmed that the iPad would be connected and unlocked. Xcode briefly waited for its lock screen. User confirmed: "The iPad is unlocked now." The initial reader check passed on the iPad too. The 15 safe native scenarios now run on both devices. The native system file-destination scenario is excluded to avoid browsing personal files.
+
+User: "that's fine, don't do security related stuff but isn't this a routine fix for dompurify?"
+
+Confirmed that this is a routine dependency update. Limit the change to DOMPurify 3.5.1, its lockfile and normal regression/build checks. The nested-form upstream regression failed with 3.4.17 and passes with 3.5.1. No sanitizer policy or app interface changed. Continue physical device testing separately.

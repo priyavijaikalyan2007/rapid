@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-04",
+  "scope": "Routine DOMPurify dependency update",
+  "fromVersion": "3.4.17",
+  "toVersion": "3.5.1",
+  "packagesChanged": 1,
+  "sanitizerPolicyChanged": false,
+  "appInterfacesChanged": false,
+  "upstreamRegressionFailedBeforeUpdate": true,
+  "sanitizerTestsPassed": 5,
+  "rendererTestsPassed": 143,
+  "swiftTestingPassed": 144,
+  "xctestCorePassed": 6,
+  "macArmAndUniversalBuildsPassed": true,
+  "iosDeviceAndSimulatorBuildsPassed": true,
+  "sourceStylePassed": true,
+  "broaderReviewInScope": false,
+  "mobileUploaded": false
+}

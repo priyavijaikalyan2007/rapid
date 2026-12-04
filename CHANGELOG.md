@@ -10,6 +10,12 @@ Created: 2026
 
 # Changelog
 
+## 4 December 2026
+
+### Changed
+
+- Updated the bundled Monoleaf DOMPurify dependency to 3.5.1.
+
 ## 23 November 2026
 
 ### Added

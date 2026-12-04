@@ -6,7 +6,23 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { JSDOM } from 'jsdom';
+import createDOMPurify from 'dompurify';
 import { sanitizeDocument, localImageURL } from '../src/sanitizer.mjs';
+
+// GHSA-hrxw-jjj6-2g2j: the bundled library must keep its template protection after HTML reparsing.
+test('the sanitizer dependency keeps nested forms from rebuilding template expressions', () =>
+{
+    const window = new JSDOM('').window;
+    try
+    {
+        const source = "<form><div>{</form><form>{constructor.constructor('alert(1)')()}</form>}";
+        const safe = createDOMPurify(window).sanitize(source, { SAFE_FOR_TEMPLATES: true });
+        const parsed = window.document.createElement('div');
+        parsed.innerHTML = safe;
+        assert.doesNotMatch(parsed.textContent, /\{\{|\}\}/);
+    }
+    finally { window.close(); }
+});
 
 test('sanitization removes active elements and handlers', () => {
     const window = new JSDOM('').window;
