@@ -569,3 +569,8 @@ All 150 renderer tests, 154 Swift tests, 105 Python tests, 56 Bats checks, sourc
 Clean source c1d79b9 produces Monoleaf 1.0.0 build 129. Both local IPA exports verify. The strict signatures, provisioning, exact revision, symbols, icons, privacy declaration and license are correct. The iPad now reports build 129 after a normal app update. The iPhone remains locked, so its update awaits owner unlock.
 
 The owner can retest Welcome.md → Guide.md, the numbered section reference, and fitted paper on the iPad. Bugs #86/#87 remain open. See monoleaf.mobile-release-candidate129.json. No mobile upload or submission occurred.
+
+
+## iPhone build 129 update completed
+
+The owner unlocked the iPhone 12 mini. A normal app update completed. CoreDevice confirms Monoleaf 1.0.0 build 129 on both physical test devices. Owner verification of references and Paged mode remains open in #86/#87. No upload or submission occurred.

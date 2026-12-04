@@ -1426,3 +1426,8 @@ Final source checks pass all 150 renderer tests, 154 Swift tests, 105 Python tes
 User: "done?"
 
 The fixes and tests are complete. Clean signed Monoleaf 1.0.0 build 129 comes from c1d79b9. Both local exports verify exact revision, signatures, provisioning, symbols and resources. The iPad update completes and CoreDevice confirms build 129. The iPhone remains locked. Xcode cannot mount its developer image. Asked the owner to unlock the named iPhone 12 mini, or defer its update. No mobile upload or submission occurred.
+
+
+User: "its unlocked"
+
+Installed the verified build 129 device-testing copy on the selected iPhone 12 mini through a normal app update. CoreDevice confirms version 1.0.0 build 129. Both physical devices now have the same candidate. Ask the owner to reopen Monoleaf and retest references and Paged mode. Issues #86/#87 remain open. No upload or submission occurred.

@@ -39,7 +39,7 @@
   "deviceTestingSignatureVerified": true,
   "installedForOwnerTesting": {
     "iPad": "129 confirmed by CoreDevice after normal app update",
-    "iPhone12mini": "pending: device is locked; owner unlock requested"
+    "iPhone12mini": "129 confirmed by CoreDevice after normal app update"
   },
   "ownerRetestPending": [
     "Welcome.md authored and implicit Guide.md links",
