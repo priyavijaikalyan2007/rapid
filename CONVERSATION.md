@@ -1397,3 +1397,15 @@ All 147 renderer tests, 150 Swift tests, 105 Python tests, 56 Bats checks, sourc
 
 
 Committed and pushed fixes as d5b0cb8. Clean Monoleaf 1.0.0 build 126 archived and exported locally for the Store and connected devices. Exact source revision, symbols, signatures, profiles, version and resources verify. Installed build 126 on the physical iPad and iPhone 12 mini through normal app updates. CoreDevice confirms version 126 on both. The owner can now reopen Monoleaf and retest Open File and bottom scrolling. Bugs #84/#85 remain open until owner confirmation. Updated #72 and closed verified test-query task #83. No mobile upload or submission occurred.
+
+
+## Mobile references and paper layout — 5 December 2026
+
+User: "yep. both issues are fixed on teh ipad and iphone. i did find other interesting issues though: I think when the setting to resolve referenes to files or sections is turned on, it's not working corrctly. I think this is working correctly on mac so may be a iphone/ipad thing. then, I noticed that in paged mode, on a smaller form factor device, what happens is that the page ends up being set up to fit full width on the device screen. This means that while it looks like a paged view, it's not really the actual page size. For example, when I saw a page on the iphone fitting just the title and a few lines. I think this is worth thinking about. if we imply paged, then the page size should be actually right. That is actually thinking about what the DPI of the device is, what the page size is and then translating and rendering the page correrctly."
+
+User selected: "Fit the complete page to screen width; scale text and content together".
+
+User: "it was in your example files itself. the welcome page links to guide.md which deosn't resolve. same for the $2 table."
+User: "I think I opened a single file; didn't try in folder mode."
+
+Close #84/#85 after the owner confirmed build126 on both physical platforms. Reproduce references using the supplied public examples and a single-file session. Preserve fixed paper geometry, then scale the complete page for narrow screens. Reader scrolling and heading-link regressions must remain passing.

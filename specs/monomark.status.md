@@ -546,3 +546,8 @@ All 147 renderer tests, 150 Swift tests, 105 Python tests, 56 Bats checks, sourc
 Clean source d5b0cb87e277 produces Monoleaf 1.0.0 build 126. The local Store and device-testing exports pass signature, provisioning, exact revision, symbols and resource checks. The Store IPA SHA-256 is c066751ed678c66b7684cf46b85152c31297f78c1452575f66620cbd1cad9186. Both physical devices now report build 126 after normal app updates. No uninstall or data removal was requested. Source changes are committed and pushed.
 
 The owner must retest Open File and scrolling in the same document, especially at its bottom. Bugs #84 and #85 remain open for that confirmation. Physical test-query task #83 is closed with execution evidence. Release task #72 now records the resolved account/export blocker and current verification limits. See monoleaf.mobile-release-candidate126.json. No mobile upload or submission occurred.
+
+
+## Build 126 owner confirmation — 5 December 2026
+
+The owner confirmed that Open File and bottom scroll flicker are fixed on both physical iPad and iPhone. Close #84 and #85. Reference linking from the public Welcome example and paper sizing on narrow screens are new findings. The owner chose fixed paper layout with the complete page scaled to screen width.

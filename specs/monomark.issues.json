@@ -498,22 +498,24 @@
       "url": "https://github.com/priyavijaikalyan2007/rapid/issues/84",
       "parent": 8,
       "category": "bug",
-      "progress": "implemented; exact Release owner retest pending",
+      "progress": "closed",
       "id": 6797853993,
       "evidence": "specs/monoleaf.mobile-picker-scroll-fixes.json",
       "commit": "d5b0cb8",
-      "testBuild": 126
+      "testBuild": 126,
+      "ownerConfirmed": "2026-12-05 iPhone and iPad"
     },
     "renderer-scroll-flicker": {
       "number": 85,
       "url": "https://github.com/priyavijaikalyan2007/rapid/issues/85",
       "parent": 3,
       "category": "bug",
-      "progress": "implemented; exact Release owner retest pending",
+      "progress": "closed",
       "id": 6797854927,
       "evidence": "specs/monoleaf.mobile-picker-scroll-fixes.json",
       "commit": "d5b0cb8",
-      "testBuild": 126
+      "testBuild": 126,
+      "ownerConfirmed": "2026-12-05 iPhone and iPad"
     }
   },
   "refinements": {

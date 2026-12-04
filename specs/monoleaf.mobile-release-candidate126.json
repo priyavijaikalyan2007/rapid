@@ -41,9 +41,16 @@
     "iPad": "126 confirmed by CoreDevice after normal update",
     "iPhone12mini": "126 confirmed by CoreDevice after normal update"
   },
-  "ownerRetestPending": [
-    "Open File",
-    "smooth scrolling near the document bottom",
-    "existing reading data after update"
-  ]
+  "ownerRetestPending": [],
+  "ownerConfirmedFixes": {
+    "date": "2026-12-05",
+    "platforms": [
+      "iPad",
+      "iPhone"
+    ],
+    "issues": [
+      84,
+      85
+    ]
+  }
 }
