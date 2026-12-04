@@ -16,6 +16,20 @@ enum DocumentAccess
 {
     static let sourceLimit = 100 * 1024 * 1024
 
+    /// App-owned documents already have sibling access. External files still require a folder grant.
+    static func readerRoot(for file: URL, grantedFolder: URL?, appDocuments: URL?) -> URL
+    {
+        if let grantedFolder
+        {
+            return grantedFolder
+        }
+        if let appDocuments, contains(file, in: appDocuments)
+        {
+            return file.deletingLastPathComponent()
+        }
+        return file
+    }
+
     static func contains(_ file: URL, in root: URL) -> Bool
     {
         let parent = root.resolvingSymlinksInPath().standardizedFileURL.path

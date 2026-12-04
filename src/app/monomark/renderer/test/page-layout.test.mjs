@@ -30,11 +30,18 @@ test('pageless remains continuous and paper sizes still estimate progress', () =
     assert.equal(plan.totalPages, 2);
     assert.equal(pageAt(plan, 1000), 2);
 });
-test('paper boxes adapt to a narrow viewport and reject invalid dimensions', () => {
+test('paper boxes keep their layout dimensions on narrow viewports and expose a separate fit scale', () => {
     const narrow = paperGeometry({ width: 816, height: 1056, margin: 48 }, 320);
-    assert.equal(narrow.width, 320);
+    assert.equal(narrow.width, 816);
+    assert.equal(narrow.scale, 320 / 816);
     assert.ok(Math.abs(narrow.height / narrow.width - 1056 / 816) < 0.001);
     assert.ok(paperGeometry({ width: NaN, height: -1, margin: Infinity }, 400).height > 0);
+});
+test('the same paper content has the same page assignments at phone and desktop widths', () => {
+    const narrow = paperGeometry({ width: 816, height: 1056, margin: 48 }, 311);
+    const wide = paperGeometry({ width: 816, height: 1056, margin: 48 }, 1200);
+    const content = Array(30).fill(80);
+    assert.deepEqual(layoutBlocks(content, narrow, true).sheetForBlock, layoutBlocks(content, wide, true).sheetForBlock);
 });
 test('large documents mount only requested blocks and visible sheets', () => {
     const plan = layoutBlocks(Array(10000).fill(40), paper, true);

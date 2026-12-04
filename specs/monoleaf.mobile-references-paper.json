@@ -1,0 +1,173 @@
+{
+  "date": "2026-12-05",
+  "sourceBase": "210e575",
+  "issues": [
+    86,
+    87
+  ],
+  "acceptedView": "Fit the complete canonical page to screen width; scale text and content together.",
+  "findings": [
+    "A single-file mobile session denied app-owned sibling links and skipped the file-reference index.",
+    "Touch pointer/focus events opened hover previews instead of navigating on the first tap.",
+    "Narrow paper boxes retained full-size text. CSS zoom also clamped text size in WebKit."
+  ],
+  "scope": "App-owned Documents may use the containing directory. Explicit workspace roots take precedence. External single files retain their access limit and receive folder-opening guidance.",
+  "webkit": {
+    "oldPhone": {
+      "viewport": 375,
+      "metrics": {
+        "indexed": true,
+        "indexMilliseconds": 6,
+        "sourceBytes": 1595,
+        "layout": "pages",
+        "pages": 6,
+        "blocks": 11,
+        "mounted": 9,
+        "outline": 1
+      },
+      "paperWidth": "311px",
+      "paperHeight": "402.470588px",
+      "pageScreenWidth": 311,
+      "pageScreenHeight": 402.46875,
+      "firstPageParagraphs": 1,
+      "rootZoom": "",
+      "rootWidth": "",
+      "paragraphWidth": 274.4375,
+      "paragraphHeight": 148.5
+    },
+    "oldDesktop": {
+      "viewport": 1024,
+      "metrics": {
+        "indexed": true,
+        "indexMilliseconds": 6,
+        "sourceBytes": 1595,
+        "layout": "pages",
+        "pages": 2,
+        "blocks": 11,
+        "mounted": 11,
+        "outline": 1
+      },
+      "paperWidth": "816px",
+      "paperHeight": "1056px",
+      "pageScreenWidth": 816,
+      "pageScreenHeight": 1056,
+      "firstPageParagraphs": 8,
+      "rootZoom": "",
+      "rootWidth": "",
+      "paragraphWidth": 720,
+      "paragraphHeight": 74.25
+    },
+    "fixedPhone": {
+      "viewport": 375,
+      "metrics": {
+        "indexed": true,
+        "indexMilliseconds": 6,
+        "sourceBytes": 1595,
+        "layout": "pages",
+        "pages": 2,
+        "blocks": 11,
+        "mounted": 11,
+        "outline": 1
+      },
+      "paperWidth": "816px",
+      "paperHeight": "1056px",
+      "pageScreenWidth": 311,
+      "pageScreenHeight": 402.4705810546875,
+      "firstPageParagraphs": 8,
+      "rootZoom": "",
+      "fontSize": "15px",
+      "lineHeight": "24.75px",
+      "rootWidth": "816px",
+      "paragraphWidth": 274.4117431640625,
+      "paragraphHeight": 28.29871368408203
+    },
+    "fixedDesktop": {
+      "viewport": 1024,
+      "metrics": {
+        "indexed": true,
+        "indexMilliseconds": 6,
+        "sourceBytes": 1595,
+        "layout": "pages",
+        "pages": 2,
+        "blocks": 11,
+        "mounted": 11,
+        "outline": 1
+      },
+      "paperWidth": "816px",
+      "paperHeight": "1056px",
+      "pageScreenWidth": 816,
+      "pageScreenHeight": 1056,
+      "firstPageParagraphs": 8,
+      "rootZoom": "",
+      "fontSize": "15px",
+      "lineHeight": "24.75px",
+      "rootWidth": "816px",
+      "paragraphWidth": 720,
+      "paragraphHeight": 74.25
+    },
+    "largePagedScroll": {
+      "blocks": 443,
+      "mounted": 13,
+      "replacedVisible": 0,
+      "scrollCorrections": 1,
+      "bottomDrift": 0
+    },
+    "printMedia": "The viewing transform and fixed stage dimensions are removed under actual WebKit print media. This does not claim a physical print or native print-panel check."
+  },
+  "native": {
+    "sixCaseMatrix": {
+      "result": "passed",
+      "phonePassed": 6,
+      "iPadPassed": 6,
+      "failed": 0,
+      "cases": [
+        "authored sibling link",
+        "implicit filename new tab",
+        "numbered section jump from document bottom",
+        "canonical page fit and rotation",
+        "heading destination new tab",
+        "stable document bottom"
+      ],
+      "resultBundle": "/tmp/monoleaf-dec05-references-paper-final.xcresult"
+    },
+    "siblingFilesList": {
+      "phonePassed": 3,
+      "iPadPassed": 3,
+      "failed": 0,
+      "cases": [
+        "Files lists app-owned sibling documents",
+        "authored sibling link",
+        "implicit filename new tab"
+      ],
+      "resultBundle": "/tmp/monoleaf-dec05-siblings-final.xcresult"
+    },
+    "screenshots": [
+      "local/release-artifacts/monoleaf/MobileValidation/2026-12-05/paper-iphone.png",
+      "local/release-artifacts/monoleaf/MobileValidation/2026-12-05/paper-ipad.png"
+    ]
+  },
+  "verification": {
+    "rendererTests": 150,
+    "rendererPassed": 150,
+    "coreTests": 154,
+    "corePassed": 154,
+    "repositoryPython": 105,
+    "repositoryBats": 56,
+    "sourceStyle": "passed",
+    "platformBuilds": [
+      "macOS arm64",
+      "macOS arm64+x86_64",
+      "iOS Simulator",
+      "iOS device"
+    ],
+    "commands": [
+      "./src/app/monomark/build.sh all",
+      "./test.sh repository",
+      "./scripts/check-source-style.sh"
+    ],
+    "initialResourceRace": "A build-resource assertion overlapped native asset regeneration. The final serialized full run passes without changing the assertion."
+  },
+  "macSubmittedBuild111Changed": false,
+  "uploaded": false,
+  "submitted": false
+}

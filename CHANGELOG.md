@@ -10,6 +10,15 @@ Created: 2026
 
 # Changelog
 
+## 5 December 2026
+
+### Fixed
+
+- Made touch links navigate on the first tap while preserving mouse and keyboard previews.
+- Resolved sibling links and Files entries for single files in Monoleaf's mobile Documents folder.
+- Preserved paper dimensions and line wrapping when fitting complete pages to narrow screens.
+- Removed viewing transforms during printing.
+
 ## 4 December 2026
 
 ### Changed

@@ -105,7 +105,8 @@ struct ReaderSettings: View
                 Text(
                     """
                     Unique .md/.markdown names and relative paths open in new tabs. Open a folder to enable file \
-                    lookup. Refresh updates the index.
+                    lookup for external documents. Files in Monoleaf's local Documents can resolve siblings. \
+                    Refresh updates the index.
                     """
                 )
                 .font(.caption).foregroundStyle(.secondary)

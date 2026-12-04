@@ -147,7 +147,11 @@ final class ReaderSession: ObservableObject
                 }
                 self.url = file
                 annotations.open(document: result.0, path: file.standardizedFileURL.path)
+                #if os(iOS)
+                root = DocumentAccess.readerRoot(for: file, grantedFolder: folder, appDocuments: .documentsDirectory)
+                #else
                 root = folder ?? file
+                #endif
                 state = result.1 ?? resume ?? ReadingState(
                     id: result.0,
                     path: file.path,
@@ -177,9 +181,9 @@ final class ReaderSession: ObservableObject
                 titleChanged?(file.lastPathComponent)
                 outline = []
                 links = []
-                if folder != nil
+                if let root, root != file
                 {
-                    await loadFolder(root!)
+                    await loadFolder(root)
                 }
                 await prepareImplicitReferences()
                 guard ticket == generation

@@ -60,11 +60,24 @@ pre[data-language]::before { content: attr(data-language); display: block; margi
 .hljs-comment { font-style: italic; }
 
 /* Estimated paper boxes retain a bounded, virtualized block tree. */
-body.monomark-paged { background: light-dark(#e6e8eb, #181a1d); }
+/* Fit the entire paper, including its type. WebKit must not enlarge text inside a scaled sheet. */
+body.monomark-paged
+{
+    background: light-dark(#e6e8eb, #181a1d);
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
 .monomark-paged #monomark-document { max-width: none; }
+.monomark-paged #monomark-stage { position: relative; margin: 0 auto; overflow: clip; }
+.monomark-paged #monomark-document { position: absolute; top: 0; left: 0; transform-origin: top left; }
 .monomark-page { position: relative; box-sizing: border-box; margin: 0 auto; background: Canvas; box-shadow: 0 1px 6px #0004; border-radius: 2px; }
 .monomark-page-label { position: absolute; top: 7px; right: 12px; color: GrayText; font: 11px/1.2 -apple-system, sans-serif; user-select: none; }
 @media print { body.monomark-paged { background: white; color: black; } .monomark-page-label { display: none; } #monomark-document { max-width: none; } }
+@media print
+{
+    #monomark-document { transform: none !important; position: static !important; width: auto !important; }
+    #monomark-stage { width: auto !important; height: auto !important; overflow: visible !important; }
+}
 /* Reader palette roles do not target SVG diagrams or syntax tokens. */
 :root { --reader-surface: light-dark(#ffffff, #1e1e20); }
 body { background: var(--reader-surface); }

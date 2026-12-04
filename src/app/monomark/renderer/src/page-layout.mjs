@@ -12,7 +12,7 @@ export function paperGeometry(value = {}, available = 1000)
     const height = dimension(value.height, 1122.52);
     const margin = Number.isFinite(value.margin) ? Math.max(0, Math.min(value.margin, width / 4, height / 4)) : 48;
     const scale = Math.min(1, Math.max(144, Number(available) || width) / width);
-    return { width: width * scale, height: height * scale, margin: margin * scale, gap: 24,
+    return { width, height, margin, scale, gap: 24,
         physicalWidth: width, physicalHeight: height, physicalMargin: margin };
 }
 

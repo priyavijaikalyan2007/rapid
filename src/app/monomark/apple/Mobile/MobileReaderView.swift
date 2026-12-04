@@ -155,7 +155,15 @@ struct MobileReaderView: View
         {
             if let folder = try MobileReviewFixture.create()
             {
-                tabs.current.open(folder.appendingPathComponent("First.md"), folder: folder)
+                if ProcessInfo.processInfo.arguments.contains("--single-file-reference-test")
+                {
+                    let name = ProcessInfo.processInfo.arguments.contains("--paper-layout-test") ? "Paper.md" : "Welcome.md"
+                    tabs.current.open(folder.appendingPathComponent(name))
+                }
+                else
+                {
+                    tabs.current.open(folder.appendingPathComponent("First.md"), folder: folder)
+                }
             }
         }
         catch

@@ -1401,7 +1401,7 @@ Committed and pushed fixes as d5b0cb8. Clean Monoleaf 1.0.0 build 126 archived a
 
 ## Mobile references and paper layout — 5 December 2026
 
-User: "yep. both issues are fixed on teh ipad and iphone. i did find other interesting issues though: I think when the setting to resolve referenes to files or sections is turned on, it's not working corrctly. I think this is working correctly on mac so may be a iphone/ipad thing. then, I noticed that in paged mode, on a smaller form factor device, what happens is that the page ends up being set up to fit full width on the device screen. This means that while it looks like a paged view, it's not really the actual page size. For example, when I saw a page on the iphone fitting just the title and a few lines. I think this is worth thinking about. if we imply paged, then the page size should be actually right. That is actually thinking about what the DPI of the device is, what the page size is and then translating and rendering the page correrctly."
+User: "yep. both issues are fixed on teh ipad and iphone. i did find other interesting issues though: I think when the setting to resolve referenes to files or sections is turned on, it's not working corrctly. I think this is working correctly on mac so may be a iphone/ipad thing. then, I noticed that in paged mode, on a smaller form factor device, what happens is that the page ends up being set up to fit full width on the device screen. This means that while it looks like a "paged" view, it's not really the actual page size. For example, when I saw a "page" on the iphone fitting just the title and a few lines. I think this is worth thinking about. if we imply paged, then the page size should be actually right. That is actually thinking about what the DPI of the device is, what the page size is and then translating and rendering the page correrctly."
 
 User selected: "Fit the complete page to screen width; scale text and content together".
 
@@ -1409,3 +1409,15 @@ User: "it was in your example files itself. the welcome page links to guide.md w
 User: "I think I opened a single file; didn't try in folder mode."
 
 Close #84/#85 after the owner confirmed build126 on both physical platforms. Reproduce references using the supplied public examples and a single-file session. Preserve fixed paper geometry, then scale the complete page for narrow screens. Reader scrolling and heading-link regressions must remain passing.
+
+
+User: "continue".
+
+Reproduced the single-file guide failure with isolated app-owned examples. The native test also found that touch pointer/focus events open hover previews instead of navigating. App-owned mobile Documents now use their containing folder for sibling access and Files. External single-file grants remain limited, with clear Open Folder guidance. Touch links navigate directly. Mouse hover and keyboard focus retain previews.
+
+Reproduced narrow paper layout in unit tests and real WebKit. Paper dimensions now stay canonical, while a compositor transform scales all content together. CSS zoom proved unsuitable because WebKit clamped small text. A lightweight stage reserves the displayed bounds and print media removes viewing transforms. Real WebKit shows the same eight paragraphs on the first Letter page at phone and desktop widths. Native phone/tablet screenshots agree.
+
+All twelve selected native executions pass, including authored and implicit links, section jumps from the document bottom, paper fit/rotation, heading tabs and stable scrolling. A further fail-first Files-list check found empty app-owned navigation. Loading that known local folder repairs it. The six final sibling/list executions pass across both Simulators. The full serialized checks and a new signed candidate follow. No mobile upload or submission occurred.
+
+
+Final source checks pass all 150 renderer tests, 154 Swift tests, 105 Python tests, 56 Bats checks, source style and four unsigned platform builds. The final sibling/list rerun passes three cases on each Simulator. Seven distinct selected native scenarios now have passing results per platform. Prepare a clean signed local candidate for owner testing.

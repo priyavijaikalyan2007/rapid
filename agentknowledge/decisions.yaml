@@ -403,5 +403,19 @@
       "src/app/monomark/apple/Mac/AppDelegate+Export.swift",
       "src/app/monomark/renderer/src/annotations.mjs"
     ]
+  },
+  {
+    "id": "ADR-033",
+    "title": "Keep paper layout canonical and scale the complete page for narrow screens",
+    "date": "2026-12-05",
+    "status": "Accepted",
+    "context": "The owner chose a complete paper page fitted to screen width. Shrinking only the paper changed pagination. CSS zoom also let WebKit clamp text size at narrow scales. Canonical paper dimensions now control wrapping and page assignment. A compositor transform scales the complete page, and a bounded stage reserves its displayed scroll bounds. Print media removes the viewing transform. Actual WebKit and native phone/tablet tests verify the same first-page content.",
+    "files": [
+      "src/app/monomark/renderer/src/page-layout.mjs",
+      "src/app/monomark/renderer/src/host.mjs",
+      "src/app/monomark/renderer/index.html",
+      "src/app/monomark/renderer/reader.css",
+      "specs/monoleaf.mobile-references-paper.plan.md"
+    ]
   }
 ]

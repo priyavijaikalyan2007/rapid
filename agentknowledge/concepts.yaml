@@ -386,7 +386,7 @@
   },
   {
     "name": "MonoMarkPaperLayout",
-    "definition": "Bounded whole-block paper boxes and approximate page progress with persisted physical paper preferences.",
+    "definition": "Canonical paper dimensions and bounded whole-block pagination, with a separate compositor fit/reader scale and print overrides. Narrow screens preserve line wrapping and page content.",
     "anchor_file": "src/app/monomark/renderer/src/page-layout.mjs",
     "related": [
       "MonoMark",
@@ -449,7 +449,7 @@
   },
   {
     "name": "MonoMarkImplicitReferences",
-    "definition": "Optional unique Markdown filenames and numbered section references become view-only links. A bounded shared metadata cache coalesces folder scans. File references create native tabs.",
+    "definition": "Optional unique Markdown filenames and numbered section references become view-only links. App-owned mobile files can resolve siblings in their containing directory. External files retain their grant limits. Touch taps navigate directly while mouse hover and keyboard focus show previews.",
     "anchor_file": "src/app/monomark/renderer/src/implicit-links.mjs",
     "related": [
       "MonoMarkWorkspaces",

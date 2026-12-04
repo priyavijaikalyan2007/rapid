@@ -44,7 +44,13 @@ extension ReaderSession
             #else
             UIApplication.shared.open(target)
             #endif
-        case .denied: message = ReaderFailure.denied.localizedDescription
+        case .denied:
+            message = root == url
+                ? """
+                    Open the containing folder to follow links to other local files. Use Open Folder in Files and \
+                    Contents.
+                    """
+                : ReaderFailure.denied.localizedDescription
         }
     }
 

@@ -10,7 +10,7 @@ Created: 2026
 
 # Monoleaf status
 
-Updated on 4 December 2026.
+Updated on 5 December 2026.
 
 MonoMark now has native Mac and iPhone/iPad projects under src/app/monomark.
 The first implementation includes document tabs, Files/Contents/Links/History navigation, SQLite reading state,
@@ -551,3 +551,14 @@ The owner must retest Open File and scrolling in the same document, especially a
 ## Build 126 owner confirmation — 5 December 2026
 
 The owner confirmed that Open File and bottom scroll flicker are fixed on both physical iPad and iPhone. Close #84 and #85. Reference linking from the public Welcome example and paper sizing on narrow screens are new findings. The owner chose fixed paper layout with the complete page scaled to screen width.
+
+
+## Mobile references and canonical paper layout — 5 December 2026
+
+Bugs #86 and #87 track the new owner findings. The owner chose a full paper page fitted to screen width. Canonical paper dimensions now control wrapping and page assignment. A compositor transform scales the whole page. A lightweight stage reserves displayed scroll bounds. Actual WebKit exposed text-size clamping under CSS zoom, so the implementation uses a transform instead. Print media removes viewing transforms and stage dimensions.
+
+Mobile files inside app-owned Documents can use their containing folder for links, reference indexing and Files entries. Explicit workspace grants take precedence. External single files retain their limited access and receive Open Folder guidance. Touch taps no longer open the hover preview instead of navigating. Mouse hover and keyboard focus retain previews.
+
+Six native cases pass per Simulator, for twelve executions. A later three-case sibling/list rerun passes on both Simulators. Seven distinct selected scenarios have passing results per Simulator through these runs. Real WebKit confirms the same first eight paragraphs on Letter paper at phone and desktop widths. A 443-block paged scroll probe retains overlapping DOM and has zero bottom drift. See monoleaf.mobile-references-paper.json and monoleaf.mobile-references-paper.plan.md.
+
+All 150 renderer tests, 154 Swift tests, 105 Python tests, 56 Bats checks, source style and four unsigned platform builds pass. A signed clean-source candidate remains. No mobile upload or submission is authorized. The submitted Mac111 artifact and the owner-edited Mac test scheme remain unchanged.

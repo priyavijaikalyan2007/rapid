@@ -516,6 +516,22 @@
       "commit": "d5b0cb8",
       "testBuild": 126,
       "ownerConfirmed": "2026-12-05 iPhone and iPad"
+    },
+    "mobile-single-file-references": {
+      "number": 86,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/86",
+      "parent": 8,
+      "category": "bug",
+      "progress": "implemented; signed candidate and owner retest pending",
+      "evidence": "specs/monoleaf.mobile-references-paper.json"
+    },
+    "canonical-paper-fit": {
+      "number": 87,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/87",
+      "parent": 29,
+      "category": "bug",
+      "progress": "implemented; signed candidate and owner retest pending",
+      "evidence": "specs/monoleaf.mobile-references-paper.json"
     }
   },
   "refinements": {

@@ -28,8 +28,9 @@ enum MobileReviewFixture
     {
         testID.map
         {
-            FileManager.default.temporaryDirectory
-                .appendingPathComponent("monoleaf-mobile-tests-\($0.uuidString)")
+            let base = ProcessInfo.processInfo.arguments.contains("--single-file-reference-test")
+                ? URL.documentsDirectory : FileManager.default.temporaryDirectory
+            return base.appendingPathComponent("monoleaf-mobile-tests-\($0.uuidString)")
         }
     }
 
@@ -65,6 +66,33 @@ enum MobileReviewFixture
             ("Second.md", "# Mobile second document\n\nThe second tab has its own document.\n\n[Third](Third.md)\n"),
             ("Third.md", "# Mobile third document\n\nThe third tab also supports navigation.\n"),
             ("Rich.md", richSource),
+            (
+                "Paper.md",
+                "# Paper layout example\n\n" + (1 ... 10).map
+                {
+                    "Paragraph \($0). " +
+                        String(
+                            repeating: "Synthetic text to compare the same paper layout on a phone and tablet. ",
+                            count: 2
+                        )
+                        + "\n\n"
+                }.joined()
+            ),
+            (
+                "Welcome.md",
+                "# Mobile reference example\n\nOpen [companion guide](Guide.md).\n\n" +
+                    "With settings enabled: `Guide.md`.\n\n" + (1 ... 40).map
+                    {
+                        "Paragraph \($0). Synthetic reading text before the section.\n\n"
+                    }.joined() +
+                    "## 2. Tables and code\n\n| Item | Value |\n| --- | --- |\n| Local | Yes |\n\n" +
+                    (1 ... 30).map
+                    {
+                        "Later paragraph \($0). Synthetic text after the table.\n\n"
+                    }.joined() +
+                    "## 5. Optional references\n\nJump back to §2.\n"
+            ),
+            ("Guide.md", "# Companion guide\n\nAn app-owned companion document.\n"),
             (
                 "Scroll.md",
                 "# Mobile scroll document\n\n" + (1 ... 100).map

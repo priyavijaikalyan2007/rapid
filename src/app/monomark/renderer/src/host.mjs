@@ -21,6 +21,7 @@ import { decorateSourceLine } from './source-lines.mjs';
 import { createDocumentSelection } from './selection-controller.mjs';
 
 const viewport = document.getElementById('monomark-document');
+const stage = document.getElementById('monomark-stage');
 const status = document.getElementById('monomark-status');
 const popover = document.getElementById('monomark-preview');
 let worker;
@@ -41,10 +42,12 @@ let anchorTimer;
 const anchorSettleMilliseconds = 500;
 let readingAnchor;
 let zoom = 1;
+let displayScale = 1;
 let matches = [];
 let matchIndex = -1;
 let currentLink = '';
 let currentLinkNewTab = false;
+let pointerFocus = false;
 let scrollFrame = false;
 let positionTimer;
 let preferences = {};
@@ -144,8 +147,8 @@ function requestRange(force = false)
     if (!metadata.length || printing) { return; }
     // An empty or partially mounted document clamps scrollY before the destination exists in the DOM.
     const destination = pendingAnchor ? destinationIndex(pendingAnchor.id) : -1;
-    const top = destination >= 0 ? offsets[destination] : window.scrollY / zoom;
-    const range = windowRange(offsets, top, window.innerHeight / zoom);
+    const top = destination >= 0 ? offsets[destination] : window.scrollY / displayScale;
+    const range = windowRange(offsets, top, window.innerHeight / displayScale);
     const key = `${range.start}:${range.end}`;
     if (!force && key === activeRange) { return; }
     activeRange = key;
@@ -161,6 +164,7 @@ function mount(message)
     const added = reconcileViewport(document, viewport, message, plan, paper, makeBlock, !rebuildViewport);
     rebuildViewport = false;
     mountedRange = { start: message.start, end: message.start + message.blocks.length };
+    updateStageBounds();
     renderedEpoch = epoch;
     const visible = [...viewport.querySelectorAll('.monomark-block')];
     const mountedEpoch = epoch;
@@ -300,7 +304,7 @@ function measure(element)
 {
     if (!element.isConnected || printing) { return; }
     const index = Number(element.dataset.block);
-    const height = Math.max(32, element.getBoundingClientRect().height / zoom);
+    const height = Math.max(32, element.getBoundingClientRect().height / displayScale);
     if (Math.abs(heights[index] - height) < 1) { return; }
     heights[index] = height;
     if (measureQueued) { return; }
@@ -311,6 +315,7 @@ function measure(element)
         const anchor = visibleAnchor();
         rebuildOffsets();
         updateViewportSpacers(viewport, mountedRange.start, mountedRange.end, plan);
+        updateStageBounds();
         alignAnchor(anchor);
         if (paged) { requestRange(true); }
     });
@@ -321,7 +326,7 @@ function jump(id, offset = 0)
     const resolved = destinationIndex(id);
     if (resolved < 0) { emit('status', { message: 'This document has no matching destination.' }); return; }
     pendingAnchor = { id, offset };
-    window.scrollTo(0, offsets[resolved] * zoom);
+    window.scrollTo(0, offsets[resolved] * displayScale);
     requestRange(true);
 }
 
@@ -364,7 +369,7 @@ function savePosition()
         if (renderedEpoch !== epoch) { return; }
         const element = [...viewport.querySelectorAll('.monomark-block')].find(item => item.getBoundingClientRect().bottom > 0);
         if (!element) { emit('pages', { current: 1, total: plan.totalPages }); return; }
-        emit('pages', { current: pageAt(plan, window.scrollY / zoom), total: plan.totalPages });
+        emit('pages', { current: pageAt(plan, window.scrollY / displayScale), total: plan.totalPages });
         emit('position', { anchor: element.id, offset: -element.getBoundingClientRect().top,
             progress: window.scrollY / Math.max(1, document.documentElement.scrollHeight - window.innerHeight), zoom });
     }, 250);
@@ -383,9 +388,10 @@ async function load(command)
     pendingAnchor = null; readingAnchor = null;
     rebuildViewport = true;
     viewport.replaceChildren();
+    updateStageBounds();
     emit('selection', { anchors: [] });
     zoom = Math.min(3, Math.max(0.5, Number(command.zoom) || 1));
-    document.body.style.zoom = String(zoom);
+    applyViewingScale();
     renderedEpoch = '';
     annotations = [];
     pendingAnnotation = null;
@@ -494,13 +500,31 @@ function configureLayout()
 {
     rebuildViewport = true;
     if (renderedEpoch === epoch && !pendingAnchor) { pendingAnchor = readingAnchor || visibleAnchor(); }
-    paper = paperGeometry({ width: preferences.paperWidth, height: preferences.paperHeight, margin: preferences.paperMargin }, window.innerWidth / zoom - 64);
+    paper = paperGeometry({ width: preferences.paperWidth, height: preferences.paperHeight, margin: preferences.paperMargin }, window.innerWidth - 64);
     paged = preferences.layoutMode === 'pages';
     document.body.classList.toggle('monomark-paged', paged);
+    applyViewingScale();
     let printStyle = document.getElementById('monomark-paper-style');
     if (!printStyle) { printStyle = document.createElement('style'); printStyle.id = 'monomark-paper-style'; document.head.append(printStyle); }
     printStyle.textContent = `@page { size: ${paper.physicalWidth * 0.75}pt ${paper.physicalHeight * 0.75}pt; margin: ${paper.physicalMargin * 0.75}pt; }`;
     rebuildOffsets(); activeRange = ''; requestRange(true);
+}
+
+/** Canonical paper controls wrapping. Fit and reader zoom affect only its screen presentation. */
+function applyViewingScale()
+{
+    displayScale = zoom * (paged ? paper.scale : 1);
+    document.body.style.zoom = String(paged ? 1 : zoom);
+    viewport.style.width = paged ? `${paper.width}px` : '';
+    viewport.style.transform = paged ? `scale(${displayScale})` : '';
+    updateStageBounds();
+}
+
+/** The transformed paper is out of normal flow. Reserve only its displayed bounds for scrolling. */
+function updateStageBounds()
+{
+    stage.style.width = paged ? `${paper.width * displayScale}px` : '';
+    stage.style.height = paged ? `${viewport.getBoundingClientRect().height}px` : '';
 }
 
 /** Keep measured blocks stable when a bounded range or viewport geometry changes. */
@@ -605,6 +629,7 @@ function clearDocument(command)
     clearTimeout(positionTimer); clearTimeout(selectionTimer);
     copyOverlay?.remove(); popover.hidden = true;
     viewport.replaceChildren(); status.textContent = '';
+    updateStageBounds();
     rebuildOffsets(); emit('visible', { mounted: 0 });
 }
 
@@ -635,7 +660,6 @@ window.MonoMark = {
         if (command.type === 'zoom')
         {
             zoom = Math.min(3, Math.max(0.5, command.value === 0 ? 1 : zoom + command.value));
-            document.body.style.zoom = String(zoom);
             configureLayout();
         }
         if (command.type === 'preview' && command.href === currentLink)
@@ -694,6 +718,7 @@ document.addEventListener('click', event =>
     const anchor = event.target.closest('a');
     if (!anchor) { return; }
     event.preventDefault();
+    popover.hidden = true;
     emit('navigate', { href: anchor.getAttribute('href'), newTab: event.metaKey || anchor.dataset.newTab === 'true' });
 });
 document.addEventListener('selectionchange', () =>
@@ -703,14 +728,18 @@ document.addEventListener('selectionchange', () =>
 });
 document.addEventListener('pointerover', event =>
 {
+    if (event.pointerType === 'touch') { return; }
     const anchor = event.target.closest('a');
     if (anchor) { showLink(anchor.getAttribute('href'), anchor.getBoundingClientRect(), anchor.dataset.newTab === 'true'); }
 });
 document.addEventListener('focusin', event =>
 {
     const anchor = event.target.closest('a');
-    if (anchor) { showLink(anchor.getAttribute('href'), anchor.getBoundingClientRect(), anchor.dataset.newTab === 'true'); }
+    if (anchor && !pointerFocus)
+    { showLink(anchor.getAttribute('href'), anchor.getBoundingClientRect(), anchor.dataset.newTab === 'true'); }
 });
+document.addEventListener('pointerdown', () => { pointerFocus = true; }, { capture: true, passive: true });
+document.addEventListener('keydown', () => { pointerFocus = false; }, { capture: true });
 document.addEventListener('keydown', event =>
 {
     const mark = event.target.closest('mark[data-annotation]');

@@ -36,6 +36,34 @@ globalThis.Worker = class {
 await import('../src/host.mjs');
 after(() => dom.window.close());
 
+test('paged viewing scales the complete canonical paper instead of shrinking its text column', async () => {
+    const originalWidth = window.innerWidth;
+    window.innerWidth = 375;
+    try
+    {
+        window.MonoMark.command({ type: 'preferences', value: { layoutMode: 'pages', paperWidth: 816,
+            paperHeight: 1056, paperMargin: 48 } });
+        window.MonoMark.command({ type: 'load', epoch: 'fixed-paper-scale' });
+        await new Promise(resolve => setTimeout(resolve, 20));
+        const worker = workers.at(-1);
+        const blocks = [{ id: 'paper-block', blockID: 'paper-block', estimate: 80, html: '<p>Canonical text.</p>' }];
+        worker.onmessage({ data: { type: 'index', outline: [], links: [], blocks } });
+        worker.onmessage({ data: { type: 'range', request: worker.sent.at(-1).request, start: 0, blocks } });
+        assert.equal(document.querySelector('.monomark-page').style.width, '816px');
+        assert.equal(document.getElementById('monomark-document').style.width, '816px');
+        assert.equal(document.getElementById('monomark-document').style.transform, `scale(${311 / 816})`);
+        assert.equal(document.getElementById('monomark-stage').style.width, '311px');
+        window.MonoMark.command({ type: 'zoom', value: 0.25 });
+        assert.equal(document.getElementById('monomark-document').style.width, '816px');
+        assert.equal(document.getElementById('monomark-document').style.transform, `scale(${311 / 816 * 1.25})`);
+    }
+    finally
+    {
+        window.innerWidth = originalWidth;
+        window.MonoMark.command({ type: 'preferences', value: {} });
+    }
+});
+
 test('a new load removes old selectable content before its worker is ready',async()=>{
     document.getElementById('monomark-document').innerHTML='<section class="monomark-block"><p>Old source</p></section>';
     window.MonoMark.command({type:'load',epoch:'no-stale-selection'});
@@ -374,6 +402,30 @@ test('native commands preserve document context and expose link actions', async 
     worker.onmessage({ data: { type: 'failure', message: 'bad document' } });
     assert.equal(document.getElementById('monomark-status').textContent, 'bad document');
     await new Promise(resolve => setTimeout(resolve, 300));
+});
+
+test('touch links navigate on the first tap without opening the hover preview', async () => {
+    window.MonoMark.command({ type: 'load', epoch: 'touch-reference-link' });
+    await new Promise(resolve => setTimeout(resolve, 20));
+    const worker = workers.at(-1);
+    const block = { id: 'touch-link', blockID: 'touch-link', estimate: 80,
+        html: '<p><a href="Guide.md">Guide</a></p>' };
+    worker.onmessage({ data: { type: 'index', outline: [], links: [], blocks: [block] } });
+    worker.onmessage({ data: { type: 'range', request: worker.sent.at(-1).request, start: 0, blocks: [block] } });
+    const anchor = document.querySelector('a');
+    const start = messages.length;
+    for (const type of ['pointerover', 'pointerdown', 'focusin'])
+    {
+        const event = new window.Event(type, { bubbles: true });
+        Object.defineProperty(event, 'pointerType', { value: 'touch' });
+        anchor.dispatchEvent(event);
+    }
+    anchor.click();
+    assert.equal(messages.slice(start).filter(message => message.type === 'preview').length, 0);
+    assert.equal(messages.at(-1).type, 'navigate');
+    document.dispatchEvent(new window.KeyboardEvent('keydown', { key: 'Tab', bubbles: true }));
+    anchor.dispatchEvent(new window.Event('focusin', { bubbles: true }));
+    assert.equal(messages.at(-1).type, 'preview', 'Keyboard focus retains preview access.');
 });
 
 test('rich artifacts retain visible diagram labels and copy rendered images', async () => {
