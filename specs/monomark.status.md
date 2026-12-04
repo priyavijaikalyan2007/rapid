@@ -539,3 +539,10 @@ The owner then found two release blockers: Open File does nothing and scrolling 
 Real macOS WebKit reproduces 1,151 corrections and an 84-pixel bottom oscillation in the old renderer during a 443-block synthetic workload. The corrected pageless renderer retains visible nodes, makes zero corrections, and remains at the document bottom. Paged view retains nodes and remains stable too. This is actual WebKit evidence, not physical iPad performance acceptance. See monoleaf.mobile-picker-scroll-fixes.json.
 
 All 147 renderer tests, 150 Swift tests, 105 Python tests, 56 Bats checks, source style and four unsigned platform builds pass. Six selected native cases have passing results on each phone/tablet Simulator through baseline and targeted reruns. The final heading/picker/artifact rerun passes all six executions. A phone navigation regression required explicit destination restoration through the native tab transition. Reader gestures cancel this restoration immediately. A signed fixed Release candidate follows. External keyboard, VoiceOver and minimum-runtime checks remain open. Mac submitted build 111 remains unchanged.
+
+
+## Fixed signed mobile build 126 installed
+
+Clean source d5b0cb87e277 produces Monoleaf 1.0.0 build 126. The local Store and device-testing exports pass signature, provisioning, exact revision, symbols and resource checks. The Store IPA SHA-256 is c066751ed678c66b7684cf46b85152c31297f78c1452575f66620cbd1cad9186. Both physical devices now report build 126 after normal app updates. No uninstall or data removal was requested. Source changes are committed and pushed.
+
+The owner must retest Open File and scrolling in the same document, especially at its bottom. Bugs #84 and #85 remain open for that confirmation. Physical test-query task #83 is closed with execution evidence. Release task #72 now records the resolved account/export blocker and current verification limits. See monoleaf.mobile-release-candidate126.json. No mobile upload or submission occurred.

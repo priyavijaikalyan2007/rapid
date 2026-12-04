@@ -500,7 +500,9 @@
       "category": "bug",
       "progress": "implemented; exact Release owner retest pending",
       "id": 6797853993,
-      "evidence": "specs/monoleaf.mobile-picker-scroll-fixes.json"
+      "evidence": "specs/monoleaf.mobile-picker-scroll-fixes.json",
+      "commit": "d5b0cb8",
+      "testBuild": 126
     },
     "renderer-scroll-flicker": {
       "number": 85,
@@ -509,7 +511,9 @@
       "category": "bug",
       "progress": "implemented; exact Release owner retest pending",
       "id": 6797854927,
-      "evidence": "specs/monoleaf.mobile-picker-scroll-fixes.json"
+      "evidence": "specs/monoleaf.mobile-picker-scroll-fixes.json",
+      "commit": "d5b0cb8",
+      "testBuild": 126
     }
   },
   "refinements": {

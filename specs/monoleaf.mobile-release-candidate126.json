@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-04",
+  "version": "1.0.0",
+  "build": 126,
+  "sourceCommit": "d5b0cb87e2777360c171d153b569d8203da86d1c",
+  "sourceClean": true,
+  "bundleIdentifier": "us.outcrop.MonoMark",
+  "team": "4JD5A6Q2HL",
+  "archivePath": "local/release-artifacts/monoleaf/MobileReleaseCandidate/1.0.0-126/Monoleaf-iOS.xcarchive",
+  "storeExportSucceeded": true,
+  "storeIPA": "local/release-artifacts/monoleaf/MobileReleaseCandidate/1.0.0-126/AppStore/Monoleaf.ipa",
+  "ipaBytes": 6162989,
+  "ipaSHA256": "c066751ed678c66b7684cf46b85152c31297f78c1452575f66620cbd1cad9186",
+  "strictPayloadSignatureVerified": true,
+  "storeProfileVerified": true,
+  "debuggerEntitlement": false,
+  "architecture": "arm64",
+  "binaryUUID": "8BE019F7-711C-3549-B02D-C3ED7B31A114",
+  "symbolsMatch": true,
+  "bundledRevisionMatches": true,
+  "iconPrivacyLicenseVerified": true,
+  "minimumOS": "18.0",
+  "deviceFamilies": [
+    "iPhone",
+    "iPad"
+  ],
+  "dompurifyVersion": "3.5.1",
+  "supersedesBuild": 125,
+  "fixes": [
+    84,
+    85
+  ],
+  "evidence": "specs/monoleaf.mobile-picker-scroll-fixes.json",
+  "physicalAcceptanceComplete": false,
+  "uploaded": false,
+  "submitted": false,
+  "macSubmittedBuild111Changed": false,
+  "deviceTestingExportSucceeded": true,
+  "deviceTestingSignatureVerified": true,
+  "installedForOwnerTesting": {
+    "iPad": "126 confirmed by CoreDevice after normal update",
+    "iPhone12mini": "126 confirmed by CoreDevice after normal update"
+  },
+  "ownerRetestPending": [
+    "Open File",
+    "smooth scrolling near the document bottom",
+    "existing reading data after update"
+  ]
+}

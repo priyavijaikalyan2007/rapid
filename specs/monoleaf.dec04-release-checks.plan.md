@@ -66,3 +66,11 @@ A picker test also needs to await native cancellation before opening the Documen
 All 147 renderer tests pass. Swift, repository, source style and four unsigned platform builds passed.
 Five focused iPad native scenarios pass. Four phone cases pass, with heading/picker synchronization reruns in progress.
 Preserve the owner-edited Mac test scheme. Build a new signed mobile candidate only from committed clean source.
+
+## Fixed candidate handoff
+
+The final native heading/picker/artifact rerun passes three cases on each Simulator.
+Clean commit d5b0cb8 produces signed local build 126. Both Store and device-testing exports verify.
+Normal app updates install build 126 on the physical iPad and iPhone 12 mini. CoreDevice confirms the build on both.
+The owner must now retest Open File, the document bottom and existing reading data. Issues #84 and #85 remain open.
+No mobile upload or submission occurred. The submitted Mac build 111 remains unchanged.
