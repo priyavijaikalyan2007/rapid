@@ -60,6 +60,7 @@ export function pageAt(plan, top)
 function spacer(document, height)
 {
     const node = document.createElement('div');
+    node.className = 'monomark-spacer';
     node.style.height = `${Math.max(0, height)}px`;
     node.setAttribute('aria-hidden', 'true');
     return node;
@@ -106,4 +107,54 @@ export function buildViewport(document, message, plan, paper, makeBlock)
     const bottom = plan.paged ? last.top + last.height + paper.gap : (plan.offsets[end] ?? plan.totalHeight);
     fragment.append(spacer(document, plan.totalHeight - bottom));
     return fragment;
+}
+
+/** Retain overlapping pageless blocks, including rendered diagrams and native selection nodes. */
+export function reconcileViewport(document, root, message, plan, paper, makeBlock, reuse)
+{
+    if (!reuse || !root.firstElementChild?.classList.contains('monomark-spacer'))
+    {
+        root.replaceChildren(buildViewport(document, message, plan, paper, makeBlock));
+        return [...root.querySelectorAll('.monomark-block')];
+    }
+    const end = message.start + message.blocks.length;
+    const existing = new Map([...root.querySelectorAll('.monomark-block')].map(node => [Number(node.dataset.block), node]));
+    if (plan.paged) { return reconcilePages(document, root, message, plan, paper, makeBlock, existing); }
+    for (const [index, node] of existing)
+    {
+        if (index < message.start || index >= end) { node.remove(); }
+    }
+    const added = [];
+    let next = root.firstElementChild.nextElementSibling;
+    for (const [offset, block] of message.blocks.entries())
+    {
+        const index = message.start + offset;
+        const node = existing.get(index) || makeBlock(block, index);
+        if (!existing.has(index)) { added.push(node); }
+        if (node !== next) { root.insertBefore(node, next); }
+        next = node.nextElementSibling;
+    }
+    updateViewportSpacers(root, message.start, end, plan);
+    return added;
+}
+
+function reconcilePages(document, root, message, plan, paper, makeBlock, existing)
+{
+    const added = [];
+    root.replaceChildren(buildViewport(document, message, plan, paper, (block, index) =>
+    {
+        if (existing.has(index)) { return existing.get(index); }
+        const node = makeBlock(block, index);
+        added.push(node);
+        return node;
+    }));
+    return added;
+}
+
+/** Synchronize estimates after measurements, before the next scroll range is requested. */
+export function updateViewportSpacers(root, start, end, plan)
+{
+    if (plan.paged || !root.firstElementChild?.classList.contains('monomark-spacer')) { return; }
+    root.firstElementChild.style.height = `${plan.offsets[start] || 0}px`;
+    root.lastElementChild.style.height = `${Math.max(0, plan.totalHeight - (plan.offsets[end] ?? plan.totalHeight))}px`;
 }

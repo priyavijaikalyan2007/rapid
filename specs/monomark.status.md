@@ -10,7 +10,7 @@ Created: 2026
 
 # Monoleaf status
 
-Updated on 22 November 2026.
+Updated on 4 December 2026.
 
 MonoMark now has native Mac and iPhone/iPad projects under src/app/monomark.
 The first implementation includes document tabs, Files/Contents/Links/History navigation, SQLite reading state,
@@ -526,3 +526,16 @@ Clean source e3b42db2ac36 archived Monoleaf 1.0.0 build 123 for iPhone and iPad.
 Local App Store export failed with "No Accounts" and no matching iOS App Store provisioning profile. The process has no App Store API credentials configured, and no API key exists at the standard local key locations. Asked the owner to sign in through Xcode Accounts. Resume by exporting this preserved archive. Do not rebuild or increment its build merely to retry export. No IPA, mobile upload or submission is claimed.
 
 Physical acceptance remains unexecuted. The owner-selected iPhone 12 mini is not connected. The iPad's initial attempt ran no tests while locked, and its later connection check reports disconnected. Native Simulator evidence covers all 16 cases per device through the complete matrix and corrected paragraph-frame visibility rerun. The submitted Mac build 111 and the owner-edited Mac test scheme remain unchanged.
+
+
+## Mobile physical checks and owner-reported blockers — 4 December 2026
+
+Builds 123 and 125 now export locally to verified Store and separate device-testing IPAs. The Xcode account blocker is resolved. Build 125 includes the routine DOMPurify 3.5.1 update from commit 767ccf4. No mobile upload or submission occurred.
+
+All 15 safe native cases have passing physical-device results on both the iPhone 12 mini and iPad Air through baseline and targeted reruns. This is a union of results, not one all-green full-run bundle. Stable Notes identifiers resolve focused accessibility-role changes. Waiting for the full typed comment before leaving the field resolves a test input timing failure. The exact Release 125 iPad owner check confirms comment/note persistence and the real Files export destination. The phone Release update preserved both public review documents byte-for-byte but could not launch while locked.
+
+The owner then found two release blockers: Open File does nothing and scrolling flickers/jumps near the document bottom. Bugs #84 and #85 track these separately. A native regression reproduces the missing picker. One file/folder importer replaces two conflicting presenters. Shared renderer fixes retain overlapping blocks, enhance only added content, update measured spacers, and correct ordinary scroll geometry synchronously. Explicit fragment and resize restoration remain supported.
+
+Real macOS WebKit reproduces 1,151 corrections and an 84-pixel bottom oscillation in the old renderer during a 443-block synthetic workload. The corrected pageless renderer retains visible nodes, makes zero corrections, and remains at the document bottom. Paged view retains nodes and remains stable too. This is actual WebKit evidence, not physical iPad performance acceptance. See monoleaf.mobile-picker-scroll-fixes.json.
+
+All 147 renderer tests, 150 Swift tests, 105 Python tests, 56 Bats checks, source style and four unsigned platform builds pass. Six selected native cases have passing results on each phone/tablet Simulator through baseline and targeted reruns. The final heading/picker/artifact rerun passes all six executions. A phone navigation regression required explicit destination restoration through the native tab transition. Reader gestures cancel this restoration immediately. A signed fixed Release candidate follows. External keyboard, VoiceOver and minimum-runtime checks remain open. Mac submitted build 111 remains unchanged.

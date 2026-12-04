@@ -66,6 +66,13 @@ enum MobileReviewFixture
             ("Third.md", "# Mobile third document\n\nThe third tab also supports navigation.\n"),
             ("Rich.md", richSource),
             (
+                "Scroll.md",
+                "# Mobile scroll document\n\n" + (1 ... 100).map
+                {
+                    "## Section \($0)\n\n" + String(repeating: "Synthetic reading text. ", count: 20) + "\n\n"
+                }.joined() + "## Final section\n\nEnd of synthetic document.\n"
+            ),
+            (
                 "Linked.md",
                 "# Linked document\n\n" + (1 ... 40).map
                 {

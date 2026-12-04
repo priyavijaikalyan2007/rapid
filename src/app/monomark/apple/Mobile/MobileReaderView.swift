@@ -12,7 +12,7 @@ struct MobileReaderView: View
 {
     @StateObject private var tabs = MobileReaderTabs()
     @State private var picker = false
-    @State private var folderPicker = false
+    @State private var openingFolder = false
     @State private var preparedTestFixture = false
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
@@ -22,9 +22,9 @@ struct MobileReaderView: View
         NavigationStack
         {
             ReaderView(session: tabs.current, openFile: {
-                picker = true
+                presentPicker(forFolder: false)
             }, openFolder: {
-                folderPicker = true
+                presentPicker(forFolder: true)
             })
             // A WKWebView and its resource/message handlers belong to exactly one document session.
             .id(tabs.selection.selectedID)
@@ -38,24 +38,13 @@ struct MobileReaderView: View
                 }
             }
         }
-        .fileImporter(isPresented: $picker, allowedContentTypes: [.plainText], allowsMultipleSelection: true)
-        { result in
-            if case .success(let files) = result, let first = files.first
-            {
-                tabs.current.open(first)
-                for file in files.dropFirst()
-                {
-                    tabs.newTab(file: file)
-                }
-            }
-        }
-        .fileImporter(isPresented: $folderPicker, allowedContentTypes: [.folder], allowsMultipleSelection: false)
-        { result in
-            if case .success(let folders) = result, let folder = folders.first
-            {
-                tabs.current.openWorkspace(folder)
-            }
-        }
+        // One presenter owns both modes. A second importer on this view suppresses the first one.
+        .fileImporter(
+            isPresented: $picker,
+            allowedContentTypes: openingFolder ? [.folder] : [.plainText],
+            allowsMultipleSelection: !openingFolder,
+            onCompletion: importDocuments
+        )
         .onOpenURL
         {
             tabs.current.open($0)
@@ -82,6 +71,31 @@ struct MobileReaderView: View
         .onAppear(perform: prepareScene)
     }
 
+    private func presentPicker(forFolder: Bool)
+    {
+        openingFolder = forFolder
+        picker = true
+    }
+
+    private func importDocuments(_ result: Result<[URL], Error>)
+    {
+        guard case .success(let files) = result, let first = files.first
+        else
+        {
+            return
+        }
+        if openingFolder
+        {
+            tabs.current.openWorkspace(first)
+            return
+        }
+        tabs.current.open(first)
+        for file in files.dropFirst()
+        {
+            tabs.newTab(file: file)
+        }
+    }
+
     private var documents: some View
     {
         Menu
@@ -105,7 +119,7 @@ struct MobileReaderView: View
             Button("New Tab")
             {
                 tabs.newTab()
-                picker = true
+                presentPicker(forFolder: false)
             }.keyboardShortcut("t")
             Button("Close Tab")
             {

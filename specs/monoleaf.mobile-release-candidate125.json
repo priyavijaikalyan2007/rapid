@@ -1,0 +1,44 @@
+{
+  "date": "2026-12-04",
+  "version": "1.0.0",
+  "build": 125,
+  "sourceCommit": "767ccf451edd3583b89771af419cea00bea71251",
+  "sourceClean": true,
+  "bundleIdentifier": "us.outcrop.MonoMark",
+  "team": "4JD5A6Q2HL",
+  "archivePath": "local/release-artifacts/monoleaf/MobileReleaseCandidate/1.0.0-125/Monoleaf-iOS.xcarchive",
+  "storeExportSucceeded": true,
+  "storeIPA": "local/release-artifacts/monoleaf/MobileReleaseCandidate/1.0.0-125/AppStore/Monoleaf.ipa",
+  "ipaBytes": 6163539,
+  "ipaSHA256": "dcc1047339f5f5eb0d9eb42f1b917d70cbf8e4c4df61830597d00e40966e2fc0",
+  "strictPayloadSignatureVerified": true,
+  "storeProfileVerified": true,
+  "debuggerEntitlement": false,
+  "architecture": "arm64",
+  "binaryUUID": "256C5AA1-D874-3079-BBDF-DABA7A22D0DE",
+  "symbolsMatch": true,
+  "bundledRevisionMatches": true,
+  "iconPrivacyLicenseVerified": true,
+  "minimumOS": "18.0",
+  "deviceFamilies": [
+    "iPhone",
+    "iPad"
+  ],
+  "dompurifyVersion": "3.5.1",
+  "supersedesBuild": 123,
+  "physicalAcceptanceComplete": false,
+  "uploaded": false,
+  "submitted": false,
+  "macSubmittedBuild111Changed": false,
+  "ownerReportedReleaseChecks": {
+    "iPadCommentNotesRelaunch": "passed",
+    "iPadRealFilesExport": "passed",
+    "reportedBy": "owner"
+  },
+  "releaseBlockers": [
+    84,
+    85
+  ],
+  "readyForUpload": false,
+  "phonePublicDocumentsSurvivedUpdate": true
+}

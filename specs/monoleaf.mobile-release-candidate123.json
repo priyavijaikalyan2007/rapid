@@ -23,11 +23,8 @@
   "privacyManifestBundled": true,
   "debugFixtureStringsExcluded": true,
   "profileType": "development",
-  "storeExportSucceeded": false,
-  "storeExportErrors": [
-    "No Accounts",
-    "No matching iOS App Store provisioning profile"
-  ],
+  "storeExportSucceeded": true,
+  "storeExportErrors": [],
   "physicalAcceptanceExecuted": false,
   "uploaded": false,
   "submitted": false,
@@ -37,5 +34,21 @@
   "builtAt": "2026-11-23T10:06:19.243Z",
   "privacyDeclaresTracking": false,
   "privacyDeclaresDataCollection": false,
-  "projectLicenseMatches": true
+  "projectLicenseMatches": true,
+  "storeExport": {
+    "verifiedDate": "2026-12-04",
+    "path": "local/release-artifacts/monoleaf/MobileReleaseCandidate/1.0.0-123/AppStore/Monoleaf.ipa",
+    "bytes": 6162742,
+    "sha256": "bc6593ba99823b322d44dc3ca3588cc7d1a561522b499d48a37dfef9778e2cab",
+    "strictSignatureVerified": true,
+    "profileType": "App Store",
+    "debuggerEntitlement": false,
+    "bundleVersionIdentityVerified": true,
+    "sourceRevisionMatches": true,
+    "symbolsUUIDMatchesArchive": true,
+    "minimumOSAndFamiliesVerified": true,
+    "iconPrivacyLicenseVerified": true,
+    "uploaded": false
+  },
+  "previousStoreExportFailureDate": "2026-11-23"
 }

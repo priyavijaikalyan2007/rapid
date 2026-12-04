@@ -1382,3 +1382,15 @@ The first physical UI attempts could not authorize UI snapshots. User confirmed:
 User: "that's fine, don't do security related stuff but isn't this a routine fix for dompurify?"
 
 Confirmed that this is a routine dependency update. Limit the change to DOMPurify 3.5.1, its lockfile and normal regression/build checks. The nested-form upstream regression failed with 3.4.17 and passes with 3.5.1. No sanitizer policy or app interface changed. Continue physical device testing separately.
+
+
+User: "All three checks worked" on iPad Release 125 for comments, notes, reopening and export through the real Files picker.
+
+User: "Althought I found two bugs on teh ipad (maybe same in mac and iphone too): The Open File button doesn't seem to work and when scrolling, the rendered file jumps around a lot and the screen flickers quite a bit. It feels "jaggy"; this is particularly bad at the bottom fo the file."
+
+Treat both defects as mobile release blockers. Reproduce file presentation in an isolated Simulator and inspect shared renderer range replacement/scroll restoration. The Release 125 phone update preserved both public review documents byte-for-byte, but launch waited for a locked phone. No mobile upload or submission occurred.
+
+
+Fixed both reported defects in source. A failing iPad native test reproduced Open File suppression by the second importer. One presenter now handles file/folder modes. Scrolling retains overlapping rendered blocks and avoids replaying old scroll offsets during gestures. Actual WebKit reproduced the old bottom loop, while corrected pageless/paged scrolling reaches a stable bottom. A phone regression found late native tab presentation resetting heading navigation. Explicit destinations now survive that transition, and reader gestures cancel restoration immediately.
+
+All 147 renderer tests, 150 Swift tests, 105 Python tests, 56 Bats checks, source style and four unsigned platform builds pass. Six selected native scenarios have passing results per phone/tablet Simulator through baseline and targeted reruns. The final heading/picker/artifact rerun passes three cases on each device. Physical query corrections also pass their affected scenarios. Prepare a new clean signed mobile candidate. No mobile upload or submission occurred.

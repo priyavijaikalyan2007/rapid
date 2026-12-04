@@ -179,6 +179,10 @@ final class MobileReaderUITests: XCTestCase
         XCTAssertTrue(comment.waitForExistence(timeout: 5))
         comment.tap()
         comment.typeText("A comment about the passage.")
+        let entered = expectation(
+            for: NSPredicate(format: "value == %@", "A comment about the passage."), evaluatedWith: comment
+        )
+        wait(for: [entered], timeout: 5)
         app.buttons["Done"].tap()
         XCUIDevice.shared.press(.home)
         app.terminate()
@@ -354,7 +358,7 @@ final class MobileReaderUITests: XCTestCase
         let notes = app.buttons["Notes"]
         XCTAssertTrue(notes.waitForExistence(timeout: 5))
         notes.tap()
-        let editor = app.textViews["reading-notes"]
+        let editor = app.descendants(matching: .any).matching(identifier: "reading-notes").firstMatch
         XCTAssertTrue(editor.waitForExistence(timeout: 5))
         return editor
     }
@@ -406,6 +410,79 @@ final class MobileReaderUITests: XCTestCase
         actions.tap()
         XCTAssertTrue(app.buttons["Settings"].waitForExistence(timeout: 5))
         XCTAssertTrue(app.buttons["Find in Document"].exists)
+    }
+
+    func testOpenFilePresentsTheSystemPicker() throws
+    {
+        let app = XCUIApplication()
+        app.launchArguments = ["--smoke-test"]
+        app.launch()
+        let open = app.buttons["Open File"].firstMatch
+        XCTAssertTrue(open.waitForExistence(timeout: 15))
+        open.tap()
+        XCTAssertTrue(app.buttons["Cancel"].firstMatch.waitForExistence(timeout: 8))
+        app.buttons["Cancel"].firstMatch.tap()
+        XCTAssertTrue(open.waitForExistence(timeout: 5))
+        let bodyOpen = app.buttons.matching(identifier: "Open File").allElementsBoundByIndex.last!
+        bodyOpen.tap()
+        XCTAssertTrue(app.buttons["Cancel"].firstMatch.waitForExistence(timeout: 8))
+        app.buttons["Cancel"].firstMatch.tap()
+    }
+
+    func testFolderAndNewTabCanPresentThePickerAfterCancellation() throws
+    {
+        let app = XCUIApplication()
+        app.launchArguments = ["--smoke-test"]
+        app.launch()
+        XCTAssertTrue(app.buttons["Open Folder"].waitForExistence(timeout: 15))
+        app.buttons["Open Folder"].tap()
+        XCTAssertTrue(app.buttons["Cancel"].firstMatch.waitForExistence(timeout: 8))
+        app.buttons["Cancel"].firstMatch.tap()
+        let dismissed = expectation(
+            for: NSPredicate(format: "exists == false"), evaluatedWith: app.buttons["Cancel"].firstMatch
+        )
+        wait(for: [dismissed], timeout: 5)
+        app.buttons["Documents"].tap()
+        XCTAssertTrue(app.buttons["New Tab"].waitForExistence(timeout: 5))
+        app.buttons["New Tab"].tap()
+        XCTAssertTrue(app.buttons["Cancel"].firstMatch.waitForExistence(timeout: 8))
+        app.buttons["Cancel"].firstMatch.tap()
+    }
+
+    func testDocumentBottomRemainsStableAfterScrolling() throws
+    {
+        let app = exampleApplication()
+        app.launch()
+        expectDocument("Mobile first document", in: app)
+        openNewTab("Scroll.md", in: app)
+        expectDocument("Mobile scroll document", in: app)
+        app.buttons["Document Actions"].tap()
+        app.buttons["Find in Document"].tap()
+        let field = app.textFields["Find in document"]
+        XCTAssertTrue(field.waitForExistence(timeout: 5))
+        field.typeText("End of synthetic document.\n")
+        app.buttons["Done"].tap()
+        let target = app.webViews.staticTexts["End of synthetic document."].firstMatch
+        XCTAssertTrue(target.waitForExistence(timeout: 10))
+        app.webViews.firstMatch.swipeUp()
+        expectStableBottom(target, in: app)
+    }
+
+    private func expectStableBottom(_ target: XCUIElement, in app: XCUIApplication)
+    {
+        let settled = expectation(
+            for: NSPredicate
+            { _, _ in
+                target.exists && app.webViews.firstMatch.frame.contains(target.frame)
+            },
+            evaluatedWith: nil
+        )
+        wait(for: [settled], timeout: 10)
+        let first = target.frame.minY
+        for _ in 0 ..< 5
+        {
+            XCTAssertEqual(target.frame.minY, first, accuracy: 2)
+        }
     }
 
     func testInitialReaderShowsOpenFileAndFolder() throws

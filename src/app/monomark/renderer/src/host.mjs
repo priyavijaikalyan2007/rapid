@@ -14,7 +14,7 @@ import { sanitizeDocument } from './sanitizer.mjs';
 import { imageBounds, waitForCopyImages } from './artifacts.mjs';
 import { renderAnnotations, scrollToAnnotation, resolveAnnotationLocations } from './annotations.mjs';
 import { cssFontFamily } from './typography.mjs';
-import { paperGeometry, layoutBlocks, pageAt, buildViewport } from './page-layout.mjs';
+import { paperGeometry, layoutBlocks, pageAt, reconcileViewport, updateViewportSpacers } from './page-layout.mjs';
 import { enhanceContent } from './rich-content.mjs';
 import { applyPalette } from './palette.mjs';
 import { decorateSourceLine } from './source-lines.mjs';
@@ -36,6 +36,9 @@ let outline = [];
 let request = 0;
 let activeRange = '';
 let pendingAnchor;
+let anchorTimer;
+// A native sheet/tab transition can settle after the first rendered animation frames.
+const anchorSettleMilliseconds = 500;
 let readingAnchor;
 let zoom = 1;
 let matches = [];
@@ -67,6 +70,8 @@ let pendingAnnotation;
 let exportSequence = 0;
 const pendingExports = new Map();
 let mountSequence = 0;
+let rebuildViewport = true;
+let mountedRange = { start: 0, end: 0 };
 let tableCopySequence = 0;
 let tableCopyID = 0;
 const documentSelection = createDocumentSelection(window, viewport,
@@ -150,16 +155,19 @@ function requestRange(force = false)
 function mount(message)
 {
     if (message.request !== request || printing) { return; }
-    if (!pendingAnchor) { pendingAnchor = visibleAnchor(); }
+    const scrollAnchor = pendingAnchor ? null : visibleAnchor();
     documentSelection.beginMount();
     const mountedSequence = ++mountSequence;
-    viewport.replaceChildren(buildViewport(document, message, plan, paper, makeBlock));
+    const added = reconcileViewport(document, viewport, message, plan, paper, makeBlock, !rebuildViewport);
+    rebuildViewport = false;
+    mountedRange = { start: message.start, end: message.start + message.blocks.length };
     renderedEpoch = epoch;
     const visible = [...viewport.querySelectorAll('.monomark-block')];
     const mountedEpoch = epoch;
-    enhanceMounted(visible, mountedEpoch, mountedSequence);
+    enhanceMounted(added, mountedEpoch, mountedSequence);
     rebuildOffsets();
     restoreAnchor(mountedEpoch, mountedSequence);
+    alignAnchor(scrollAnchor);
     decorateAnnotations();
     documentSelection.afterChange();
     emit('visible', { mounted: visible.length });
@@ -180,23 +188,42 @@ function restoreAnchor(mountedEpoch, mountedSequence)
 {
     const saved = pendingAnchor;
     if (!saved) { return; }
-    const align = () =>
-    {
-        const target = document.getElementById(saved.id);
-        if (target) { window.scrollTo(0, target.getBoundingClientRect().top + window.scrollY + saved.offset); }
-    };
-    align();
+    alignAnchor(saved);
     // WebKit can deliver its native scroll update after the DOM range changes.
     requestAnimationFrame(() =>
     {
         if (mountedEpoch !== epoch || mountedSequence !== mountSequence || pendingAnchor !== saved) { return; }
-        align();
+        alignAnchor(saved);
         requestAnimationFrame(() =>
         {
             if (mountedEpoch !== epoch || mountedSequence !== mountSequence || pendingAnchor !== saved) { return; }
-            align(); readingAnchor = saved; pendingAnchor = null; savePosition();
+            alignAnchor(saved); releaseAnchorAfterTransition(saved);
         });
     });
+}
+
+function releaseAnchorAfterTransition(saved)
+{
+    clearTimeout(anchorTimer);
+    anchorTimer = setTimeout(() =>
+    {
+        if (pendingAnchor !== saved) { return; }
+        readingAnchor = saved; pendingAnchor = null; savePosition();
+    }, anchorSettleMilliseconds);
+}
+
+function cancelPendingAnchor()
+{
+    clearTimeout(anchorTimer);
+    pendingAnchor = null;
+}
+
+function alignAnchor(saved)
+{
+    const target = saved && document.getElementById(saved.id);
+    if (!target) { return; }
+    const delta = target.getBoundingClientRect().top + saved.offset;
+    if (Math.abs(delta) > 0.5) { window.scrollTo(0, window.scrollY + delta); }
 }
 
 function makeBlock(block, index)
@@ -280,7 +307,11 @@ function measure(element)
     measureQueued = true;
     queueMicrotask(() =>
     {
-        measureQueued = false; rebuildOffsets();
+        measureQueued = false;
+        const anchor = visibleAnchor();
+        rebuildOffsets();
+        updateViewportSpacers(viewport, mountedRange.start, mountedRange.end, plan);
+        alignAnchor(anchor);
         if (paged) { requestRange(true); }
     });
 }
@@ -348,7 +379,9 @@ async function load(command)
     popover.hidden = true; currentLink = ''; printAnchor = null; printing = false; printID = 0; printBlocks = [];
     copyOverlay?.remove();
     epoch = command.epoch;
+    cancelPendingAnchor();
     pendingAnchor = null; readingAnchor = null;
+    rebuildViewport = true;
     viewport.replaceChildren();
     emit('selection', { anchors: [] });
     zoom = Math.min(3, Math.max(0.5, Number(command.zoom) || 1));
@@ -459,6 +492,7 @@ function applyPreferences(value)
 
 function configureLayout()
 {
+    rebuildViewport = true;
     if (renderedEpoch === epoch && !pendingAnchor) { pendingAnchor = readingAnchor || visibleAnchor(); }
     paper = paperGeometry({ width: preferences.paperWidth, height: preferences.paperHeight, margin: preferences.paperMargin }, window.innerWidth / zoom - 64);
     paged = preferences.layoutMode === 'pages';
@@ -566,7 +600,7 @@ function clearDocument(command)
     epoch = command.epoch; renderedEpoch = epoch;
     metadata = []; knownBlockIDs = new Set(); sourceLines = 0; heights = []; outline = []; annotations = []; matches = [];
     indexed = false; indexMilliseconds = 0; indexSourceBytes = 0;
-    pendingAnchor = null; readingAnchor = null; pendingAnnotation = null; activeRange = '';
+    cancelPendingAnchor(); readingAnchor = null; pendingAnnotation = null; activeRange = '';
     printing = false; printID = 0; printBlocks = []; printAnchor = null;
     clearTimeout(positionTimer); clearTimeout(selectionTimer);
     copyOverlay?.remove(); popover.hidden = true;
@@ -629,9 +663,23 @@ window.addEventListener('scroll', () =>
     if (!scrollFrame)
     {
         scrollFrame = true;
-        requestAnimationFrame(() => { scrollFrame = false; requestRange(); savePosition(); });
+        requestAnimationFrame(() =>
+        {
+            scrollFrame = false;
+            if (pendingAnchor) { alignAnchor(pendingAnchor); releaseAnchorAfterTransition(pendingAnchor); }
+            requestRange(); savePosition();
+        });
     }
 }, { passive: true });
+for (const name of ['touchstart', 'wheel', 'pointerdown'])
+{
+    window.addEventListener(name, cancelPendingAnchor, { passive: true });
+}
+window.addEventListener('keydown', event =>
+{
+    if (['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' '].includes(event.key))
+    { cancelPendingAnchor(); }
+});
 window.addEventListener('resize', configureLayout);
 document.addEventListener('click', event =>
 {

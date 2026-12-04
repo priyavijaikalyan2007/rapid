@@ -16,6 +16,11 @@ Created: 2026
 
 - Updated the bundled Monoleaf DOMPurify dependency to 3.5.1.
 
+### Fixed
+
+- Restored Monoleaf mobile Open File through one file/folder picker presenter.
+- Retained rendered content during scrolling and removed repeated position corrections that caused flicker near document ends.
+
 ## 23 November 2026
 
 ### Added

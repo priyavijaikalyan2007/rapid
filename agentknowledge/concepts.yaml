@@ -369,7 +369,7 @@
   },
   {
     "name": "MonoMarkRenderer",
-    "definition": "Bundled worker-based Markdown parsing and virtualized WebKit display.",
+    "definition": "Bundled worker-based Markdown parsing and bounded WebKit display that retains overlapping rendered blocks and separates reader scrolling from explicit destination restoration.",
     "anchor_file": "src/app/monomark/renderer/src/host.mjs",
     "related": [
       "MonoMark"

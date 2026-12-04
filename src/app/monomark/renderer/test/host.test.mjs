@@ -54,7 +54,7 @@ test('an initial fragment requests its destination before the page can scroll', 
     assert.ok(range.start <= 90 && range.end > 90, 'The bounded range must include the linked destination.');
 });
 
-test('replacing a viewport keeps the visible reading block at its current offset', async () => {
+test('a retained reading block needs no scroll correction at its current offset', async () => {
     window.MonoMark.command({ type: 'load', epoch: 'stable-reading-position' });
     await new Promise(resolve => setTimeout(resolve, 20));
     const worker = workers.at(-1);
@@ -69,9 +69,94 @@ test('replacing a viewport keeps the visible reading block at its current offset
     try
     {
         worker.onmessage({ data: { type: 'range', request, start: 0, blocks } });
-        assert.deepEqual(calls.at(-1), [0, 10]);
+        assert.equal(calls.length, 0);
     }
     finally { window.scrollTo = originalScroll; }
+});
+
+test('overlapping scroll ranges retain rendered blocks instead of rebuilding rich content', async () => {
+    window.MonoMark.command({ type: 'load', epoch: 'stable-scroll-dom' });
+    await new Promise(resolve => setTimeout(resolve, 20));
+    const worker = workers.at(-1);
+    const blocks = Array.from({ length: 30 }, (_, index) => ({ id: `keep-${index}`, blockID: `keep-${index}`,
+        estimate: 80, html: `<p>Paragraph ${index}.</p>` }));
+    worker.onmessage({ data: { type: 'index', outline: [], links: [], blocks } });
+    const request = worker.sent.findLast(message => message.type === 'range').request;
+    worker.onmessage({ data: { type: 'range', request, start: 0, blocks: blocks.slice(0, 15) } });
+    const retained = document.getElementById('keep-5');
+    worker.onmessage({ data: { type: 'range', request, start: 1, blocks: blocks.slice(1, 16) } });
+    assert.equal(document.getElementById('keep-5'), retained);
+});
+
+test('ordinary scroll mounts do not replay an old offset on later animation frames', async () => {
+    window.MonoMark.command({ type: 'load', epoch: 'no-scroll-replay' });
+    await new Promise(resolve => setTimeout(resolve, 20));
+    const worker = workers.at(-1);
+    const blocks = [{ id: 'scroll-block', blockID: 'scroll-block', estimate: 80, html: '<p>Reading.</p>' }];
+    worker.onmessage({ data: { type: 'index', outline: [], links: [], blocks } });
+    const request = worker.sent.findLast(message => message.type === 'range').request;
+    worker.onmessage({ data: { type: 'range', request, start: 0, blocks } });
+    const originalFrame = globalThis.requestAnimationFrame;
+    const originalScroll = window.scrollTo;
+    const frames = [];
+    const calls = [];
+    globalThis.requestAnimationFrame = callback => frames.push(callback);
+    window.scrollTo = (x, y) => calls.push([x, y]);
+    try
+    {
+        worker.onmessage({ data: { type: 'range', request, start: 0, blocks } });
+        calls.length = 0;
+        while (frames.length) { frames.shift()(); }
+        assert.equal(calls.length, 0, 'Later frames must not fight native scrolling.');
+    }
+    finally
+    {
+        globalThis.requestAnimationFrame = originalFrame;
+        window.scrollTo = originalScroll;
+    }
+});
+
+test('paged scroll ranges retain the rendered content of overlapping blocks', async () => {
+    window.MonoMark.command({ type: 'preferences', value: { layoutMode: 'pages' } });
+    window.MonoMark.command({ type: 'load', epoch: 'stable-page-content' });
+    await new Promise(resolve => setTimeout(resolve, 20));
+    const worker = workers.at(-1);
+    const blocks = Array.from({ length: 30 }, (_, index) => ({ id: `page-${index}`, blockID: `page-${index}`,
+        estimate: 80, html: `<p>Paragraph ${index}.</p>` }));
+    worker.onmessage({ data: { type: 'index', outline: [], links: [], blocks } });
+    const current = () => worker.sent.findLast(message => message.type === 'range').request;
+    worker.onmessage({ data: { type: 'range', request: current(), start: 0, blocks: blocks.slice(0, 15) } });
+    const retained = document.getElementById('page-5');
+    worker.onmessage({ data: { type: 'range', request: current(), start: 1, blocks: blocks.slice(1, 16) } });
+    try { assert.equal(document.getElementById('page-5'), retained); }
+    finally { window.MonoMark.command({ type: 'preferences', value: {} }); }
+});
+
+test('an explicit destination survives a delayed native scroll reset during tab presentation', async () => {
+    window.MonoMark.command({ type: 'load', epoch: 'native-scroll-reset' });
+    await new Promise(resolve => setTimeout(resolve, 20));
+    const worker = workers.at(-1);
+    const blocks = [{ id: 'restore-target', blockID: 'restore-target', estimate: 80, html: '<p>Target.</p>' }];
+    worker.onmessage({ data: { type: 'index', outline: [], links: [], blocks } });
+    const current = () => worker.sent.findLast(message => message.type === 'range').request;
+    worker.onmessage({ data: { type: 'range', request: current(), start: 0, blocks } });
+    const target = document.getElementById('restore-target');
+    const originalScroll = window.scrollTo;
+    target.getBoundingClientRect = () => ({ top: 100 - window.scrollY, bottom: 180 - window.scrollY, height: 80 });
+    window.scrollTo = (x, y) => { window.scrollY = y; };
+    try
+    {
+        window.MonoMark.command({ type: 'jump', id: 'restore-target' });
+        worker.onmessage({ data: { type: 'range', request: current(), start: 0, blocks } });
+        window.scrollY = 0;
+        window.dispatchEvent(new window.Event('scroll'));
+        assert.equal(window.scrollY, 100);
+        window.dispatchEvent(new window.Event('touchstart'));
+        window.scrollY = 20;
+        window.dispatchEvent(new window.Event('scroll'));
+        assert.equal(window.scrollY, 20, 'A reader gesture must take control immediately.');
+    }
+    finally { window.scrollY = 0; window.scrollTo = originalScroll; }
 });
 
 test('resizing restores the last reading offset before the browser resets its scroll position', async () => {

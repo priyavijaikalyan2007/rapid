@@ -476,6 +476,40 @@
       "url": "https://github.com/priyavijaikalyan2007/rapid/issues/81",
       "commit": "e3b42db",
       "evidence": "specs/monoleaf.mobile-fragment-navigation.json"
+    },
+    "dompurify-routine-update": {
+      "number": 82,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/82",
+      "parent": 3,
+      "category": "maintenance",
+      "progress": "closed",
+      "evidence": "specs/monoleaf.dompurify-update.json"
+    },
+    "mobile-physical-query-corrections": {
+      "number": 83,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/83",
+      "parent": 8,
+      "category": "task",
+      "progress": "closed",
+      "evidence": "specs/monoleaf.dec04-release-checks.plan.md"
+    },
+    "mobile-open-file-picker": {
+      "number": 84,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/84",
+      "parent": 8,
+      "category": "bug",
+      "progress": "implemented; exact Release owner retest pending",
+      "id": 6797853993,
+      "evidence": "specs/monoleaf.mobile-picker-scroll-fixes.json"
+    },
+    "renderer-scroll-flicker": {
+      "number": 85,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/85",
+      "parent": 3,
+      "category": "bug",
+      "progress": "implemented; exact Release owner retest pending",
+      "id": 6797854927,
+      "evidence": "specs/monoleaf.mobile-picker-scroll-fixes.json"
     }
   },
   "refinements": {

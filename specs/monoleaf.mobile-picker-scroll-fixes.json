@@ -1,0 +1,580 @@
+{
+  "date": "2026-12-04",
+  "sourceBase": "767ccf4",
+  "issues": [
+    84,
+    85
+  ],
+  "scope": "Mobile picker presentation and shared renderer scrolling. Mac App Store build 111 remains unchanged.",
+  "reproduced": {
+    "picker": "Native iPad Simulator test failed waiting for the system Cancel button after Open File.",
+    "scroll": "Host regressions failed on overlapping DOM identity and two deferred scroll corrections. Real WebKit reproduced a bottom oscillation."
+  },
+  "webkitEnvironment": "Actual macOS WKWebView at 768 by 800 points. Synthetic 104441-byte document, 443 blocks. This is not physical iPad performance acceptance.",
+  "webkit": {
+    "baselinePageless": {
+      "metrics": {
+        "indexed": true,
+        "indexMilliseconds": 17,
+        "sourceBytes": 104441,
+        "layout": "pageless",
+        "pages": 45,
+        "blocks": 443,
+        "mounted": 16,
+        "outline": 222
+      },
+      "steps": 140,
+      "replacedVisible": 140,
+      "scrollCorrections": 1151,
+      "correctionSamples": [
+        {
+          "from": 3875,
+          "to": 3959,
+          "at": 12704
+        },
+        {
+          "from": 3959,
+          "to": 3875.6875,
+          "at": 12706
+        },
+        {
+          "from": 3875,
+          "to": 3959,
+          "at": 12721
+        },
+        {
+          "from": 3959,
+          "to": 3959,
+          "at": 12737
+        },
+        {
+          "from": 3959,
+          "to": 3875.6875,
+          "at": 12739
+        },
+        {
+          "from": 3875,
+          "to": 3959,
+          "at": 12754
+        },
+        {
+          "from": 3959,
+          "to": 3875.6875,
+          "at": 12756
+        },
+        {
+          "from": 3875,
+          "to": 3959,
+          "at": 12771
+        }
+      ],
+      "bottom": [
+        {
+          "y": 3875,
+          "max": 45259
+        },
+        {
+          "y": 3875,
+          "max": 45259
+        },
+        {
+          "y": 3959,
+          "max": 45259
+        },
+        {
+          "y": 3875,
+          "max": 45259
+        },
+        {
+          "y": 3875,
+          "max": 45259
+        },
+        {
+          "y": 3959,
+          "max": 45259
+        },
+        {
+          "y": 3959,
+          "max": 45259
+        },
+        {
+          "y": 3875,
+          "max": 45259
+        },
+        {
+          "y": 3875,
+          "max": 45259
+        },
+        {
+          "y": 3959,
+          "max": 45259
+        },
+        {
+          "y": 3875,
+          "max": 45259
+        },
+        {
+          "y": 3875,
+          "max": 45259
+        },
+        {
+          "y": 3959,
+          "max": 45259
+        },
+        {
+          "y": 3875,
+          "max": 45259
+        },
+        {
+          "y": 3875,
+          "max": 45259
+        },
+        {
+          "y": 3959,
+          "max": 45259
+        },
+        {
+          "y": 3875,
+          "max": 45259
+        },
+        {
+          "y": 3875,
+          "max": 45259
+        },
+        {
+          "y": 3959,
+          "max": 45259
+        },
+        {
+          "y": 3875,
+          "max": 45259
+        },
+        {
+          "y": 3875,
+          "max": 45259
+        },
+        {
+          "y": 3959,
+          "max": 45259
+        },
+        {
+          "y": 3875,
+          "max": 45259
+        },
+        {
+          "y": 3875,
+          "max": 45259
+        },
+        {
+          "y": 3959,
+          "max": 45259
+        }
+      ]
+    },
+    "fixedPageless": {
+      "metrics": {
+        "indexed": true,
+        "indexMilliseconds": 18,
+        "sourceBytes": 104441,
+        "layout": "pageless",
+        "pages": 52,
+        "blocks": 443,
+        "mounted": 13,
+        "outline": 222
+      },
+      "steps": 140,
+      "replacedVisible": 0,
+      "scrollCorrections": 0,
+      "correctionSamples": [],
+      "bottom": [
+        {
+          "y": 51243,
+          "max": 51689
+        },
+        {
+          "y": 51243,
+          "max": 51689
+        },
+        {
+          "y": 51243,
+          "max": 51689
+        },
+        {
+          "y": 51243,
+          "max": 51689
+        },
+        {
+          "y": 51243,
+          "max": 51689
+        },
+        {
+          "y": 51243,
+          "max": 51689
+        },
+        {
+          "y": 51243,
+          "max": 51689
+        },
+        {
+          "y": 51243,
+          "max": 51689
+        },
+        {
+          "y": 51243,
+          "max": 51689
+        },
+        {
+          "y": 51243,
+          "max": 51689
+        },
+        {
+          "y": 51243,
+          "max": 51689
+        },
+        {
+          "y": 51243,
+          "max": 51689
+        },
+        {
+          "y": 51243,
+          "max": 51689
+        },
+        {
+          "y": 51243,
+          "max": 51689
+        },
+        {
+          "y": 51243,
+          "max": 51689
+        },
+        {
+          "y": 51243,
+          "max": 51689
+        },
+        {
+          "y": 51243,
+          "max": 51689
+        },
+        {
+          "y": 51243,
+          "max": 51689
+        },
+        {
+          "y": 51243,
+          "max": 51689
+        },
+        {
+          "y": 51243,
+          "max": 51689
+        },
+        {
+          "y": 51243,
+          "max": 51689
+        },
+        {
+          "y": 51243,
+          "max": 51689
+        },
+        {
+          "y": 51243,
+          "max": 51689
+        },
+        {
+          "y": 51243,
+          "max": 51689
+        },
+        {
+          "y": 51243,
+          "max": 51689
+        }
+      ]
+    },
+    "fixedPages": {
+      "metrics": {
+        "indexed": true,
+        "indexMilliseconds": 33,
+        "sourceBytes": 104441,
+        "layout": "pages",
+        "pages": 62,
+        "blocks": 443,
+        "mounted": 11,
+        "outline": 222
+      },
+      "steps": 140,
+      "replacedVisible": 0,
+      "scrollCorrections": 2,
+      "correctionSamples": [
+        {
+          "from": 61431,
+          "to": 61506.75,
+          "at": 10731
+        },
+        {
+          "from": 61506,
+          "to": 61732.5,
+          "at": 10731
+        }
+      ],
+      "bottom": [
+        {
+          "y": 61732,
+          "max": 62475
+        },
+        {
+          "y": 61732,
+          "max": 62475
+        },
+        {
+          "y": 61732,
+          "max": 62475
+        },
+        {
+          "y": 61732,
+          "max": 62475
+        },
+        {
+          "y": 61732,
+          "max": 62475
+        },
+        {
+          "y": 61732,
+          "max": 62475
+        },
+        {
+          "y": 61732,
+          "max": 62475
+        },
+        {
+          "y": 61732,
+          "max": 62475
+        },
+        {
+          "y": 61732,
+          "max": 62475
+        },
+        {
+          "y": 61732,
+          "max": 62475
+        },
+        {
+          "y": 61732,
+          "max": 62475
+        },
+        {
+          "y": 61732,
+          "max": 62475
+        },
+        {
+          "y": 61732,
+          "max": 62475
+        },
+        {
+          "y": 61732,
+          "max": 62475
+        },
+        {
+          "y": 61732,
+          "max": 62475
+        },
+        {
+          "y": 61732,
+          "max": 62475
+        },
+        {
+          "y": 61732,
+          "max": 62475
+        },
+        {
+          "y": 61732,
+          "max": 62475
+        },
+        {
+          "y": 61732,
+          "max": 62475
+        },
+        {
+          "y": 61732,
+          "max": 62475
+        },
+        {
+          "y": 61732,
+          "max": 62475
+        },
+        {
+          "y": 61732,
+          "max": 62475
+        },
+        {
+          "y": 61732,
+          "max": 62475
+        },
+        {
+          "y": 61732,
+          "max": 62475
+        },
+        {
+          "y": 61732,
+          "max": 62475
+        }
+      ]
+    },
+    "finalPageless": {
+      "metrics": {
+        "indexed": true,
+        "indexMilliseconds": 18,
+        "sourceBytes": 104441,
+        "layout": "pageless",
+        "pages": 52,
+        "blocks": 443,
+        "mounted": 11,
+        "outline": 222
+      },
+      "steps": 140,
+      "replacedVisible": 0,
+      "scrollCorrections": 1,
+      "correctionSamples": [
+        {
+          "from": 51244,
+          "to": 51271.75,
+          "at": 11717
+        }
+      ],
+      "bottom": [
+        {
+          "y": 51243,
+          "max": 51689
+        },
+        {
+          "y": 51243,
+          "max": 51689
+        },
+        {
+          "y": 51243,
+          "max": 51689
+        },
+        {
+          "y": 51243,
+          "max": 51689
+        },
+        {
+          "y": 51243,
+          "max": 51689
+        },
+        {
+          "y": 51243,
+          "max": 51689
+        },
+        {
+          "y": 51243,
+          "max": 51689
+        },
+        {
+          "y": 51243,
+          "max": 51689
+        },
+        {
+          "y": 51243,
+          "max": 51689
+        },
+        {
+          "y": 51243,
+          "max": 51689
+        },
+        {
+          "y": 51243,
+          "max": 51689
+        },
+        {
+          "y": 51243,
+          "max": 51689
+        },
+        {
+          "y": 51328,
+          "max": 51717
+        },
+        {
+          "y": 51479,
+          "max": 51717
+        },
+        {
+          "y": 51639,
+          "max": 51717
+        },
+        {
+          "y": 51727,
+          "max": 51717
+        },
+        {
+          "y": 51731,
+          "max": 51717
+        },
+        {
+          "y": 51726,
+          "max": 51717
+        },
+        {
+          "y": 51721,
+          "max": 51717
+        },
+        {
+          "y": 51718,
+          "max": 51717
+        },
+        {
+          "y": 51731,
+          "max": 51717
+        },
+        {
+          "y": 51766,
+          "max": 51717
+        },
+        {
+          "y": 51753,
+          "max": 51717
+        },
+        {
+          "y": 51736,
+          "max": 51717
+        },
+        {
+          "y": 51726,
+          "max": 51717
+        }
+      ]
+    }
+  },
+  "checks": {
+    "rendererTests": 147,
+    "rendererPassed": 147,
+    "swiftTests": 150,
+    "swiftPassed": 150,
+    "repositoryPython": 105,
+    "repositoryBats": 56,
+    "sourceStyle": "passed",
+    "platformBuilds": [
+      "macOS arm64",
+      "macOS arm64+x86_64",
+      "iOS Simulator",
+      "iOS device"
+    ]
+  },
+  "native": {
+    "iPadSimulator": "All six selected scenarios have passing results through the five-case baseline and three-case final rerun.",
+    "phoneSimulator": "All six selected scenarios have passing results through the four-case baseline and corrected heading/picker reruns. No single six-case all-green bundle is claimed.",
+    "physical": "Release 125 owner confirmed comment/note persistence and export, then reported these two defects. Fixed release retest pending.",
+    "finalRerun": {
+      "phonePassed": 3,
+      "iPadPassed": 3,
+      "failed": 0,
+      "cases": [
+        "folder and New Tab picker after cancellation",
+        "heading link into new tab",
+        "table CSV into Notes and diagram PNG"
+      ],
+      "resultBundle": "/tmp/monoleaf-dec04-fragment-final.xcresult"
+    }
+  },
+  "uploaded": false,
+  "submitted": false,
+  "lateNavigationReset": "Phone native regression and a failing host regression reproduced a delayed native scroll reset during tab presentation. Explicit restoration now lasts through the transition and yields immediately to reader gestures/keys."
+}
