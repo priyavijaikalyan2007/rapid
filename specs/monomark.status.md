@@ -562,3 +562,10 @@ Mobile files inside app-owned Documents can use their containing folder for link
 Six native cases pass per Simulator, for twelve executions. A later three-case sibling/list rerun passes on both Simulators. Seven distinct selected scenarios have passing results per Simulator through these runs. Real WebKit confirms the same first eight paragraphs on Letter paper at phone and desktop widths. A 443-block paged scroll probe retains overlapping DOM and has zero bottom drift. See monoleaf.mobile-references-paper.json and monoleaf.mobile-references-paper.plan.md.
 
 All 150 renderer tests, 154 Swift tests, 105 Python tests, 56 Bats checks, source style and four unsigned platform builds pass. A signed clean-source candidate remains. No mobile upload or submission is authorized. The submitted Mac111 artifact and the owner-edited Mac test scheme remain unchanged.
+
+
+## Signed mobile build 129 handoff
+
+Clean source c1d79b9 produces Monoleaf 1.0.0 build 129. Both local IPA exports verify. The strict signatures, provisioning, exact revision, symbols, icons, privacy declaration and license are correct. The iPad now reports build 129 after a normal app update. The iPhone remains locked, so its update awaits owner unlock.
+
+The owner can retest Welcome.md → Guide.md, the numbered section reference, and fitted paper on the iPad. Bugs #86/#87 remain open. See monoleaf.mobile-release-candidate129.json. No mobile upload or submission occurred.

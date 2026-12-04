@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-05",
+  "version": "1.0.0",
+  "build": 129,
+  "sourceCommit": "c1d79b904d243d7ab5102707a8d2ebfee12bf8ad",
+  "sourceClean": true,
+  "bundleIdentifier": "us.outcrop.MonoMark",
+  "team": "4JD5A6Q2HL",
+  "archivePath": "local/release-artifacts/monoleaf/MobileReleaseCandidate/1.0.0-129/Monoleaf-iOS.xcarchive",
+  "storeExportSucceeded": true,
+  "storeIPA": "local/release-artifacts/monoleaf/MobileReleaseCandidate/1.0.0-129/AppStore/Monoleaf.ipa",
+  "ipaBytes": 6163393,
+  "ipaSHA256": "2b366ae729e415ddd99e38b0afa596dc1852bfa7880b191a92318c58fbc56aac",
+  "strictPayloadSignatureVerified": true,
+  "storeProfileVerified": true,
+  "debuggerEntitlement": false,
+  "architecture": "arm64",
+  "binaryUUID": "B7C665D7-2667-3F25-876F-4EF88616DB9B",
+  "symbolsMatch": true,
+  "bundledRevisionMatches": true,
+  "iconPrivacyLicenseVerified": true,
+  "minimumOS": "18.0",
+  "deviceFamilies": [
+    "iPhone",
+    "iPad"
+  ],
+  "dompurifyVersion": "3.5.1",
+  "supersedesBuild": 126,
+  "fixes": [
+    86,
+    87
+  ],
+  "evidence": "specs/monoleaf.mobile-references-paper.json",
+  "physicalAcceptanceComplete": false,
+  "uploaded": false,
+  "submitted": false,
+  "macSubmittedBuild111Changed": false,
+  "deviceTestingExportSucceeded": true,
+  "deviceTestingSignatureVerified": true,
+  "installedForOwnerTesting": {
+    "iPad": "129 confirmed by CoreDevice after normal app update",
+    "iPhone12mini": "pending: device is locked; owner unlock requested"
+  },
+  "ownerRetestPending": [
+    "Welcome.md authored and implicit Guide.md links",
+    "numbered section reference tap",
+    "fitted complete paper page"
+  ]
+}

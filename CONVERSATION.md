@@ -1421,3 +1421,8 @@ All twelve selected native executions pass, including authored and implicit link
 
 
 Final source checks pass all 150 renderer tests, 154 Swift tests, 105 Python tests, 56 Bats checks, source style and four unsigned platform builds. The final sibling/list rerun passes three cases on each Simulator. Seven distinct selected native scenarios now have passing results per platform. Prepare a clean signed local candidate for owner testing.
+
+
+User: "done?"
+
+The fixes and tests are complete. Clean signed Monoleaf 1.0.0 build 129 comes from c1d79b9. Both local exports verify exact revision, signatures, provisioning, symbols and resources. The iPad update completes and CoreDevice confirms build 129. The iPhone remains locked. Xcode cannot mount its developer image. Asked the owner to unlock the named iPhone 12 mini, or defer its update. No mobile upload or submission occurred.

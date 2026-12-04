@@ -56,3 +56,12 @@ The final sibling/list run adds three passing cases on each Simulator.
 Seven distinct scenarios have passing results per platform through these runs.
 Captured phone/tablet paper screenshots show the same first eight paragraphs.
 Proceed with a clean signed local candidate and owner retest.
+
+## Signed candidate
+
+Clean commit c1d79b9 produces Monoleaf 1.0.0 build 129.
+Both local Store and device-testing exports verify.
+The iPad now reports build 129 after a normal app update.
+The iPhone remains locked and cannot mount its developer image.
+Ask the owner to unlock it before the normal update.
+Keep #86 and #87 open for exact Release owner confirmation.
