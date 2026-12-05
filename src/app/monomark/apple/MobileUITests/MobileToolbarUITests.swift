@@ -165,4 +165,152 @@ final class MobileToolbarUITests: XCTestCase
         screenshot.lifetime = .keepAlways
         add(screenshot)
     }
+
+    func testReaderPassesAccessibilityAudit() throws
+    {
+        let app = example()
+        XCTAssertTrue(app.activityIndicators.firstMatch.waitForNonExistence(timeout: 15))
+        XCTExpectFailure("Open investigation #90: anonymous WebKit hit-region finding.")
+        try app.performAccessibilityAudit
+        { issue in
+            let report = XCTAttachment(string: issue.detailedDescription + "\n" +
+                (issue.element?.debugDescription ?? "No identified element"))
+            report.name = "Accessibility finding"
+            report.lifetime = .keepAlways
+            self.add(report)
+            return false
+        }
+    }
+
+    func testHardwareKeyboardFindAndOpenCommands() throws
+    {
+        let app = example()
+        app.webViews.staticTexts["Mobile first document"].firstMatch.tap()
+        XCTExpectFailure("Open investigation #89: synthesized keys need physical keyboard confirmation.")
+        app.typeKey("o", modifierFlags: .command)
+        let initialCancel = app.buttons["Cancel"].firstMatch
+        XCTAssertTrue(initialCancel.waitForExistence(timeout: 5))
+        initialCancel.tap()
+        app.typeKey("f", modifierFlags: .command)
+        let find = app.textFields["Find in document"]
+        XCTAssertTrue(find.waitForExistence(timeout: 5))
+        find.typeText("passage")
+        app.buttons["Done"].tap()
+        app.typeKey("o", modifierFlags: .command)
+        let cancel = app.buttons["Cancel"].firstMatch
+        XCTAssertTrue(cancel.waitForExistence(timeout: 5))
+        cancel.tap()
+        expectDocument("Mobile first document", in: app)
+    }
+
+    func testReleaseFilePickerCapture() throws
+    {
+        let device = ProcessInfo.processInfo.environment["SIMULATOR_DEVICE_NAME"] ?? ""
+        try XCTSkipUnless(device.hasPrefix("Monoleaf Release133 Screenshot"))
+        let app = XCUIApplication()
+        app.launch()
+        openPublicExample(in: app)
+        XCTAssertTrue(app.navigationBars["Welcome.md"].firstMatch.waitForExistence(timeout: 15))
+        let indexed = app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH '14 blocks'")).firstMatch
+        XCTAssertTrue(indexed.waitForExistence(timeout: 15))
+        let report = XCTAttachment(string: app.debugDescription)
+        report.name = "Public release reader hierarchy"
+        report.lifetime = .keepAlways
+        add(report)
+        let screenshot = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        screenshot.name = "Public release reader"
+        screenshot.lifetime = .keepAlways
+        add(screenshot)
+    }
+
+    func testReleaseNotesSurviveNativeFileReopen() throws
+    {
+        let device = ProcessInfo.processInfo.environment["SIMULATOR_DEVICE_NAME"] ?? ""
+        try XCTSkipUnless(device.hasPrefix("Monoleaf Release133 Screenshot"))
+        let app = XCUIApplication()
+        app.launch()
+        openPublicExample(in: app)
+        waitForPublicDocument(in: app)
+        let editor = publicNotes(in: app)
+        editor.tap()
+        let old = editor.value as? String ?? ""
+        editor.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: old.utf16.count))
+        editor.typeText("Public example reading note.\nCompare the table, equation, and diagram before exporting.")
+        app.buttons["Done"].tap()
+        app.terminate()
+        app.launch()
+        openPublicExample(in: app)
+        waitForPublicDocument(in: app)
+        XCTAssertEqual(
+            publicNotes(in: app).value as? String,
+            "Public example reading note.\nCompare the table, equation, and diagram before exporting."
+        )
+        let screenshot = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        screenshot.name = "Public release notes"
+        screenshot.lifetime = .keepAlways
+        add(screenshot)
+    }
+
+    private func waitForPublicDocument(in app: XCUIApplication)
+    {
+        XCTAssertTrue(app.navigationBars["Welcome.md"].firstMatch.waitForExistence(timeout: 15))
+        let indexed = app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH '14 blocks'")).firstMatch
+        XCTAssertTrue(indexed.waitForExistence(timeout: 15))
+        XCTAssertTrue(app.activityIndicators.firstMatch.waitForNonExistence(timeout: 15))
+    }
+
+    private func publicNotes(in app: XCUIApplication) -> XCUIElement
+    {
+        app.buttons["Notes and Annotations"].tap()
+        let notes = app.buttons["Notes"]
+        XCTAssertTrue(notes.waitForExistence(timeout: 5))
+        notes.tap()
+        let editor = app.descendants(matching: .any).matching(identifier: "reading-notes").firstMatch
+        XCTAssertTrue(editor.waitForExistence(timeout: 5))
+        return editor
+    }
+
+    private func openPublicExample(in app: XCUIApplication)
+    {
+        app.buttons["Open File"].firstMatch.tap()
+        XCTAssertTrue(app.buttons["Cancel"].firstMatch.waitForExistence(timeout: 8))
+        if app.buttons["Browse"].exists
+        {
+            app.buttons["Browse"].tap()
+        }
+        enterPublicFolder(in: app)
+        let file = app.cells.matching(NSPredicate(format: "label BEGINSWITH 'Welcome'")).firstMatch
+        XCTAssertTrue(file.waitForExistence(timeout: 5))
+        file.tap()
+        if app.buttons["Open"].exists && app.buttons["Open"].isEnabled
+        {
+            app.buttons["Open"].tap()
+        }
+    }
+
+    private func enterPublicFolder(in app: XCUIApplication)
+    {
+        let place = UIDevice.current.userInterfaceIdiom == .pad ? "On My iPad" : "On My iPhone"
+        let local = app.cells["DOC.sidebar.item." + place]
+        for _ in 0 ..< 4
+        {
+            if local.exists
+            {
+                break
+            }
+            let back = app.buttons["BackButton"].firstMatch
+            if back.exists
+            {
+                back.tap()
+            }
+        }
+        XCTAssertTrue(local.waitForExistence(timeout: 5))
+        local.tap()
+        for name in ["Monoleaf", "Review Examples"]
+        {
+            let folder = app.cells.matching(NSPredicate(format: "label BEGINSWITH %@", name)).firstMatch
+            XCTAssertTrue(folder.waitForExistence(timeout: 5))
+            folder.tap()
+        }
+    }
 }

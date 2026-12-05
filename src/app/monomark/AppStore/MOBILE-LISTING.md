@@ -5,7 +5,8 @@
 
 # Monoleaf for iPhone and iPad
 
-This is a local draft. No iOS build was uploaded or submitted.
+App Store Connect accepted iOS 1.0.0 build 133 for review on 5 December 2026.
+The verified status is Waiting for Review. Public release remains manual.
 The submitted Mac 1.0.0 build 111 remains separate.
 
 ## App Store Connect fields
@@ -13,7 +14,7 @@ The submitted Mac 1.0.0 build 111 remains separate.
 Use the existing Monoleaf record, app 6837811940, and its iOS platform version.
 One iOS build supports both iPhone and iPad. Do not create a separate iPad record.
 
-| Field | Draft value |
+| Field | Listing value |
 | --- | --- |
 | Name | Monoleaf |
 | Subtitle | Markdown, diagrams, and notes |
@@ -85,18 +86,13 @@ The app has no login, subscription, advertising, tracking, analytics or remote r
 
 ## Screenshot preparation
 
-Use actual app captures that show only public example documents and invented notes.
-Prepare portrait iPhone screenshots at 1320 × 2868 pixels and iPad screenshots at 2064 × 2752 pixels.
-These sizes appear in Apple's [screenshot specifications](https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications/), checked on 23 November 2026.
-Keep screenshot files opaque and verify their dimensions before upload.
-Local light/dark JPEG drafts are under local/release-artifacts/monoleaf/MobileDrafts.
-Their dimensions, hashes and capture limits appear in specs/monoleaf.mobile-screenshot-drafts.json.
+Five actual Release Simulator captures show public examples and invented notes.
+The large iPhone image is 1320 × 2868 pixels. Two medium iPhone images are 1206 × 2622 pixels.
+Two iPad images are 2064 × 2752 pixels. All images are opaque JPEG files without resizing or added content.
+Apple processed all five assets. Remote screenshot counts are one large iPhone, two medium iPhone and two iPad images.
+See specs/monoleaf.mobile-store-assets133.json for dimensions, hashes and source captures.
 
-Suggested order: reader, navigation, rich content, private notes.
-Draft development captures require comparison against the signed candidate before submission.
-The Simulator UI-test receipt does not replace physical touch, Files-provider, keyboard and VoiceOver acceptance.
-
-## Current local candidate
+## Submitted candidate
 
 Monoleaf 1.0.0 build 133 comes from clean source f234eb50530d.
 Local Store and device-testing IPAs pass signature, profile, revision, symbol and resource checks.
@@ -104,5 +100,8 @@ See specs/monoleaf.mobile-release-candidate133.json and specs/monoleaf.mobile-to
 Normal app updates install build 133 on the selected physical iPhone 12 mini and iPad Air.
 The owner confirmed earlier build 129 reference navigation and fitted paper fixes.
 The owner confirmed that the adaptive toolbar looks good on build 133.
-Provider/reopen, external keyboard, VoiceOver, minimum runtime and final screenshot comparison remain open.
-No mobile upload, App Review submission or public release occurred.
+Native Files selection and notes recovery pass on Release phone and tablet Simulators.
+Third-party providers, physical keyboard, VoiceOver listening and the iOS18 runtime remain unverified.
+Investigations #89/#90 retain the synthesized-key and anonymous WebKit audit findings.
+See specs/monoleaf.mobile-submission133.json for the submission receipt and limits.
+No public release occurred.

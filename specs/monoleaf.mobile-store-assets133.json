@@ -1,0 +1,75 @@
+{
+  "date": "2026-12-05",
+  "build": 133,
+  "sourceRevision": "f234eb50530d",
+  "captureBuild": "Release iOS Simulator from the same clean production source",
+  "productionAppChanged": false,
+  "source": "Public AppStore/Fixtures/Welcome.md and Guide.md with an invented reading note",
+  "imageProcessing": "Original screen captures exported to JPEG with sips. No crop, resize, text overlay or added content.",
+  "appleSpecifications": "https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications/",
+  "files": [
+    {
+      "path": "local/release-artifacts/monoleaf/MobileStore133/ipad-reader-dark.jpg",
+      "sha256": "c02ba5b405044b4fd5f118141ef59b37bb066a6cf88ae0cfeb2b983cdffd4fb7",
+      "width": 2064,
+      "height": 2752,
+      "format": "JPEG",
+      "hasAlpha": false,
+      "sourceCapture": "local/release-artifacts/monoleaf/MobileStore133/ipad-reader-dark.png",
+      "inspected": true
+    },
+    {
+      "path": "local/release-artifacts/monoleaf/MobileStore133/ipad-reader-light.jpg",
+      "sha256": "e70088d2deb41b8228ef37eed630247585e7cb02de83acea9a0938006ff63f09",
+      "width": 2064,
+      "height": 2752,
+      "format": "JPEG",
+      "hasAlpha": false,
+      "sourceCapture": "local/release-artifacts/monoleaf/MobileStore133/ipad-reader-light.png",
+      "inspected": true
+    },
+    {
+      "path": "local/release-artifacts/monoleaf/MobileStore133/iphone-medium-notes-light.jpg",
+      "sha256": "9af09695a1f2920c8ea916d14d83847b3422110f0a4f1055914272482dd397ab",
+      "width": 1206,
+      "height": 2622,
+      "format": "JPEG",
+      "hasAlpha": false,
+      "sourceCapture": "local/release-artifacts/monoleaf/MobileStore133/iphone-medium-notes-light.png",
+      "inspected": true
+    },
+    {
+      "path": "local/release-artifacts/monoleaf/MobileStore133/iphone-medium-reader-light.jpg",
+      "sha256": "d0631e9303f77602010a6d7b9d83e9675399feaa9d5546e8487616ce663b54a9",
+      "width": 1206,
+      "height": 2622,
+      "format": "JPEG",
+      "hasAlpha": false,
+      "sourceCapture": "local/release-artifacts/monoleaf/MobileStore133/iphone-medium-reader-light.png",
+      "inspected": true
+    },
+    {
+      "path": "local/release-artifacts/monoleaf/MobileStore133/iphone-reader-light.jpg",
+      "sha256": "feea533a8a95ac1ea68bcf6c37e55a13d2ffcad155ccccddf005d1b2f007a052",
+      "width": 1320,
+      "height": 2868,
+      "format": "JPEG",
+      "hasAlpha": false,
+      "sourceCapture": "local/release-artifacts/monoleaf/MobileStore133/iphone-reader-light.png",
+      "inspected": true
+    }
+  ],
+  "uploadedFiles": [
+    "local/release-artifacts/monoleaf/MobileStore133/ipad-reader-dark.jpg",
+    "local/release-artifacts/monoleaf/MobileStore133/ipad-reader-light.jpg",
+    "local/release-artifacts/monoleaf/MobileStore133/iphone-medium-notes-light.jpg",
+    "local/release-artifacts/monoleaf/MobileStore133/iphone-medium-reader-light.jpg",
+    "local/release-artifacts/monoleaf/MobileStore133/iphone-reader-light.jpg"
+  ],
+  "uploadVerification": "All five assets processed and remote counts verified: large iPhone1, medium iPhone2, iPad2.",
+  "remoteScreenshotCounts": {
+    "largeIPhone": 1,
+    "mediumIPhone": 2,
+    "iPad13": 2
+  }
+}

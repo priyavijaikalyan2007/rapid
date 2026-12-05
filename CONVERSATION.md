@@ -1447,3 +1447,16 @@ Clean source f234eb5 produces signed Monoleaf 1.0.0 build 133. Both local export
 User: "yep, looks good."
 
 Record owner confirmation of the build133 adaptive toolbar and close #88. Keep the remaining mobile release checks open. No app source changes, upload or submission occurred.
+
+
+User authorized completing mobile release checks, upload and submission, then confirmed the refreshed Outcrop Xcode account and continued.
+
+Uploaded the verified existing build133 through Xcode Organizer after CLI account-access failures.
+Apple processed the build and five current screenshots. Updated the mobile listing, reviewer notes, Free price and manual release.
+On 5 December 2026, App Store Connect confirms iOS1.0.0 (133) as Waiting for Review.
+The Mac111 submission remains unchanged. No public release occurred.
+
+Native Release Files selection and notes recovery pass using public examples and synthetic notes.
+Synthesized-key and anonymous WebKit audit findings remain open in #89/#90. No production experiment was retained.
+The owner restored normal iPhone controls through the side-button accessibility shortcut. Leave VoiceOver disabled.
+Physical keyboard, VoiceOver listening, iOS18 runtime and third-party provider acceptance remain unverified.

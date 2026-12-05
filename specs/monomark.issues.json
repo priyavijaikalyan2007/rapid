@@ -385,15 +385,15 @@
       "url": "https://github.com/priyavijaikalyan2007/rapid/issues/72",
       "parent": 8,
       "category": "task",
-      "progress": "active: signed build 123 archive verified; App Store export and physical acceptance pending",
+      "progress": "active: iOS 1.0.0 build133 submitted; Waiting for Review; manual public release",
       "blocksPlatforms": [
         "iOS",
         "iPadOS"
       ],
       "blocksMacRelease": false,
-      "remaining": "Restore Xcode Outcrop account access and export the existing archive with an iOS App Store profile. Connect the selected physical iPhone and iPad for touch/provider/keyboard/VoiceOver and lifecycle checks. Upload/submission remain separately authorized actions.",
+      "remaining": "Apple review and manual release remain. Keep physical keyboard, VoiceOver listening, iOS18 runtime and third-party provider acceptance open. Investigations #89/#90 remain unresolved.",
       "commit": "e3b42db",
-      "evidence": "specs/monoleaf.mobile-release-candidate123.json"
+      "evidence": "specs/monoleaf.mobile-submission133.json"
     },
     "rename-monoleaf": {
       "number": 73,
@@ -549,6 +549,22 @@
       "evidence": "specs/monoleaf.mobile-toolbar.json",
       "commit": "f234eb5",
       "candidate": "specs/monoleaf.mobile-release-candidate133.json"
+    },
+    "mobile-keyboard-investigation": {
+      "number": 89,
+      "parent": 2,
+      "category": "bug investigation",
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/89",
+      "progress": "open; synthesized keyboard failures need physical confirmation",
+      "evidence": "specs/monoleaf.mobile-submission133.json"
+    },
+    "mobile-accessibility-hit-region": {
+      "number": 90,
+      "parent": 3,
+      "category": "bug investigation",
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/90",
+      "progress": "open; anonymous WebKit hit-region audit finding",
+      "evidence": "specs/monoleaf.mobile-submission133.json"
     }
   },
   "refinements": {

@@ -1,0 +1,50 @@
+{
+  "observedAtUTC": "2026-12-05T10:08:01.615157+00:00",
+  "appStoreAppID": "6837811940",
+  "appStoreConnectURL": "https://appstoreconnect.apple.com/apps/6837811940/distribution/ios/version/inflight",
+  "platform": "iOS and iPadOS",
+  "version": "1.0.0",
+  "build": 133,
+  "sourceRevision": "f234eb50530d",
+  "bundleIdentifier": "us.outcrop.MonoMark",
+  "uploadSucceeded": true,
+  "uploadMethod": "Xcode Organizer using the preserved verified archive",
+  "uploadMessage": "Monoleaf 1.0.0 (133) uploaded",
+  "commandLineUpload": "Two attempts failed account access. The refreshed account worked through Organizer. No credentials were changed by the assistant.",
+  "processingCompletionVerified": true,
+  "buildAttachedToVersionVerified": true,
+  "remoteBuildID": "baf10f04-7833-465c-b191-efee132dbaf4",
+  "listing": "Saved mobile-specific description, promotional text and reviewer instructions. Version1.0.0 and manual release verified.",
+  "privacy": "Published Data Not Collected with https://outcrop.us/privacy/ verified in App Store Connect.",
+  "privateReviewContact": "Existing authorized contact retained. Details are not stored in source.",
+  "screenshots": "specs/monoleaf.mobile-store-assets133.json",
+  "appReviewSubmitted": true,
+  "publicRelease": false,
+  "macSubmittedBuild111Changed": false,
+  "nativeReleaseChecks": {
+    "publicFileSelection": "Passed on iPhone17Pro/17ProMax and iPad13 Simulators through native Files.",
+    "notesReopen": "Passed on the medium iPhone and iPad through fresh and targeted runs. The iPad test waits for indexing before opening Notes.",
+    "results": [
+      "/tmp/monoleaf-release133-reader-final.xcresult",
+      "/tmp/monoleaf-release133-fresh-captures.xcresult",
+      "/tmp/monoleaf-release133-ipad-notes-final.xcresult"
+    ],
+    "privacy": "Only task-owned Simulator containers, public source examples and invented reading notes were used."
+  },
+  "unverifiedChecks": {
+    "keyboard": "No physical keyboard is available. Synthesized shortcut probes record expected failures on both device classes. Investigation #89 remains open.",
+    "accessibility": "The unsuppressed audit reports a small WebAccessibilityObjectWrapper hit region without identifying the element. Investigation #90 remains open. VoiceOver listening was deferred after the owner needed gesture recovery.",
+    "minimumRuntime": "Apple catalog reports iOS18.0 unavailable for both ARM-only and universal requests. This check remains unexecuted.",
+    "thirdPartyFileProvider": "Local Files and app-owned reopening are verified. Third-party cloud-provider accounts were not accessed."
+  },
+  "investigationsResult": "/tmp/monoleaf-release-final-investigations-rerun.xcresult",
+  "investigationsExpectedFailuresPerSimulator": 2,
+  "productionExperiments": "The native command and touch-size experiments did not clear the probes and were discarded. No replacement binary was created.",
+  "reviewStatus": "Waiting for Review",
+  "submissionID": "6c49fc65-b8aa-4679-88e9-76498dcf00d8",
+  "submissionURL": "https://appstoreconnect.apple.com/apps/6837811940/distribution/reviewsubmissions/details/6c49fc65-b8aa-4679-88e9-76498dcf00d8",
+  "submittedAtDisplayed": "5 December 2026 at 3:36 PM Asia/Kolkata",
+  "releaseMode": "Manual",
+  "price": "Free; $0.00 verified across all 175 markets",
+  "submissionConfirmation": "1 Item Submitted, followed by iOS Submission Waiting for Review for 1.0.0 (133)"
+}

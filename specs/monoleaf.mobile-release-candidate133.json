@@ -40,8 +40,8 @@
   },
   "ownerRetestPending": [],
   "physicalAcceptanceComplete": false,
-  "uploaded": false,
-  "submitted": false,
+  "uploaded": true,
+  "submitted": true,
   "macSubmittedBuild111Changed": false,
   "ownerConfirmedFeatures": [
     {
@@ -50,5 +50,10 @@
       "build": 133,
       "report": "Owner confirms the adaptive mobile toolbar looks good."
     }
-  ]
+  ],
+  "uploadReceipt": "specs/monoleaf.mobile-submission133.json",
+  "processingComplete": true,
+  "attachedToIOSVersion": "1.0.0",
+  "submissionReceipt": "specs/monoleaf.mobile-submission133.json",
+  "reviewStatus": "Waiting for Review"
 }

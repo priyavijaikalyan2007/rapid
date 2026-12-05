@@ -600,3 +600,20 @@ The owner can reopen Monoleaf to test direct navigation, sidebars, layout and zo
 ## Build 133 toolbar confirmation
 
 The owner confirms that the adaptive mobile toolbar looks good. Close #88. Provider/reopen, external keyboard, VoiceOver, minimum runtime and final screenshot comparison remain open. This confirmation does not complete those separate release checks. No mobile upload or submission occurred.
+
+
+## Mobile build 133 submitted — 5 December 2026
+
+Xcode Organizer uploaded the preserved clean f234eb5 archive. Apple processed build133 and attached it to iOS version1.0.0.
+Five Release Simulator screenshots passed visual, dimension and opacity checks. Apple processed all five assets.
+The mobile listing, review instructions, existing private contact, privacy declaration and Free price are verified.
+App Store Connect confirms submission 6c49fc65-b8aa-4679-88e9-76498dcf00d8 as Waiting for Review.
+Public release remains manual. The submitted Mac111 artifact remains unchanged.
+
+Native Files selection and notes recovery pass on Release phone and tablet Simulators using public fixtures.
+Two investigation cases per small Simulator remain expected failures, rather than passing acceptance.
+Issue #89 tracks synthesized keyboard input without physical-keyboard confirmation.
+Issue #90 tracks an anonymous WebKit hit-region finding without a proven element or cause.
+Production experiments were discarded. The submitted app source remains unchanged.
+Physical keyboard, VoiceOver listening, iOS18 runtime and third-party provider checks remain unverified.
+See monoleaf.mobile-submission133.json and monoleaf.mobile-store-assets133.json for the evidence and limits.
