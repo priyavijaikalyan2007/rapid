@@ -522,20 +522,22 @@
       "url": "https://github.com/priyavijaikalyan2007/rapid/issues/86",
       "parent": 8,
       "category": "bug",
-      "progress": "implemented; exact Release owner retest pending",
+      "progress": "closed",
       "evidence": "specs/monoleaf.mobile-references-paper.json",
       "commit": "c1d79b9",
-      "testBuild": 129
+      "testBuild": 129,
+      "ownerConfirmed": "2026-12-05"
     },
     "canonical-paper-fit": {
       "number": 87,
       "url": "https://github.com/priyavijaikalyan2007/rapid/issues/87",
       "parent": 29,
       "category": "bug",
-      "progress": "implemented; exact Release owner retest pending",
+      "progress": "closed",
       "evidence": "specs/monoleaf.mobile-references-paper.json",
       "commit": "c1d79b9",
-      "testBuild": 129
+      "testBuild": 129,
+      "ownerConfirmed": "2026-12-05"
     }
   },
   "refinements": {

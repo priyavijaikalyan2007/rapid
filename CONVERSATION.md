@@ -1431,3 +1431,8 @@ The fixes and tests are complete. Clean signed Monoleaf 1.0.0 build 129 comes fr
 User: "its unlocked"
 
 Installed the verified build 129 device-testing copy on the selected iPhone 12 mini through a normal app update. CoreDevice confirms version 1.0.0 build 129. Both physical devices now have the same candidate. Ask the owner to reopen Monoleaf and retest references and Paged mode. Issues #86/#87 remain open. No upload or submission occurred.
+
+
+User: "yep those work. quick question - if the intent is to be fast, minimal and featureful, why do you hide many useful and quick actions such as back, forward, sidebar opening as menu items in the ipad/iphone? Why not put them directly in the toolbar (I can understand having the menu in macOS) and not putting aboslutely everything so its crammed. But useful navigational buttons., quick acces to sidebars, switching between paged/pageless and zoom levels seem like quick access toolbar items. iphone, yes, space is less and it makes sense to perhaps hide every non-essential item but iPad has more space right?"
+
+The shared mobile toolbar inherited a phone-oriented compromise. Adapt frequent actions to the available width. Give iPad direct reading/navigation controls and keep essential phone navigation visible. Preserve native components and less-used actions in Document Actions.

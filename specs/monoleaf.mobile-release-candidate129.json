@@ -41,9 +41,13 @@
     "iPad": "129 confirmed by CoreDevice after normal app update",
     "iPhone12mini": "129 confirmed by CoreDevice after normal app update"
   },
-  "ownerRetestPending": [
-    "Welcome.md authored and implicit Guide.md links",
-    "numbered section reference tap",
-    "fitted complete paper page"
-  ]
+  "ownerRetestPending": [],
+  "ownerConfirmedFixes": {
+    "date": "2026-12-05",
+    "issues": [
+      86,
+      87
+    ],
+    "report": "Owner confirms the links and paper layout work after both devices received129."
+  }
 }

@@ -574,3 +574,8 @@ The owner can retest Welcome.md → Guide.md, the numbered section reference, an
 ## iPhone build 129 update completed
 
 The owner unlocked the iPhone 12 mini. A normal app update completed. CoreDevice confirms Monoleaf 1.0.0 build 129 on both physical test devices. Owner verification of references and Paged mode remains open in #86/#87. No upload or submission occurred.
+
+
+## Build 129 owner confirmation
+
+The owner confirms that reference navigation and canonical paper layout work. Close #86/#87. New toolbar work is tracked separately in #88. The owner wants frequent navigation, sidebar, layout and zoom actions directly accessible, especially on iPad.
