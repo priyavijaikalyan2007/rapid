@@ -1,0 +1,48 @@
+{
+  "date": "2026-12-05",
+  "version": "1.0.0",
+  "build": 133,
+  "sourceCommit": "f234eb50530d8412039b1f88e05db3e037f5d882",
+  "sourceClean": true,
+  "bundleIdentifier": "us.outcrop.MonoMark",
+  "team": "4JD5A6Q2HL",
+  "archivePath": "local/release-artifacts/monoleaf/MobileReleaseCandidate/1.0.0-133/Monoleaf-iOS.xcarchive",
+  "storeExportSucceeded": true,
+  "storeIPA": "local/release-artifacts/monoleaf/MobileReleaseCandidate/1.0.0-133/AppStore/Monoleaf.ipa",
+  "ipaBytes": 6192717,
+  "ipaSHA256": "463c4b104fb2512b262270a71f0882217fb3b29a4bc78b76c9d24cd72cc6554c",
+  "strictPayloadSignatureVerified": true,
+  "storeProfileVerified": true,
+  "debuggerEntitlement": false,
+  "architecture": "arm64",
+  "binaryUUID": "9591DB1A-226A-34BE-824D-0259826D772A",
+  "symbolsMatch": true,
+  "bundledRevisionMatches": true,
+  "iconPrivacyLicenseVerified": true,
+  "minimumOS": "18.0",
+  "deviceFamilies": [
+    "iPhone",
+    "iPad"
+  ],
+  "dompurifyVersion": "3.5.1",
+  "supersedesBuild": 129,
+  "features": [
+    88
+  ],
+  "evidence": "specs/monoleaf.mobile-toolbar.json",
+  "deviceTestingExportSucceeded": true,
+  "deviceTestingSignatureVerified": true,
+  "deviceIPABytes": 5729624,
+  "deviceIPASHA256": "a76c23ec56501783083539278b8bc355edbbca42cc1bbaa081f67c10c25b94bf",
+  "installedForOwnerTesting": {
+    "iPad": "133 confirmed by CoreDevice after normal app update",
+    "iPhone12mini": "133 confirmed by CoreDevice after normal app update"
+  },
+  "ownerRetestPending": [
+    88
+  ],
+  "physicalAcceptanceComplete": false,
+  "uploaded": false,
+  "submitted": false,
+  "macSubmittedBuild111Changed": false
+}

@@ -544,9 +544,11 @@
       "parent": 2,
       "category": "enhancement",
       "url": "https://github.com/priyavijaikalyan2007/rapid/issues/88",
-      "progress": "implemented and verified; signed local candidate and owner retest pending",
+      "progress": "implemented; signed build133 installed on both devices; owner retest pending",
       "plan": "specs/monoleaf.mobile-toolbar.plan.md",
-      "evidence": "specs/monoleaf.mobile-toolbar.json"
+      "evidence": "specs/monoleaf.mobile-toolbar.json",
+      "commit": "f234eb5",
+      "candidate": "specs/monoleaf.mobile-release-candidate133.json"
     }
   },
   "refinements": {

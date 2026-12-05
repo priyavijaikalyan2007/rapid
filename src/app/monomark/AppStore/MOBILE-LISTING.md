@@ -64,7 +64,7 @@ Keep both files in one folder in Files. No account or network resource is requir
 
 1. Tap Open File or choose Open Folder from Document Actions.
 2. Open Welcome.md.
-3. Open Files and Contents through Document Actions.
+3. Tap Files and Contents in the reading toolbar.
 4. Select a heading in Contents.
 5. Select Links in navigation.
 6. Press and hold the companion guide link.
@@ -98,9 +98,11 @@ The Simulator UI-test receipt does not replace physical touch, Files-provider, k
 
 ## Current local candidate
 
-Monoleaf 1.0.0 build 123, source e3b42db2ac36, has a verified development-signed archive.
-See specs/monoleaf.mobile-release-candidate123.json and the preserved MobileReleaseCandidate folder.
-App Store export currently needs Xcode account access and the iOS App Store profile.
-Retry export from the preserved archive after the account is available.
-Physical acceptance and comparison of screenshot drafts against the candidate remain open.
+Monoleaf 1.0.0 build 133 comes from clean source f234eb50530d.
+Local Store and device-testing IPAs pass signature, profile, revision, symbol and resource checks.
+See specs/monoleaf.mobile-release-candidate133.json and specs/monoleaf.mobile-toolbar.json.
+Normal app updates install build 133 on the selected physical iPhone 12 mini and iPad Air.
+The owner confirmed earlier build 129 reference navigation and fitted paper fixes.
+The adaptive toolbar awaits owner feedback on build 133.
+Provider/reopen, external keyboard, VoiceOver, minimum runtime and final screenshot comparison remain open.
 No mobile upload, App Review submission or public release occurred.

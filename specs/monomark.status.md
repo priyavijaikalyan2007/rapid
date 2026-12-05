@@ -588,3 +588,10 @@ Issue #88 adds direct iPad history, both sidebars, Pages/Pageless, zoom presets 
 All 151 renderer tests, 154 Swift tests, 105 Python tests, 56 Bats checks, source style and four unsigned platform builds pass. The final native matrix passes five applicable cases on each small iPhone/iPad Simulator. Each skips one platform-specific case. Earlier settings/export landscape checks also pass on both. Screenshots confirm iPad portrait and phone portrait/landscape controls fit. See monoleaf.mobile-toolbar.json.
 
 Native test queries now account for the selected-file accessibility label and wait for rotation before asserting toolbar availability. XCTest application captures crop the rotated surface, so landscape evidence uses a full-screen capture. SwiftUI still logs a toolbar reparenting warning during rotation. Native controls remain usable in the tested layouts. A clean signed local candidate and owner retest follow. No mobile upload or submission occurred.
+
+
+## Signed toolbar build 133 installed
+
+Clean source f234eb5 produces Monoleaf 1.0.0 build 133. Both local IPA exports pass strict signature, profile, exact revision, symbol and resource checks. Normal app updates install 133 on the iPad Air and iPhone 12 mini. CoreDevice confirms both versions. No app uninstall or reading-data removal occurred.
+
+The owner can reopen Monoleaf to test direct navigation, sidebars, layout and zoom. Feature #88 remains open for that confirmation. See monoleaf.mobile-release-candidate133.json. Remaining mobile acceptance includes provider/reopen, external keyboard, VoiceOver, minimum runtime and final screenshot comparison. No mobile upload or submission occurred. Submitted Mac111 remains unchanged.

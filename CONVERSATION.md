@@ -1439,3 +1439,6 @@ The shared mobile toolbar inherited a phone-oriented compromise. Adapt frequent 
 
 
 Implemented adaptive native reading controls. iPad exposes history, sidebars, layout and zoom at the top. The phone keeps navigation and reading controls in a compact bottom toolbar. Absolute zoom presets preserve existing per-file state. All 151 renderer, 154 Swift, repository/style and four platform builds pass. The final native matrix passes five applicable cases per small phone/tablet Simulator, with one platform-specific skip each. Settings/export compatibility also passes in targeted runs. Actual screenshots confirm portrait and landscape fit. A clean signed local candidate follows. Issue #88 remains open for owner confirmation. No mobile upload or submission occurred.
+
+
+Clean source f234eb5 produces signed Monoleaf 1.0.0 build 133. Both local exports verify signatures, provisioning, revision, symbols and resources. Normal updates install 133 on both selected physical test devices. CoreDevice confirms both versions. Issue #88 remains open for owner toolbar feedback. No mobile upload or submission occurred.

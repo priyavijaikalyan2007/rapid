@@ -74,9 +74,10 @@
     ],
     "serializedResourceGeneration": true
   },
-  "signedCandidate": "pending clean source commit",
+  "signedCandidate": "specs/monoleaf.mobile-release-candidate133.json",
   "ownerRetestPending": true,
   "macSubmittedBuild111Changed": false,
   "uploaded": false,
-  "submitted": false
+  "submitted": false,
+  "sourceCommit": "f234eb50530d8412039b1f88e05db3e037f5d882"
 }
