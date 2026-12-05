@@ -595,3 +595,8 @@ Native test queries now account for the selected-file accessibility label and wa
 Clean source f234eb5 produces Monoleaf 1.0.0 build 133. Both local IPA exports pass strict signature, profile, exact revision, symbol and resource checks. Normal app updates install 133 on the iPad Air and iPhone 12 mini. CoreDevice confirms both versions. No app uninstall or reading-data removal occurred.
 
 The owner can reopen Monoleaf to test direct navigation, sidebars, layout and zoom. Feature #88 remains open for that confirmation. See monoleaf.mobile-release-candidate133.json. Remaining mobile acceptance includes provider/reopen, external keyboard, VoiceOver, minimum runtime and final screenshot comparison. No mobile upload or submission occurred. Submitted Mac111 remains unchanged.
+
+
+## Build 133 toolbar confirmation
+
+The owner confirms that the adaptive mobile toolbar looks good. Close #88. Provider/reopen, external keyboard, VoiceOver, minimum runtime and final screenshot comparison remain open. This confirmation does not complete those separate release checks. No mobile upload or submission occurred.

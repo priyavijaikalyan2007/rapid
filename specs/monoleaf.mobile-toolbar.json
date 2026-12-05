@@ -75,9 +75,15 @@
     "serializedResourceGeneration": true
   },
   "signedCandidate": "specs/monoleaf.mobile-release-candidate133.json",
-  "ownerRetestPending": true,
+  "ownerRetestPending": false,
   "macSubmittedBuild111Changed": false,
   "uploaded": false,
   "submitted": false,
-  "sourceCommit": "f234eb50530d8412039b1f88e05db3e037f5d882"
+  "sourceCommit": "f234eb50530d8412039b1f88e05db3e037f5d882",
+  "ownerConfirmation": {
+    "date": "2026-12-05",
+    "issue": 88,
+    "build": 133,
+    "report": "Owner confirms the adaptive mobile toolbar looks good."
+  }
 }

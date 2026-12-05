@@ -38,11 +38,17 @@
     "iPad": "133 confirmed by CoreDevice after normal app update",
     "iPhone12mini": "133 confirmed by CoreDevice after normal app update"
   },
-  "ownerRetestPending": [
-    88
-  ],
+  "ownerRetestPending": [],
   "physicalAcceptanceComplete": false,
   "uploaded": false,
   "submitted": false,
-  "macSubmittedBuild111Changed": false
+  "macSubmittedBuild111Changed": false,
+  "ownerConfirmedFeatures": [
+    {
+      "date": "2026-12-05",
+      "issue": 88,
+      "build": 133,
+      "report": "Owner confirms the adaptive mobile toolbar looks good."
+    }
+  ]
 }

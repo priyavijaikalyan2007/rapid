@@ -103,6 +103,6 @@ Local Store and device-testing IPAs pass signature, profile, revision, symbol an
 See specs/monoleaf.mobile-release-candidate133.json and specs/monoleaf.mobile-toolbar.json.
 Normal app updates install build 133 on the selected physical iPhone 12 mini and iPad Air.
 The owner confirmed earlier build 129 reference navigation and fitted paper fixes.
-The adaptive toolbar awaits owner feedback on build 133.
+The owner confirmed that the adaptive toolbar looks good on build 133.
 Provider/reopen, external keyboard, VoiceOver, minimum runtime and final screenshot comparison remain open.
 No mobile upload, App Review submission or public release occurred.

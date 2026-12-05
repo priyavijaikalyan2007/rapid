@@ -1442,3 +1442,8 @@ Implemented adaptive native reading controls. iPad exposes history, sidebars, la
 
 
 Clean source f234eb5 produces signed Monoleaf 1.0.0 build 133. Both local exports verify signatures, provisioning, revision, symbols and resources. Normal updates install 133 on both selected physical test devices. CoreDevice confirms both versions. Issue #88 remains open for owner toolbar feedback. No mobile upload or submission occurred.
+
+
+User: "yep, looks good."
+
+Record owner confirmation of the build133 adaptive toolbar and close #88. Keep the remaining mobile release checks open. No app source changes, upload or submission occurred.
