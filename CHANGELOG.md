@@ -12,6 +12,11 @@ Created: 2026
 
 ## 5 December 2026
 
+### Added
+
+- Added direct iPad navigation, sidebar, layout and zoom controls.
+- Added a compact iPhone reading toolbar and zoom presets that preserve each document's zoom.
+
 ### Fixed
 
 - Made touch links navigate on the first tap while preserving mouse and keyboard previews.

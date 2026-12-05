@@ -659,7 +659,9 @@ window.MonoMark = {
         if (command.type === 'next') { nextMatch(command.direction || 1); }
         if (command.type === 'zoom')
         {
-            zoom = Math.min(3, Math.max(0.5, command.value === 0 ? 1 : zoom + command.value));
+            const next = command.scale === undefined ? (command.value === 0 ? 1 : zoom + command.value) : command.scale;
+            if (!Number.isFinite(next)) { return; }
+            zoom = Math.min(3, Math.max(0.5, next));
             configureLayout();
         }
         if (command.type === 'preview' && command.href === currentLink)

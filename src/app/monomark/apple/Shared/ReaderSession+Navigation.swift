@@ -19,6 +19,38 @@ import UIKit
 
 extension ReaderSession
 {
+    var canGoBack: Bool
+    {
+        locationIndex > 0
+    }
+
+    var canGoForward: Bool
+    {
+        locations.indices.contains(locationIndex + 1)
+    }
+
+    /// A preset replaces reader magnification instead of accumulating relative steps.
+    func setReaderZoom(_ scale: Double)
+    {
+        guard url != nil
+        else
+        {
+            return
+        }
+        readerZoom = ReaderPreferences.bound(scale, 0.5 ... 3, fallback: 1)
+        state?.zoom = readerZoom
+        #if os(iOS)
+        webView?.scrollView.setZoomScale(1, animated: false)
+        #endif
+        command(["type": "zoom", "scale": readerZoom])
+        checkpoint()
+    }
+
+    func changeReaderZoom(_ delta: Double)
+    {
+        setReaderZoom(readerZoom + delta)
+    }
+
     func navigate(_ href: String, newTab: Bool = false)
     {
         guard let url, let root

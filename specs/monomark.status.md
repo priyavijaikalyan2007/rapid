@@ -579,3 +579,12 @@ The owner unlocked the iPhone 12 mini. A normal app update completed. CoreDevice
 ## Build 129 owner confirmation
 
 The owner confirms that reference navigation and canonical paper layout work. Close #86/#87. New toolbar work is tracked separately in #88. The owner wants frequent navigation, sidebar, layout and zoom actions directly accessible, especially on iPad.
+
+
+## Adaptive mobile reading toolbar — 5 December 2026
+
+Issue #88 adds direct iPad history, both sidebars, Pages/Pageless, zoom presets and zoom steps. Compact phone layouts use a bottom reading toolbar. Settings and export remain in Document Actions. Existing per-file state preserves zoom across relaunch. Absolute zoom commands remain bounded to 50–300% and preserve relative keyboard commands.
+
+All 151 renderer tests, 154 Swift tests, 105 Python tests, 56 Bats checks, source style and four unsigned platform builds pass. The final native matrix passes five applicable cases on each small iPhone/iPad Simulator. Each skips one platform-specific case. Earlier settings/export landscape checks also pass on both. Screenshots confirm iPad portrait and phone portrait/landscape controls fit. See monoleaf.mobile-toolbar.json.
+
+Native test queries now account for the selected-file accessibility label and wait for rotation before asserting toolbar availability. XCTest application captures crop the rotated surface, so landscape evidence uses a full-screen capture. SwiftUI still logs a toolbar reparenting warning during rotation. Native controls remain usable in the tested layouts. A clean signed local candidate and owner retest follow. No mobile upload or submission occurred.

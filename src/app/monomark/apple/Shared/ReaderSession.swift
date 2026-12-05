@@ -43,6 +43,7 @@ final class ReaderSession: ObservableObject
     @Published var preferences = ReaderPreferences()
     @Published var showSidebar = true
     @Published var rendererReady = false
+    @Published var readerZoom = 1.0
     @Published var isSuspended = false
     weak var webView: WKWebView?
     var openNewTab: ((URL, URL?, String?) -> Void)?
@@ -56,8 +57,8 @@ final class ReaderSession: ObservableObject
     let settingsDefaults: UserDefaults?
     var generation = UUID()
     var scopes: [URL] = []
-    private var locations: [(URL, String?)] = []
-    private var locationIndex = -1
+    private(set) var locations: [(URL, String?)] = []
+    @Published private(set) var locationIndex = -1
     private var forgotten = false
     private let logger = Logger(subsystem: "us.outcrop.MonoMark", category: "Reader")
     var watcher: DocumentWatcher?
@@ -163,6 +164,7 @@ final class ReaderSession: ObservableObject
                 state?.rootPath = root?.path
                 state?.bookmark = bookmark(file)
                 state?.rootBookmark = root.flatMap(bookmark)
+                readerZoom = ReaderPreferences.bound(state?.zoom ?? 1, 0.5 ... 3, fallback: 1)
                 preferences = ReaderPreferences.forDocument(
                     saved: state?.preferences,
                     defaultsData: settingsDefaults?.data(forKey: "reader-defaults")
@@ -320,7 +322,8 @@ final class ReaderSession: ObservableObject
         state?.anchor = String((data["anchor"] as? String ?? "").prefix(512))
         state?.offset = ReaderPreferences.bound(data["offset"] as? Double ?? 0, -100000 ... 100000, fallback: 0)
         state?.progress = ReaderPreferences.bound(data["progress"] as? Double ?? 0, 0 ... 1, fallback: 0)
-        state?.zoom = ReaderPreferences.bound(data["zoom"] as? Double ?? 1, 0.5 ... 3, fallback: 1)
+        readerZoom = ReaderPreferences.bound(data["zoom"] as? Double ?? 1, 0.5 ... 3, fallback: 1)
+        state?.zoom = readerZoom
         checkpoint()
     }
 

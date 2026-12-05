@@ -545,5 +545,15 @@
       "MonoMarkLifecycle",
       "MonoMarkAnnotations"
     ]
+  },
+  {
+    "name": "MonoMarkMobileToolbar",
+    "definition": "Native controls adapt to horizontal space. iPad exposes history, both sidebars, layout and zoom steps. Compact layouts keep navigation and reading controls in a bottom toolbar. Zoom presets use bounded absolute renderer commands and existing per-file state.",
+    "anchor_file": "src/app/monomark/apple/Mobile/MobileReaderToolbar.swift",
+    "related": [
+      "MonoMarkMobileTabs",
+      "MonoMarkPaperLayout",
+      "MonoMarkHistory"
+    ]
   }
 ]

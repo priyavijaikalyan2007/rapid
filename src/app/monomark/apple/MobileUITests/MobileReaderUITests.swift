@@ -74,8 +74,18 @@ final class MobileReaderUITests: XCTestCase
         expectDocument("Mobile first document", in: app)
         XCUIDevice.shared.orientation = .landscapeLeft
         defer { XCUIDevice.shared.orientation = .portrait }
+        let rotated = expectation(
+            for: NSPredicate
+            { _, _ in
+                let frame = app.webViews.firstMatch.frame
+                return frame.width > frame.height
+            },
+            evaluatedWith: nil
+        )
+        wait(for: [rotated], timeout: 5)
         let actions = app.buttons["Document Actions"]
-        XCTAssertTrue(actions.isHittable)
+        let reachable = expectation(for: NSPredicate(format: "hittable == true"), evaluatedWith: actions)
+        wait(for: [reachable], timeout: 5)
         actions.tap()
         app.buttons["Find in Document"].tap()
         let field = app.textFields["Find in document"]

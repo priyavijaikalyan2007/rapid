@@ -295,6 +295,9 @@ struct ReaderView: View
             inspectedDocument
         }
         .navigationSplitViewStyle(.balanced)
+        #if os(iOS)
+        .toolbar(removing: .sidebarToggle)
+        #endif
     }
 
     @ViewBuilder private var inspectedDocument: some View

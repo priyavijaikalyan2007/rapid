@@ -64,6 +64,25 @@ test('paged viewing scales the complete canonical paper instead of shrinking its
     }
 });
 
+test('absolute zoom presets are idempotent and reject invalid values while preserving bounds', async () => {
+    window.MonoMark.command({ type: 'preferences', value: {} });
+    window.MonoMark.command({ type: 'load', epoch: 'absolute-zoom' });
+    await new Promise(resolve => setTimeout(resolve, 20));
+    try
+    {
+        window.MonoMark.command({ type: 'zoom', scale: 2 });
+        window.MonoMark.command({ type: 'zoom', scale: 2 });
+        assert.equal(document.body.style.zoom, '2');
+        window.MonoMark.command({ type: 'zoom', scale: Infinity });
+        assert.equal(document.body.style.zoom, '2');
+        window.MonoMark.command({ type: 'zoom', scale: 100 });
+        assert.equal(document.body.style.zoom, '3');
+        window.MonoMark.command({ type: 'zoom', scale: 0.01 });
+        assert.equal(document.body.style.zoom, '0.5');
+    }
+    finally { window.MonoMark.command({ type: 'zoom', value: 0 }); }
+});
+
 test('a new load removes old selectable content before its worker is ready',async()=>{
     document.getElementById('monomark-document').innerHTML='<section class="monomark-block"><p>Old source</p></section>';
     window.MonoMark.command({type:'load',epoch:'no-stale-selection'});

@@ -1,0 +1,82 @@
+{
+  "date": "2026-12-05",
+  "issue": 88,
+  "sourceBase": "2b012fe",
+  "implementation": {
+    "regular": "Direct history, both sidebars, layout, zoom presets and zoom steps in native top toolbar.",
+    "compact": "Direct history, left sidebar, layout and zoom menu in bottom toolbar. Open, notes and secondary actions remain at top.",
+    "zoom": "Absolute bounded 50\u2013300% presets use existing per-document reading state. Fit Page Width resets reader and native pinch magnification.",
+    "secondary": "Native Document Actions retains settings, export, print and fallback navigation."
+  },
+  "failFirst": {
+    "native": "Direct history test fails before implementation because reader-back is absent.",
+    "renderer": "Absolute zoom regression fails before implementation with NaN instead of 2.",
+    "evidence": [
+      "/tmp/monoleaf-dec05-toolbar-red.xcresult",
+      "/tmp/monoleaf-dec05-toolbar-zoom-red.log"
+    ]
+  },
+  "native": {
+    "result": "passed",
+    "resultBundle": "/tmp/monoleaf-dec05-toolbar-complete.xcresult",
+    "devices": [
+      {
+        "model": "iPhone 12 mini",
+        "os": "26.5 Simulator",
+        "passed": 5,
+        "failed": 0,
+        "skipped": 1
+      },
+      {
+        "model": "iPad Air (3rd generation)",
+        "os": "26.5 Simulator",
+        "passed": 5,
+        "failed": 0,
+        "skipped": 1
+      }
+    ],
+    "cases": [
+      "Direct history and disabled availability",
+      "Direct sidebars",
+      "Layout and zoom presets, relaunch persistence, Fit",
+      "Platform-specific compact landscape or tablet zoom steps",
+      "Find controls after rotation"
+    ],
+    "additionalCompatibility": "Settings/export landscape passed on both Simulators in the targeted rerun.",
+    "testCorrections": [
+      "Selected file accessibility label includes Current document. Match its filename prefix.",
+      "Wait for rotated geometry and toolbar hittability before asserting Find availability.",
+      "Use full-screen capture for landscape. XCTest application snapshots crop the rotated surface."
+    ],
+    "runtimeWarning": "SwiftUI emits a UIKitToolbar reparenting warning during rotation. No custom UIKit toolbar is used. Native controls and final screenshots remain usable.",
+    "screenshots": [
+      "local/release-artifacts/monoleaf/MobileValidation/2026-12-05-toolbar/iphone-portrait.png",
+      "local/release-artifacts/monoleaf/MobileValidation/2026-12-05-toolbar/iphone-landscape.png",
+      "local/release-artifacts/monoleaf/MobileValidation/2026-12-05-toolbar/ipad-portrait.png"
+    ]
+  },
+  "verification": {
+    "rendererPassed": 151,
+    "corePassed": 154,
+    "repositoryPython": 105,
+    "repositoryBats": 56,
+    "sourceStyle": "passed",
+    "platformBuilds": [
+      "macOS arm64",
+      "macOS arm64+x86_64",
+      "iOS Simulator",
+      "iOS device"
+    ],
+    "commands": [
+      "./src/app/monomark/build.sh all",
+      "./test.sh repository",
+      "./scripts/check-source-style.sh"
+    ],
+    "serializedResourceGeneration": true
+  },
+  "signedCandidate": "pending clean source commit",
+  "ownerRetestPending": true,
+  "macSubmittedBuild111Changed": false,
+  "uploaded": false,
+  "submitted": false
+}

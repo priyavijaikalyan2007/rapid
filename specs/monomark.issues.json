@@ -538,6 +538,15 @@
       "commit": "c1d79b9",
       "testBuild": 129,
       "ownerConfirmed": "2026-12-05"
+    },
+    "mobile-toolbar": {
+      "number": 88,
+      "parent": 2,
+      "category": "enhancement",
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/88",
+      "progress": "implemented and verified; signed local candidate and owner retest pending",
+      "plan": "specs/monoleaf.mobile-toolbar.plan.md",
+      "evidence": "specs/monoleaf.mobile-toolbar.json"
     }
   },
   "refinements": {
