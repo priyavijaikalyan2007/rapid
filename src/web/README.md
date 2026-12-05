@@ -218,11 +218,12 @@ The component deploy command requires an explicit mode, matching the root comman
 
 ## Monoleaf before release
 
-Monoleaf has a catalog card and guide at /apps/monoleaf/. The macOS candidate awaits App Review.
+Monoleaf has a catalog card and guide at /apps/monoleaf/. Mac and mobile candidates await App Review.
 The catalog status is defined in site.config.json. No App Store or direct-download link is published yet.
-iPhone and iPad versions remain planned.
+iPhone and iPad share submitted iOS1.0.0 build133. Public release remains manual.
 
-Public screenshots under site/assets/apps/monoleaf/ are unchanged copies of the four synthetic examples
-in src/app/monomark/AppStore/Screenshots/. They contain no private reading data.
+Public screenshots under site/assets/apps/monoleaf/ include four unchanged Mac synthetic examples
+and four unchanged Release133 mobile JPEG captures. The mobile captures are explicitly labeled as Simulator images.
+See specs/monoleaf.mobile-store-assets133.json for original capture hashes. No screenshot contains private reading data.
 The product page uses the existing application icon through the standard icon-copy step.
 The support page accepts both the current #monoleaf and historical #monomark anchors.

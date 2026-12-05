@@ -19,12 +19,12 @@ FLOW: Authored source -> component validation -> local result.
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta
             name="description"
-            content="Monoleaf is a Markdown reader for Mac with diagrams and local notes. App Store review is pending."
+            content="Read Markdown on Mac, iPhone, and iPad. Keep local notes. App Store review is pending."
         />
         <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1" />
         <meta property="og:type" content="website" />
         <meta property="og:site_name" content="{{organizationName}}" />
-        <meta property="og:title" content="Monoleaf Markdown reader for Mac" />
+        <meta property="og:title" content="Monoleaf Markdown reader for Mac, iPhone, and iPad" />
         <meta
             property="og:description"
             content="Read Markdown, browse folders, and keep local reading notes beside your documents."
@@ -34,7 +34,7 @@ FLOW: Authored source -> component validation -> local result.
         <meta property="og:image:alt" content="Monoleaf app icon" />
         <meta name="twitter:card" content="summary" />
         <link rel="canonical" href="{{siteUrl}}/apps/monoleaf/" />
-        <title>Monoleaf Markdown reader for Mac | {{organizationName}}</title>
+        <title>Monoleaf Markdown reader for Mac, iPhone, and iPad | {{organizationName}}</title>
         <link rel="icon" href="/assets/apps/monoleaf.png" type="image/png" />
         <script src="/js/theme-init.js"></script>
         {{analyticsTag}}
@@ -66,7 +66,7 @@ FLOW: Authored source -> component validation -> local result.
         <main id="main-content" itemscope itemtype="https://schema.org/SoftwareApplication">
             <meta itemprop="name" content="Monoleaf" />
             <meta itemprop="applicationCategory" content="ProductivityApplication" />
-            <meta itemprop="operatingSystem" content="macOS 15 or later" />
+            <meta itemprop="operatingSystem" content="macOS 15 or later, iOS 18 or later, iPadOS 18 or later" />
             <meta itemprop="url" content="{{siteUrl}}/apps/monoleaf/" />
             <div class="outcrop-hero-shell">
                 <div class="container">
@@ -75,9 +75,9 @@ FLOW: Authored source -> component validation -> local result.
                         aria-labelledby="monoleaf-title"
                     >
                         <div class="marketinghero-content">
-                            <p class="marketinghero-eyebrow">Monoleaf for Mac</p>
+                            <p class="marketinghero-eyebrow">Monoleaf for Mac, iPhone, and iPad</p>
                             <h1 class="marketinghero-title" id="monoleaf-title" itemprop="headline">
-                                A Markdown reader for your Mac.
+                                Read Markdown on Mac, iPhone, and iPad.
                             </h1>
                             <p class="marketinghero-lede" itemprop="description">
                                 Read technical documents in a configurable monospace layout.
@@ -85,7 +85,7 @@ FLOW: Authored source -> component validation -> local result.
                                 and notes beside the text.
                             </p>
                             <p class="badge text-bg-secondary">{{appStatus}}</p>
-                            <p>Submitted for review. Downloads will appear here after release.</p>
+                            <p>Mac and mobile versions are submitted for review. Downloads will appear here after release.</p>
                             <div class="marketinghero-actions">
                                 <a class="btn btn-primary" href="#screenshots">See the reader</a>
                                 <a class="btn btn-outline-primary" href="#reading-notes">Read the guide</a>
@@ -108,6 +108,7 @@ FLOW: Authored source -> component validation -> local result.
                             />
                             <dl class="app-facts">
                                 <div><dt>Mac requirement</dt><dd>macOS 15 or later</dd></div>
+                                <div><dt>Mobile requirement</dt><dd>iOS or iPadOS 18 or later</dd></div>
                                 <div><dt>Price at launch</dt><dd>Free</dd></div>
                                 <div><dt>Account</dt><dd>Not required</dd></div>
                                 <div><dt>Reading data</dt><dd>Stored on your device</dd></div>
@@ -165,14 +166,18 @@ FLOW: Authored source -> component validation -> local result.
                         </article>
                     </div>
                     <p class="mt-4">
-                        The first release targets macOS. iPhone and iPad versions are planned and are not yet available.
+                        On iPhone and iPad, use Open File or Open Folder through Files.
+                        The iPad toolbar gives direct access to history, navigation, reading notes, layout, and zoom.
+                        The iPhone keeps essential reading controls in a compact bottom toolbar.
+                        Switch open files through the Documents menu.
                     </p>
                 </section>
 
                 <section id="screenshots" aria-labelledby="screenshots-title">
                     <p class="eyebrow">Inside the app</p>
                     <h2 id="screenshots-title">A document, its structure, and your notes</h2>
-                    <p>These Mac screenshots use public example documents. Select an image to inspect it.</p>
+                    <p>These screenshots use public example documents and invented notes. Select an image to inspect it.</p>
+                    <h3>Mac</h3>
                     <div class="monoleaf-screenshots">
                         <figure>
                             <a href="/assets/apps/monoleaf/01-reader.png">
@@ -207,6 +212,46 @@ FLOW: Authored source -> component validation -> local result.
                             <figcaption>Write reading notes without changing the source.</figcaption>
                         </figure>
                     </div>
+                    <h3>iPhone</h3>
+                    <p>Release build 133 on an iPhone Simulator, with native reading controls and local notes.</p>
+                    <div class="monoleaf-screenshots">
+                        <figure>
+                            <a href="/assets/apps/monoleaf/iphone-medium-reader-light.jpg">
+                                <img src="/assets/apps/monoleaf/iphone-medium-reader-light.jpg"
+                                    width="1206" height="2622" loading="lazy" decoding="async"
+                                    alt="Monoleaf on iPhone showing a Markdown table and the bottom reading toolbar" />
+                            </a>
+                            <figcaption>Keep navigation, layout, and zoom within reach on iPhone.</figcaption>
+                        </figure>
+                        <figure>
+                            <a href="/assets/apps/monoleaf/iphone-medium-notes-light.jpg">
+                                <img src="/assets/apps/monoleaf/iphone-medium-notes-light.jpg"
+                                    width="1206" height="2622" loading="lazy" decoding="async"
+                                    alt="Monoleaf Notes on iPhone with an invented reading note" />
+                            </a>
+                            <figcaption>Keep notes for each document without changing its source.</figcaption>
+                        </figure>
+                    </div>
+                    <h3>iPad</h3>
+                    <p>Release build 133 on an iPad Simulator, in light and dark appearance.</p>
+                    <div class="monoleaf-screenshots">
+                        <figure>
+                            <a href="/assets/apps/monoleaf/ipad-reader-light.jpg">
+                                <img src="/assets/apps/monoleaf/ipad-reader-light.jpg"
+                                    width="2064" height="2752" loading="lazy" decoding="async"
+                                    alt="Monoleaf on iPad with folder navigation and a rendered Markdown document" />
+                            </a>
+                            <figcaption>Browse documents beside your reading on iPad.</figcaption>
+                        </figure>
+                        <figure>
+                            <a href="/assets/apps/monoleaf/ipad-reader-dark.jpg">
+                                <img src="/assets/apps/monoleaf/ipad-reader-dark.jpg"
+                                    width="2064" height="2752" loading="lazy" decoding="async"
+                                    alt="The iPad Markdown reader in dark mode with navigation and reading controls" />
+                            </a>
+                            <figcaption>Choose Light, Dark, or System appearance.</figcaption>
+                        </figure>
+                    </div>
                 </section>
 
                 <section id="reading-notes" aria-labelledby="reading-notes-title">
@@ -218,7 +263,7 @@ FLOW: Authored source -> component validation -> local result.
                     </p>
                     <ol class="task-steps">
                         <li>Select a passage in the rendered document.</li>
-                        <li>Open Annotations in the right sidebar and choose a highlight color.</li>
+                        <li>Open Notes and Annotations, then choose a highlight color in Annotations.</li>
                         <li>Add a comment about the selected passage, or switch to Notes for longer reading notes.</li>
                         <li>
                             Select an annotation to return to its passage.
@@ -226,12 +271,13 @@ FLOW: Authored source -> component validation -> local result.
                         </li>
                     </ol>
                     <p>
-                        You can copy document text and paste into comments and Notes through standard Mac commands.
+                        Use standard copy and paste commands or touch selection to copy text and enter comments and Notes.
                         Notes accept plain text or Markdown.
                     </p>
                     <div class="policy-callout">
                         <p>
-                            Your Markdown file stays unchanged until you explicitly export to that file.
+                            On Mac, your Markdown file stays unchanged until you explicitly export to that file.
+                            Mobile exports create a separate file and preserve the original document.
                             Copying the original file alone does not include your locally stored reading data.
                         </p>
                     </div>
@@ -240,7 +286,8 @@ FLOW: Authored source -> component validation -> local result.
                 <section id="exports" aria-labelledby="exports-title">
                     <p class="eyebrow">Choose what to share</p>
                     <h2 id="exports-title">Export your annotations and notes when ready</h2>
-                    <p>Choose File &gt; Export Reading Data to review the output choices.</p>
+                    <p>On Mac, choose File &gt; Export Reading Data to review the output choices.</p>
+                    <p>On iPhone and iPad, choose Document Actions &gt; Export and Print &gt; Export Reading Data.</p>
                     <ul>
                         <li>Export an annotated copy to preserve the original document.</li>
                         <li>Export annotations, Notes, or both to a separate reading-data file.</li>
@@ -252,7 +299,8 @@ FLOW: Authored source -> component validation -> local result.
                         Generated sections are marked and can be replaced on a later export.
                     </p>
                     <p>
-                        Check the export destination before confirming. Exporting to the current file changes that file.
+                        Check the export destination before confirming. On Mac, exporting to the current file changes it.
+                        On iPhone and iPad, choose a destination through the system file picker for the exported copy.
                         Changes to the source can also move an annotation away from its original passage.
                     </p>
                 </section>
@@ -269,12 +317,12 @@ FLOW: Authored source -> component validation -> local result.
                         External links open in your browser.
                     </p>
                     <p>
-                        Use the built-in Help menu or the <a href="/support/#monoleaf">Monoleaf support guide</a>.
+                        Use the built-in Help on Mac or the <a href="/support/#monoleaf">Monoleaf support guide</a>.
                         Read the <a href="/privacy/">Privacy Policy</a> for app and website details.
                         This website uses Google Analytics separately from the app.
                     </p>
                     <p>
-                        For problems, include the app version, build, macOS version, and steps to reproduce.
+                        For problems, include the app version, build, operating system version, and steps to reproduce.
                         Use a public example instead of a private document or reading note.
                     </p>
                 </section>

@@ -1460,3 +1460,12 @@ Native Release Files selection and notes recovery pass using public examples and
 Synthesized-key and anonymous WebKit audit findings remain open in #89/#90. No production experiment was retained.
 The owner restored normal iPhone controls through the side-button accessibility shortcut. Leave VoiceOver disabled.
 Physical keyboard, VoiceOver listening, iOS18 runtime and third-party provider acceptance remain unverified.
+
+
+User: "great. we will wait on that then. Update the website and push for the mobile apps as well."
+
+Update the existing Monoleaf website for Mac, iPhone and iPad. Keep App Store review pending and omit download links.
+Four new checks fail against the old content. The updated site passes all38 website tests, validates seven HTML pages and passes lint.
+Add four unchanged public Release133 mobile screenshots and platform-specific Files, navigation and export guidance.
+Track publication in #91. Commit and push the source before the authorized deployment, then verify live pages and image hashes.
+The owner-edited Mac test scheme remains unchanged.
