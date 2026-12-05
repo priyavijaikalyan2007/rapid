@@ -1469,3 +1469,11 @@ Four new checks fail against the old content. The updated site passes all38 webs
 Add four unchanged public Release133 mobile screenshots and platform-specific Files, navigation and export guidance.
 Track publication in #91. Commit and push the source before the authorized deployment, then verify live pages and image hashes.
 The owner-edited Mac test scheme remains unchanged.
+
+
+Published mobile website source f70adb7 through the explicit deployment command.
+Cloudflare version41ab27a9-66b3-4c7f-aa0f-40e503cc2fa1 serves outcrop.us and www.outcrop.us.
+Twelve live HTTPS checks verify current pages and unchanged public mobile image hashes.
+The site labels App Store review as pending and has no Monoleaf download action.
+Browser visual verification was unavailable because native Chrome returned cgWindowNotFound. Existing gallery CSS is unchanged.
+Close #91 with the deployment receipt. Commit and push the verified publication evidence.

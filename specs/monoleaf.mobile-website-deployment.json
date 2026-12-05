@@ -1,0 +1,119 @@
+{
+  "observedAtUTC": "2026-12-05T10:22:37.789528+00:00",
+  "task": 91,
+  "parent": 65,
+  "authorizedBy": "Owner request: Update the website and push for the mobile apps as well.",
+  "published": true,
+  "productURL": "https://outcrop.us/apps/monoleaf/",
+  "sourceCommit": "f70adb7cf8f9b612e64391e3b9617edcd573232f",
+  "cloudflareVersionID": "41ab27a9-66b3-4c7f-aa0f-40e503cc2fa1",
+  "wranglerVersion": "4.152.0",
+  "platforms": [
+    "macOS",
+    "iPhone",
+    "iPad"
+  ],
+  "appAvailability": "App Store review pending",
+  "appDownloadLinkPublished": false,
+  "publicAppRelease": false,
+  "verification": {
+    "redChecksFailed": 4,
+    "websiteTestsPassed": 38,
+    "htmlPagesValidated": 7,
+    "javascriptLintPassed": true,
+    "sourceStylePassed": true,
+    "repositoryPythonTestsPassed": 105,
+    "repositoryBatsTestsPassed": 56,
+    "smokePassed": true,
+    "liveHTTPSChecks": [
+      {
+        "url": "https://outcrop.us/",
+        "status": 200,
+        "contentType": "text/html",
+        "bytes": 13137,
+        "visibleGitSHA": "f70adb7cf8f9"
+      },
+      {
+        "url": "https://outcrop.us/apps/monoleaf/",
+        "status": 200,
+        "contentType": "text/html",
+        "bytes": 23276,
+        "visibleGitSHA": "f70adb7cf8f9"
+      },
+      {
+        "url": "https://outcrop.us/support/",
+        "status": 200,
+        "contentType": "text/html",
+        "bytes": 10444,
+        "visibleGitSHA": "f70adb7cf8f9"
+      },
+      {
+        "url": "https://outcrop.us/privacy/",
+        "status": 200,
+        "contentType": "text/html",
+        "bytes": 13646,
+        "visibleGitSHA": "f70adb7cf8f9"
+      },
+      {
+        "url": "https://outcrop.us/llms.txt",
+        "status": 200,
+        "contentType": "text/plain",
+        "bytes": 1218
+      },
+      {
+        "url": "https://outcrop.us/sitemap.xml",
+        "status": 200,
+        "contentType": "application/xml",
+        "bytes": 872
+      },
+      {
+        "url": "https://www.outcrop.us/",
+        "status": 200,
+        "contentType": "text/html",
+        "bytes": 13137,
+        "visibleGitSHA": "f70adb7cf8f9"
+      },
+      {
+        "url": "https://www.outcrop.us/apps/monoleaf/",
+        "status": 200,
+        "contentType": "text/html",
+        "bytes": 23276,
+        "visibleGitSHA": "f70adb7cf8f9"
+      },
+      {
+        "url": "https://outcrop.us/assets/apps/monoleaf/iphone-medium-reader-light.jpg",
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 310336,
+        "sha256": "d0631e9303f77602010a6d7b9d83e9675399feaa9d5546e8487616ce663b54a9",
+        "matchesSource": true
+      },
+      {
+        "url": "https://outcrop.us/assets/apps/monoleaf/iphone-medium-notes-light.jpg",
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 147683,
+        "sha256": "9af09695a1f2920c8ea916d14d83847b3422110f0a4f1055914272482dd397ab",
+        "matchesSource": true
+      },
+      {
+        "url": "https://outcrop.us/assets/apps/monoleaf/ipad-reader-light.jpg",
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 423509,
+        "sha256": "e70088d2deb41b8228ef37eed630247585e7cb02de83acea9a0938006ff63f09",
+        "matchesSource": true
+      },
+      {
+        "url": "https://outcrop.us/assets/apps/monoleaf/ipad-reader-dark.jpg",
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 409752,
+        "sha256": "c02ba5b405044b4fd5f118141ef59b37bb066a6cf88ae0cfeb2b983cdffd4fb7",
+        "matchesSource": true
+      }
+    ],
+    "browserVisualCheck": "Not executed: native Chrome control returned cgWindowNotFound. Existing responsive gallery CSS is unchanged.",
+    "screenshots": "Four unchanged public Release133 JPEG captures verified against original receipt hashes by publication tests and against live downloads."
+  }
+}

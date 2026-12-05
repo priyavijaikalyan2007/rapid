@@ -617,3 +617,16 @@ Issue #90 tracks an anonymous WebKit hit-region finding without a proven element
 Production experiments were discarded. The submitted app source remains unchanged.
 Physical keyboard, VoiceOver listening, iOS18 runtime and third-party provider checks remain unverified.
 See monoleaf.mobile-submission133.json and monoleaf.mobile-store-assets133.json for the evidence and limits.
+
+
+## Mobile website published — 5 December 2026
+
+Source f70adb7 updates the catalog, guide, support, privacy and crawler summary for Mac, iPhone and iPad.
+Four unchanged public Release133 mobile captures show reading controls, local notes, and iPad light/dark appearance.
+The site keeps App Store review pending and publishes no Monoleaf download action.
+All38 website tests, seven-page validation, lint, source style,105 Python tests and56 Bats checks pass.
+Cloudflare version41ab27a9-66b3-4c7f-aa0f-40e503cc2fa1 serves both custom domains.
+Twelve live HTTPS checks confirm the committed content and exact screenshot hashes.
+Native Chrome control returned cgWindowNotFound, so no new browser visual check is claimed.
+The existing responsive gallery CSS remains unchanged. Close #91 with specs/monoleaf.mobile-website-deployment.json.
+No native app, App Store submission or public app release changed.
