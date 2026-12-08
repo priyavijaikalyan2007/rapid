@@ -1,0 +1,85 @@
+{
+  "observedAtUTC": "2026-12-08T14:33:13.694469+00:00",
+  "task": 92,
+  "parent": 65,
+  "authorizedBy": "Owner: The app has been published. Find it on the app store and then link to it.",
+  "published": true,
+  "sourceCommit": "20fed1f61c7464364a6acd838cd0f20b2ebad500",
+  "cloudflareVersionID": "ab893d26-ba6a-4e94-bcd0-6499183cd5cc",
+  "appStoreUrl": "https://apps.apple.com/us/app/monoleaf/id6837811940",
+  "publicAppAvailability": "Available on the App Store",
+  "platforms": [
+    "macOS",
+    "iPhone",
+    "iPad"
+  ],
+  "productURL": "https://outcrop.us/apps/monoleaf/",
+  "appStoreDownloadLinkPublished": true,
+  "verification": {
+    "failFirstChecks": 2,
+    "websiteTestsPassed": 38,
+    "htmlPagesValidated": 7,
+    "javascriptLintPassed": true,
+    "sourceStylePassed": true,
+    "repositoryPythonTestsPassed": 105,
+    "repositoryBatsTestsPassed": 56,
+    "smokePassed": true,
+    "liveHTTPSChecks": [
+      {
+        "url": "https://outcrop.us/",
+        "finalURL": "https://outcrop.us/",
+        "status": 200,
+        "bytes": 13299,
+        "visibleGitSHA": "20fed1f61c74",
+        "correctAppStoreLinkVerified": true
+      },
+      {
+        "url": "https://outcrop.us/apps/monoleaf/",
+        "finalURL": "https://outcrop.us/apps/monoleaf/",
+        "status": 200,
+        "bytes": 23379,
+        "visibleGitSHA": "20fed1f61c74",
+        "correctAppStoreLinkVerified": true
+      },
+      {
+        "url": "https://www.outcrop.us/",
+        "finalURL": "https://www.outcrop.us/",
+        "status": 200,
+        "bytes": 13299,
+        "visibleGitSHA": "20fed1f61c74",
+        "correctAppStoreLinkVerified": true
+      },
+      {
+        "url": "https://www.outcrop.us/apps/monoleaf/",
+        "finalURL": "https://www.outcrop.us/apps/monoleaf/",
+        "status": 200,
+        "bytes": 23379,
+        "visibleGitSHA": "20fed1f61c74",
+        "correctAppStoreLinkVerified": true
+      },
+      {
+        "url": "https://outcrop.us/llms.txt",
+        "finalURL": "https://outcrop.us/llms.txt",
+        "status": 200,
+        "bytes": 1213,
+        "correctAppStoreLinkVerified": true
+      },
+      {
+        "url": "https://apps.apple.com/us/app/monoleaf/id6837811940",
+        "finalURL": "https://apps.apple.com/us/app/monoleaf/id6837811940",
+        "status": 200,
+        "bytes": 210873,
+        "name": "Monoleaf",
+        "publisher": "Outcrop Inc",
+        "platforms": [
+          "iPhone",
+          "iPad",
+          "Mac"
+        ],
+        "sha256": "6401c2cbde103dc56e6bdb2aef4bfb8fe2867592f86725385f6ead15a5e21f7a"
+      }
+    ],
+    "visualScope": "Existing layout and CSS reused. No new browser screenshot inspection claimed."
+  },
+  "releaseBoundary": "Public listing availability verified. No App Store Connect settings, binaries or historical submission receipts changed. Previously unexecuted hardware/accessibility acceptance checks remain open."
+}

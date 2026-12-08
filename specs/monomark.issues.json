@@ -385,13 +385,13 @@
       "url": "https://github.com/priyavijaikalyan2007/rapid/issues/72",
       "parent": 8,
       "category": "task",
-      "progress": "active: iOS 1.0.0 build133 submitted; Waiting for Review; manual public release",
+      "progress": "published on the App Store; remaining acceptance checks open",
       "blocksPlatforms": [
         "iOS",
         "iPadOS"
       ],
       "blocksMacRelease": false,
-      "remaining": "Apple review and manual release remain. Keep physical keyboard, VoiceOver listening, iOS18 runtime and third-party provider acceptance open. Investigations #89/#90 remain unresolved.",
+      "remaining": "Public listing verified on8December2026. Physical keyboard, VoiceOver listening, iOS18 runtime and third-party provider checks remain open. Investigations #89/#90 remain unresolved.",
       "commit": "e3b42db",
       "evidence": "specs/monoleaf.mobile-submission133.json"
     },
@@ -582,9 +582,11 @@
       "url": "https://github.com/priyavijaikalyan2007/rapid/issues/92",
       "parent": 65,
       "category": "task",
-      "progress": "verified public listing; source checks and deployment in progress",
+      "progress": "closed",
       "plan": "specs/monoleaf.app-store-website.plan.md",
-      "evidence": "specs/monoleaf.app-store-website-deployment.json"
+      "evidence": "specs/monoleaf.app-store-website-deployment.json",
+      "commit": "20fed1f",
+      "cloudflareVersionID": "ab893d26-ba6a-4e94-bcd0-6499183cd5cc"
     }
   },
   "refinements": {

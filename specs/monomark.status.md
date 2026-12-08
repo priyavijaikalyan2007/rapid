@@ -630,3 +630,15 @@ Twelve live HTTPS checks confirm the committed content and exact screenshot hash
 Native Chrome control returned cgWindowNotFound, so no new browser visual check is claimed.
 The existing responsive gallery CSS remains unchanged. Close #91 with specs/monoleaf.mobile-website-deployment.json.
 No native app, App Store submission or public app release changed.
+
+
+## Public App Store link published — 8 December 2026
+
+The owner reports publication. Apple's public US listing returns200 and confirms Monoleaf, Outcrop Inc and iPhone/iPad/Mac compatibility.
+The exact listing is https://apps.apple.com/us/app/monoleaf/id6837811940.
+Website source20fed1f adds download actions to the catalog and guide and replaces obsolete review notices.
+Cloudflare versionab893d26-ba6a-4e94-bcd0-6499183cd5cc serves both existing domains.
+Six live HTTPS checks confirm the source revision, correct download links and public Apple page.
+All38 website tests, seven-page validation, lint, source style,105 Python tests and56 Bats checks pass.
+Close #92 with specs/monoleaf.app-store-website-deployment.json. Previously unexecuted mobile acceptance remains open in #72/#89/#90.
+No native binary, store setting or historical submission receipt changed.

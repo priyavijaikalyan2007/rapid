@@ -1485,3 +1485,9 @@ Found Monoleaf on Apple's public App Store. Verified the US listing returns200, 
 Use https://apps.apple.com/us/app/monoleaf/id6837811940. Add the download action and replace review-pending notices.
 Two fail-first publication tests fail against the old site and pass after the content update.
 Track source validation and authorized website publication in #92. Preserve prior submission receipts and the owner-edited Mac scheme.
+
+
+Pushed website source20fed1f and published Cloudflare versionab893d26-ba6a-4e94-bcd0-6499183cd5cc.
+Six live HTTPS checks verify the current source, download actions on both domains and public US Apple listing.
+The catalog and Monoleaf guide now show Available on the App Store and link to app6837811940.
+Close #92. Update #72 for public availability while preserving unexecuted acceptance checks.
