@@ -4,7 +4,7 @@
 // File GUID: 7546be72-42ab-4b61-a7ba-afae181f80fb
 // Created: 2026
 // COMPONENT: Monoleaf publication checks
-// PURPOSE: Publish a discoverable product guide without claiming unreleased downloads.
+// PURPOSE: Publish the verified App Store link and keep the product guide discoverable.
 // RELATES: ../site.config.json, ../site/apps/monoleaf/index.html
 // FLOW: Real static build -> generated product and discovery pages -> release boundary checks.
 
@@ -20,6 +20,7 @@ const runFile = promisify(execFile);
 const webRoot = new URL("../", import.meta.url);
 await runFile(process.execPath, [fileURLToPath(new URL("scripts/build-site.mjs", webRoot))]);
 const home = await readFile(new URL("dist/index.html", webRoot), "utf8");
+const appStoreUrl = "https://apps.apple.com/us/app/monoleaf/id6837811940";
 
 /** Read the actual output so missing templates or unresolved build assets fail publication. */
 async function readOutput(relativePath)
@@ -27,25 +28,31 @@ async function readOutput(relativePath)
     return readFile(new URL(`dist/${relativePath}`, webRoot), "utf8");
 }
 
-test("the catalog exposes all Monoleaf platforms awaiting review without a download action", () =>
+test("the catalog exposes all Monoleaf platforms with the published App Store link", () =>
 {
     const card = home.match(/<article\b[\s\S]*?<\/article>/g)?.find((value) => value.includes(">Monoleaf<"));
     assert.ok(card, "Monoleaf must have a visible catalog card");
     assert.match(card, /href="\/apps\/monoleaf\/"/);
-    assert.match(card, /App Store review pending/);
+    assert.match(card, /Available on the App Store/);
     assert.match(card, /macOS, iPhone, and iPad/);
-    assert.doesNotMatch(card, /apps\.apple\.com|Download on|Available on/);
+    assert.ok(card.includes(`href="${appStoreUrl}"`));
+    assert.doesNotMatch(card, /review pending|submitted for review|not yet available/i);
 });
 
-test("the product page describes Mac and mobile releases without a premature download", async () =>
+test("the product page offers the published download without obsolete review notices", async () =>
 {
     const product = await readOutput("apps/monoleaf/index.html");
     assert.match(product, /<title>Monoleaf[^<]*<\/title>/);
-    assert.match(product, /App Store review pending/);
+    assert.match(product, /Available on the App Store/);
     assert.match(product, /itemprop="operatingSystem" content="macOS 15 or later, iOS 18 or later, iPadOS 18 or later"/);
     assert.match(product, /Mac, iPhone, and iPad/);
     assert.doesNotMatch(product, /iPhone and iPad versions are planned/);
-    assert.doesNotMatch(product, /apps\.apple\.com|itemprop="downloadUrl"|\.dmg["?]|\.pkg["?]/);
+    assert.ok(product.includes(`href="${appStoreUrl}"`));
+    assert.match(product, /itemprop="downloadUrl"/);
+    assert.doesNotMatch(product, /review pending|submitted for review|after release|\.dmg["?]|\.pkg["?]/i);
+    const discovery = await readOutput("llms.txt");
+    assert.ok(discovery.includes(appStoreUrl));
+    assert.doesNotMatch(discovery, /review pending|submitted for App Store review|not yet available/i);
 });
 
 test("the mobile guide explains native Files, adaptive controls and separate exports", async () =>

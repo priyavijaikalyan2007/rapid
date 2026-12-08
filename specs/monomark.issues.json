@@ -576,6 +576,15 @@
       "evidence": "specs/monoleaf.mobile-website-deployment.json",
       "commit": "f70adb7",
       "cloudflareVersionID": "41ab27a9-66b3-4c7f-aa0f-40e503cc2fa1"
+    },
+    "monoleaf-app-store-website": {
+      "number": 92,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/92",
+      "parent": 65,
+      "category": "task",
+      "progress": "verified public listing; source checks and deployment in progress",
+      "plan": "specs/monoleaf.app-store-website.plan.md",
+      "evidence": "specs/monoleaf.app-store-website-deployment.json"
     }
   },
   "refinements": {

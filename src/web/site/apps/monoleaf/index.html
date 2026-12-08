@@ -19,7 +19,7 @@ FLOW: Authored source -> component validation -> local result.
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta
             name="description"
-            content="Read Markdown on Mac, iPhone, and iPad. Keep local notes. App Store review is pending."
+            content="Read Markdown on Mac, iPhone, and iPad. Keep local notes. Available on the App Store."
         />
         <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1" />
         <meta property="og:type" content="website" />
@@ -84,10 +84,11 @@ FLOW: Authored source -> component validation -> local result.
                                 Browse folders and tabs, follow links, and keep highlights, comments,
                                 and notes beside the text.
                             </p>
-                            <p class="badge text-bg-secondary">{{appStatus}}</p>
-                            <p>Mac and mobile versions are submitted for review. Downloads will appear here after release.</p>
+                            <p class="badge text-bg-success">{{appStatus}}</p>
                             <div class="marketinghero-actions">
-                                <a class="btn btn-primary" href="#screenshots">See the reader</a>
+                                <a class="btn btn-primary" href="{{appStoreUrl}}" rel="noopener noreferrer"
+                                    itemprop="downloadUrl">Download on the App Store</a>
+                                <a class="btn btn-outline-primary" href="#screenshots">See the reader</a>
                                 <a class="btn btn-outline-primary" href="#reading-notes">Read the guide</a>
                                 <a
                                     class="btn btn-outline-primary"
@@ -109,7 +110,7 @@ FLOW: Authored source -> component validation -> local result.
                             <dl class="app-facts">
                                 <div><dt>Mac requirement</dt><dd>macOS 15 or later</dd></div>
                                 <div><dt>Mobile requirement</dt><dd>iOS or iPadOS 18 or later</dd></div>
-                                <div><dt>Price at launch</dt><dd>Free</dd></div>
+                                <div><dt>Price</dt><dd>Free</dd></div>
                                 <div><dt>Account</dt><dd>Not required</dd></div>
                                 <div><dt>Reading data</dt><dd>Stored on your device</dd></div>
                             </dl>

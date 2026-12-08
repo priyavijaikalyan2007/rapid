@@ -216,11 +216,12 @@ App Store addresses must use HTTPS on apps.apple.com and identify an application
 
 The component deploy command requires an explicit mode, matching the root command. An empty invocation cannot publish.
 
-## Monoleaf before release
+## Published Monoleaf
 
-Monoleaf has a catalog card and guide at /apps/monoleaf/. Mac and mobile candidates await App Review.
-The catalog status is defined in site.config.json. No App Store or direct-download link is published yet.
-iPhone and iPad share submitted iOS1.0.0 build133. Public release remains manual.
+Monoleaf is available for Mac, iPhone and iPad on the [App Store](https://apps.apple.com/us/app/monoleaf/id6837811940).
+The public listing and Outcrop Inc publisher were verified on 8 December 2026.
+The catalog and product page use the status and appStoreUrl from site.config.json.
+The crawler summary also links to the same listing. No direct-download package is published by this update.
 
 Public screenshots under site/assets/apps/monoleaf/ include four unchanged Mac synthetic examples
 and four unchanged Release133 mobile JPEG captures. The mobile captures are explicitly labeled as Simulator images.

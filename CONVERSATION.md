@@ -1477,3 +1477,11 @@ Twelve live HTTPS checks verify current pages and unchanged public mobile image 
 The site labels App Store review as pending and has no Monoleaf download action.
 Browser visual verification was unavailable because native Chrome returned cgWindowNotFound. Existing gallery CSS is unchanged.
 Close #91 with the deployment receipt. Commit and push the verified publication evidence.
+
+
+User: "right. Update it. The app has been published. Find it on the app store and then link to it."
+
+Found Monoleaf on Apple's public App Store. Verified the US listing returns200, names Outcrop Inc and lists iPhone, iPad and Mac.
+Use https://apps.apple.com/us/app/monoleaf/id6837811940. Add the download action and replace review-pending notices.
+Two fail-first publication tests fail against the old site and pass after the content update.
+Track source validation and authorized website publication in #92. Preserve prior submission receipts and the owner-edited Mac scheme.

@@ -78,6 +78,8 @@ Monoleaf, formerly MonoMark, is implemented under src/app/monomark with native M
 Its initial platform floors are macOS 15 and iOS/iPadOS 18. Mac builds support arm64 and x86_64.
 It uses a bundled offline WebKit renderer and local SQLite reading history. See specs/monomark.status.md for verification limits.
 Run ./src/app/monomark/build.sh all for its tests and unsigned platform builds, or ./test.sh monomark for component tests.
+The owner confirmed Monoleaf publication on 8 December 2026. The public listing confirms Outcrop Inc and iPhone, iPad and Mac compatibility.
+The App Store listing is https://apps.apple.com/us/app/monoleaf/id6837811940.
 
 ## Development prerequisites
 
