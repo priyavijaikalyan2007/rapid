@@ -727,3 +727,10 @@ Mac XCTest still executes zero cases because its Development signing operation s
 
 
 The signed store-screenshot attempt remains incomplete. The host denies staging public fixtures in the app-owned temporary folder. The helper falls back to bundled Welcome and cannot find the store-fixture headings. This does not establish a product failure or a screenshot comparison pass. Existing screenshots remain unchanged, and no security setting changed.
+
+
+## Remaining integration checks, 9 December 2026
+
+Installed build151 passes real Finder file/folder Services, approved Markdown-default changes, and shell open. Broad text and folder defaults stay unchanged. Native phone and tablet font grouping/selection pass. The Shortcuts action itself executes a public GitHub URL and opens a rendered document in a second tab. Safari’s Shortcuts share extension remains an inaccessible empty system dialog. Cross-process restored folder reading passes without another grant. Notes/annotations and provider recovery remain separate checks.
+
+The screenshot helper now bundles the public store examples and can return PNG data through an opt-in stdout report. Package and native capture contracts run red before the fix, then pass. All166 renderer/Core tests, four builds, repository checks and style pass. Prepare the replacement signed candidate from a clean commit. See monoleaf.update11-completion.json. No upload, submission, notarization or deployment occurred.

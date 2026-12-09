@@ -10,13 +10,7 @@ import WebKit
 {
     static func initialFile() throws -> URL
     {
-        let args = ProcessInfo.processInfo.arguments
-        guard let index = args.firstIndex(of: "--screenshots-input"), args.indices.contains(index + 1)
-        else
-        {
-            throw ReaderFailure.unavailable
-        }
-        let input = URL(fileURLWithPath: args[index + 1], isDirectory: true)
+        let input = try inputDirectory()
         let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
             .appendingPathComponent("Monoleaf Examples")
         try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
@@ -26,6 +20,26 @@ import WebKit
             try bytes.write(to: root.appendingPathComponent(name))
         }
         return root.appendingPathComponent("Welcome.md")
+    }
+
+    private static func inputDirectory() throws -> URL
+    {
+        let args = ProcessInfo.processInfo.arguments
+        if let index = args.firstIndex(of: "--screenshots-input")
+        {
+            guard args.indices.contains(index + 1)
+            else
+            {
+                throw ReaderFailure.unavailable
+            }
+            return URL(fileURLWithPath: args[index + 1], isDirectory: true)
+        }
+        guard let input = Bundle.main.url(forResource: "Fixtures", withExtension: nil)
+        else
+        {
+            throw ReaderFailure.unavailable
+        }
+        return input
     }
 
     static func run(application: AppDelegate, output: String) async throws -> [String: Any]
@@ -42,7 +56,12 @@ import WebKit
         configure(controller)
         let files = try await captures(controller, view: view, output: output)
         let unchanged = try Data(contentsOf: source) == original
-        return [
+        return try captureReport(files: files, unchanged: unchanged, output: output)
+    }
+
+    private static func captureReport(files: [String], unchanged: Bool, output: String) throws -> [String: Any]
+    {
+        var report: [String: Any] = [
             "passed": unchanged && files.count == 4,
             "sourceUnchanged": unchanged,
             "files": files,
@@ -51,6 +70,15 @@ import WebKit
             "alpha": false,
             "capture": "Actual compositor images of this process's own window. Synthetic fixtures only."
         ]
+        if ProcessInfo.processInfo.arguments.contains("--screenshots-base64")
+        {
+            let directory = URL(fileURLWithPath: output).deletingLastPathComponent()
+            report["images"] = try Dictionary(uniqueKeysWithValues: files.map
+            {
+                ($0, try Data(contentsOf: directory.appendingPathComponent($0)).base64EncodedString())
+            })
+        }
+        return report
     }
 
     private static func configure(_ controller: ReaderWindowController)

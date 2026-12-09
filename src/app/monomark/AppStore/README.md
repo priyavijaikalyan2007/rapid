@@ -112,3 +112,13 @@ The owner has no second display or another supported Mac available. Those hardwa
 Mobile physical acceptance is outside the first Mac submission. Optional subsection numbering #53 is a future proposal.
 Use specs/monomark.manual-release-checks.md and GitHub release #65 to track the remaining work.
 Notarization uploads, App Store uploads, review submission, and public distribution remain separate release actions.
+
+
+## Self-contained screenshot capture
+
+The Mac product bundles the two public store fixtures. The screenshot helper no longer needs an external file grant.
+Run the chosen signed executable with --smoke-test - --store-screenshots --screenshots-base64.
+The report contains four opaque 2560 by 1600 PNG images, encoded as base64 for local export through stdout.
+The default report omits image bytes. Explicit --screenshots-input remains available for a separately granted fixture folder.
+Use MONOLEAF_CAPTURE_APP with test/test_monomark_release.py to run the native PNG contract explicitly.
+This uses only app-owned compositor windows and synthetic reading data. It does not expand filesystem or Screen Recording access.

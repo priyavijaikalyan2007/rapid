@@ -5,7 +5,9 @@
 # COMPONENT: MonoMark release resource contracts
 # PURPOSE: Catch missing privacy declarations and resource membership before packaging.
 
+import base64
 import json
+import os
 from pathlib import Path
 import plistlib
 import subprocess
@@ -18,6 +20,36 @@ APPLE = Path(__file__).resolve().parents[1] / "src/app/monomark/apple"
 
 class MonoMarkReleaseTests(unittest.TestCase):
     """Verify authored release resources, without claiming signed-build acceptance."""
+
+    @unittest.skipUnless(os.environ.get("MONOLEAF_CAPTURE_APP"), "Explicit native capture opt-in required")
+    def test_native_store_capture_exports_public_opaque_pngs(self):
+        completed = subprocess.run(
+            [os.environ["MONOLEAF_CAPTURE_APP"], "--smoke-test", "-", "--store-screenshots", "--screenshots-base64"],
+            capture_output=True, text=True, check=True, timeout=90,
+        )
+        report = json.loads(completed.stdout)
+        self.assertTrue(report["passed"] and report["sourceUnchanged"])
+        images = report.get("images", {})
+        self.assertEqual(len(images), 4)
+        for content in images.values():
+            image = base64.b64decode(content, validate=True)
+            self.assertEqual(image[:8], b"\x89PNG\r\n\x1a\n")
+            self.assertEqual(struct.unpack(">II", image[16:24]), (2560, 1600))
+            self.assertEqual(image[25], 2, "Public screenshots must have opaque RGB pixels")
+
+    def test_mac_bundles_public_store_examples_for_sandboxed_capture(self):
+        project = subprocess.run(
+            ["plutil", "-convert", "json", "-o", "-", str(APPLE / "MonoMark.xcodeproj/project.pbxproj")],
+            capture_output=True, text=True, check=True,
+        )
+        objects = json.loads(project.stdout)["objects"]
+        target = next(value for value in objects.values()
+                      if value.get("isa") == "PBXNativeTarget" and value.get("name") == "MonoMark")
+        resources = [objects[ref] for ref in target["buildPhases"]
+                     if objects[ref].get("isa") == "PBXResourcesBuildPhase"]
+        paths = [objects[objects[item]["fileRef"]]["path"]
+                 for phase in resources for item in phase["files"]]
+        self.assertIn("../AppStore/Fixtures", paths)
 
     def mobile_configuration(self):
         """Read target membership from the real Xcode project rather than matching source text."""

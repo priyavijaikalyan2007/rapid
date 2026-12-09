@@ -1,0 +1,163 @@
+{
+  "date": "2026-12-09",
+  "scope": "Remaining 1.1 integration acceptance and self-contained signed screenshots",
+  "source_before": "80a611f0dd4c8eb9074a48a747519de2d997439b",
+  "installed_test_version": "1.1.0 build151",
+  "installed_original_backup": "local/release-artifacts/monoleaf/InstalledBackup/1.0.0-111/Monoleaf.app",
+  "installation": {
+    "verified": true,
+    "whole_bundle_replacement": true,
+    "first_overlay_rejected_before_launch": true,
+    "reading_data_migration_or_reset": false
+  },
+  "default_application": {
+    "result": "passed",
+    "owner_approved_leave_enabled": true,
+    "extensions": [
+      "md",
+      "markdown",
+      "mdown"
+    ],
+    "changed_types": [
+      "dyn.ah62d4rv4ge8043dts71a",
+      "net.daringfireball.markdown"
+    ],
+    "new_bundle_id": "us.outcrop.MonoMark",
+    "broad_text_and_folder_handlers_unchanged": true,
+    "shell_open": "Three synthetic files open in native tabs. The .mdown title and contents render.",
+    "native_consent": "App confirmation accepted through File > Use Monoleaf for Markdown Files. The asynchronous system operation completes later.",
+    "raw_handler_snapshots": [
+      "/tmp/monoleaf-finish-handlers-before.json",
+      "/tmp/monoleaf-finish-handlers-final.json"
+    ]
+  },
+  "finder_services": {
+    "result": "passed",
+    "enabled_in": "System Settings > Keyboard > Keyboard Shortcuts > Services > Internet > Open in Monoleaf",
+    "file": "Finder.md opens and renders Finder file check",
+    "folder": "Workspace opens Guide.md as a workspace, with the active document marked in Files",
+    "folder_default": "unchanged",
+    "fixtures": "/private/tmp/Monoleaf-Integration-QA",
+    "source_files_unchanged": true
+  },
+  "shortcuts": {
+    "action_execution": "passed",
+    "qa_shortcut": "Monoleaf Release QA",
+    "configuration": "Show in Share Sheet enabled; Markdown URL parameter uses Shortcut Input",
+    "input": "https://github.com/github/markup/blob/master/README.md",
+    "execution": "shortcuts run with the public URL as input returns zero",
+    "observed_result": "GitHub Markup renders in a second native document tab",
+    "share_sheet_ui": "Safari exposes Shortcuts, but its system extension shows an empty inaccessible dialog. A direct extension binding stalls and returns noWindowsAvailable. Do not claim complete share-sheet UI acceptance.",
+    "log": "/tmp/monoleaf-finish-shortcut-run.log"
+  },
+  "fonts": {
+    "phone": {
+      "result": "Passed",
+      "passedTests": 1,
+      "failedTests": 0,
+      "skippedTests": 0,
+      "devicesAndConfigurations": [
+        {
+          "device": {
+            "architecture": "arm64",
+            "deviceId": "6D9C973A-8E72-4606-8617-5FC24BB4F026",
+            "deviceName": "Monoleaf Dec04 Phone QA",
+            "modelName": "iPhone 12 mini",
+            "osBuildNumber": "23F77",
+            "osVersion": "26.5",
+            "platform": "iOS Simulator"
+          },
+          "expectedFailures": 0,
+          "failedTests": 0,
+          "passedTests": 1,
+          "skippedTests": 0,
+          "testPlanConfiguration": {
+            "configurationId": "1",
+            "configurationName": "Test Scheme Action"
+          }
+        }
+      ]
+    },
+    "tablet": {
+      "result": "Passed",
+      "passedTests": 1,
+      "failedTests": 0,
+      "skippedTests": 0,
+      "devicesAndConfigurations": [
+        {
+          "device": {
+            "architecture": "arm64",
+            "deviceId": "30A9258B-F5E8-4508-B539-3A6796B6D82E",
+            "deviceName": "Monoleaf Small iPad Toolbar QA",
+            "modelName": "iPad Air (3rd generation)",
+            "osBuildNumber": "23F77",
+            "osVersion": "26.5",
+            "platform": "iOS Simulator"
+          },
+          "expectedFailures": 0,
+          "failedTests": 0,
+          "passedTests": 1,
+          "skippedTests": 0,
+          "testPlanConfiguration": {
+            "configurationId": "1",
+            "configurationName": "Test Scheme Action"
+          }
+        }
+      ]
+    }
+  },
+  "cross_process": {
+    "document_and_folder_access": "passed",
+    "observation": "After normal quit/reopen, selecting the restored Guide.md tab renders Folder check and its synthetic paragraph without another file grant.",
+    "notes_and_annotations": "remaining",
+    "provider_recovery": "remaining"
+  },
+  "screenshot_fix": {
+    "bundled_public_fixtures": true,
+    "external_input_still_supported": true,
+    "optional_base64_report": true,
+    "red": [
+      "/tmp/monoleaf-finish-store-red.log",
+      "/tmp/monoleaf-finish-capture-report-red.log"
+    ],
+    "green": [
+      "/tmp/monoleaf-finish-store-green.log",
+      "/tmp/monoleaf-finish-capture-report-green.log"
+    ],
+    "development_capture": {
+      "alpha": false,
+      "capture": "Actual compositor images of this process's own window. Synthetic fixtures only.",
+      "files": [
+        "monomark-smoke-40165.json.01-reader.png",
+        "monomark-smoke-40165.json.02-rich-dark.png",
+        "monomark-smoke-40165.json.03-comments.png",
+        "monomark-smoke-40165.json.04-notes.png"
+      ],
+      "height": 1600,
+      "passed": true,
+      "sourceUnchanged": true,
+      "width": 2560
+    },
+    "signed_replacement_capture": "next step"
+  },
+  "verification": {
+    "renderer_tests": 166,
+    "core_tests": 166,
+    "platform_builds": 4,
+    "repository_tests": 107,
+    "repository_skipped_native_optin": 1,
+    "native_capture_optin_cases_passed": 1,
+    "bats_checks": 56,
+    "style": "passed"
+  },
+  "new_release_actions": {
+    "upload": false,
+    "submission": false,
+    "notarization": false,
+    "website_deployment": false
+  },
+  "owner_scheme_preserved": true,
+  "private_document_content_read": false,
+  "normal_app_test_records": "Synthetic document history, workspace and one QA note were added through the app. Existing user records were not removed or inspected.",
+  "current_remaining": "Share-sheet extension UI, notes/annotation cross-process and provider cases, hardware/runtime/accessibility follow-ups, exact replacement signing/screenshots and release approvals."
+}

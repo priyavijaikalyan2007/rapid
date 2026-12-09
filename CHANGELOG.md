@@ -32,6 +32,7 @@ Created: 2026
 
 - Reconciled Monoleaf issue status with publication and verification records.
 - Prepared version 1.1.0 metadata for both Apple platforms and verified native Mac reading controls.
+- Bundled public store examples so signed screenshot capture works within the existing sandbox.
 
 ## 5 December 2026
 
