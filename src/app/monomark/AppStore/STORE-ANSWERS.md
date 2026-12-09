@@ -5,12 +5,10 @@
 
 # Proposed App Store answers
 
-These answers describe the intended Monoleaf 1.0.0 submission. The owner confirmed that the new name is available.
-The local signed candidate is Monoleaf 1.0.0 build 111, clean source daed206bff0e.
-Its App Store installer and Developer ID copy verify locally. Build 111 uploaded successfully. The owner confirmed its attachment to macOS version 1.0.0.
-The owner confirmed App Review submission on 22 November 2026. Approval and public release remain unconfirmed.
-Saved field values remain unverified by the assistant.
-Confirm the displayed questions and company requirements before submitting them. Keep release mode manual.
+These are draft engineering answers for the 1.1.0 update on Mac, iPhone and iPad.
+The first 1.0.0 release is published. The signed 1.1.0 candidate and final saved store answers remain unverified.
+Use the existing app record, Free price, Outcrop Inc publisher and manual release.
+Keep the private CropPrint review contact in App Store Connect. Do not copy private contact details into source.
 
 ## Record and listing
 
@@ -19,22 +17,22 @@ Confirm the displayed questions and company requirements before submitting them.
 | Publisher | Outcrop Inc |
 | Name | Monoleaf, owner-confirmed availability |
 | App record platforms | macOS and iOS, selected by the owner |
-| Current listing and candidate | macOS |
+| Current draft platforms | macOS and iOS, including iPadOS |
 | Bundle ID | us.outcrop.MonoMark |
 | SKU | monomark-2026 |
 | Primary language | English, United States |
 | Primary category | Productivity |
 | Secondary category | Utilities |
 | Price | Free |
-| Version and build | 1.0.0, build 111 |
-| Minimum system | macOS 15.0 |
+| Version and build | 1.1.0, numeric build pending |
+| Minimum systems | macOS 15.0, iOS/iPadOS 18.0 |
 | Login or demo account | None required |
 | Purchases, subscriptions, advertising | None |
 | Release mode | Manual |
 | Review contact | Reuse CropPrint's authorized private contact directly in App Store Connect |
 
 Use metadata.json for the description, keywords, subtitle, promotion text, and canonical support/privacy URLs.
-Use REVIEW.md for reviewer instructions. Use Screenshots/manifest.json for the four inspected Mac screenshots.
+Use REVIEW.md for reviewer instructions. The existing screenshot manifest records historical assets. Compare replacement assets with the chosen signed update before using them.
 Apple requires creation of the app record through the App Store Connect website. Its Apps API does not create new apps.
 See [Apple's app-record instructions](https://developer.apple.com/help/app-store-connect/create-an-app-record/add-a-new-app/).
 
@@ -43,7 +41,11 @@ See [Apple's app-record instructions](https://developer.apple.com/help/app-store
 Proposed declaration: Data Not Collected. Tracking, advertising, and app analytics are absent.
 Documents, bookmarks, file paths, history, settings, highlights, comments, and Notes remain on the device.
 Export writes to the user-chosen file. It does not send reading data to Outcrop.
-External links open in the user's browser. Remote document images are blocked.
+Ordinary webpage links open in the browser. Explicit Markdown URLs and clicked Markdown links can download a local copy.
+Remote raster images use native downloads and a bounded cache. App-wide controls disable remote loading or use cached content only.
+Requests contact the chosen content hosts. Those hosts receive the requested address and normal connection information.
+Outcrop has no document-ingestion, telemetry, advertising or tracking endpoint. No reading notes are uploaded.
+Review the final privacy answers against these actual request flows and Apple's current definitions before submitting the update.
 The website's disclosed analytics are separate from the native app and do not run inside Monoleaf.
 
 Evidence includes Shared/PrivacyInfo.xcprivacy, the renderer's restrictive resource policy, native navigation, and the bundled library audit.
@@ -58,7 +60,7 @@ Do not apply a higher-age override or select the Kids category without an additi
 | Question area | Proposed answer and evidence |
 | --- | --- |
 | Parental controls or age assurance | No app-provided controls or age-assurance feature |
-| Unrestricted web access | No. The app renders local Markdown and opens external links in a separate browser. |
+| Unrestricted web access | Proposed No. The reader accepts Markdown file URLs. HTML webpages and scripts are not rendered. Ordinary webpages open externally. |
 | User-generated content | No broad distribution. Users read local files and keep private local reading data. |
 | Messaging or chat | No |
 | Advertising | No |
@@ -74,10 +76,7 @@ Record the calculated global and regional ratings after completing the live form
 
 ## Encryption export declaration
 
-The signed candidate sets ITSAppUsesNonExemptEncryption to false. This is the proposed engineering configuration.
-The build 111 Mac archive and both exports retain this Boolean value.
-The mobile source now declares the same value. Unsigned iOS and Simulator builds verify its generated property lists.
-This mobile change does not alter the signed Mac candidate or establish mobile release readiness.
+The source sets ITSAppUsesNonExemptEncryption to false for both platforms. Verify that value in the exact signed 1.1.0 archives and exports. Remote transfers use the operating system’s HTTPS implementation. No custom encryption feature was added.
 The source uses SHA-256 for identities and source checks. It does not implement a custom document-encryption service.
 System frameworks provide any operating-system encryption or transport behavior.
 The final organization response must match the actual build and the questions Apple presents.

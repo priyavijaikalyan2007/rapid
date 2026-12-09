@@ -1,0 +1,96 @@
+{
+  "date": "2026-12-09",
+  "source_baseline": "342ca41103f34d0a6b12c3f65c021c2b89bdfc89",
+  "scope": "Real Mac UI using System Events, isolated --demo stores and synthetic documents",
+  "production_changes_during_check": false,
+  "native": {
+    "sidebar": {
+      "result": "passed",
+      "window_pixels": [
+        650,
+        500
+      ],
+      "navigation_group_pixels": [
+        110,
+        24
+      ],
+      "sections": [
+        "Files",
+        "Contents",
+        "Links",
+        "History"
+      ],
+      "assertions": [
+        "All four native segments fit inside the sidebar",
+        "Each section accepts a click and reports selected state"
+      ]
+    },
+    "fonts": {
+      "result": "passed",
+      "assertions": [
+        "Native menu groups Monospaced fonts before Other fonts",
+        "JetBrains Mono appears among monospaced families",
+        "Selecting JetBrains Mono updates the native picker value"
+      ]
+    },
+    "comment": {
+      "result": "passed",
+      "assertions": [
+        "Command-Shift-K creates an annotation from the real document selection",
+        "Actual native keystrokes preserve First paragraph, newline, Second paragraph",
+        "Command-Return finishes editing without modifying text",
+        "Control-Return finishes editing without modifying text"
+      ]
+    },
+    "external_url_handoff": {
+      "result": "passed",
+      "entry": "macOS open -a Monoleaf.app monoleaf://open?url=...",
+      "public_url": "https://github.com/github/markup/blob/master/README.md",
+      "assertions": [
+        "Handoff creates a second native document tab",
+        "The original demo tab remains open",
+        "Imported public README contains GitHub Markup",
+        "The imported document indexes 26 blocks"
+      ],
+      "download_bytes": 3390,
+      "download_sha256": "409b48844ee1629801caadccdce5f90d775c1b6be12e83742ce0b328808afc7f",
+      "remaining": "Shortcuts share-sheet execution remains untested"
+    }
+  },
+  "verification": {
+    "renderer_tests": 166,
+    "core_tests": 166,
+    "unsigned_builds": [
+      "active ARM64 Mac",
+      "universal Mac",
+      "iOS Simulator",
+      "iOS device"
+    ],
+    "repository_python_tests": 105,
+    "repository_bats_checks": 56,
+    "release_contract_tests": 20,
+    "source_style": "passed",
+    "red_green": "Updated 1.1 version contract fails in three cases against 1.0 metadata, then all 20 release tests pass with aligned metadata",
+    "logs": [
+      "/tmp/monoleaf-update11-build.log",
+      "/tmp/monoleaf-update11-repository.log",
+      "/tmp/monoleaf-update11-style.log",
+      "/tmp/monoleaf-mac-narrow-state.txt",
+      "/tmp/monoleaf-mac-nav-checks.txt",
+      "/tmp/monoleaf-mac-font-checks.txt",
+      "/tmp/monoleaf-mac-annotation-checks.txt",
+      "/tmp/monoleaf-mac-handoff-tree.txt"
+    ]
+  },
+  "not_claimed": [
+    "Mac XCTest runner execution",
+    "Installed default application changes",
+    "Finder Services real selection",
+    "Shortcuts share-sheet execution",
+    "Physical device or keyboard acceptance",
+    "Signed 1.1 archive checks"
+  ],
+  "personal_data_used": false,
+  "owner_scheme_preserved": true,
+  "upload_submission_or_deployment": false
+}

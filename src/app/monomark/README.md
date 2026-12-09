@@ -9,6 +9,9 @@ Created: 2026
 
 # Monoleaf
 
+Version 1.1.0 is in local release preparation. The first 1.0 release remains the published version.
+See [the update plan](../../../specs/monoleaf.update11.plan.md) for scope and release gates.
+
 Monoleaf is a local Markdown reader for macOS 15 or later and iOS/iPadOS 18 or later.
 The Mac product supports Apple silicon and Intel. Mobile uses the same core and offline renderer.
 The app does not provide a Markdown source editor.

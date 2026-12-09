@@ -3,7 +3,18 @@
 <!-- File GUID: 6212aed3-8c22-4bfb-9a3a-d3f78110eed2 -->
 <!-- AGENT: Platform release handoffs, account prerequisites, and local archive/export instructions. -->
 
-# Monoleaf Mac App Store preparation
+# Monoleaf 1.1.0 release preparation
+
+The first release is published for Mac, iPhone and iPad. This folder now prepares the 1.1.0 feature update.
+The owner keeps Free pricing, Outcrop Inc publishing and manual release. The existing app record and bundle identifier remain unchanged.
+
+The new draft includes remote Markdown/raster images, independent remote-loading/offline controls, native reading fixes and annotation improvements.
+Use metadata.json for both platform descriptions and What’s New. Use REVIEW.md for the review workflow.
+The signed 1.1.0 candidate and exact-artifact results are not yet recorded. See specs/monoleaf.update11.plan.md and issue #107.
+No upload, submission, notarization or website publication is authorized by this preparation step.
+
+<details>
+<summary>Historical 1.0.0 preparation and artifact observations</summary>
 
 This folder contains a draft listing, reviewer instructions, and synthetic review documents.
 Use [the Mac listing handoff](MAC-LISTING.md) for the current App Store Connect fields and screenshot order.
@@ -35,6 +46,9 @@ The uploaded record is https://appstoreconnect.apple.com/apps/6837811940/distrib
 The bundled AppIcon supplies the store icon. No separate icon upload is required.
 See specs/monoleaf.app-store-upload111.json for the upload receipt.
 
+
+</details>
+
 ## Create a local signed candidate
 
 1. Run `./test.sh repository` from the repository root.
@@ -62,7 +76,7 @@ Use macOS and iOS platform versions in that record. The iOS build supports both 
 The iOS platform can be added later if the Mac version ships first.
 
 Apple requires the platform targets to share the bundle ID for universal purchase.
-The mobile target now uses us.outcrop.MonoMark and the Outcrop signing team. Task #72 tracks its signed candidate and physical acceptance before the first mobile store upload.
+The mobile target uses us.outcrop.MonoMark and the Outcrop signing team. Its first store release is published. Issue #107 tracks the next update. Remaining physical/provider coverage is separate in #24/#28/#89/#90.
 Use [the mobile listing handoff](MOBILE-LISTING.md) for the separate iOS draft.
 Run tools/archive-mobile-app-store from a clean checkout for a local iOS archive and export. The command does not upload.
 The submitted Mac build 111 remains unchanged.

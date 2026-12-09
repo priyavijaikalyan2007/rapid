@@ -712,3 +712,10 @@ Create #107 for the next signed feature update. Keep #65 for current direct-down
 Build111's Developer ID export is verified but is not notarized. Build93's historical ticket does not cover it.
 See monoleaf.issue-audit.md/json for the exact issue list and next actions. Current source enhancements remain unpublished.
 Historical artifact receipts, production code and the owner's Mac scheme remain unchanged. No upload or deployment occurred.
+
+
+## 1.1.0 local update preparation, 9 December 2026
+
+Native Mac System Events checks now pass for the minimum-width sidebar, grouped font selection, actual multiline comment typing and both modified Return commands. Command-Shift-K creates a comment from document selection. A public GitHub URL handed through the registered app URL scheme downloads into a second native tab. The Shortcuts share sheet remains separate acceptance. See monoleaf.update11-native.json.
+
+All 166 renderer tests, 166 Core tests, four unsigned platform builds, 105 repository Python tests, 56 Bats checks and source style pass. Marketing versions and draft metadata now use 1.1.0 for both platforms. The release contract ran red against 1.0 and passes after alignment. Signed archives are the next step. Preserve the owner-edited test scheme and use a clean isolated checkout. No upload, notarization, submission or deployment occurred.

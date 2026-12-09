@@ -31,6 +31,7 @@ Created: 2026
 ### Changed
 
 - Reconciled Monoleaf issue status with publication and verification records.
+- Prepared version 1.1.0 metadata for both Apple platforms and verified native Mac reading controls.
 
 ## 5 December 2026
 

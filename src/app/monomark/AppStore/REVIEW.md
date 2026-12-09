@@ -5,7 +5,7 @@
 
 # Draft App Review notes
 
-Monoleaf is a public Markdown viewer for Mac. It targets readers of technical documents, project notes, and documentation folders.
+Monoleaf 1.1.0 is a Markdown viewer for Mac, iPhone and iPad. It targets readers of technical documents, project notes, and documentation folders.
 It requires no account, login, registration, purchase, subscription, or external rendering service.
 The app is a viewer. It does not edit Markdown source text.
 
@@ -36,8 +36,23 @@ Users can export annotations, Notes, or both to a separate reading-data file.
 
 Settings provides typography, palettes, Light/Dark/System appearance, automatic reload, and optional view-only reference links.
 Standard Mac window and full-screen controls apply to each document window.
-Local images use the file access granted through the native file picker. Remote images are blocked.
-External links open in the user's browser. The app sends no reading documents or reading notes to a rendering service.
+Local images use the access granted through the native file picker. Remote raster images load through a bounded cache.
+Ordinary web links open in the browser. Linked Markdown opens in a new reader tab. No reading notes or source documents are uploaded to Outcrop or a rendering service.
+
+For the new remote-reading flow:
+
+1. Open Settings > Remote content.
+2. Enable Load remote content.
+3. Disable Offline mode for the first download.
+4. Choose Open Markdown URL in File on Mac or Document Actions on mobile.
+5. Enter https://github.com/github/markup/blob/master/README.md.
+6. Confirm that GitHub Markup renders in another document tab.
+7. Enable Offline mode.
+8. Reopen the same URL to read its cached copy.
+
+Uncached remote content is unavailable offline. Remote SVG images are unsupported.
+To check sharing, create a URL-accepting shortcut with Open Markdown in Monoleaf and enable Show in Share Sheet.
+Run that shortcut from a public Markdown file link in the browser. This share-handoff check remains pending in the local acceptance record.
 
 The optional command-line launcher opens a folder or multiple files through the installed Mac application.
 It is not required for any review workflow. The viewer and local Notes remain usable without installing it.

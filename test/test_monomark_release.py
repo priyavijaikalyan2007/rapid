@@ -88,7 +88,7 @@ class MonoMarkReleaseTests(unittest.TestCase):
         self.assertEqual(result.returncode, 2)
         self.assertIn("Usage:", result.stderr)
 
-    def test_all_native_products_target_version_one_with_numeric_builds(self):
+    def test_all_native_products_target_feature_update_with_numeric_builds(self):
         project = subprocess.run(
             ["plutil", "-convert", "json", "-o", "-", str(APPLE / "MonoMark.xcodeproj/project.pbxproj")],
             capture_output=True, text=True, check=True,
@@ -99,16 +99,16 @@ class MonoMarkReleaseTests(unittest.TestCase):
                           and x.get("name") == target_name)
             for ref in objects[target["buildConfigurationList"]]["buildConfigurations"]:
                 settings = objects[ref]["buildSettings"]
-                self.assertEqual(settings["MARKETING_VERSION"], "1.0.0")
+                self.assertEqual(settings["MARKETING_VERSION"], "1.1.0")
                 self.assertRegex(settings["CURRENT_PROJECT_VERSION"], r"^[1-9][0-9]*$")
         mobile = plistlib.loads((APPLE / "Mobile/Info.plist").read_bytes())
         self.assertEqual(mobile["CFBundleShortVersionString"], "$(MARKETING_VERSION)")
         self.assertEqual(mobile["CFBundleVersion"], "$(CURRENT_PROJECT_VERSION)")
 
-    def test_listing_and_renderer_match_version_one(self):
+    def test_listing_and_renderer_match_feature_update(self):
         draft = json.loads((APPLE.parent / "AppStore/metadata.json").read_text())
         renderer = json.loads((APPLE.parent / "renderer/package.json").read_text())
-        self.assertEqual([draft["version"], renderer["version"]], ["1.0.0", "1.0.0"])
+        self.assertEqual([draft["version"], renderer["version"]], ["1.1.0", "1.1.0"])
 
     def test_store_name_matches_both_native_products_and_renderer(self):
         draft = json.loads((APPLE.parent / "AppStore/metadata.json").read_text())
@@ -157,11 +157,11 @@ class MonoMarkReleaseTests(unittest.TestCase):
         limits = {"name": 30, "subtitle": 30, "keywords": 100, "description": 4000, "promotionalText": 170}
         for field, limit in limits.items():
             self.assertTrue(0 < len(draft[field]) <= limit, field)
-        self.assertEqual(draft["platforms"], ["macOS"])
+        self.assertEqual(draft["platforms"], ["macOS", "iOS"])
         self.assertEqual(draft["bundleIdentifier"], "us.outcrop.MonoMark")
         self.assertEqual(draft["privacy"]["dataCollected"], False)
 
-    def test_mac_sandbox_supports_webkit_without_remote_content(self):
+    def test_mac_sandbox_keeps_renderer_networking_on_native_proxy(self):
         entitlements = plistlib.loads((APPLE / "Mac/MonoMark.entitlements").read_bytes())
         self.assertIs(entitlements.get("com.apple.security.network.client"), True)
         shell = (APPLE.parent / "renderer/index.html").read_text()
