@@ -430,5 +430,18 @@
       "src/app/monomark/apple/Core/RemoteMarkdownLoader.swift",
       "specs/monoleaf.postrelease-feedback.plan.md"
     ]
+  },
+  {
+    "id": "ADR-035",
+    "title": "Proxy remote reading resources through native policy and a bounded cache",
+    "date": "2026-12-09",
+    "status": "Accepted",
+    "context": "The owner accepts cached remote images, clicked Markdown links and source-relative URLs, and asks for an independent remote-loading setting. App-wide permission and offline mode persist separately from document appearance. Existing custom-scheme resource handling enforces the policy without granting the renderer direct HTTPS access. Imported copies retain source provenance. Native cache-only acceptance passes on phone/tablet Simulators. Remote SVG and uncached offline content remain unsupported.",
+    "files": [
+      "src/app/monomark/apple/Core/RemoteContentSettings.swift",
+      "src/app/monomark/apple/Core/RemoteImageLoader.swift",
+      "src/app/monomark/apple/Shared/ResourceHandler.swift",
+      "specs/monoleaf.remote-content.plan.md"
+    ]
   }
 ]

@@ -688,6 +688,33 @@
       "progress": "implemented; acceptance pending",
       "evidence": "specs/monoleaf.postrelease-feedback.json",
       "commit": "82c361e"
+    },
+    "remote-loading-controls": {
+      "number": 104,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/104",
+      "parent": 94,
+      "category": "feature",
+      "progress": "closed",
+      "commit": "3fbd6b9",
+      "evidence": "specs/monoleaf.remote-content.json"
+    },
+    "remote-image-cache": {
+      "number": 105,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/105",
+      "parent": 94,
+      "category": "feature",
+      "progress": "closed",
+      "commit": "3fbd6b9",
+      "evidence": "specs/monoleaf.remote-content.json"
+    },
+    "remote-document-navigation": {
+      "number": 106,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/106",
+      "parent": 94,
+      "category": "feature",
+      "progress": "closed",
+      "commit": "3fbd6b9",
+      "evidence": "specs/monoleaf.remote-content.json"
     }
   },
   "refinements": {

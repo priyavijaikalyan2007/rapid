@@ -14,6 +14,8 @@ Created: 2026
 
 ### Added
 
+- Added independent app-wide remote-loading and offline controls.
+- Added lazy cached remote raster images and source-relative Markdown links that open in new tabs.
 - Added explicit Markdown URL import, a foreground Shortcuts share action, and local cached web documents.
 - Added Mac Markdown-default selection and Finder file/folder Services actions.
 - Grouped installed monospaced fonts before other font families.

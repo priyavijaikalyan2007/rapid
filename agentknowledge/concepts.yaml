@@ -558,7 +558,7 @@
   },
   {
     "name": "MonoleafRemoteMarkdown",
-    "definition": "An explicit URL import resolves public GitHub file links and streams a bounded UTF-8 local copy. Native File/Document Actions, URL routing and a foreground Shortcuts action use the same service. Remote sibling assets are not downloaded.",
+    "definition": "Explicit URL imports retain validated source provenance. Relative images and clicked Markdown links resolve against the original content URL. Policy-aware imports support cached offline reading and preserve linked fragments in new tabs.",
     "anchor_file": "src/app/monomark/apple/Core/RemoteMarkdownLoader.swift",
     "related": [
       "MonoMark",
@@ -572,6 +572,24 @@
     "related": [
       "MonoMarkAnnotations",
       "MonoMarkMobileTabs"
+    ]
+  },
+  {
+    "name": "MonoleafRemoteContent",
+    "definition": "App-wide remote-content permission and independent cache-only offline mode persist separately from document appearance and synchronize across windows/tabs. Policy changes cancel remote work.",
+    "anchor_file": "src/app/monomark/apple/Core/RemoteContentSettings.swift",
+    "related": [
+      "MonoleafRemoteMarkdown",
+      "MonoleafRemoteImages"
+    ]
+  },
+  {
+    "name": "MonoleafRemoteImages",
+    "definition": "A bounded native cache actor proxies lazy HTTPS raster images through the existing custom scheme. ImageIO validates formats/dimensions. The renderer has no direct HTTPS resource permission.",
+    "anchor_file": "src/app/monomark/apple/Core/RemoteImageLoader.swift",
+    "related": [
+      "MonoleafRemoteContent",
+      "MonoleafRemoteMarkdown"
     ]
   }
 ]

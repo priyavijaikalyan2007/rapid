@@ -1522,3 +1522,10 @@ All163 renderer and158 Core tests pass, as do all four platform builds and repos
 User: "quick question - why don't we load remote images or markdown files?"
 
 Current development code supports explicit remote Markdown URL import. Embedded remote images and linked remote documents are not fetched through the reader. The first implementation preserved the offline renderer and downloaded one bounded local file. This was an implementation scope choice. Recommend lazy cached remote images and click-to-open remote Markdown, resolving relative URLs against the original source address. This recommendation is not implemented by this clarification.
+
+
+User: "makes sense. also a separate setting that controls remote loading."
+
+Implement app-wide Load remote content and independent Offline mode in Settings > Remote content. Remote loading defaults on. Disabled remote loading blocks URL imports, linked remote Markdown and remote image requests. Offline mode uses cached content only. Existing local copies stay readable. Persist both controls separately from document appearance and synchronize windows/tabs. Add lazy cached raster images and preserve original content URLs for relative image/document resolution. Clicked remote Markdown opens a new tab and retains its fragment.
+
+Source 3fbd6b9 passes 166 renderer tests, 166 Core tests and all four platform builds. Both native scenarios pass on iPhone 12 mini and iPad Air 3 Simulators. Source style and repository checks pass. Track #104–#106 under #94. Record the remote SVG limit, unexecuted live/Shortcuts acceptance and existing Mac host gate in specs/monoleaf.remote-content.json. Preserve the owner's separate scheme edit. No release upload or website deployment occurred.

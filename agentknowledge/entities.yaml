@@ -387,5 +387,15 @@
     "related": [
       "MonoMarkMobileTabs"
     ]
+  },
+  {
+    "name": "RemoteLoadingPolicy",
+    "table": null,
+    "file": "src/app/monomark/apple/Core/RemoteLoadingPolicy.swift",
+    "description": "Codable enabled/offline flags stored under the remote-content UserDefaults key. App-wide settings do not enter per-file ReaderPreferences.",
+    "related": [
+      "MonoleafRemoteContent",
+      "MonoleafRemoteImages"
+    ]
   }
 ]

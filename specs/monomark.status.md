@@ -674,3 +674,18 @@ The URL scheme reaches Apple's Open in Monoleaf consent prompt. A completed live
 Installed default-handler and Finder Services actions also need manual acceptance. No owner OS default changed.
 See monoleaf.postrelease-feedback.json and the task plan. Preserve the owner-edited Mac UI-test scheme.
 No signed archive, App Store upload, website deployment or public release occurred.
+
+
+## Controlled remote reading — 9 December 2026
+
+Source 3fbd6b9 adds Settings > Remote content. Load remote content defaults on. Offline mode defaults off.
+These app-wide settings persist separately from reader appearance, synchronize open sessions and cancel remote work when changed.
+Existing local copies remain readable. Source metadata resolves remote relative images and Markdown links.
+Clicked Markdown opens a new tab with its section fragment. Lazy raster images use the native proxy and a bounded cache.
+Remote SVG images remain unsupported. Never-cached resources cannot open offline.
+
+All 166 renderer tests, 166 Core tests, four platform builds, source style, 105 Python tests and 56 Bats checks pass.
+Two native cases pass on each iPhone 12 mini and iPad Air 3 Simulator: persistent disabled imports with local reading,
+and cached relative images/Markdown with offline mode enabled. Close #104–#106 with monoleaf.remote-content.json.
+Live public import/Shortcuts acceptance remains in #94. The existing Mac host authentication gate still limits native Mac acceptance.
+No signed archive, upload, submission or website deployment occurred. Preserve the owner-edited Mac test scheme.

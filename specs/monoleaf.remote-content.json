@@ -1,0 +1,200 @@
+{
+  "date": "2026-12-09",
+  "implementation_commit": "3fbd6b962313f23d2d35a06e564aa841c47ce879",
+  "scope": "Remote loading controls, cached images and source-relative Markdown",
+  "controls": {
+    "location": "Settings > Remote content",
+    "scope": "app-wide, persisted separately from per-document reader preferences",
+    "load_remote_content_default": true,
+    "offline_mode_default": false,
+    "disabled": "Blocks remote URL imports, remote Markdown navigation and remote image loads, including remote cache requests. Existing local document copies remain readable.",
+    "offline": "Reads cached remote resources only. Cache misses do not start downloads.",
+    "synchronization": "Open windows and tabs reread the shared settings. Active remote requests are canceled on a policy change."
+  },
+  "resources": {
+    "markdown": "Bounded UTF-8 local copies retain validated source metadata. Clicked remote Markdown opens a new tab and preserves its fragment. Relative paths use the original content source.",
+    "images": "Native custom-scheme proxy, lazy loading, ImageIO raster validation and a local cache. Renderer CSP remains restricted to bundled/custom-scheme resources.",
+    "limits": {
+      "markdown_bytes": 16777216,
+      "image_bytes": 20971520,
+      "image_pixels_per_frame": 20000000,
+      "image_pixels_all_frames": 80000000,
+      "active_image_transfers": 4,
+      "image_cache_bytes": 134217728,
+      "image_cache_files": 512
+    },
+    "unsupported": [
+      "Remote SVG images",
+      "Uncached remote resources during offline mode"
+    ]
+  },
+  "verification": {
+    "command": "./src/app/monomark/build.sh all",
+    "result": "passed",
+    "renderer_tests": 166,
+    "core_tests": 166,
+    "renderer_coverage": {
+      "lines": 98.17,
+      "branches": 88.54,
+      "functions": 96.31
+    },
+    "builds": [
+      "active ARM64 macOS",
+      "generic universal macOS",
+      "generic iOS Simulator",
+      "generic iOS device"
+    ],
+    "log": "/tmp/monoleaf-remote-final-all.log",
+    "style": {
+      "result": "passed",
+      "log": "/tmp/monoleaf-remote-style-final2.log"
+    },
+    "repository": {
+      "result": "passed",
+      "python_tests": 105,
+      "bats_checks": 56,
+      "log": "/tmp/monoleaf-remote-repository.log"
+    }
+  },
+  "native": {
+    "phone": {
+      "devicesAndConfigurations": [
+        {
+          "device": {
+            "architecture": "arm64",
+            "deviceId": "6D9C973A-8E72-4606-8617-5FC24BB4F026",
+            "deviceName": "Monoleaf Dec04 Phone QA",
+            "modelName": "iPhone 12 mini",
+            "osBuildNumber": "23F77",
+            "osVersion": "26.5",
+            "platform": "iOS Simulator"
+          },
+          "expectedFailures": 0,
+          "failedTests": 0,
+          "passedTests": 2,
+          "skippedTests": 0,
+          "testPlanConfiguration": {
+            "configurationId": "1",
+            "configurationName": "Test Scheme Action"
+          }
+        }
+      ],
+      "environmentDescription": "MonoMarkMobileUITests \u00b7 Built with macOS 27.2.1",
+      "expectedFailures": 0,
+      "failedTests": 0,
+      "finishTime": 1796796182.85,
+      "passedTests": 2,
+      "result": "Passed",
+      "runtimeWarnings": [
+        {
+          "issueType": "Runtime Warning",
+          "message": "Adding 'UIKitToolbar' as a subview of UIHostingController.view is not supported and may result in a broken view hierarchy. Add your view above UIHostingController.view in a common superview or insert it into your SwiftUI content in a UIViewRepresentable instead.",
+          "sourceURL": "file:///Users/vijaikalyan/Work/pvk2007/rapid/src/app/monomark/apple/Mobile/MonoMarkMobile.swift"
+        },
+        {
+          "issueType": "Runtime Warning",
+          "message": "Adding 'UIKitToolbar' as a subview of UIHostingController.view is not supported and may result in a broken view hierarchy. Add your view above UIHostingController.view in a common superview or insert it into your SwiftUI content in a UIViewRepresentable instead.",
+          "sourceURL": "file:///Users/vijaikalyan/Work/pvk2007/rapid/src/app/monomark/apple/Mobile/MonoMarkMobile.swift"
+        }
+      ],
+      "skippedTests": 0,
+      "startTime": 1796796126.12,
+      "statistics": [],
+      "testFailures": [],
+      "title": "Test - MonoMarkMobileUITests",
+      "topInsights": [],
+      "totalTestCount": 2
+    },
+    "tablet": {
+      "devicesAndConfigurations": [
+        {
+          "device": {
+            "architecture": "arm64",
+            "deviceId": "30A9258B-F5E8-4508-B539-3A6796B6D82E",
+            "deviceName": "Monoleaf Small iPad Toolbar QA",
+            "modelName": "iPad Air (3rd generation)",
+            "osBuildNumber": "23F77",
+            "osVersion": "26.5",
+            "platform": "iOS Simulator"
+          },
+          "expectedFailures": 0,
+          "failedTests": 0,
+          "passedTests": 2,
+          "skippedTests": 0,
+          "testPlanConfiguration": {
+            "configurationId": "1",
+            "configurationName": "Test Scheme Action"
+          }
+        }
+      ],
+      "environmentDescription": "MonoMarkMobileUITests \u00b7 Built with macOS 27.2.1",
+      "expectedFailures": 0,
+      "failedTests": 0,
+      "finishTime": 1796796311.353,
+      "passedTests": 2,
+      "result": "Passed",
+      "runtimeWarnings": [],
+      "skippedTests": 0,
+      "startTime": 1796796251.289,
+      "statistics": [],
+      "testFailures": [],
+      "title": "Test - MonoMarkMobileUITests",
+      "topInsights": [],
+      "totalTestCount": 2
+    },
+    "passed_cases": [
+      "Master switch persists across relaunch, disables offline control, rejects URL import and preserves local reading",
+      "Cached source-relative image renders offline and a cached Markdown link opens in a separate tab"
+    ],
+    "result_bundles": [
+      "/tmp/monoleaf-remote-phone3.xcresult",
+      "/tmp/monoleaf-remote-ipad.xcresult"
+    ],
+    "fixtures": "Isolated temporary documents, settings and cached raster images. No live network or personal files.",
+    "early_fixture_failure": "Two early image assertions used HTML source, which the existing Markdown parser displays literally. The fixture now uses Markdown image syntax and a valid raster. Final phone/tablet cases pass."
+  },
+  "red_evidence": [
+    "/tmp/monoleaf-remote-content-red.log",
+    "/tmp/monoleaf-remote-images-red.log",
+    "/tmp/monoleaf-html-image-red.log"
+  ],
+  "source_files_sha256": {
+    "src/app/monomark/README.md": "f030ef36b0b9beedfa187fd74c724d3fbb3bf0c90c903dfea6c005fcd027ef8d",
+    "src/app/monomark/apple/Core/ReaderInformation.swift": "a1a6b96cc60179078ac5221a1f6e816613b97e0fd2896edfed77d3dd8a40702b",
+    "src/app/monomark/apple/Core/RemoteContentSettings.swift": "3e52157d472af680f678cd75180814ad8ad52d9db3733f7278a2e97fa15347a0",
+    "src/app/monomark/apple/Core/RemoteDownload.swift": "b5b2904d41645626d681d80f8d898be8ab5dd2d7016d8df96a469f09dce27a44",
+    "src/app/monomark/apple/Core/RemoteImageLoader.swift": "68f8114b1fa2d536b77fb52cb6fecefbd33a5bf98de6587e59fcf62b24cedd00",
+    "src/app/monomark/apple/Core/RemoteLoadingPolicy.swift": "c262897e2a7bf2b769792ba172af82287b63785e007fdf1abc03a745280547b6",
+    "src/app/monomark/apple/Core/RemoteMarkdownFailure.swift": "197191cd3d72724b4195a76b9d9f5be4f8058f949ff6c2845feeba2174647cd7",
+    "src/app/monomark/apple/Core/RemoteMarkdownLoader.swift": "50841574d1b32e9574dfee6b5924a35a1a8294f6914f75f8ae5764dbf93da0f4",
+    "src/app/monomark/apple/Core/RemoteMarkdownLocation.swift": "b2b26330de54f2f85398b977573fbc77c4181a201813e6f1d8bb742f826a58c9",
+    "src/app/monomark/apple/Mobile/MobileReviewFixture.swift": "4222ad4fcf5b5c56c63990de4144d0f1deecc734b21238a6da6ea8767ba02402",
+    "src/app/monomark/apple/MobileUITests/MobileReaderUITests.swift": "2284affd100e0287b63aba41e7678a2f06d45d209efb81fb5e29dcf1a584ad6a",
+    "src/app/monomark/apple/MonoMark.xcodeproj/project.pbxproj": "9f149c8b6989c3d7a3b30c9f4f78dd3e09472e29999ddb4f0d85421926111502",
+    "src/app/monomark/apple/Shared/ReaderSession+Import.swift": "6c297098774f15e142de9cc3fab3d5d947f7fde2205405b28343f3832fc1bc8b",
+    "src/app/monomark/apple/Shared/ReaderSession+Navigation.swift": "93b5880b82f89cb4c0de16793cec4e4e8b0a81b4154be3afd627abd3033db60f",
+    "src/app/monomark/apple/Shared/ReaderSession+Workspaces.swift": "d81763925effbd82f9b837498da01f2766b3cddab0c72177dc5702618996e3ec",
+    "src/app/monomark/apple/Shared/ReaderSession.swift": "8141114debe6a6189bf0342290d14e352fbfa1f28d49196718121b7532c146c3",
+    "src/app/monomark/apple/Shared/ReaderSettings.swift": "c535baa2f656b01561ce519b5edd725db1714fdcb17bd4eec2048924e6355a94",
+    "src/app/monomark/apple/Shared/RemoteContentOptions.swift": "329ddd5fe57fa0219a2b8f58a5d286db3f03bd7dde592fdf04d33e63fb93b635",
+    "src/app/monomark/apple/Shared/RemoteImportView.swift": "79f3b8d8a443dcf1562a6f6f7e49316c81aa49d2bcba5d2f932919781e6c82d3",
+    "src/app/monomark/apple/Shared/ResourceHandler.swift": "16c0a85bca6ee827343991afc95c3c8474fb73c6bb02b05e089fa8803259d30c",
+    "src/app/monomark/apple/Tests/RemoteContentTests.swift": "85cf1714dc2a2f8cd3e8e4a1ae1b381a3778fd7aa1bada9345adc76aa8c86a0e",
+    "src/app/monomark/renderer/src/host.mjs": "206dc9b27165de24bf1fe4b138c0609f2a53b19e51be2f4bd73b274dc2548da3",
+    "src/app/monomark/renderer/src/rich-content.mjs": "59cd5d73ddf9019abee644480ead67fb59fd3cafa6fdfd0f7ae4be6c926ca679",
+    "src/app/monomark/renderer/src/sanitizer.mjs": "7df865e69de126a5afc3ef1b677e940bd64d700e6d039f40b9dd004c0b04e280",
+    "src/app/monomark/renderer/test/remote-images.test.mjs": "680a50a786b0d652af0dbe1d365a5bcb3b4be4e85a1fed2b8c1a69411e392f8b",
+    "src/app/monomark/renderer/test/sanitizer.test.mjs": "b79670ee4cfcd605bd259ea5aa62f9433256b36f6a3b7bc47bc1e89c7efa2abe"
+  },
+  "remaining_acceptance": [
+    "Live public remote import and Shortcuts share-sheet execution remain in #94",
+    "Native Mac interaction remains unexecuted because the existing host automation/signing gate is unresolved"
+  ],
+  "release": "Development source and unsigned builds only. No signed archive, App Store upload, submission or website deployment.",
+  "issues": [
+    104,
+    105,
+    106
+  ],
+  "preserved_owner_file": "src/app/monomark/apple/MonoMark.xcodeproj/xcshareddata/xcschemes/MonoMarkUITests.xcscheme"
+}
