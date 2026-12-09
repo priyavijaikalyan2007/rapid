@@ -60,3 +60,12 @@ The existing loader regression suite is the refactoring baseline. Run it after e
 Native acceptance uses DEBUG-only MobileReviewFixture cached remote documents/images in the existing isolated store.
 Modify Mobile/MobileReviewFixture.swift and MobileUITests/MobileReaderUITests.swift for a remote-content fixture,
 persisted master switch and cached relative-image/Markdown navigation. No live network or personal files are needed.
+
+## Opt-in live import acceptance
+
+Add MobileUITests/LiveRemoteMarkdownUITests.swift and register it only in the mobile UI-test target.
+The test requires MONOLEAF_LIVE_MARKDOWN_URL in the test-runner environment and otherwise skips.
+Use Xcode's documented TEST_RUNNER_ prefix to provide that value explicitly.
+Import GitHub's public markup README through the actual URL form, verify rendered content and a separate tab,
+and retain a public-fixture screenshot. Normal offline regression runs make no new network requests.
+No production behavior changes are needed for this acceptance test.

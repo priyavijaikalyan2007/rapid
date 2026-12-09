@@ -220,3 +220,20 @@ Help and unsupported arguments do not delete files. Linked or unexpected output 
 Preserved release exports and listing files live under local/release-artifacts/monoleaf at the repository root.
 The uploaded build 107 archive remains in its isolated release worktree. Component cleanup does not visit those paths.
 Run `./build.sh all` to rebuild and verify the renderer, Core, universal Mac and mobile targets.
+
+### Opt-in live GitHub check
+
+The mobile live-import test skips unless its test-runner environment explicitly supplies a URL.
+The acceptance fixture is GitHub's public `github/markup` README. Normal regression runs need no network.
+Select an available Simulator identifier before running this command:
+
+```sh
+DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer \
+TEST_RUNNER_MONOLEAF_LIVE_MARKDOWN_URL=https://github.com/github/markup/blob/master/README.md \
+xcodebuild test -project apple/MonoMark.xcodeproj -scheme MonoMarkMobileUITests \
+    -destination 'platform=iOS Simulator,id=SIMULATOR_UDID' \
+    -only-testing:MonoMarkMobileUITests/LiveRemoteMarkdownUITests CODE_SIGNING_ALLOWED=NO
+```
+
+Run this command from `src/app/monomark`. It checks the URL form, actual HTTPS download, rendered heading,
+and a separate document tab using an isolated temporary reading-data store.
