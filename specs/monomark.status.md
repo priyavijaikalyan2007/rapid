@@ -689,3 +689,13 @@ Two native cases pass on each iPhone 12 mini and iPad Air 3 Simulator: persisten
 and cached relative images/Markdown with offline mode enabled. Close #104–#106 with monoleaf.remote-content.json.
 Live public import/Shortcuts acceptance remains in #94. The existing Mac host authentication gate still limits native Mac acceptance.
 No signed archive, upload, submission or website deployment occurred. Preserve the owner-edited Mac test scheme.
+
+
+## Live GitHub URL import verified — 9 December 2026
+
+Test source a6104d6 adds an opt-in mobile live case. The iPhone 12 mini Simulator downloads the public
+github/markup README through the native URL form, renders GitHub Markup and retains the first document in another tab.
+The live case passes with zero skips. Normal runs skip it unless TEST_RUNNER_MONOLEAF_LIVE_MARKDOWN_URL is supplied.
+Source style passes. Production reader behavior remains unchanged from 3fbd6b9.
+Update #94: live URL-form import is verified. Shortcuts/external handoff and the Mac native interaction gate remain open.
+See monoleaf.remote-content.json. No signed release or deployment occurred.

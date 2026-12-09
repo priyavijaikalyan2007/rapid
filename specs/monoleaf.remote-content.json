@@ -151,7 +151,62 @@
       "/tmp/monoleaf-remote-ipad.xcresult"
     ],
     "fixtures": "Isolated temporary documents, settings and cached raster images. No live network or personal files.",
-    "early_fixture_failure": "Two early image assertions used HTML source, which the existing Markdown parser displays literally. The fixture now uses Markdown image syntax and a valid raster. Final phone/tablet cases pass."
+    "early_fixture_failure": "Two early image assertions used HTML source, which the existing Markdown parser displays literally. The fixture now uses Markdown image syntax and a valid raster. Final phone/tablet cases pass.",
+    "live_import": {
+      "result": "passed",
+      "test_source_commit": "a6104d6",
+      "url": "https://github.com/github/markup/blob/master/README.md",
+      "environment": "Explicit TEST_RUNNER_MONOLEAF_LIVE_MARKDOWN_URL opt-in",
+      "result_bundle": "/tmp/monoleaf-live-remote-phone.xcresult",
+      "summary": {
+        "devicesAndConfigurations": [
+          {
+            "device": {
+              "architecture": "arm64",
+              "deviceId": "6D9C973A-8E72-4606-8617-5FC24BB4F026",
+              "deviceName": "Monoleaf Dec04 Phone QA",
+              "modelName": "iPhone 12 mini",
+              "osBuildNumber": "23F77",
+              "osVersion": "26.5",
+              "platform": "iOS Simulator"
+            },
+            "expectedFailures": 0,
+            "failedTests": 0,
+            "passedTests": 1,
+            "skippedTests": 0,
+            "testPlanConfiguration": {
+              "configurationId": "1",
+              "configurationName": "Test Scheme Action"
+            }
+          }
+        ],
+        "environmentDescription": "MonoMarkMobileUITests \u00b7 Built with macOS 27.2.1",
+        "expectedFailures": 0,
+        "failedTests": 0,
+        "finishTime": 1796801246.874,
+        "passedTests": 1,
+        "result": "Passed",
+        "runtimeWarnings": [
+          {
+            "issueType": "Runtime Warning",
+            "message": "Adding 'UIKitToolbar' as a subview of UIHostingController.view is not supported and may result in a broken view hierarchy. Add your view above UIHostingController.view in a common superview or insert it into your SwiftUI content in a UIViewRepresentable instead.",
+            "sourceURL": "file:///Users/vijaikalyan/Work/pvk2007/rapid/src/app/monomark/apple/Mobile/MonoMarkMobile.swift"
+          }
+        ],
+        "skippedTests": 0,
+        "startTime": 1796801221.729,
+        "statistics": [],
+        "testFailures": [],
+        "title": "Test - MonoMarkMobileUITests",
+        "topInsights": [],
+        "totalTestCount": 1
+      },
+      "assertions": [
+        "Public GitHub blob URL downloads and renders GitHub Markup in the native reader",
+        "The original document remains open in a separate tab"
+      ],
+      "scope": "Real HTTPS download on an isolated iPhone 12 mini Simulator. No user content was uploaded."
+    }
   },
   "red_evidence": [
     "/tmp/monoleaf-remote-content-red.log",
@@ -187,7 +242,7 @@
     "src/app/monomark/renderer/test/sanitizer.test.mjs": "b79670ee4cfcd605bd259ea5aa62f9433256b36f6a3b7bc47bc1e89c7efa2abe"
   },
   "remaining_acceptance": [
-    "Live public remote import and Shortcuts share-sheet execution remain in #94",
+    "Shortcuts share-sheet and external URL handoff execution remain in #94",
     "Native Mac interaction remains unexecuted because the existing host automation/signing gate is unresolved"
   ],
   "release": "Development source and unsigned builds only. No signed archive, App Store upload, submission or website deployment.",
