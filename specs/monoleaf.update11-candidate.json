@@ -1,0 +1,414 @@
+{
+  "date": "2026-12-09",
+  "status": "Local signed update candidate. No upload or publication.",
+  "version": "1.1.0",
+  "build": 151,
+  "source_revision": "2cb9dfc286b60820af8eceae193d47aef5a47436",
+  "clean_archive_source": true,
+  "worktree": "/private/tmp/monoleaf-update11-source",
+  "artifact_root": "local/release-artifacts/monoleaf/ReleaseCandidate/1.1.0-151",
+  "validation": {
+    "version": "1.1.0",
+    "build": 151,
+    "source": "2cb9dfc",
+    "clean_source": true,
+    "payloads": {
+      "mac_archive": {
+        "version": "1.1.0",
+        "build": "151",
+        "source": "2cb9dfc286b6",
+        "bundle_id": "us.outcrop.MonoMark",
+        "nonexempt_encryption": false,
+        "signature_verified": true,
+        "team": "4JD5A6Q2HL",
+        "icons_renderer_privacy_licenses": true,
+        "sandbox": true,
+        "application_identifier": null,
+        "secure_timestamp": false,
+        "architectures": [
+          "x86_64",
+          "arm64"
+        ]
+      },
+      "mac_store_payload": {
+        "version": "1.1.0",
+        "build": "151",
+        "source": "2cb9dfc286b6",
+        "bundle_id": "us.outcrop.MonoMark",
+        "nonexempt_encryption": false,
+        "signature_verified": true,
+        "team": "4JD5A6Q2HL",
+        "icons_renderer_privacy_licenses": true,
+        "sandbox": true,
+        "application_identifier": "4JD5A6Q2HL.us.outcrop.MonoMark",
+        "secure_timestamp": false,
+        "architectures": [
+          "x86_64",
+          "arm64"
+        ],
+        "signing_authorities": [
+          "Authority=Apple Distribution: Outcrop Inc (4JD5A6Q2HL)",
+          "Authority=Apple Worldwide Developer Relations Certification Authority",
+          "Authority=Apple Root CA"
+        ]
+      },
+      "mac_developer_id": {
+        "version": "1.1.0",
+        "build": "151",
+        "source": "2cb9dfc286b6",
+        "bundle_id": "us.outcrop.MonoMark",
+        "nonexempt_encryption": false,
+        "signature_verified": true,
+        "team": "4JD5A6Q2HL",
+        "icons_renderer_privacy_licenses": true,
+        "sandbox": true,
+        "application_identifier": null,
+        "secure_timestamp": true,
+        "architectures": [
+          "x86_64",
+          "arm64"
+        ],
+        "signing_authorities": [
+          "Authority=Developer ID Application: Outcrop Inc (4JD5A6Q2HL)",
+          "Authority=Developer ID Certification Authority",
+          "Authority=Apple Root CA"
+        ]
+      },
+      "mobile_archive": {
+        "version": "1.1.0",
+        "build": "151",
+        "source": "2cb9dfc286b6",
+        "bundle_id": "us.outcrop.MonoMark",
+        "nonexempt_encryption": false,
+        "signature_verified": true,
+        "team": "4JD5A6Q2HL",
+        "icons_renderer_privacy_licenses": true,
+        "sandbox": null,
+        "application_identifier": "4JD5A6Q2HL.us.outcrop.MonoMark",
+        "secure_timestamp": false,
+        "architectures": [
+          "arm64"
+        ]
+      },
+      "mobile_store_payload": {
+        "version": "1.1.0",
+        "build": "151",
+        "source": "2cb9dfc286b6",
+        "bundle_id": "us.outcrop.MonoMark",
+        "nonexempt_encryption": false,
+        "signature_verified": true,
+        "team": "4JD5A6Q2HL",
+        "icons_renderer_privacy_licenses": true,
+        "sandbox": null,
+        "application_identifier": "4JD5A6Q2HL.us.outcrop.MonoMark",
+        "secure_timestamp": false,
+        "architectures": [
+          "arm64"
+        ],
+        "signing_authorities": [
+          "Authority=Apple Distribution: Outcrop Inc (4JD5A6Q2HL)",
+          "Authority=Apple Worldwide Developer Relations Certification Authority",
+          "Authority=Apple Root CA"
+        ]
+      }
+    },
+    "symbols": {
+      "mac": {
+        "match": true,
+        "uuids": [
+          [
+            "UUID:",
+            "C606BD29-1A89-3401-8746-6EF29D4EA7FC",
+            "(x86_64)"
+          ],
+          [
+            "UUID:",
+            "DD6F7162-E18D-3116-ADD0-B874DF42A96C",
+            "(arm64)"
+          ]
+        ]
+      },
+      "mobile": {
+        "match": true,
+        "uuids": [
+          [
+            "UUID:",
+            "194C374F-761D-3623-B276-3E7AD9578A00",
+            "(arm64)"
+          ]
+        ]
+      }
+    },
+    "mobile_profile": {
+      "distribution": true,
+      "matches_team_and_app": true,
+      "expiration": "2027-09-04T19:16:21"
+    },
+    "mac_installer_signature_verified": true,
+    "files": {
+      "Mac/AppStore/Monoleaf.pkg": {
+        "size_bytes": 7276885,
+        "sha256": "da88b5c8812a9703f952c7579ddee110993db58987775848bcc2aaa578e36fe8"
+      },
+      "Mobile/AppStore/Monoleaf.ipa": {
+        "size_bytes": 6320155,
+        "sha256": "37a43a088654d41faeb768597962440bba11dcd0df132f4c3c447fc9c28b5bfd"
+      }
+    }
+  },
+  "signed_mac_suites": {
+    "review": {
+      "anchorCount": 1,
+      "beforeJump": {
+        "bodyLefts": [
+          923.65625,
+          994.65625,
+          1191.75
+        ],
+        "codeFont": "ui-monospace, monospace",
+        "columnLefts": [
+          923.65625,
+          994.65625,
+          1191.75
+        ],
+        "columnsAligned": true,
+        "headingMarked": false,
+        "headingText": "3. Three forms",
+        "layout": "pageless",
+        "monospaceCode": true,
+        "scrollY": 0,
+        "separatePreambleLines": true,
+        "sourceGutter": true,
+        "uniqueIDs": true,
+        "validTableMarks": true,
+        "viewportHeight": 1503
+      },
+      "bodyLefts": [
+        763.65625,
+        834.65625,
+        1031.75
+      ],
+      "codeFont": "ui-monospace, monospace",
+      "columnLefts": [
+        763.65625,
+        834.65625,
+        1031.75
+      ],
+      "columnsAligned": true,
+      "exportSectionAndLine": true,
+      "exportSourceHash": true,
+      "externalEditReattachment": {
+        "ambiguousQuoteUnattached": true,
+        "boundedViewport": true,
+        "deletedQuoteUnattached": true,
+        "exportUsesCurrentSectionAndLine": true,
+        "reattachedBeyondViewport": true,
+        "savedAnchorPreserved": true
+      },
+      "headingMarked": true,
+      "headingQuote": "3. Three forms",
+      "headingText": "3. Three forms",
+      "implicitLinks": {
+        "boundedViewport": true,
+        "fileNewTabDispatch": true,
+        "numberedSectionJump": true,
+        "sourceUnchanged": true,
+        "spaceFilename": true
+      },
+      "inlineAndSelectiveExports": {
+        "inlineComment": true,
+        "notesOnlySidecar": true,
+        "onlyOriginalHighlighted": true,
+        "repeatInlineExportStable": true,
+        "sourcePreserved": true
+      },
+      "largeTableAndPrint": {
+        "boundedRows": true,
+        "columnsAligned": true,
+        "completeGridCopy": true,
+        "consistentWidths": true,
+        "mountedRows": 352,
+        "passed": true,
+        "print": {
+          "allRowsPresent": true,
+          "pages": 12,
+          "passed": true,
+          "restoredDocument": true,
+          "sourceUnchanged": true
+        },
+        "rows": 20000,
+        "sourceUnchanged": true,
+        "uniqueIDs": true
+      },
+      "layout": "pageless",
+      "longSelection": {
+        "boundedViewport": true,
+        "copyBeyondFourMiB": true,
+        "fullDocumentCopy": true,
+        "partialCopy": true,
+        "sourceUnchanged": true,
+        "unloadedAnchors": true
+      },
+      "monospaceCode": true,
+      "passed": true,
+      "scrollY": 247,
+      "selectionKeptDocumentEpoch": true,
+      "separatePreambleLines": true,
+      "settingsPersistence": {
+        "emptyWindowEditsPersist": true,
+        "firstDocumentUsesSavedSettings": true
+      },
+      "sourceGutter": true,
+      "sourceUnchanged": true,
+      "uniqueIDs": true,
+      "validTableMarks": true,
+      "viewportHeight": 1503
+    },
+    "lifecycle": {
+      "automaticReload": true,
+      "deletedFileRecovers": true,
+      "displayCount": 2,
+      "duplicateFilenamesIndependent": true,
+      "emptyWorkspaceClearsDocument": true,
+      "findGetsKeyboardFocus": true,
+      "inactiveRendererReleased": true,
+      "manualRefresh": true,
+      "manualReloadPreservesOldView": true,
+      "nativeTabsGrouped": true,
+      "notesSurviveReplacementAndRename": true,
+      "passed": true,
+      "reactivatedRenderer": true,
+      "renameRetainsIdentity": true,
+      "tabSnapshotRestored": true,
+      "workspaceReopens": true,
+      "workspaceSwitch": true
+    },
+    "artifact": {
+      "artifacts": {
+        "diagram": {
+          "bytes": 15786,
+          "height": 132,
+          "pasteboardRoundTrip": true,
+          "pixelsVerified": true,
+          "width": 1920
+        },
+        "equation": {
+          "bytes": 5786,
+          "height": 90,
+          "pasteboardRoundTrip": true,
+          "pixelsVerified": true,
+          "width": 214
+        },
+        "image": {
+          "bytes": 726,
+          "height": 80,
+          "pasteboardRoundTrip": true,
+          "pixelsVerified": true,
+          "width": 160
+        }
+      },
+      "hiddenWindowArtifacts": {
+        "diagram": {
+          "bytes": 15786,
+          "height": 132,
+          "pasteboardRoundTrip": true,
+          "pixelsVerified": true,
+          "width": 1920
+        },
+        "equation": {
+          "bytes": 5786,
+          "height": 90,
+          "pasteboardRoundTrip": true,
+          "pixelsVerified": true,
+          "width": 214
+        },
+        "image": {
+          "bytes": 726,
+          "height": 80,
+          "pasteboardRoundTrip": true,
+          "pixelsVerified": true,
+          "width": 160
+        },
+        "windowStayedHidden": true
+      },
+      "newerTextWins": true,
+      "passed": true,
+      "replacementCancelledCopy": true,
+      "sourceUnchanged": true
+    },
+    "presentation": {
+      "dark": true,
+      "dark-fileRowContrast": true,
+      "displayCount": 2,
+      "documentSemantics": true,
+      "enlargedTypography": true,
+      "increaseContrastEnabled": true,
+      "launchMaximizedInWindowMode": true,
+      "light": true,
+      "light-fileRowContrast": true,
+      "nativeAccessibilityAcceptance": "External AX/VoiceOver acceptance remains pending.",
+      "passed": true,
+      "reduceMotionEnabled": true,
+      "reloadRetainsMode": true,
+      "singleDisplayPresentation": true,
+      "system-dark": true,
+      "system-light": true
+    }
+  },
+  "native_mac_evidence": "specs/monoleaf.update11-native.json",
+  "mac_ui_runner": {
+    "executed_tests": 0,
+    "result": "not executed",
+    "reason": "Existing matching Outcrop Development identity selected. codesign stopped making progress on the Debug app library. Task-owned test/signing operations canceled after a bounded wait. No security controls changed.",
+    "log": "/tmp/monoleaf-update11-mac-ui.log",
+    "issue": 27
+  },
+  "remaining_acceptance": {
+    "94": "Shortcuts share-sheet execution. Mac external URL handoff and mobile live URL-form import pass.",
+    "95": "Installed default-application consent and Finder/shell behavior. Real default associations were not changed during automated checks.",
+    "96": "Real Finder file/folder Services selection.",
+    "99": "Native mobile font-menu inspection. Mac native menu and selection pass.",
+    "11": "Cross-process external folder bookmark/provider recovery.",
+    "24": "Write grants and third-party provider exports.",
+    "28": "Selected hardware, physical keyboard, VoiceOver listening and minimum-runtime checks.",
+    "89": "Synthesized mobile keyboard investigation.",
+    "90": "Unsuppressed accessibility hit-region investigation.",
+    "14": "Reference-machine resource/energy measurements.",
+    "107": "Selected remaining QA, screenshot comparison and release approval.",
+    "65": "Current build notarization and direct-download publication."
+  },
+  "release_draft": "src/app/monomark/AppStore/metadata.json",
+  "notarization": {
+    "uploaded": false,
+    "accepted": false,
+    "historical_ticket_does_not_cover_this_candidate": true
+  },
+  "app_store": {
+    "uploaded": false,
+    "submitted": false,
+    "existing_public_version": "1.0.0"
+  },
+  "website_deployed": false,
+  "installed_in_applications": false,
+  "owner_scheme_preserved": true,
+  "private_reading_data_used": false,
+  "signed_native_quick_actions": {
+    "result": "passed",
+    "commands": [
+      "Command-Shift-H",
+      "Command-Shift-K"
+    ],
+    "assertions": [
+      "Two successive document selections create two native annotation editors",
+      "Quick Comment opens and focuses its comment editor",
+      "Native typing preserves paragraph breaks",
+      "Command-Return and Control-Return finish editing without changing text"
+    ],
+    "logs": [
+      "/tmp/monoleaf-update11-signed-quick.txt",
+      "/tmp/monoleaf-update11-signed-quick-tree.txt",
+      "/tmp/monoleaf-update11-signed-typing.txt"
+    ],
+    "harness_correction": "Initial follow-up inspected the first of two editors, while Quick Comment focused the second. The corrected check asserts focus and verifies the intended editor."
+  }
+}

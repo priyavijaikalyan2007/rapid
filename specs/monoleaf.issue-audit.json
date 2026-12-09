@@ -333,5 +333,21 @@
     "log": "/tmp/monoleaf-issue-audit-repository.log",
     "application_tests_rerun": false,
     "reason": "This audit changes documentation and tracking only."
+  },
+  "followup_1_1": {
+    "closed_after_native_verification": [
+      97,
+      100,
+      103
+    ],
+    "open_after": 20,
+    "parent_trackers": 6,
+    "concrete_items": 14,
+    "candidate_version": "1.1.0",
+    "candidate_build": 151,
+    "evidence": "specs/monoleaf.update11-candidate.json",
+    "remaining_share": "Shortcuts share sheet",
+    "remaining_font": "Mobile native font menu",
+    "upload": false
   }
 }

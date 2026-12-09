@@ -5,6 +5,13 @@
 
 # Monoleaf issue audit — 9 December 2026
 
+The later 1.1 preparation closes #97/#100/#103 after real Mac acceptance. There are now 20 open issues, including six parent trackers.
+Local signed 1.1.0 build151 exports pass exact payload checks and four Mac acceptance suites. No upload occurred.
+Mac font-menu selection and external URL handoff pass. Keep #99 for mobile font menus and #94 for the Shortcuts share sheet.
+See [the new candidate receipt](monoleaf.update11-candidate.json). The sections below preserve the initial audit snapshot.
+
+## Initial audit snapshot
+
 The first release is complete and published for Mac, iPhone and iPad under Outcrop Inc.
 The latest requested code is implemented and pushed. That development update is not in the public App Store build.
 The latest records contain 166 renderer tests, 166 Core tests, four platform builds and five scoped Simulator executions.
@@ -15,7 +22,7 @@ Transfer the remaining mobile keyboard, VoiceOver and minimum-runtime coverage t
 Keep third-party provider export in #24 and the two investigations in #89/#90.
 No unexecuted check is marked passed by this transfer.
 
-There are 23 open issues. Six are parent trackers: #1, #2, #3, #5, #6 and #8.
+At the initial snapshot, there were 23 open issues. Six are parent trackers: #1, #2, #3, #5, #6 and #8.
 The other 17 items are listed below. Labels and titles now distinguish implemented work awaiting verification from active defects or proposals.
 
 | Issue | Disposition | Remaining action |

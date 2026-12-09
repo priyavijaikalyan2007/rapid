@@ -10,7 +10,10 @@ The owner keeps Free pricing, Outcrop Inc publishing and manual release. The exi
 
 The new draft includes remote Markdown/raster images, independent remote-loading/offline controls, native reading fixes and annotation improvements.
 Use metadata.json for both platform descriptions and What’s New. Use REVIEW.md for the review workflow.
-The signed 1.1.0 candidate and exact-artifact results are not yet recorded. See specs/monoleaf.update11.plan.md and issue #107.
+Local signed 1.1.0 build 151 candidates use clean source 2cb9dfc286b6. Both App Store exports and the Developer ID export verify.
+Signed Mac review, lifecycle, artifact-copy and presentation suites pass. See specs/monoleaf.update11-candidate.json and issue #107.
+The candidate is preserved under local/release-artifacts/monoleaf/ReleaseCandidate/1.1.0-151.
+Selected native integration/device checks and screenshot comparison remain open. The Developer ID export is not notarized.
 No upload, submission, notarization or website publication is authorized by this preparation step.
 
 <details>

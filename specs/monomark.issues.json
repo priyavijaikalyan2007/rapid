@@ -628,7 +628,7 @@
       "evidence": "specs/monoleaf.postrelease-feedback.json",
       "commit": "82c361e",
       "currentEvidence": "specs/monoleaf.issue-audit.json",
-      "remaining": "Shortcuts share-sheet and external URL handoff. Live URL-form import passes."
+      "remaining": "Shortcuts share-sheet execution. Mac external URL handoff and mobile live URL-form import pass."
     },
     "postrelease-default-markdown": {
       "parent": 8,
@@ -655,10 +655,11 @@
       "category": "bug",
       "url": "https://github.com/priyavijaikalyan2007/rapid/issues/97",
       "number": 97,
-      "progress": "implemented; needs verification",
+      "progress": "closed",
       "evidence": "specs/monoleaf.postrelease-feedback.json",
       "commit": "82c361e",
-      "currentEvidence": "specs/monoleaf.issue-audit.json"
+      "currentEvidence": "specs/monoleaf.update11-candidate.json",
+      "verification": "Native Mac System Events acceptance passed. Physical mobile keyboard remains #28/#89."
     },
     "postrelease-preview-dismissal": {
       "parent": 2,
@@ -677,17 +678,19 @@
       "progress": "implemented; needs verification",
       "evidence": "specs/monoleaf.postrelease-feedback.json",
       "commit": "82c361e",
-      "currentEvidence": "specs/monoleaf.issue-audit.json"
+      "currentEvidence": "specs/monoleaf.issue-audit.json",
+      "remaining": "Native mobile font-menu inspection. Native Mac grouping and JetBrains Mono selection pass."
     },
     "postrelease-annotation-newlines": {
       "parent": 5,
       "category": "bug",
       "url": "https://github.com/priyavijaikalyan2007/rapid/issues/100",
       "number": 100,
-      "progress": "implemented; needs verification",
+      "progress": "closed",
       "evidence": "specs/monoleaf.postrelease-feedback.json",
       "commit": "82c361e",
-      "currentEvidence": "specs/monoleaf.issue-audit.json"
+      "currentEvidence": "specs/monoleaf.update11-candidate.json",
+      "verification": "Native Mac System Events acceptance passed. Physical mobile keyboard remains #28/#89."
     },
     "postrelease-annotation-centering": {
       "parent": 5,
@@ -712,10 +715,11 @@
       "category": "feature",
       "url": "https://github.com/priyavijaikalyan2007/rapid/issues/103",
       "number": 103,
-      "progress": "implemented; needs verification",
+      "progress": "closed",
       "evidence": "specs/monoleaf.postrelease-feedback.json",
       "commit": "82c361e",
-      "currentEvidence": "specs/monoleaf.issue-audit.json"
+      "currentEvidence": "specs/monoleaf.update11-candidate.json",
+      "verification": "Native Mac System Events acceptance passed. Physical mobile keyboard remains #28/#89."
     },
     "remote-loading-controls": {
       "number": 104,
@@ -749,8 +753,8 @@
       "url": "https://github.com/priyavijaikalyan2007/rapid/issues/107",
       "parent": 8,
       "category": "release",
-      "progress": "pending release preparation",
-      "evidence": "specs/monoleaf.issue-audit.json"
+      "progress": "Local signed 1.1.0 build151 candidates verified. Selected QA and upload approval remain.",
+      "evidence": "specs/monoleaf.update11-candidate.json"
     }
   },
   "refinements": {
