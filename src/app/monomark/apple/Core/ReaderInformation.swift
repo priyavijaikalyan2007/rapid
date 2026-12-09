@@ -106,9 +106,22 @@ struct ReaderInformation: Sendable
             """
             Choose Open Markdown URL in the Mac File menu or mobile Document Actions. Paste a public HTTPS \
             Markdown URL or GitHub file link. Monoleaf downloads a local UTF-8 copy up to 16 MiB. This action \
-            does not download sibling documents or relative images. Exports change the local copy, not the website. \
+            retains the original source URL. Relative images use that source. Clicked Markdown links open in new tabs. Exports change the local copy, not the website. \
             For a share-sheet action, create a shortcut with Open Markdown in Monoleaf. Set Markdown URL to \
             Shortcut Input. Enable Show in Share Sheet and accept URLs. Run that shortcut from the browser's share sheet.
+            """
+        ),
+        ReaderHelpTopic(
+            title: "Remote content and offline mode",
+            detail:
+            """
+            Settings > Remote content provides app-wide controls. Load remote content defaults on. Turn it off \
+            to block URL imports, remote Markdown navigation, and remote image loading. Offline mode uses cached \
+            documents and images without downloads. Content that was never cached remains unavailable offline. \
+            Local files and existing downloaded copies remain readable. Both settings persist across restarts. \
+            Reset Reader Settings keeps these controls unchanged. Remote raster images load lazily. Each image \
+            is limited to 20 MiB and 20 million pixels. The image cache keeps up to 128 MiB and 512 files. \
+            Remote SVG images are not supported. Generated diagrams and equations keep their existing rendering.
             """
         ),
         ReaderHelpTopic(

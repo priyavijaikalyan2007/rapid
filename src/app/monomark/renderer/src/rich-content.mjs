@@ -6,16 +6,9 @@
 import { sanitizeDocument, sanitizeDiagram, localImageURL } from './sanitizer.mjs';
 import { installArtifactActions } from './artifacts.mjs';
 let diagramSequence = 0;
-export async function enhanceContent(element, { measure, emit, copyPNG, copyTable })
+export async function enhanceContent(element, { measure, emit, copyPNG, copyTable, epoch = '', revision = 0 })
 {
-    for (const image of element.querySelectorAll('img[data-src]'))
-    {
-        const url = localImageURL(image.dataset.src);
-        if (url) { image.src = url; }
-        else { image.title = 'Remote or unsupported image blocked. Use the Links sidebar to open its source.'; }
-        image.addEventListener('load', () => measure(element), { once: true });
-        image.addEventListener('error', () => { image.alt = `${image.alt} (image unavailable)`; }, { once: true });
-    }
+    refreshImages(element, { measure, epoch, revision });
     for (const math of element.querySelectorAll('[data-math]'))
     {
         try
@@ -58,3 +51,27 @@ export async function enhanceContent(element, { measure, emit, copyPNG, copyTabl
     measure(element);
 }
 
+
+/** Keep images on the native proxy, including retries after app-wide policy changes. */
+export function refreshImages(element, { measure, epoch = '', revision = 0 })
+{
+    for (const image of element.querySelectorAll('img'))
+    {
+        image.dataset.src ??= image.getAttribute('src') || '';
+        image.dataset.originalAlt ??= image.alt;
+        image.alt = image.dataset.originalAlt;
+        image.removeAttribute('src');
+        const route = localImageURL(image.dataset.src);
+        if (route)
+        {
+            const url = new URL(route);
+            if (epoch) { url.searchParams.set('epoch', epoch); }
+            url.searchParams.set('revision', revision);
+            image.onload = () => measure(element);
+            image.onerror = () => { image.alt = `${image.dataset.originalAlt} (image unavailable)`; };
+            image.title = 'If unavailable, check the image source and remote content settings.';
+            image.src = url.href;
+        }
+        else { image.title = 'Unsupported image address.'; }
+    }
+}

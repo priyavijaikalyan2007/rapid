@@ -7,17 +7,22 @@ import Foundation
 
 extension ReaderSession
 {
-    func beginRemoteImport(_ input: String)
+    func beginRemoteImport(_ input: String, fragment: String? = nil, preferCached: Bool = false)
     {
         cancelRemoteImport()
         let ticket = remoteImportGeneration
         isLoading = true
-        message = "Downloading Markdown…"
+        message = "Opening Markdown…"
         remoteImportTask = Task
         {
             do
             {
-                let file = try await RemoteMarkdownLoader().load(input, cache: importDirectory)
+                let file = try await RemoteMarkdownLoader().load(
+                    input,
+                    cache: importDirectory,
+                    policy: remoteSettings.policy,
+                    preferCached: preferCached
+                )
                 guard ticket == remoteImportGeneration, !Task.isCancelled
                 else
                 {
@@ -27,12 +32,12 @@ extension ReaderSession
                 if url != nil, let openNewTab
                 {
                     isLoading = false
-                    message = "Downloaded Markdown opened in a new tab."
-                    openNewTab(file, nil, nil)
+                    message = "Markdown opened in a new tab."
+                    openNewTab(file, nil, fragment)
                 }
                 else
                 {
-                    open(file)
+                    open(file, fragment: fragment)
                 }
             }
             catch

@@ -6,6 +6,7 @@
 // FLOW: Explicit Debug test argument -> app-owned temporary examples -> native reader.
 #if DEBUG
 import Foundation
+import CryptoKit
 
 enum MobileReviewFixture
 {
@@ -55,6 +56,10 @@ enum MobileReviewFixture
         else
         {
             return nil
+        }
+        if ProcessInfo.processInfo.arguments.contains("--remote-content-test")
+        {
+            return try createRemoteFixture()
         }
         try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
         for (name, text) in [
@@ -116,6 +121,54 @@ enum MobileReviewFixture
             }
         }
         return folder
+    }
+
+    private static func createRemoteFixture() throws -> URL?
+    {
+        guard let storageDirectory
+        else
+        {
+            return nil
+        }
+        let cache = storageDirectory.appendingPathComponent("Imported Documents")
+        let first = try cachedDocument(
+            "First.md",
+            source: """
+                # Remote cached document\n\n![Cached remote chart](chart.png)\n\n[Cached guide](Guide.md#section-2)\n
+                """,
+            cache: cache
+        )
+        _ = try cachedDocument(
+            "Guide.md",
+            source: "# Cached guide document\n\n## Section 2\n\nA cached linked passage.\n",
+            cache: cache
+        )
+        let imageURL = "https://example.invalid/monoleaf/chart.png"
+        let key = SHA256.hash(data: Data(imageURL.utf8)).map
+        {
+            String(format: "%02x", $0)
+        }.joined()
+        let images = storageDirectory.appendingPathComponent("Remote Images")
+        try FileManager.default.createDirectory(at: images, withIntermediateDirectories: true)
+        let png =
+            Data(
+                base64Encoded: "iVBORw0KGgoAAAANSUhEUgAAACAAAAAQCAIAAAD4YuoOAAAAHUlEQVR4nGPQbg6mKWIYtWDUglELRi0YtWAoWAAAIVoCH7kHcbAAAAAASUVORK5CYII="
+            )!
+        try png.write(to: images.appendingPathComponent(key + ".image"), options: .atomic)
+        return first.deletingLastPathComponent()
+    }
+
+    private static func cachedDocument(_ name: String, source: String, cache: URL) throws -> URL
+    {
+        let remote = URL(string: "https://example.invalid/monoleaf/" + name)!
+        let file = RemoteMarkdownLoader.destination(remote, cache: cache)
+        try FileManager.default.createDirectory(at: file.deletingLastPathComponent(), withIntermediateDirectories: true)
+        try Data(source.utf8).write(to: file, options: .atomic)
+        try Data(remote.absoluteString.utf8).write(
+            to: file.deletingLastPathComponent().appendingPathComponent("origin.txt"),
+            options: .atomic
+        )
+        return file
     }
 
     private static let richSource = """

@@ -61,8 +61,20 @@ These commands do not upload, publish, notarize, or submit an application.
 These changes are in the development source and need the next app update.
 Use File > Open Markdown URL on Mac, or Document Actions > Open Markdown URL on iPhone and iPad.
 A public GitHub Markdown file link opens its raw content. A raw HTTPS .md, .markdown or .mdown URL also works.
-The app downloads a local UTF-8 copy, up to 16 MiB. Remote images stay blocked.
-Sibling documents and relative images are not downloaded. Open a local folder to use those resources.
+The app downloads a local UTF-8 copy, up to 16 MiB, and retains its original source URL.
+Relative image paths and Markdown links use that remote source. Click a Markdown link to open it in a new tab.
+Linked documents are downloaded when opened. Images load lazily and use a bounded local cache.
+
+Settings > Remote content has two app-wide controls, separate from document appearance:
+
+- Load remote content defaults on. Turn it off to block URL imports, remote Markdown navigation, and remote image loading.
+- Offline mode defaults off. Turn it on to use cached remote documents and images without downloads.
+
+Both controls persist across restarts and apply to open tabs/windows. Existing local copies remain readable.
+Reset Reader Settings does not reset these controls. Content that was never cached is unavailable offline.
+Remote raster images have a 20 MiB encoded-file limit and a 20-million-pixel limit per frame.
+The image cache keeps at most 128 MiB and 512 files. Remote SVG images are not supported by this loader.
+Mermaid diagrams and equations retain their existing rendering. Reopening a URL downloads a fresh Markdown copy when online.
 The imported copy is separate from the original website. Export does not write back to GitHub.
 
 To send a link from the iPhone or iPad share sheet:

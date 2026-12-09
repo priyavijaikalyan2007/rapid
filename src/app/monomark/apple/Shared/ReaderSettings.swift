@@ -64,6 +64,7 @@ struct ReaderSettings: View
                 Text("Page counts are estimates. Large objects remain on an expanded sheet. Printed breaks can differ.")
                     .font(.caption).foregroundStyle(.secondary)
             }
+            RemoteContentOptions(settings: session.remoteSettings)
             Section("Typography")
             {
                 Picker("Body font", selection: $session.preferences.fontFamily)

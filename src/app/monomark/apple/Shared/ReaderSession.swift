@@ -9,6 +9,7 @@
 // FLOW: Native command -> session -> validated renderer bridge.
 
 import Foundation
+import Combine
 import SwiftUI
 import WebKit
 import OSLog
@@ -22,6 +23,14 @@ import UIKit
 @MainActor
 final class ReaderSession: ObservableObject
 {
+    let remoteSettings: RemoteContentSettings
+    private var remoteChanges: AnyCancellable?
+    var remoteSource: URL?
+    var remoteImageDirectory: URL
+    {
+        importDirectory.deletingLastPathComponent().appendingPathComponent("Remote Images")
+    }
+
     let annotations: AnnotationController
     let workspaces = WorkspaceLibrary.shared
     @Published var url: URL?
@@ -89,6 +98,7 @@ final class ReaderSession: ObservableObject
         annotations = AnnotationController(databaseURL: base.appendingPathComponent("annotations.sqlite"))
         importDirectory = base.appendingPathComponent("Imported Documents")
         settingsDefaults = defaults ?? (temporary ? nil : UserDefaults.standard)
+        remoteSettings = RemoteContentSettings(defaults: settingsDefaults)
         do
         {
             store = try HistoryStore(url: base.appendingPathComponent("history.sqlite"))
@@ -102,6 +112,21 @@ final class ReaderSession: ObservableObject
         catch
         {
             message = ReaderFailure.invalidStore.localizedDescription
+        }
+        remoteChanges = remoteSettings.$policy.dropFirst().sink
+        { [weak self] _ in
+            guard let self
+            else
+            {
+                return
+            }
+            if remoteImportTask != nil
+            {
+                cancelRemoteImport()
+                isLoading = false
+                message = "Remote loading settings changed. Open the URL again to use the new settings."
+            }
+            command(["type": "resources"])
         }
         refreshHistory()
         annotations.changed = { [weak self] in
@@ -144,11 +169,16 @@ final class ReaderSession: ObservableObject
             do
             {
                 let store = self.store
+                let imports = importDirectory
                 let result = try await Task.detached(priority: .userInitiated)
                 {
                     let identity = try DocumentAccess.identity(file)
                     _ = try file.resourceValues(forKeys: [.fileSizeKey])
-                    return (identity, try store?.state(id: identity, path: file.path))
+                    return (
+                        identity,
+                        try store?.state(id: identity, path: file.path),
+                        RemoteMarkdownLoader.origin(of: file, cache: imports)
+                    )
                 }.value
                 guard ticket == generation
                 else
@@ -156,6 +186,7 @@ final class ReaderSession: ObservableObject
                     return
                 }
                 self.url = file
+                remoteSource = result.2
                 annotations.open(document: result.0, path: file.standardizedFileURL.path)
                 #if os(iOS)
                 root = DocumentAccess.readerRoot(for: file, grantedFolder: folder, appDocuments: .documentsDirectory)

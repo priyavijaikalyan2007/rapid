@@ -15,7 +15,7 @@ import { imageBounds, waitForCopyImages } from './artifacts.mjs';
 import { renderAnnotations, scrollToAnnotation, resolveAnnotationLocations } from './annotations.mjs';
 import { cssFontFamily } from './typography.mjs';
 import { paperGeometry, layoutBlocks, pageAt, reconcileViewport, updateViewportSpacers } from './page-layout.mjs';
-import { enhanceContent } from './rich-content.mjs';
+import { enhanceContent, refreshImages } from './rich-content.mjs';
 import { applyPalette } from './palette.mjs';
 import { decorateSourceLine } from './source-lines.mjs';
 import { createDocumentSelection } from './selection-controller.mjs';
@@ -46,6 +46,7 @@ let zoom = 1;
 let displayScale = 1;
 let matches = [];
 let matchIndex = -1;
+let resourceRevision = 0;
 let currentLink = '';
 let previewAnchor;
 let previewDismissTimer;
@@ -261,7 +262,7 @@ function makeBlock(block, index)
     return element;
 }
 
-const enhance = element => enhanceContent(element, { measure, emit, copyPNG, copyTable });
+const enhance = element => enhanceContent(element, { measure, emit, copyPNG, copyTable, epoch, revision: resourceRevision });
 
 function copyTable(tableKey, format)
 {
@@ -691,6 +692,12 @@ window.MonoMark = {
                 for (const mark of viewport.querySelectorAll('mark[data-annotation]'))
                 { if (mark.dataset.annotation === note.id) { mark.title = note.comment || 'Highlight'; } }
             }
+        }
+        if (command.type === 'resources')
+        {
+            resourceRevision++;
+            for (const element of viewport.querySelectorAll('[data-block]'))
+            { refreshImages(element, { measure, epoch, revision: resourceRevision }); }
         }
         if (command.type === 'highlightSelection') { selectionActions.annotate(command.focusComment === true); }
         if (command.type === 'find') { worker?.postMessage({ type: 'find', query: command.query, request: ++request }); }

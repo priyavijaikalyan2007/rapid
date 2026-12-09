@@ -9,6 +9,75 @@ import XCTest
 @MainActor
 final class MobileReaderUITests: XCTestCase
 {
+    func testRemoteLoadingSwitchPersistsAndBlocksURLImports() throws
+    {
+        let app = exampleApplication()
+        app.launch()
+        expectDocument("Mobile first document", in: app)
+        openSettings(in: app)
+        let enabled = app.switches["remote-content-enabled"]
+        revealRemoteControl(enabled, in: app)
+        enabled.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5)).tap()
+        XCTAssertEqual(enabled.value as? String, "0")
+        XCTAssertFalse(app.switches["remote-content-offline"].isEnabled)
+        app.buttons["Done"].tap()
+        app.buttons["Document Actions"].tap()
+        app.buttons["Open Markdown URL"].tap()
+        let field = app.textFields["markdown-url-input"]
+        XCTAssertTrue(field.waitForExistence(timeout: 5))
+        field.tap()
+        field.typeText("https://example.invalid/Guide.md")
+        app.buttons["Open"].tap()
+        XCTAssertTrue(app.staticTexts["Remote loading is off. Enable Load remote content in Settings."]
+            .waitForExistence(timeout: 8))
+        expectDocument("Mobile first document", in: app)
+        app.terminate()
+        app.launch()
+        expectDocument("Mobile first document", in: app)
+        openSettings(in: app)
+        revealRemoteControl(enabled, in: app)
+        XCTAssertEqual(enabled.value as? String, "0")
+    }
+
+    func testCachedRemoteImagesAndRelativeMarkdownOpenOffline() throws
+    {
+        let app = exampleApplication()
+        app.launchArguments.append("--remote-content-test")
+        app.launch()
+        expectDocument("Remote cached document", in: app)
+        openSettings(in: app)
+        let offline = app.switches["remote-content-offline"]
+        revealRemoteControl(offline, in: app)
+        offline.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5)).tap()
+        app.buttons["Done"].tap()
+        let image = app.webViews.images["Cached remote chart"].firstMatch
+        XCTAssertTrue(image.waitForExistence(timeout: 8))
+        let guide = app.webViews.links["Cached guide"].firstMatch
+        XCTAssertTrue(guide.waitForExistence(timeout: 8))
+        guide.tap()
+        expectDocument("Cached guide document", in: app)
+        XCTAssertTrue(app.webViews.staticTexts["A cached linked passage."].firstMatch.waitForExistence(timeout: 8))
+        let screenshot = XCTAttachment(screenshot: app.screenshot())
+        screenshot.name = "Offline relative Markdown destination"
+        screenshot.lifetime = .keepAlways
+        add(screenshot)
+        app.buttons["Documents"].tap()
+        XCTAssertTrue(app.buttons["First.md"].waitForExistence(timeout: 5))
+    }
+
+    private func revealRemoteControl(_ control: XCUIElement, in app: XCUIApplication)
+    {
+        for _ in 0 ..< 6
+        {
+            if control.exists && control.isHittable
+            {
+                return
+            }
+            app.swipeUp()
+        }
+        XCTAssertTrue(control.isHittable)
+    }
+
     func testMarkdownURLFormRejectsWebpagesWithoutLeavingTheDocument() throws
     {
         let app = exampleApplication()

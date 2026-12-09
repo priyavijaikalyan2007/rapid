@@ -135,6 +135,7 @@ extension ReaderSession
         releaseUnusedScopes(keeping: [folder])
         state = nil
         url = nil
+        remoteSource = nil
         outline = []
         links = []
         isLoading = false

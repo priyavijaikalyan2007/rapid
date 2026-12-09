@@ -58,6 +58,22 @@ extension ReaderSession
         {
             return
         }
+        if let remote = RemoteMarkdownLocation.markdownLink(href, relativeTo: remoteSource)
+        {
+            beginRemoteImport(remote.absoluteString, fragment: remote.fragment, preferCached: true)
+            return
+        }
+        if let remoteSource, !href.hasPrefix("#"),
+           let remote = URL(string: href, relativeTo: remoteSource)?.absoluteURL,
+           remote.scheme == "https"
+        {
+            #if os(macOS)
+            NSWorkspace.shared.open(remote)
+            #else
+            UIApplication.shared.open(remote)
+            #endif
+            return
+        }
         switch LinkPolicy.resolve(href, relativeTo: url, root: root)
         {
         case .fragment(let id): command(["type": "jump", "id": id])

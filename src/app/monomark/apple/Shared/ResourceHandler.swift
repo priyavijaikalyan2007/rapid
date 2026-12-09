@@ -9,6 +9,7 @@
 // FLOW: Native view -> validated session -> document surface.
 
 import Foundation
+import Combine
 import WebKit
 import UniformTypeIdentifiers
 
@@ -17,11 +18,18 @@ import UniformTypeIdentifiers
 final class ResourceHandler: NSObject, WKURLSchemeHandler
 {
     weak var session: ReaderSession?
+    private var changes: AnyCancellable?
+    private var remoteRequests: [ObjectIdentifier: any WKURLSchemeTask] = [:]
     private var tasks: [ObjectIdentifier: Task<Void, Never>] = [:]
 
     init(session: ReaderSession)
     {
         self.session = session
+        super.init()
+        changes = session.remoteSettings.$policy.dropFirst().sink
+        { [weak self] _ in
+            self?.cancelRemoteRequests()
+        }
     }
 
     func webView(_ webView: WKWebView, start urlSchemeTask: any WKURLSchemeTask)
@@ -29,9 +37,10 @@ final class ResourceHandler: NSObject, WKURLSchemeHandler
         let key = ObjectIdentifier(urlSchemeTask)
         let request = urlSchemeTask.request.url
         let source = session?.url
+        let origin = session?.remoteSource
         let epoch = session?.documentEpoch
         let root = session?.root
-        if request?.host == "document", request?.path == "/source"
+        if request?.host == "document", request?.path == "/source" || request?.query?.contains("epoch=") == true
         {
             let epoch = request.flatMap
             {
@@ -56,14 +65,39 @@ final class ResourceHandler: NSObject, WKURLSchemeHandler
                 {
                     throw ReaderFailure.unavailable
                 }
-                let resource = try await Task.detached(priority: .userInitiated)
+                let resource: (Data, String, String?, String?)
+                if request.host == "document", request.path == "/image", let session,
+                   let raw = URLComponents(url: request, resolvingAgainstBaseURL: false)?.queryItems?
+                       .first(where: {
+                           $0.name == "path"
+                       })?.value,
+                   origin != nil || raw.lowercased().hasPrefix("https:") || raw.hasPrefix("//")
                 {
-                    try Self.read(request, source: source, root: root)
-                }.value
+                    remoteRequests[key] = urlSchemeTask
+                    let remote = try RemoteMarkdownLocation.resource(raw, relativeTo: origin)
+                    let image = try await RemoteImageLoader.shared.load(
+                        remote,
+                        cache: session.remoteImageDirectory,
+                        policy: session.remoteSettings.policy
+                    )
+                    resource = (image.data, image.mime, nil, nil)
+                }
+                else
+                {
+                    resource = try await Task.detached(priority: .userInitiated)
+                    {
+                        try Self.read(request, source: source, root: root)
+                    }.value
+                }
                 guard !Task.isCancelled, tasks[key] != nil
                 else
                 {
                     return
+                }
+                guard request.host != "document" || epoch == session?.documentEpoch
+                else
+                {
+                    throw ReaderFailure.denied
                 }
                 if let identity = resource.3, let source, let epoch
                 {
@@ -93,6 +127,7 @@ final class ResourceHandler: NSObject, WKURLSchemeHandler
                 }
             }
             tasks[key] = nil
+            remoteRequests[key] = nil
         }
     }
 
@@ -100,6 +135,18 @@ final class ResourceHandler: NSObject, WKURLSchemeHandler
     {
         let key = ObjectIdentifier(urlSchemeTask)
         tasks.removeValue(forKey: key)?.cancel()
+        remoteRequests[key] = nil
+    }
+
+    private func cancelRemoteRequests()
+    {
+        let requests = remoteRequests
+        remoteRequests.removeAll()
+        for (key, request) in requests
+        {
+            tasks.removeValue(forKey: key)?.cancel()
+            request.didFailWithError(URLError(.cancelled))
+        }
     }
 
     nonisolated private static func read(

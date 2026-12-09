@@ -83,6 +83,7 @@ export function sanitizeDocument(window, html)
 /** Remote resources require an explicit native grant. The scheme handler rechecks resolved filesystem scope. */
 export function localImageURL(source)
 {
-    if (!source || /^\s*(?:[a-z][a-z0-9+.-]*:|\/\/)/i.test(source)) { return null; }
+    if (!source) { return null; }
+    if (/^\s*(?:[a-z][a-z0-9+.-]*:|\/\/)/i.test(source) && !/^https:\/\//i.test(source.trim()) && !source.trim().startsWith('//')) { return null; }
     return `monomark://document/image?path=${encodeURIComponent(source)}`;
 }

@@ -27,6 +27,8 @@ struct RemoteImportView: View
                 """
             )
             .font(.caption).foregroundStyle(.secondary)
+            Text("Remote loading and Offline mode are controlled separately in Settings.")
+                .font(.caption).foregroundStyle(.secondary)
             if let problem
             {
                 Text(problem).foregroundStyle(.red)

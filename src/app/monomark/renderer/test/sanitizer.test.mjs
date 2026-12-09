@@ -32,8 +32,8 @@ test('sanitization removes active elements and handlers', () => {
 test('local image requests retain path and scope validation at native boundary', () => {
     assert.equal(localImageURL('../images/plot.png'), 'monomark://document/image?path=..%2Fimages%2Fplot.png');
 });
-test('remote and active images are blocked by default', () => {
-    assert.equal(localImageURL('https://example.com/tracker.png'), null);
+test('HTTPS images use the native proxy while active protocols remain blocked', () => {
+    assert.equal(localImageURL('https://example.com/chart.png'), 'monomark://document/image?path=https%3A%2F%2Fexample.com%2Fchart.png');
     assert.equal(localImageURL('javascript:alert(1)'), null);
     assert.equal(localImageURL('data:image/svg+xml,x'), null);
 });
