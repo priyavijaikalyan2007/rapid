@@ -107,7 +107,7 @@
       "number": 14,
       "id": 6388331466,
       "url": "https://github.com/priyavijaikalyan2007/rapid/issues/14",
-      "progress": "pending",
+      "progress": "reference-hardware measurements pending",
       "evidence": "specs/monomark.native-performance.json",
       "remaining": "Slower-machine resource budgets and calibrated energy. Main process and conservative all-WebKit measurements are separate."
     },
@@ -181,8 +181,9 @@
       "number": 24,
       "id": 6388333873,
       "url": "https://github.com/priyavijaikalyan2007/rapid/issues/24",
-      "progress": "needs verification",
-      "commit": "639ab63"
+      "progress": "needs provider/write-grant verification",
+      "commit": "639ab63",
+      "remaining": "Physical local iPad Files export passes. Mac write-grant recovery/cancellation and third-party cloud-provider export/recovery remain."
     },
     "palette-controls": {
       "number": 25,
@@ -202,14 +203,15 @@
       "number": 27,
       "id": 6388334675,
       "url": "https://github.com/priyavijaikalyan2007/rapid/issues/27",
-      "progress": "blocked",
-      "remaining": "Matching Outcrop development signatures now verify. Runner stalls before main in app-sandbox initialization. Native/browser automation hosts unavailable. No XCTest UI cases executed."
+      "progress": "blocked: macOS UI-runner initialization",
+      "remaining": "Mobile UI execution works. Mac runner initialization fails before tests execute. See postrelease-feedback and remote-content receipts."
     },
     "device-display": {
       "number": 28,
       "id": 6388334866,
       "url": "https://github.com/priyavijaikalyan2007/rapid/issues/28",
-      "progress": "pending"
+      "progress": "needs hardware/runtime/accessibility verification",
+      "remaining": "Physical touch/layout cases pass. Extra-display, minimum/Intel runtime, physical keyboard, VoiceOver and memory-pressure coverage remain unexecuted."
     },
     "workspace-store": {
       "number": 43,
@@ -316,9 +318,10 @@
       "id": 6458831458,
       "url": "https://github.com/priyavijaikalyan2007/rapid/issues/65",
       "parent": 8,
-      "progress": "Monoleaf macOS build 111 submitted for App Review, owner-confirmed; Apple outcome and release pending",
+      "progress": "direct-download notarization/distribution pending",
       "evidence": "specs/monomark.release-candidate.json",
-      "remaining": "Apple review outcome and manual public-release decision. Unexecuted acceptance checks, separate direct-build notarization and deferred mobile gates remain."
+      "remaining": "Current candidate needs matching notarization and approved direct distribution. First App Store release is published. Next feature update is #107.",
+      "currentEvidence": "specs/monoleaf.issue-audit.json"
     },
     "mac-icon": {
       "number": 66,
@@ -341,9 +344,20 @@
       "id": 6459611916,
       "url": "https://github.com/priyavijaikalyan2007/rapid/issues/68",
       "parent": 65,
-      "progress": "build 111 submitted for App Review, owner-confirmed on 22 November 2026",
+      "progress": "closed",
       "commit": "9fbcc90",
-      "remaining": "Apple review outcome. Remaining unexecuted acceptance checks are tracked separately and were not marked passed by submission."
+      "remaining": "None for the original completed submission/signing task. Follow-up checks remain in the listed active issues.",
+      "historicalRemaining": "Apple review outcome. Remaining unexecuted acceptance checks are tracked separately and were not marked passed by submission.",
+      "closedDate": "2026-12-09",
+      "publicationEvidence": "specs/monoleaf.issue-audit.json",
+      "followUps": [
+        11,
+        24,
+        27,
+        28,
+        65,
+        107
+      ]
     },
     "settings-persistence": {
       "number": 69,
@@ -385,15 +399,21 @@
       "url": "https://github.com/priyavijaikalyan2007/rapid/issues/72",
       "parent": 8,
       "category": "task",
-      "progress": "published on the App Store; remaining acceptance checks open",
-      "blocksPlatforms": [
-        "iOS",
-        "iPadOS"
-      ],
+      "progress": "closed",
+      "blocksPlatforms": [],
       "blocksMacRelease": false,
-      "remaining": "Public listing verified on8December2026. Physical keyboard, VoiceOver listening, iOS18 runtime and third-party provider checks remain open. Investigations #89/#90 remain unresolved.",
+      "remaining": "None for the original completed submission/signing task. Follow-up checks remain in the listed active issues.",
       "commit": "e3b42db",
-      "evidence": "specs/monoleaf.mobile-submission133.json"
+      "evidence": "specs/monoleaf.mobile-submission133.json",
+      "historicalRemaining": "Public listing verified on8December2026. Physical keyboard, VoiceOver listening, iOS18 runtime and third-party provider checks remain open. Investigations #89/#90 remain unresolved.",
+      "closedDate": "2026-12-09",
+      "publicationEvidence": "specs/monoleaf.issue-audit.json",
+      "followUps": [
+        24,
+        28,
+        89,
+        90
+      ]
     },
     "rename-monoleaf": {
       "number": 73,
@@ -604,36 +624,41 @@
       "category": "feature",
       "url": "https://github.com/priyavijaikalyan2007/rapid/issues/94",
       "number": 94,
-      "progress": "implemented; acceptance pending",
+      "progress": "implemented; needs verification",
       "evidence": "specs/monoleaf.postrelease-feedback.json",
-      "commit": "82c361e"
+      "commit": "82c361e",
+      "currentEvidence": "specs/monoleaf.issue-audit.json",
+      "remaining": "Shortcuts share-sheet and external URL handoff. Live URL-form import passes."
     },
     "postrelease-default-markdown": {
       "parent": 8,
       "category": "feature",
       "url": "https://github.com/priyavijaikalyan2007/rapid/issues/95",
       "number": 95,
-      "progress": "implemented; acceptance pending",
+      "progress": "implemented; needs verification",
       "evidence": "specs/monoleaf.postrelease-feedback.json",
-      "commit": "82c361e"
+      "commit": "82c361e",
+      "currentEvidence": "specs/monoleaf.issue-audit.json"
     },
     "postrelease-finder-open-with": {
       "parent": 8,
       "category": "feature",
       "url": "https://github.com/priyavijaikalyan2007/rapid/issues/96",
       "number": 96,
-      "progress": "implemented; acceptance pending",
+      "progress": "implemented; needs verification",
       "evidence": "specs/monoleaf.postrelease-feedback.json",
-      "commit": "82c361e"
+      "commit": "82c361e",
+      "currentEvidence": "specs/monoleaf.issue-audit.json"
     },
     "postrelease-sidebar-sizing": {
       "parent": 2,
       "category": "bug",
       "url": "https://github.com/priyavijaikalyan2007/rapid/issues/97",
       "number": 97,
-      "progress": "implemented; acceptance pending",
+      "progress": "implemented; needs verification",
       "evidence": "specs/monoleaf.postrelease-feedback.json",
-      "commit": "82c361e"
+      "commit": "82c361e",
+      "currentEvidence": "specs/monoleaf.issue-audit.json"
     },
     "postrelease-preview-dismissal": {
       "parent": 2,
@@ -649,18 +674,20 @@
       "category": "feature",
       "url": "https://github.com/priyavijaikalyan2007/rapid/issues/99",
       "number": 99,
-      "progress": "implemented; acceptance pending",
+      "progress": "implemented; needs verification",
       "evidence": "specs/monoleaf.postrelease-feedback.json",
-      "commit": "82c361e"
+      "commit": "82c361e",
+      "currentEvidence": "specs/monoleaf.issue-audit.json"
     },
     "postrelease-annotation-newlines": {
       "parent": 5,
       "category": "bug",
       "url": "https://github.com/priyavijaikalyan2007/rapid/issues/100",
       "number": 100,
-      "progress": "implemented; acceptance pending",
+      "progress": "implemented; needs verification",
       "evidence": "specs/monoleaf.postrelease-feedback.json",
-      "commit": "82c361e"
+      "commit": "82c361e",
+      "currentEvidence": "specs/monoleaf.issue-audit.json"
     },
     "postrelease-annotation-centering": {
       "parent": 5,
@@ -685,9 +712,10 @@
       "category": "feature",
       "url": "https://github.com/priyavijaikalyan2007/rapid/issues/103",
       "number": 103,
-      "progress": "implemented; acceptance pending",
+      "progress": "implemented; needs verification",
       "evidence": "specs/monoleaf.postrelease-feedback.json",
-      "commit": "82c361e"
+      "commit": "82c361e",
+      "currentEvidence": "specs/monoleaf.issue-audit.json"
     },
     "remote-loading-controls": {
       "number": 104,
@@ -715,6 +743,14 @@
       "progress": "closed",
       "commit": "3fbd6b9",
       "evidence": "specs/monoleaf.remote-content.json"
+    },
+    "next-monoleaf-update": {
+      "number": 107,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/107",
+      "parent": 8,
+      "category": "release",
+      "progress": "pending release preparation",
+      "evidence": "specs/monoleaf.issue-audit.json"
     }
   },
   "refinements": {
@@ -913,7 +949,7 @@
       "url": "https://github.com/priyavijaikalyan2007/rapid/issues/53",
       "parent": 2,
       "category": "enhancement",
-      "progress": "proposal"
+      "progress": "deferred optional proposal"
     },
     "source-line-gutter": {
       "number": 54,

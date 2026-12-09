@@ -28,6 +28,10 @@ Created: 2026
 - Preserved multiline comment typing through native text storage and metadata-only comment updates.
 - Centered annotation destinations in the document and inspector when possible.
 
+### Changed
+
+- Reconciled Monoleaf issue status with publication and verification records.
+
 ## 5 December 2026
 
 ### Added

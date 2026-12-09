@@ -699,3 +699,16 @@ The live case passes with zero skips. Normal runs skip it unless TEST_RUNNER_MON
 Source style passes. Production reader behavior remains unchanged from 3fbd6b9.
 Update #94: live URL-form import is verified. Shortcuts/external handoff and the Mac native interaction gate remain open.
 See monoleaf.remote-content.json. No signed release or deployment occurred.
+
+
+## Issue cleanup and current remaining work — 9 December 2026
+
+The first release is published. Close obsolete Mac submission task #68 and mobile signing/release task #72.
+Transfer remaining provider, hardware, runtime and investigation checks to #24/#28/#89/#90. No unchecked case is marked passed.
+Refresh all open issue descriptions and titles to identify actual remaining work. Mobile UI execution works. Mac UI-runner initialization remains blocked.
+There are 23 open issues: six parent trackers and 17 concrete items. Seven implemented features/fixes await selected acceptance.
+Other work covers lifecycle/provider/environment/hardware checks, reference measurements, two investigations, release preparation and deferred numbering.
+Create #107 for the next signed feature update. Keep #65 for current direct-download notarization/distribution.
+Build111's Developer ID export is verified but is not notarized. Build93's historical ticket does not cover it.
+See monoleaf.issue-audit.md/json for the exact issue list and next actions. Current source enhancements remain unpublished.
+Historical artifact receipts, production code and the owner's Mac scheme remain unchanged. No upload or deployment occurred.

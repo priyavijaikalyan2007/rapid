@@ -1534,3 +1534,10 @@ Source 3fbd6b9 passes 166 renderer tests, 166 Core tests and all four platform b
 User: "continue"
 
 Finish remote-content issue updates and add an opt-in live GitHub acceptance case. Xcode's documented TEST_RUNNER_ environment prefix enables the network case explicitly. The iPhone 12 mini Simulator downloads github/markup's public README through Open Markdown URL, renders GitHub Markup, and keeps the original document in a separate tab. The case passes with zero skips. Normal regression runs skip this network case unless explicitly enabled. Source a6104d6 adds only a mobile UI-test member and run instructions. Source style passes. Record this result in monoleaf.remote-content.json. Shortcuts/external handoff and native Mac interaction remain separate acceptance checks. No archive, upload, submission or deployment occurred.
+
+
+User: "ok. what's left? i see there are still some issues filed in the repo - are we done? should they be closed?"
+
+Audit the 24 open issues against live GitHub state, implementation/test records and Apple's public listing. Close stale first-release tasks #68 and #72. Transfer their unexecuted coverage to #24/#28/#89/#90. Refresh outdated titles/bodies, reuse existing verification labels and retain historical issue text. Mobile UI execution works. Mac UI-runner initialization remains blocked. Build111 has a verified Developer ID export but lacks matching notarization. Historical build93's ticket does not cover the current candidate.
+
+Create #107 for preparing and shipping the implemented post-release enhancements. After cleanup, 23 issues remain open: six parent trackers and 17 concrete items. These comprise seven implemented changes awaiting acceptance, four lifecycle/provider/environment/hardware follow-ups, one reference measurement task, two investigations, two release tasks and one deferred numbering proposal. New feature source is complete but not publicly released. Record each next action in specs/monoleaf.issue-audit.md/json. Preserve the owner's scheme and historical artifact receipts. No production code, upload or deployment changes.

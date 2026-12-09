@@ -1,0 +1,337 @@
+{
+  "observed_date": "2026-12-09",
+  "source_head": "720773c4f1fbac59d0df4357ecb73fd8d4ca2bf8",
+  "publication": {
+    "verified": true,
+    "url": "https://apps.apple.com/us/app/monoleaf/id6837811940",
+    "publisher": "Outcrop Inc",
+    "platforms": [
+      "Mac",
+      "iPhone",
+      "iPad"
+    ],
+    "method": "Live Apple public listing plus existing owner/submission/publication records",
+    "note": "Historical submission receipts retain their original pre-publication observations."
+  },
+  "closed_as_completed": [
+    68,
+    72
+  ],
+  "created_for_remaining_release": 107,
+  "open_before": 24,
+  "open_after": 23,
+  "parent_tracker_count": 6,
+  "concrete_item_count": 17,
+  "parent_trackers": [
+    1,
+    2,
+    3,
+    5,
+    6,
+    8
+  ],
+  "groups": {
+    "implemented_awaiting_acceptance": [
+      94,
+      95,
+      96,
+      97,
+      99,
+      100,
+      103
+    ],
+    "lifecycle_provider_and_environment_checks": [
+      11,
+      24,
+      27,
+      28
+    ],
+    "reference_hardware_measurements": [
+      14
+    ],
+    "unresolved_investigations": [
+      89,
+      90
+    ],
+    "release_work": [
+      65,
+      107
+    ],
+    "optional_deferred_proposal": [
+      53
+    ]
+  },
+  "transferred_from_72": {
+    "physical_keyboard_VoiceOver_minimum_runtime": 28,
+    "third_party_provider_exports": 24,
+    "keyboard_investigation": 89,
+    "accessibility_investigation": 90
+  },
+  "latest_implementation": "3fbd6b9",
+  "latest_live_acceptance": "a6104d6",
+  "latest_verification": {
+    "renderer_tests": 166,
+    "core_tests": 166,
+    "unsigned_platform_builds": 4,
+    "scoped_simulator_executions": 5,
+    "receipt": "specs/monoleaf.remote-content.json"
+  },
+  "first_release_complete": true,
+  "new_features_publicly_released": false,
+  "direct_download": {
+    "build111_developer_id_export_verified": true,
+    "build111_notarized": false,
+    "build93_notarization_does_not_cover_current_build": true,
+    "evidence": "specs/monomark.release-candidate.json"
+  },
+  "remaining_format_limit": "Remote SVG is unsupported by the current raster loader. This audit does not add that feature to the selected release scope.",
+  "historical_receipts_modified": false,
+  "production_code_changed": false,
+  "upload_submission_deployment_performed": false,
+  "open_issues": [
+    {
+      "number": 107,
+      "title": "Release: prepare the next Monoleaf update",
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/107",
+      "labels": [
+        "monomark",
+        "task",
+        "needs verification"
+      ]
+    },
+    {
+      "number": 103,
+      "title": "Verification: Monoleaf native Mac quick annotation actions",
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/103",
+      "labels": [
+        "monomark",
+        "feature",
+        "needs verification"
+      ]
+    },
+    {
+      "number": 100,
+      "title": "Verification: Monoleaf Mac comment input and modified Return",
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/100",
+      "labels": [
+        "bug",
+        "monomark",
+        "needs verification"
+      ]
+    },
+    {
+      "number": 99,
+      "title": "Verification: Monoleaf installed-font groups in native menus",
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/99",
+      "labels": [
+        "monomark",
+        "feature",
+        "needs verification"
+      ]
+    },
+    {
+      "number": 97,
+      "title": "Verification: Monoleaf compact sidebar after clipping fix",
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/97",
+      "labels": [
+        "bug",
+        "monomark",
+        "needs verification"
+      ]
+    },
+    {
+      "number": 96,
+      "title": "Verification: Monoleaf Finder file and folder actions",
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/96",
+      "labels": [
+        "monomark",
+        "feature",
+        "needs verification"
+      ]
+    },
+    {
+      "number": 95,
+      "title": "Verification: Monoleaf installed Mac Markdown-default handler",
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/95",
+      "labels": [
+        "monomark",
+        "feature",
+        "needs verification"
+      ]
+    },
+    {
+      "number": 94,
+      "title": "Verification: Monoleaf share-sheet and external URL handoff",
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/94",
+      "labels": [
+        "monomark",
+        "feature",
+        "needs verification"
+      ]
+    },
+    {
+      "number": 90,
+      "title": "Investigate Monoleaf WebKit accessibility hit-region finding",
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/90",
+      "labels": [
+        "accessibility",
+        "monomark",
+        "task",
+        "needs verification"
+      ]
+    },
+    {
+      "number": 89,
+      "title": "Investigate Monoleaf synthesized keyboard command failures",
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/89",
+      "labels": [
+        "monomark",
+        "task",
+        "needs verification"
+      ]
+    },
+    {
+      "number": 65,
+      "title": "Release: finish Monoleaf direct-download distribution",
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/65",
+      "labels": [
+        "monomark",
+        "task",
+        "needs verification"
+      ]
+    },
+    {
+      "number": 53,
+      "title": "Deferred: Monoleaf optional subsection numbering",
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/53",
+      "labels": [
+        "enhancement",
+        "monomark"
+      ]
+    },
+    {
+      "number": 28,
+      "title": "Task: complete Monoleaf hardware, accessibility and runtime coverage",
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/28",
+      "labels": [
+        "accessibility",
+        "monomark",
+        "task",
+        "needs verification"
+      ]
+    },
+    {
+      "number": 27,
+      "title": "Task: restore Monoleaf Mac UI test execution",
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/27",
+      "labels": [
+        "monomark",
+        "task",
+        "needs verification",
+        "blocked"
+      ]
+    },
+    {
+      "number": 24,
+      "title": "Task: verify Monoleaf provider exports and Mac write grants",
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/24",
+      "labels": [
+        "monomark",
+        "task",
+        "needs verification"
+      ]
+    },
+    {
+      "number": 14,
+      "title": "Task: Monoleaf set and validate large-document resource budgets",
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/14",
+      "labels": [
+        "monomark",
+        "task",
+        "needs verification"
+      ]
+    },
+    {
+      "number": 11,
+      "title": "Task: Monoleaf verify scoped reopening, native tabs, and window lifecycle",
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/11",
+      "labels": [
+        "monomark",
+        "task",
+        "needs verification"
+      ]
+    },
+    {
+      "number": 8,
+      "title": "Feature: Monoleaf native acceptance and packaging",
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/8",
+      "labels": [
+        "monomark",
+        "feature",
+        "needs verification"
+      ]
+    },
+    {
+      "number": 6,
+      "title": "Feature: Monoleaf reading notes and explicit markdown export",
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/6",
+      "labels": [
+        "monomark",
+        "feature",
+        "needs verification"
+      ]
+    },
+    {
+      "number": 5,
+      "title": "Feature: Monoleaf local highlights and comments",
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/5",
+      "labels": [
+        "monomark",
+        "feature",
+        "needs verification"
+      ]
+    },
+    {
+      "number": 3,
+      "title": "Feature: Monoleaf complex markdown and large documents",
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/3",
+      "labels": [
+        "monomark",
+        "feature",
+        "needs verification"
+      ]
+    },
+    {
+      "number": 2,
+      "title": "Feature: Monoleaf reader foundation and navigation",
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/2",
+      "labels": [
+        "monomark",
+        "feature",
+        "needs verification"
+      ]
+    },
+    {
+      "number": 1,
+      "title": "Epic: Monoleaf Markdown reader and reading workspace",
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/1",
+      "labels": [
+        "monomark",
+        "epic",
+        "in progress"
+      ]
+    }
+  ],
+  "preserved_owner_file": "src/app/monomark/apple/MonoMark.xcodeproj/xcshareddata/xcschemes/MonoMarkUITests.xcscheme",
+  "audit_checks": {
+    "repository_checks": "passed",
+    "python_tests": 105,
+    "bats_checks": 56,
+    "configuration_check": "passed",
+    "json_validation": "passed",
+    "git_diff_check": "passed",
+    "log": "/tmp/monoleaf-issue-audit-repository.log",
+    "application_tests_rerun": false,
+    "reason": "This audit changes documentation and tracking only."
+  }
+}
