@@ -112,8 +112,11 @@ struct AnnotationInspector: View
 
     private var annotations: some View
     {
-        VStack(alignment: .leading)
+        let numbers = controller.annotationNumbers
+        return VStack(alignment: .leading)
         {
+            Text(controller.annotationCountLabel).font(.caption).foregroundStyle(.secondary)
+                .accessibilityIdentifier("annotation-count")
             Text(controller.selection.isEmpty ? "Select document text to highlight it or add a comment." :
                 "Selection: " + controller.selection.map(\.quote).joined(separator: " ").prefix(160))
                 .font(.caption).foregroundStyle(.secondary)
@@ -160,6 +163,8 @@ struct AnnotationInspector: View
                         { annotation in
                             AnnotationRow(
                                 annotation: annotation,
+                                number: numbers[annotation.id] ?? 1,
+                                focusRequested: controller.commentFocusID == annotation.id,
                                 attached: controller.visibleIDs.contains(annotation.id),
                                 expanded: Binding(
                                     get: {
@@ -176,6 +181,7 @@ struct AnnotationInspector: View
                                 controller.selectAnnotation(annotation.id)
                                 session.navigateAnnotation(annotation)
                             }.id(annotation.id)
+                            Divider()
                         }
                     }
                 }
@@ -183,7 +189,7 @@ struct AnnotationInspector: View
                 { _, _ in
                     if let id = controller.selectedID
                     {
-                        proxy.scrollTo(id, anchor: .top)
+                        proxy.scrollTo(id, anchor: .center)
                     }
                 }
             }

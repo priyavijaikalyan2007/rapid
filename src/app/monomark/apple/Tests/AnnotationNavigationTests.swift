@@ -10,6 +10,49 @@ import Testing
 @MainActor
 struct AnnotationNavigationTests
 {
+    @Test func commentOnlyEditsDoNotRebuildDocumentHighlights() async throws
+    {
+        let model = await model()
+        var rebuilds = 0
+        var comment = ""
+        model.changed = {
+            rebuilds += 1
+        }
+        model.commentChanged = {
+            comment = $0.comment
+        }
+        var record = ReadingAnnotation(anchors: [TextAnchor(
+            blockID: "b",
+            quote: "quote",
+            prefix: "",
+            suffix: "",
+            start: 0
+        )])
+        model.update(record)
+        let initial = rebuilds
+        record.comment = "A multiline\ncomment"
+        model.update(record)
+        #expect(rebuilds == initial)
+        #expect(comment == record.comment)
+        #expect(await model.drain())
+    }
+
+    @Test func countAndNumbersPreserveDocumentOrderWhenFiltering() async throws
+    {
+        let model = await model()
+        for word in ["First", "Second"]
+        {
+            model.selection = [TextAnchor(blockID: word, quote: word, prefix: "", suffix: "", start: 0)]
+            model.addSelection()
+        }
+        #expect(model.annotationCountLabel == "2 annotations")
+        let second = try #require(model.records.last)
+        model.annotationQuery = "Second"
+        #expect(model.annotationCountLabel == "1 of 2 annotations")
+        #expect(model.annotationNumbers[second.id] == 2)
+        #expect(await model.drain())
+    }
+
     func model() async -> AnnotationController
     {
         let url = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)

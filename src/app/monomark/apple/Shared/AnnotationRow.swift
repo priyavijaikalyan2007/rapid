@@ -11,6 +11,8 @@ import SwiftUI
 struct AnnotationRow: View
 {
     let annotation: ReadingAnnotation
+    var number: Int
+    var focusRequested = false
     var attached: Bool
     @Binding var expanded: Bool
     var update: (ReadingAnnotation) -> Void
@@ -41,14 +43,14 @@ struct AnnotationRow: View
                         Text($0.capitalized).tag($0)
                     }
                 }
-                TextField("Add a comment", text: Binding(get: {
+                NativeCommentEditor(text: Binding(get: {
                     annotation.comment
                 }, set: { value in
                     var changed = annotation
                     changed.comment = value
                     update(changed)
-                }), axis: .vertical).lineLimit(2 ... 8)
-                    .accessibilityIdentifier("annotation-comment-\(annotation.id)")
+                }), identifier: "annotation-comment-\(annotation.id)", focusRequested: focusRequested)
+                    .frame(height: 100)
                 HStack
                 {
                     Spacer()
@@ -71,9 +73,13 @@ struct AnnotationRow: View
             }
             label:
             {
-                Text(annotation.anchors.map(\.quote).joined(separator: "\n"))
-                    .multilineTextAlignment(.leading).lineLimit(expanded ? 8 : 2)
-                    .frame(maxWidth: .infinity, alignment: .leading).contentShape(Rectangle())
+                VStack(alignment: .leading, spacing: 4)
+                {
+                    Text("Annotation \(number)").font(.caption).foregroundStyle(.secondary)
+                    Text(annotation.anchors.map(\.quote).joined(separator: "\n"))
+                        .multilineTextAlignment(.leading).lineLimit(expanded ? 8 : 2)
+                        .frame(maxWidth: .infinity, alignment: .leading).contentShape(Rectangle())
+                }
             }.buttonStyle(.plain).help("Expand and jump to this quotation")
         }
         .padding(8)

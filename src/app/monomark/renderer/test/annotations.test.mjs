@@ -6,7 +6,19 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { JSDOM } from 'jsdom';
-import { captureSelection, renderAnnotations } from '../src/annotations.mjs';
+import { captureSelection, renderAnnotations, scrollToAnnotation } from '../src/annotations.mjs';
+
+test('annotation navigation centers the marked passage in the viewport', () => {
+    const window = fixture('<mark data-annotation="center">A passage</mark>');
+    window.innerHeight = 800;
+    Object.defineProperty(window, 'scrollY', { value: 200 });
+    window.document.querySelector('mark').getBoundingClientRect = () => ({ top: 1000, height: 40 });
+    let destination;
+    window.scrollTo = (_, y) => { destination = y; };
+    assert.equal(scrollToAnnotation(window, window.document.querySelector('main'), 'center'), true);
+    assert.equal(destination, 820);
+    window.close();
+});
 
 test('export locations resolve legacy heading quotations without mounting a visible document', async () => {
     const { resolveAnnotationLocations } = await import('../src/annotations.mjs');
@@ -130,7 +142,7 @@ test('annotation navigation scrolls to the marked line within a block', async ()
     const window = fixture();
     let position;
     window.scrollTo = (x, y) => { position = y; };
-    window.HTMLElement.prototype.getBoundingClientRect = () => ({ top: 600 });
+    window.HTMLElement.prototype.getBoundingClientRect = () => ({ top: 600, height: 20 });
     const root = window.document.querySelector('main');
     const mark = { id: 'one', color: 'blue', anchors: [{ blockID: 'b', quote: 'chosen sentence', prefix: 'Before a ', suffix: ' after.', start: 9 }] };
     renderAnnotations(window, root, [mark]);

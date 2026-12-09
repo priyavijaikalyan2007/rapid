@@ -21,15 +21,12 @@ struct SidebarView: View
         {
             WorkspaceMenu(session: session, openFolder: openFolder).padding(.horizontal, 10).padding(.top, 8)
             Divider()
-            Picker("Navigation", selection: $session.section)
+            ViewThatFits(in: .horizontal)
             {
-                ForEach(["Files", "Contents", "Links", "History"], id: \.self)
-                {
-                    Text($0).tag($0)
-                }
+                sectionPicker(compact: false).pickerStyle(.segmented).fixedSize(horizontal: true, vertical: false)
+                sectionPicker(compact: true).pickerStyle(.segmented).fixedSize(horizontal: true, vertical: false)
+                sectionPicker(compact: false).pickerStyle(.menu).frame(maxWidth: .infinity)
             }
-            .pickerStyle(.segmented)
-            .labelsHidden()
             .padding(10)
             Divider()
             content
@@ -42,6 +39,24 @@ struct SidebarView: View
                 session.refreshHistory()
             }
         }
+    }
+
+    private func sectionPicker(compact: Bool) -> some View
+    {
+        let icons = ["Files": "folder", "Contents": "list.bullet", "Links": "link", "History": "clock"]
+        return Picker("Navigation", selection: $session.section)
+        {
+            ForEach(["Files", "Contents", "Links", "History"], id: \.self)
+            {
+                if compact
+                {
+                    Image(systemName: icons[$0] ?? "list.bullet").tag($0).accessibilityLabel($0).help($0)
+                }
+                else { Text($0).tag($0).help($0) }
+            }
+        }
+        .labelsHidden()
+        .accessibilityIdentifier("navigation-sections")
     }
 
     @ViewBuilder private var content: some View

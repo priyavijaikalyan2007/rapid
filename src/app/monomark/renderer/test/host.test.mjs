@@ -523,13 +523,51 @@ test('an offscreen annotation finishes at the quote rather than the block start'
         worker.onmessage({ data: { type: 'range', request: worker.sent.at(-1).request, start: 1,
             blocks: [{ id: 'b', html: '<p>Intro. Target text.</p>' }] } });
         await new Promise(resolve => setTimeout(resolve, 20));
-        assert.ok(scrolls.at(-1) > 600, `Final scroll was ${scrolls.at(-1)}`);
+        assert.equal(scrolls.at(-1), 940 - window.innerHeight / 2);
     }
     finally
     {
         window.HTMLElement.prototype.getBoundingClientRect = original;
         window.scrollTo = originalScroll;
     }
+});
+
+test('hover preview closes after leaving the link but permits travel into its controls', async () => {
+    const anchor = document.createElement('a');
+    anchor.href = 'hover-target.md';
+    document.getElementById('monomark-document').append(anchor);
+    const preview = document.getElementById('monomark-preview');
+    anchor.dispatchEvent(new window.MouseEvent('pointerover', { bubbles: true }));
+    anchor.dispatchEvent(new window.MouseEvent('pointerout', { bubbles: true, relatedTarget: document.body }));
+    await new Promise(resolve => setTimeout(resolve, 280));
+    assert.equal(preview.hidden, true);
+    anchor.dispatchEvent(new window.MouseEvent('pointerover', { bubbles: true }));
+    anchor.dispatchEvent(new window.MouseEvent('pointerout', { bubbles: true, relatedTarget: preview }));
+    preview.dispatchEvent(new window.MouseEvent('pointerover', { bubbles: true }));
+    await new Promise(resolve => setTimeout(resolve, 280));
+    assert.equal(preview.hidden, false);
+    preview.dispatchEvent(new window.MouseEvent('pointerout', { bubbles: true, relatedTarget: document.body }));
+    await new Promise(resolve => setTimeout(resolve, 280));
+    assert.equal(preview.hidden, true);
+    anchor.remove();
+});
+
+test('editing a comment updates its tooltip without replacing marks or resolving the whole document', async () => {
+    window.MonoMark.command({ type: 'load', epoch: 'comment-metadata' });
+    await new Promise(resolve => setTimeout(resolve, 20));
+    const worker = workers.at(-1);
+    worker.onmessage({ data: { type: 'index', outline: [], links: [], blocks: [{ id: 'text', estimate: 80 }] } });
+    worker.onmessage({ data: { type: 'range', request: worker.sent.at(-1).request, start: 0,
+        blocks: [{ id: 'text', html: '<p>A chosen passage.</p>' }] } });
+    window.MonoMark.command({ type: 'annotations', value: [{ id: 'comment', color: 'yellow', comment: 'Before',
+        anchors: [{ blockID: 'text', quote: 'chosen', prefix: 'A ', suffix: ' passage.', start: 2 }] }] });
+    resolveCurrentAnnotations(worker);
+    const mark = document.querySelector('mark[data-annotation="comment"]');
+    const count = worker.sent.length;
+    window.MonoMark.command({ type: 'annotationComment', id: 'comment', comment: 'After\na new paragraph' });
+    assert.equal(mark.title, 'After\na new paragraph');
+    assert.equal(document.querySelector('mark[data-annotation="comment"]'), mark);
+    assert.equal(worker.sent.length, count);
 });
 
 test('Pages and Pageless modes keep a bounded document and expose estimated progress', async () => {

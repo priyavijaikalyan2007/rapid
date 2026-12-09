@@ -9,6 +9,16 @@ import Testing
 
 struct ReaderInformationTests
 {
+    @Test func monospaceFontsAreGroupedBeforeOtherInstalledAndSavedFamilies()
+    {
+        let groups = FontChoices.grouped(
+            installed: ["Georgia", "JetBrains Mono", "Menlo", "Menlo"],
+            monospaced: ["Menlo", "JetBrains Mono"], current: "Saved Font"
+        )
+        #expect(groups.monospaced == ["JetBrains Mono", "Menlo"])
+        #expect(groups.other == ["Georgia", "Saved Font"])
+    }
+
     @Test func includesVersionBuildAndCopyright() throws
     {
         let information = ReaderInformation(metadata: [

@@ -12,6 +12,27 @@ import UIKit
 @MainActor
 enum InstalledFonts
 {
+    /// Read the operating system's fixed-pitch traits rather than guessing from family names.
+    static let monospacedFamilies: Set<String> = Set(families.filter
+    { family in
+        #if os(macOS)
+        (NSFontManager.shared.availableMembers(ofFontFamily: family) ?? []).contains
+        { member in
+            guard let name = member.first as? String, let font = NSFont(name: name, size: 14)
+            else
+            {
+                return false
+            }
+            return font.fontDescriptor.symbolicTraits.contains(.monoSpace)
+        }
+        #else
+        UIFont.fontNames(forFamilyName: family).contains
+        { name in
+            UIFont(name: name, size: 14)?.fontDescriptor.symbolicTraits.contains(.traitMonoSpace) == true
+        }
+        #endif
+    })
+
     static let families: [String] = {
         #if os(macOS)
         NSFontManager.shared.availableFontFamilies

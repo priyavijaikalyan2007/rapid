@@ -19,6 +19,7 @@ import { enhanceContent } from './rich-content.mjs';
 import { applyPalette } from './palette.mjs';
 import { decorateSourceLine } from './source-lines.mjs';
 import { createDocumentSelection } from './selection-controller.mjs';
+import { createSelectionActions } from './selection-actions.mjs';
 
 const viewport = document.getElementById('monomark-document');
 const stage = document.getElementById('monomark-stage');
@@ -46,6 +47,9 @@ let displayScale = 1;
 let matches = [];
 let matchIndex = -1;
 let currentLink = '';
+let previewAnchor;
+let previewDismissTimer;
+let previewByPointer = false;
 let currentLinkNewTab = false;
 let pointerFocus = false;
 let scrollFrame = false;
@@ -79,6 +83,7 @@ let tableCopySequence = 0;
 let tableCopyID = 0;
 const documentSelection = createDocumentSelection(window, viewport,
     { blocks: () => metadata, send: message => worker?.postMessage(message), emit });
+const selectionActions = createSelectionActions(window, { emit });
 
 function cancelExports()
 {
@@ -132,6 +137,7 @@ function decorateAnnotations()
 
 function emit(type, payload = {})
 {
+    if (type === 'selection') { selectionActions.update(payload.anchors); }
     window.webkit?.messageHandlers?.reader?.postMessage({ type, epoch, ...payload });
 }
 
@@ -377,11 +383,11 @@ function savePosition()
 
 async function load(command)
 {
-    documentSelection.reset();
+    documentSelection.reset(); selectionActions.reset();
     tableCopyID = 0;
     cancelExports();
     const sequence = ++loadSequence;
-    popover.hidden = true; currentLink = ''; printAnchor = null; printing = false; printID = 0; printBlocks = [];
+    hideLink(); currentLink = ''; printAnchor = null; printing = false; printID = 0; printBlocks = [];
     copyOverlay?.remove();
     epoch = command.epoch;
     cancelPendingAnchor();
@@ -425,7 +431,8 @@ function onWorker(data, initial)
     if (data.type === 'annotations-resolved' && data.annotationID === annotationID)
     {
         documentSelection.beforeChange();
-        annotations = data.annotations;
+        const comments = new Map(annotations.map(note => [note.id, note.comment]));
+        annotations = data.annotations.map(note => ({ ...note, comment: comments.get(note.id) ?? note.comment }));
         decorateAnnotations(); documentSelection.afterChange();
         if (pendingAnnotation) { navigateAnnotation(pendingAnnotation); }
     }
@@ -552,13 +559,33 @@ function applyAppearance(mode)
     }
 }
 
-function showLink(link, rect, newTab = false)
+function hideLink()
 {
+    clearTimeout(previewDismissTimer);
+    popover.hidden = true;
+    currentLink = '';
+    previewAnchor = null;
+}
+
+function scheduleLinkDismissal()
+{
+    clearTimeout(previewDismissTimer);
+    previewDismissTimer = setTimeout(hideLink, 180);
+}
+
+function showLink(anchor, pointer = false)
+{
+    clearTimeout(previewDismissTimer);
+    const link = anchor.getAttribute('href');
+    if (!popover.hidden && currentLink === link && previewAnchor === anchor) { return; }
+    const rect = anchor.getBoundingClientRect();
+    previewAnchor = anchor;
+    previewByPointer = pointer;
     currentLink = link;
-    currentLinkNewTab = newTab;
+    currentLinkNewTab = anchor.dataset.newTab === 'true';
     popover.hidden = false;
-    popover.style.left = `${Math.min(rect.left, window.innerWidth - 350)}px`;
-    popover.style.top = `${Math.min(rect.bottom + 6, window.innerHeight - 230)}px`;
+    popover.style.left = `${Math.max(8, Math.min(rect.left, window.innerWidth - 350))}px`;
+    popover.style.top = `${Math.max(8, Math.min(rect.bottom + 6, window.innerHeight - 230))}px`;
     document.getElementById('monomark-preview-address').textContent = link;
     document.getElementById('monomark-preview-text').textContent = 'Loading local preview…';
     emit('preview', { href: link });
@@ -616,7 +643,7 @@ async function mountPrint(generation)
 
 function clearDocument(command)
 {
-    documentSelection.reset();
+    documentSelection.reset(); selectionActions.reset();
     tableCopyID = 0;
     cancelExports();
     loadSequence++; request++;
@@ -627,7 +654,7 @@ function clearDocument(command)
     cancelPendingAnchor(); readingAnchor = null; pendingAnnotation = null; activeRange = '';
     printing = false; printID = 0; printBlocks = []; printAnchor = null;
     clearTimeout(positionTimer); clearTimeout(selectionTimer);
-    copyOverlay?.remove(); popover.hidden = true;
+    copyOverlay?.remove(); hideLink();
     viewport.replaceChildren(); status.textContent = '';
     updateStageBounds();
     rebuildOffsets(); emit('visible', { mounted: 0 });
@@ -655,6 +682,17 @@ window.MonoMark = {
         { copyOverlay?.remove(); copyOverlay = null; }
         if (command.type === 'jump') { jump(command.id); }
         if (command.type === 'annotation') { navigateAnnotation(command.id); }
+        if (command.type === 'annotationComment')
+        {
+            const note = annotations.find(value => value.id === command.id);
+            if (note)
+            {
+                note.comment = String(command.comment || '');
+                for (const mark of viewport.querySelectorAll('mark[data-annotation]'))
+                { if (mark.dataset.annotation === note.id) { mark.title = note.comment || 'Highlight'; } }
+            }
+        }
+        if (command.type === 'highlightSelection') { selectionActions.annotate(command.focusComment === true); }
         if (command.type === 'find') { worker?.postMessage({ type: 'find', query: command.query, request: ++request }); }
         if (command.type === 'next') { nextMatch(command.direction || 1); }
         if (command.type === 'zoom')
@@ -718,9 +756,9 @@ document.addEventListener('click', event =>
         return;
     }
     const anchor = event.target.closest('a');
-    if (!anchor) { return; }
+    if (!anchor) { if (!popover.contains(event.target)) { hideLink(); } return; }
     event.preventDefault();
-    popover.hidden = true;
+    hideLink();
     emit('navigate', { href: anchor.getAttribute('href'), newTab: event.metaKey || anchor.dataset.newTab === 'true' });
 });
 document.addEventListener('selectionchange', () =>
@@ -731,15 +769,31 @@ document.addEventListener('selectionchange', () =>
 document.addEventListener('pointerover', event =>
 {
     if (event.pointerType === 'touch') { return; }
+    if (popover.contains(event.target)) { clearTimeout(previewDismissTimer); return; }
     const anchor = event.target.closest('a');
-    if (anchor) { showLink(anchor.getAttribute('href'), anchor.getBoundingClientRect(), anchor.dataset.newTab === 'true'); }
+    if (anchor) { showLink(anchor, true); }
 });
 document.addEventListener('focusin', event =>
 {
     const anchor = event.target.closest('a');
     if (anchor && !pointerFocus)
-    { showLink(anchor.getAttribute('href'), anchor.getBoundingClientRect(), anchor.dataset.newTab === 'true'); }
+    { showLink(anchor); }
 });
+document.addEventListener('pointerout', event =>
+{
+    if (!previewByPointer || popover.hidden) { return; }
+    if (!previewAnchor?.contains(event.target) && !popover.contains(event.target)) { return; }
+    const next = event.relatedTarget;
+    if (next && (previewAnchor?.contains(next) || popover.contains(next))) { return; }
+    if (!popover.contains(document.activeElement)) { scheduleLinkDismissal(); }
+});
+document.addEventListener('focusout', event =>
+{
+    const next = event.relatedTarget;
+    if (!previewByPointer && (!next || (!popover.contains(next) && !previewAnchor?.contains(next)))) { hideLink(); }
+});
+window.addEventListener('blur', hideLink);
+window.addEventListener('scroll', hideLink, { passive: true });
 document.addEventListener('pointerdown', () => { pointerFocus = true; }, { capture: true, passive: true });
 document.addEventListener('keydown', () => { pointerFocus = false; }, { capture: true });
 document.addEventListener('keydown', event =>
@@ -750,14 +804,14 @@ document.addEventListener('keydown', event =>
         event.preventDefault();
         mark.click();
     }
-    if (event.key === 'Escape' && !popover.hidden) { popover.hidden = true; event.stopPropagation(); event.preventDefault(); }
+    if (event.key === 'Escape' && !popover.hidden) { hideLink(); event.stopPropagation(); event.preventDefault(); }
 });
 for (const [id, type] of [['monomark-open', 'navigate'], ['monomark-open-tab', 'navigate'], ['monomark-copy', 'copy']])
 {
     document.getElementById(id).onclick = () =>
     {
         emit(type, { href: currentLink, newTab: id === 'monomark-open-tab' || (type === 'navigate' && currentLinkNewTab) });
-        popover.hidden = true;
+        hideLink();
     };
 }
 emit('ready');

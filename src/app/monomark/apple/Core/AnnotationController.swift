@@ -23,6 +23,7 @@ final class AnnotationController: ObservableObject
     @Published var selection: [TextAnchor] = []
     @Published var shown = false
     @Published var selectedID: String?
+    @Published var commentFocusID: String?
     @Published var color = "yellow"
     @Published var visibleIDs: Set<String> = []
     @Published var inspectorTab = "Annotations"
@@ -42,6 +43,7 @@ final class AnnotationController: ObservableObject
     var notesSearchFocused = false
     private var noteMatchIndex = -1
     var changed: (() -> Void)?
+    var commentChanged: ((ReadingAnnotation) -> Void)?
     private var store: AnnotationStore?
     private var document = ""
     private var path = ""
@@ -80,6 +82,7 @@ final class AnnotationController: ObservableObject
         generation = UUID()
         selection = []
         selectedID = nil
+        commentFocusID = nil
         records = []
         text = ""
         collapsedIDs = []
@@ -180,7 +183,7 @@ final class AnnotationController: ObservableObject
         await loading?.value
     }
 
-    func addSelection()
+    func addSelection(focusComment: Bool = false)
     {
         guard ready, !selection.isEmpty
         else
@@ -191,6 +194,7 @@ final class AnnotationController: ObservableObject
         update(annotation)
         annotationQuery = ""
         selectAnnotation(annotation.id)
+        commentFocusID = focusComment ? annotation.id : nil
         selection = []
     }
 
@@ -224,7 +228,14 @@ final class AnnotationController: ObservableObject
         {
             try await $0.put(savedAnnotation, expected: previous, document: id, path: file)
         }
-        changed?()
+        if previous?.anchors != annotation.anchors || previous?.color != annotation.color
+        {
+            changed?()
+        }
+        else if previous?.comment != annotation.comment
+        {
+            commentChanged?(annotation)
+        }
     }
 
     func remove(_ annotation: ReadingAnnotation)
@@ -380,6 +391,21 @@ final class AnnotationController: ObservableObject
                     options: [.caseInsensitive, .diacriticInsensitive]
                 ) != nil }
         }
+    }
+
+    /// Original document-order numbers remain stable while the search filters visible records.
+    var annotationNumbers: [String: Int]
+    {
+        Dictionary(uniqueKeysWithValues: records.enumerated().map
+        {
+            ($0.element.id, $0.offset + 1)
+        })
+    }
+
+    var annotationCountLabel: String
+    {
+        annotationQuery.isEmpty ? "\(records.count) \(records.count == 1 ? "annotation" : "annotations")" :
+            "\(filteredRecords.count) of \(records.count) annotations"
     }
 
     func isExpanded(_ id: String) -> Bool

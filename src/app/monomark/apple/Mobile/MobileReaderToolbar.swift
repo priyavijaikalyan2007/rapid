@@ -175,6 +175,10 @@ struct MobileReaderToolbar: ToolbarContent
         Menu
         {
             Button("Open Folder", systemImage: "folder", action: openFolder)
+            Button("Open Markdown URL", systemImage: "link")
+            {
+                session.showURLImport = true
+            }
             Button("Files and Contents", systemImage: "sidebar.left")
             {
                 session.showSidebar.toggle()

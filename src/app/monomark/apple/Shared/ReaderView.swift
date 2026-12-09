@@ -191,6 +191,10 @@ struct ReaderView: View
         {
             ReaderSettings(session: session)
         }
+        .sheet(isPresented: $session.showURLImport)
+        {
+            RemoteImportView(session: session)
+        }
         .sheet(isPresented: $session.showExportOptions, onDismiss: performPendingExport)
         {
             ReadingExportView

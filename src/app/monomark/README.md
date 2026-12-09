@@ -56,6 +56,49 @@ Internal project and scheme names remain unchanged. Use `apple/MonoMark.xcodepro
 A signed mobile-device installation requires your development team and normal Apple provisioning.
 These commands do not upload, publish, notarize, or submit an application.
 
+## Open links, defaults, and Finder actions
+
+These changes are in the development source and need the next app update.
+Use File > Open Markdown URL on Mac, or Document Actions > Open Markdown URL on iPhone and iPad.
+A public GitHub Markdown file link opens its raw content. A raw HTTPS .md, .markdown or .mdown URL also works.
+The app downloads a local UTF-8 copy, up to 16 MiB. Remote images stay blocked.
+Sibling documents and relative images are not downloaded. Open a local folder to use those resources.
+The imported copy is separate from the original website. Export does not write back to GitHub.
+
+To send a link from the iPhone or iPad share sheet:
+
+1. Create a shortcut named Read in Monoleaf in the Shortcuts app.
+2. Add the Open Markdown in Monoleaf action.
+3. Set Markdown URL to Shortcut Input.
+4. Enable Show in Share Sheet in the shortcut details.
+5. Set the accepted input type to URLs.
+6. Share a Markdown file link from Safari or GitHub and choose Read in Monoleaf.
+
+The action launches Monoleaf and opens the shared file. The same action is available in Shortcuts on Mac.
+Monoleaf uses its own URL scheme for this handoff. It does not replace the browser for all GitHub pages.
+
+On Mac, choose File > Use Monoleaf for Markdown Files to request the default for Markdown files.
+The native consent flow keeps the choice explicit. The command-line equivalent is `monoleaf --set-default`.
+After that choice, `open file.md` follows the system default. `monoleaf file.md` chooses Monoleaf directly.
+On iPhone and iPad, select Monoleaf through Files or the share shortcut. This menu does not set a global iOS document default.
+
+Markdown files appear under Finder's Open With menu through normal app registration.
+For files or folders, use the Finder context menu's Services > Open in Monoleaf action.
+File > Refresh Finder Open Actions refreshes service availability.
+If hidden, enable the service in System Settings > Keyboard > Keyboard Shortcuts > Services.
+Finder remains the normal default for folders. The app does not replace it.
+
+## Faster annotations
+
+Select a word, sentence, or passage normally. Double-click and triple-click keep their native selection behavior.
+Use the selection's Highlight or Comment button. On Mac, Command-Shift-H highlights and Command-Shift-K adds a comment.
+These shortcuts follow Pages. A new comment opens its native multiline editor.
+Return inserts a newline. Command-Return or Control-Return finishes editing. Comments save automatically in app data.
+The inspector shows counts, filtered counts, persistent list numbers, and separators.
+Selecting an annotation centers the marked passage and reveals the annotation in the inspector when possible.
+Link previews close when the pointer leaves both the link and the preview controls.
+Settings lists installed monospaced fonts first, then other font families. Saved font choices remain available.
+
 ## Implementation
 
 A background worker parses document-wide references and creates source-aligned block, heading, object, and link indexes.

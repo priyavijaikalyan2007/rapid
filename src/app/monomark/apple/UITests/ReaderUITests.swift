@@ -8,6 +8,48 @@ import XCTest
 @MainActor
 final class ReaderUITests: XCTestCase
 {
+    func testNarrowSidebarKeepsEveryNavigationSectionAvailable() throws
+    {
+        let app = XCUIApplication()
+        app.launchArguments = ["--demo"]
+        app.launch()
+        let window = app.windows.firstMatch
+        XCTAssertTrue(window.waitForExistence(timeout: 15))
+        let corner = window.coordinate(withNormalizedOffset: CGVector(dx: 1, dy: 1))
+            .withOffset(CGVector(dx: -2, dy: -2))
+        let narrow = window.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: 660, dy: 500))
+        corner.press(forDuration: 0.1, thenDragTo: narrow)
+        for name in ["Files", "Contents", "Links", "History"]
+        {
+            let section = app.buttons[name]
+            XCTAssertTrue(section.waitForExistence(timeout: 15))
+            XCTAssertTrue(section.isHittable)
+        }
+    }
+
+    func testAnnotationCommentsAcceptReturnAsANewParagraph() throws
+    {
+        let app = XCUIApplication()
+        app.launchArguments = ["--demo"]
+        app.launch()
+        let document = app.webViews.firstMatch
+        XCTAssertTrue(document.waitForExistence(timeout: 15))
+        document.click()
+        app.typeKey("a", modifierFlags: .command)
+        app.buttons["Notes and Annotations"].click()
+        let highlight = app.buttons["Highlight"]
+        XCTAssertTrue(highlight.waitForExistence(timeout: 8))
+        let enabled = expectation(for: NSPredicate(format: "enabled == true"), evaluatedWith: highlight)
+        wait(for: [enabled], timeout: 5)
+        highlight.click()
+        let editor = app.textViews.matching(NSPredicate(format: "identifier BEGINSWITH 'annotation-comment-'"))
+            .firstMatch
+        XCTAssertTrue(editor.waitForExistence(timeout: 8))
+        editor.click()
+        editor.typeText("First paragraph\nSecond paragraph")
+        XCTAssertTrue((editor.value as? String ?? "").contains("First paragraph\nSecond paragraph"))
+    }
+
     func testExportOptionsShowContentPlacementAndDestination() throws
     {
         let app = XCUIApplication()

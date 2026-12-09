@@ -46,8 +46,27 @@ struct MobileReaderView: View
             onCompletion: importDocuments
         )
         .onOpenURL
-        {
-            tabs.current.open($0)
+        { incoming in
+            if incoming.isFileURL
+            {
+                tabs.newTab(file: incoming)
+            }
+            else
+            {
+                do
+                {
+                    let source = try RemoteMarkdownLocation.sharedURL(incoming)
+                    if tabs.current.url != nil || tabs.current.root != nil
+                    {
+                        tabs.newTab()
+                    }
+                    tabs.current.beginRemoteImport(source.absoluteString)
+                }
+                catch
+                {
+                    tabs.current.message = error.localizedDescription
+                }
+            }
         }
         .onChange(of: scenePhase)
         { _, phase in

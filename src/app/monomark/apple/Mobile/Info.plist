@@ -76,8 +76,22 @@
 				<array>
 					<string>md</string>
 					<string>markdown</string>
+					<string>mdown</string>
 				</array>
 			</dict>
+		</dict>
+	</array>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleTypeRole</key>
+			<string>Viewer</string>
+			<key>CFBundleURLName</key>
+			<string>us.outcrop.monoleaf.open</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>monoleaf</string>
+			</array>
 		</dict>
 	</array>
 </dict>

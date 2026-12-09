@@ -34,6 +34,10 @@ final class ReaderSession: ObservableObject
     @Published var message = "Open a Markdown file or folder to begin."
     @Published var isLoading = false
     @Published var showSettings = false
+    @Published var showURLImport = false
+    let importDirectory: URL
+    var remoteImportTask: Task<Void, Never>?
+    var remoteImportGeneration = UUID()
     @Published var showExportOptions = false
     @Published var showFind = false
     @Published var query = ""
@@ -83,6 +87,7 @@ final class ReaderSession: ObservableObject
             .appendingPathComponent("monomark-smoke-\(UUID().uuidString)") :
             URL.applicationSupportDirectory.appendingPathComponent("MonoMark"))
         annotations = AnnotationController(databaseURL: base.appendingPathComponent("annotations.sqlite"))
+        importDirectory = base.appendingPathComponent("Imported Documents")
         settingsDefaults = defaults ?? (temporary ? nil : UserDefaults.standard)
         do
         {
@@ -102,6 +107,9 @@ final class ReaderSession: ObservableObject
         annotations.changed = { [weak self] in
             self?.sendAnnotations()
         }
+        annotations.commentChanged = { [weak self] annotation in
+            self?.command(["type": "annotationComment", "id": annotation.id, "comment": annotation.comment])
+        }
     }
 
     /// Opening a document is the only operation that creates or updates its visit record.
@@ -113,6 +121,7 @@ final class ReaderSession: ObservableObject
         resume: ReadingState? = nil
     )
     {
+        cancelRemoteImport()
         checkpoint()
         generation = UUID()
         let ticket = generation
@@ -288,6 +297,12 @@ final class ReaderSession: ObservableObject
             }
         case "copyPNG": copyPNG(message)
         case "selection": receiveSelection(message)
+        case "quickAnnotation":
+            receiveSelection(message)
+            #if os(iOS)
+            showSidebar = false
+            #endif
+            annotations.addSelection(focusComment: message["focusComment"] as? Bool ?? false)
         case "annotationStatus": annotations.visibleIDs = Set((message["attached"] as? [String] ?? []).prefix(20000))
         case "annotationSelected": annotations.selectAnnotation(message["id"] as? String ?? "")
         case "status": self.message = String((message["message"] as? String ?? "").prefix(500))
@@ -450,6 +465,7 @@ final class ReaderSession: ObservableObject
 
     func close()
     {
+        cancelRemoteImport()
         if var saved = state, !forgotten
         {
             saved.preferences = preferences

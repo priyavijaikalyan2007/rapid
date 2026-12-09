@@ -31,6 +31,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate
     func applicationDidFinishLaunching(_ notification: Notification)
     {
         buildMenu()
+        NSApp.servicesProvider = self
         let arguments = ProcessInfo.processInfo.arguments
         if arguments.contains("--demo") || arguments.contains("--smoke-test")
         {
@@ -431,12 +432,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate
         let app = submenu("Monoleaf", on: bar)
         item("About Monoleaf", #selector(showAbout(_:)), on: app)
         item("Settings…", #selector(settings(_:)), key: ",", on: app)
+        NSApp.servicesMenu = submenu("Services", on: app)
         app.addItem(.separator())
         item("Hide Monoleaf", #selector(NSApplication.hide(_:)), key: "h", target: nil, on: app)
         item("Quit Monoleaf", #selector(NSApplication.terminate(_:)), key: "q", target: nil, on: app)
         let file = submenu("File", on: bar)
         item("Open…", #selector(openFile(_:)), key: "o", on: file)
         item("Open Folder…", #selector(openFolder(_:)), on: file)
+        item("Open Markdown URL…", #selector(openMarkdownURL(_:)), on: file)
         let recent = NSMenuItem(title: "Open Recent", action: nil, keyEquivalent: "")
         recent.submenu = recentMenu
         recentMenu.delegate = self
@@ -445,6 +448,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate
         item("Close", #selector(NSWindow.performClose(_:)), key: "w", target: nil, on: file)
         item("Copy Document Path", #selector(copyDocumentPath(_:)), on: file)
         item("Install Command Line Tool…", #selector(installCommandLine(_:)), on: file)
+        item("Use Monoleaf for Markdown Files…", #selector(setDefaultMarkdown(_:)), on: file)
+        item("Refresh Finder Open Actions", #selector(refreshFinderActions(_:)), on: file)
         item("Print…", #selector(printReader(_:)), key: "p", on: file)
         item("Export Reading Data…", #selector(showExportOptions(_:)), on: file)
         item("Export Notes and Annotations to This File", #selector(exportReadingData(_:)), on: file)
@@ -456,6 +461,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate
         item("Copy", #selector(NSText.copy(_:)), key: "c", target: nil, on: edit)
         item("Paste", #selector(NSText.paste(_:)), key: "v", on: edit)
         item("Select All", #selector(NSText.selectAll(_:)), key: "a", target: nil, on: edit)
+        item(
+            "Highlight Selection",
+            #selector(highlightSelection(_:)),
+            key: "h",
+            modifiers: [.command, .shift],
+            on: edit
+        )
+        item("Comment on Selection", #selector(commentSelection(_:)), key: "k", modifiers: [.command, .shift], on: edit)
         item("Find…", #selector(find(_:)), key: "f", on: edit)
         item("Find Next", #selector(nextMatch(_:)), key: "g", on: edit)
         item("Find Previous", #selector(previousMatch(_:)), key: "G", on: edit)

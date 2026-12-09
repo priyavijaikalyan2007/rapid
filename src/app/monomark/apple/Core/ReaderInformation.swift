@@ -36,7 +36,11 @@ struct ReaderInformation: Sendable
             """
             Select document text, open Notes and Annotations, choose a color, and select Highlight. Add a comment \
             in the expanded panel. Click its quotation or a document highlight to jump to the marked line. New \
-            panels start expanded. Use the toolbar to expand or collapse all panels.
+            panels start expanded. Use the toolbar to expand or collapse all panels. The inspector shows annotation \
+            numbers, a count, and separators. Navigation centers the marked passage when space permits. After selecting \
+            text, use Highlight or Comment in the selection toolbar. On Mac, Command-Shift-H highlights and \
+            Command-Shift-K adds a comment. Return starts a new paragraph in comments. Command-Return or \
+            Control-Return finishes editing. Normal word and paragraph selection gestures remain available.
             """
         ),
         ReaderHelpTopic(
@@ -84,6 +88,7 @@ struct ReaderInformation: Sendable
             """
             Settings offers System, Light, and Dark appearance, installed font families, and sizes for document \
             elements. Customize Colors provides separate Light and Dark palettes, presets, and reset controls. \
+            Font menus group monospaced families before other installed families. \
             Text colors keep at least 4.5:1 contrast. Diagram colors remain separate. Settings save automatically, \
             including when no document is open. New documents inherit those settings. Existing documents retain \
             their saved reader settings. Use File > Print on Mac or \
@@ -93,6 +98,28 @@ struct ReaderInformation: Sendable
             and change with width and typography. Optional source line numbers mark block starts, with ranges on hover. \
             Preserve source line breaks keeps single source newlines visible. Both options are in Reading layout. \
             Subsection numbering follows the source author. Large objects stay on expanded sheets. Printed breaks can differ.
+            """
+        ),
+        ReaderHelpTopic(
+            title: "Open Markdown from the web",
+            detail:
+            """
+            Choose Open Markdown URL in the Mac File menu or mobile Document Actions. Paste a public HTTPS \
+            Markdown URL or GitHub file link. Monoleaf downloads a local UTF-8 copy up to 16 MiB. This action \
+            does not download sibling documents or relative images. Exports change the local copy, not the website. \
+            For a share-sheet action, create a shortcut with Open Markdown in Monoleaf. Set Markdown URL to \
+            Shortcut Input. Enable Show in Share Sheet and accept URLs. Run that shortcut from the browser's share sheet.
+            """
+        ),
+        ReaderHelpTopic(
+            title: "Mac defaults and Finder actions",
+            detail:
+            """
+            The File menu offers Use Monoleaf for Markdown Files. Confirm the change to use Monoleaf from Finder \
+            and the shell open command. The installed monoleaf command also offers --set-default. This choice \
+            applies to Markdown file types. To open selected files or folders, use Finder Services > Open in Monoleaf. \
+            Refresh Finder Open Actions registers the service again. If hidden, enable the service in System Settings \
+            > Keyboard > Keyboard Shortcuts > Services. Finder's folder default stays unchanged.
             """
         )
     ]

@@ -144,6 +144,7 @@ export function scrollToAnnotation(window, root, id)
 {
     const mark = [...root.querySelectorAll('mark[data-annotation]')].find(node => node.dataset.annotation === id);
     if (!mark) { return false; }
-    window.scrollTo(0, Math.max(0, mark.getBoundingClientRect().top + window.scrollY - window.innerHeight * 0.25));
+    const rect = mark.getBoundingClientRect();
+    window.scrollTo(0, Math.max(0, rect.top + window.scrollY + rect.height / 2 - window.innerHeight / 2));
     return true;
 }

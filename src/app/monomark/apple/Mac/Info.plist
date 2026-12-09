@@ -22,6 +22,18 @@
 				<string>public.plain-text</string>
 			</array>
 		</dict>
+		<dict>
+			<key>CFBundleTypeName</key>
+			<string>Markdown workspace</string>
+			<key>CFBundleTypeRole</key>
+			<string>Viewer</string>
+			<key>LSHandlerRank</key>
+			<string>Alternate</string>
+			<key>LSItemContentTypes</key>
+			<array>
+				<string>public.folder</string>
+			</array>
+		</dict>
 	</array>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
@@ -66,8 +78,42 @@
 				<array>
 					<string>md</string>
 					<string>markdown</string>
+					<string>mdown</string>
 				</array>
 			</dict>
+		</dict>
+	</array>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleTypeRole</key>
+			<string>Viewer</string>
+			<key>CFBundleURLName</key>
+			<string>us.outcrop.monoleaf.open</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>monoleaf</string>
+			</array>
+		</dict>
+	</array>
+	<key>NSServices</key>
+	<array>
+		<dict>
+			<key>NSMenuItem</key>
+			<dict>
+				<key>default</key>
+				<string>Open in Monoleaf</string>
+			</dict>
+			<key>NSMessage</key>
+			<string>openInMonoleaf</string>
+			<key>NSPortName</key>
+			<string>Monoleaf</string>
+			<key>NSSendTypes</key>
+			<array>
+				<string>public.file-url</string>
+				<string>NSFilenamesPboardType</string>
+				<string>public.url</string>
+			</array>
 		</dict>
 	</array>
 </dict>

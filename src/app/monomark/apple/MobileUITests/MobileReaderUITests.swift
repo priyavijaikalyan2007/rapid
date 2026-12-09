@@ -9,6 +9,78 @@ import XCTest
 @MainActor
 final class MobileReaderUITests: XCTestCase
 {
+    func testMarkdownURLFormRejectsWebpagesWithoutLeavingTheDocument() throws
+    {
+        let app = exampleApplication()
+        app.launch()
+        expectDocument("Mobile first document", in: app)
+        app.buttons["Document Actions"].tap()
+        app.buttons["Open Markdown URL"].tap()
+        let field = app.textFields["markdown-url-input"]
+        XCTAssertTrue(field.waitForExistence(timeout: 5))
+        field.tap()
+        field.typeText("https://example.invalid/page.html")
+        app.buttons["Open"].tap()
+        XCTAssertTrue(app.staticTexts["Enter an HTTPS Markdown URL or a GitHub Markdown file link."]
+            .waitForExistence(timeout: 5))
+        app.buttons["Cancel"].tap()
+        expectDocument("Mobile first document", in: app)
+    }
+
+    func testQuickCommentKeepsNativeParagraphEntryAndShowsItsNumber() throws
+    {
+        let app = exampleApplication()
+        app.launch()
+        expectDocument("Mobile first document", in: app)
+        let passage = app.webViews.staticTexts["Select this passage for a reading note."].firstMatch
+        XCTAssertTrue(passage.waitForExistence(timeout: 5))
+        passage.press(forDuration: 1)
+        let comment = app.webViews.buttons["Comment"].firstMatch
+        XCTAssertTrue(comment.waitForExistence(timeout: 8))
+        comment.tap()
+        let hierarchy = XCTAttachment(string: app.debugDescription)
+        hierarchy.name = "Quick comment hierarchy"
+        hierarchy.lifetime = .keepAlways
+        add(hierarchy)
+        let editor = app.textViews.matching(NSPredicate(format: "identifier BEGINSWITH 'annotation-comment-'"))
+            .firstMatch
+        XCTAssertTrue(editor.waitForExistence(timeout: 8))
+        editor.tap()
+        editor.typeText("First paragraph\nSecond paragraph")
+        let actual = editor.value as? String ?? ""
+        let screenshot = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        screenshot.name = "Multiline annotation comment"
+        screenshot.lifetime = .keepAlways
+        add(screenshot)
+        XCTAssertTrue(
+            actual.contains("First paragraph\nSecond paragraph"),
+            "Actual comment: \(String(reflecting: actual))"
+        )
+        XCTAssertTrue(app.staticTexts["Annotation 1"].exists)
+    }
+
+    func testCommentFinishShortcutNeedsHardwareConfirmation() throws
+    {
+        let app = exampleApplication()
+        app.launch()
+        expectDocument("Mobile first document", in: app)
+        app.webViews.staticTexts["Select this passage for a reading note."].firstMatch.press(forDuration: 1)
+        let comment = app.webViews.buttons["Comment"].firstMatch
+        XCTAssertTrue(comment.waitForExistence(timeout: 8))
+        comment.tap()
+        let editor = app.textViews.matching(NSPredicate(format: "identifier BEGINSWITH 'annotation-comment-'"))
+            .firstMatch
+        XCTAssertTrue(editor.waitForExistence(timeout: 8))
+        editor.tap()
+        XCTExpectFailure("Open investigation #89: Simulator synthesized modifier keys need hardware confirmation.")
+        editor.typeKey(.return, modifierFlags: .command)
+        let dismissed = expectation(
+            for: NSPredicate(format: "exists == false"),
+            evaluatedWith: app.keyboards.firstMatch
+        )
+        wait(for: [dismissed], timeout: 5)
+    }
+
     override func setUpWithError() throws
     {
         continueAfterFailure = false

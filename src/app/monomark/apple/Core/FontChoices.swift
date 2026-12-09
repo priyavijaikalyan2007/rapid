@@ -7,6 +7,24 @@ import Foundation
 
 enum FontChoices
 {
+    /// Platform traits supply classification. Saved families remain available even when no longer installed.
+    static func grouped(
+        installed: [String], monospaced: Set<String>, current: String
+    ) -> (monospaced: [String], other: [String])
+    {
+        let names = make(installed: installed, current: current)
+        return (
+            names.filter
+            {
+                monospaced.contains($0)
+            },
+            names.filter
+            {
+                !monospaced.contains($0)
+            }
+        )
+    }
+
     static func make(installed: [String], current: String) -> [String]
     {
         var names = Set(installed.filter

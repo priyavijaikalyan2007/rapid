@@ -33,6 +33,25 @@ function fixture(run)
     finally { rmSync(folder, { recursive: true, force: true }); }
 }
 
+test('default Markdown setup is an explicit app command rather than a path', () => fixture(({ link }) => {
+    const result = spawnSync('/bin/bash', [link, '--dry-run', '--set-default'], { encoding: 'utf8' });
+    assert.equal(result.status, 0, result.stderr);
+    assert.match(result.stdout, /monoleaf:\/\/set-default-markdown/);
+}));
+
+test('the end-of-options marker cannot trigger default-app changes', () => fixture(({ link }) => {
+    const result = spawnSync('/bin/bash', [link, '--dry-run', '--', '--set-default'], { encoding: 'utf8' });
+    assert.notEqual(result.status, 0);
+    assert.doesNotMatch(result.stdout, /set-default-markdown/);
+}));
+
+test('explicit HTTPS Markdown URLs are forwarded intact to the native app', () => fixture(({ link }) => {
+    const url = 'https://github.com/org/repo/blob/main/README.md?plain=1';
+    const result = spawnSync('/bin/bash', [link, '--dry-run', url], { encoding: 'utf8' });
+    assert.equal(result.status, 0, result.stderr);
+    assert.match(result.stdout, /github.com\/org\/repo\/blob\/main\/README.md/);
+}));
+
 test('a symlinked launcher resolves dot and parent workspace paths', () => fixture(({ folder, link }) => {
     for (const target of ['.', '..'])
     {

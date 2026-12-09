@@ -69,13 +69,7 @@ struct ReaderSettings: View
                 Picker("Body font", selection: $session.preferences.fontFamily)
                 {
                     Text("System Monospace").tag("ui-monospace")
-                    ForEach(
-                        FontChoices.make(installed: InstalledFonts.families, current: session.preferences.fontFamily),
-                        id: \.self
-                    )
-                    {
-                        Text($0).tag($0)
-                    }
+                    fontOptions(current: session.preferences.fontFamily)
                 }
                 font("Headings font", value: $session.preferences.headingFontFamily)
                 font("Code font", value: $session.preferences.codeFontFamily)
@@ -216,7 +210,25 @@ struct ReaderSettings: View
         Picker(title, selection: value)
         {
             Text(title == "Code font" ? "System Monospace" : "Use body font").tag("")
-            ForEach(FontChoices.make(installed: InstalledFonts.families, current: value.wrappedValue), id: \.self)
+            fontOptions(current: value.wrappedValue)
+        }
+    }
+
+    @ViewBuilder private func fontOptions(current: String) -> some View
+    {
+        let groups = FontChoices.grouped(
+            installed: InstalledFonts.families, monospaced: InstalledFonts.monospacedFamilies, current: current
+        )
+        Section("Monospaced fonts")
+        {
+            ForEach(groups.monospaced, id: \.self)
+            {
+                Text($0).tag($0)
+            }
+        }
+        Section("Other fonts")
+        {
+            ForEach(groups.other, id: \.self)
             {
                 Text($0).tag($0)
             }

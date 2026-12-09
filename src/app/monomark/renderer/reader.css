@@ -129,3 +129,9 @@ table[data-table-key] tr[data-row-alternate="true"] td { background: var(--palet
     .monomark-artifact-actions { gap: 6px; }
     .monomark-artifact-actions button { width: 44px; height: 44px; padding: 9px; }
 }
+
+/* Selection actions preserve native word/paragraph gestures and remain separate from document text. */
+#monomark-selection-actions { position: fixed; z-index: 9; bottom: 12px; left: 50%; transform: translateX(-50%); padding: 8px; max-width: calc(100% - 24px); border: 1px solid GrayText; border-radius: 8px; background: Canvas; color: CanvasText; box-shadow: 0 3px 12px #0003; }
+#monomark-selection-actions:not([hidden]) { display: flex; gap: 8px; }
+#monomark-selection-actions button { min-height: 44px; min-width: 88px; font: 14px -apple-system, sans-serif; }
+@media print { #monomark-selection-actions { display: none !important; } }
