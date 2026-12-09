@@ -1,0 +1,283 @@
+{
+  "date": "2026-12-09",
+  "product": "Monoleaf",
+  "scope": "Post-release owner feedback, issues 94 through 103",
+  "baseline_commit": "36fadbeacf3ad3a3258e535dae69ffcdfd3d7e12",
+  "artifact_kind": "Unsigned local development builds from a modified working copy. No archive, upload, submission or publication.",
+  "source_files_sha256": {
+    "src/app/monomark/README.md": "f61ad50e570855e36afde25054e7f1d924e0a2ec36ff6cbf3ad481b3dc11b003",
+    "src/app/monomark/apple/Core/AnnotationController.swift": "314344e36bc7a266bbf9796c8effcfa871d13614994b92630c5de3f5a7cb60c4",
+    "src/app/monomark/apple/Core/FontChoices.swift": "cbac22ba8b6e85ad54d6c3fc665b4b51b61bfcfdd2f7f538d5c80295e065af3c",
+    "src/app/monomark/apple/Core/ReaderInformation.swift": "9c05a4121c1cf23fe973edb2a30b8bad2d628663833aeb6f73fcf5de71cd5e47",
+    "src/app/monomark/apple/Core/RemoteMarkdownFailure.swift": "9c8d63de2d1941c8ed56006aa1b74303072f658e6d019c8373832b1cfe797643",
+    "src/app/monomark/apple/Core/RemoteMarkdownLoader.swift": "30eb75e748a06285446c8da12693faab1f2553478b015d4fa17a1555ea9c8481",
+    "src/app/monomark/apple/Core/RemoteMarkdownLocation.swift": "90c6edd8dffa25c71fca5a8d94e8b032c5dd24c79af3445f63af37d58852145e",
+    "src/app/monomark/apple/Mac/AppDelegate+Integration.swift": "fe46ff9d6c3bcf7badbd33239efe5e6232cf012ef90daf83d81c9b3b60420687",
+    "src/app/monomark/apple/Mac/AppDelegate.swift": "0682902607d47148b225333d14d6ff4244fa3d70e7eac08c469ad63842006ccd",
+    "src/app/monomark/apple/Mac/Info.plist": "d91d7cb0768ddddc77d3f6fab6ac8b06399d2d86823443c5698b66f956f487e5",
+    "src/app/monomark/apple/Mobile/Info.plist": "c735146c723ac4a937adc66a16e8f7fe836006f970a925ec0bb3a3ee8e69d8d1",
+    "src/app/monomark/apple/Mobile/MobileReaderToolbar.swift": "508903e6acccb8184308a7250a643c475e0d09a2d4b3bcbe5e9bf5b681f7b561",
+    "src/app/monomark/apple/Mobile/MobileReaderView.swift": "815e918aa27016c924e1c6f3c8424620c95cd3ebb45e000485272eb2e4346fb9",
+    "src/app/monomark/apple/MobileUITests/MobileReaderUITests.swift": "5fd3aa5bd5ff8d22428873cb50b4e2d87aa7eec41628391bcfaa510dc13e40c5",
+    "src/app/monomark/apple/MonoMark.xcodeproj/project.pbxproj": "5eaac5ba8118b3d2d3e814b15c2b14bc5f3bffd4108f7e0173e12c55bb4fcbb1",
+    "src/app/monomark/apple/Shared/AnnotationInspector.swift": "26f79e89932dfeb09379aac663d2da7c064d97ab8ebc61d64109cc8d2c62c244",
+    "src/app/monomark/apple/Shared/AnnotationRow.swift": "4ffb948fe56363e74983e0114c11dbab736cde775de41f9474df619886cf3d3b",
+    "src/app/monomark/apple/Shared/InstalledFonts.swift": "f5302cf7ded5fd4cb2c1ad032c0f2f92f6151d60bcda5ca179c1284fd9629bd4",
+    "src/app/monomark/apple/Shared/NativeCommentEditor.swift": "fe33264ab8a6865aa1d0c2d5b9fdcfe9e0f0ecfcd61c47f2a95a9e296442b816",
+    "src/app/monomark/apple/Shared/NativeCommentTextView.swift": "ddffee7651021f46477d768143556de11645549f2d1d67bb8611829abf7269af",
+    "src/app/monomark/apple/Shared/OpenMarkdownIntent.swift": "46c4d171d5e0de14fcd0084b3305913d9b5581ba22e3c3dc97b6b66f04c1722d",
+    "src/app/monomark/apple/Shared/ReaderSession+Import.swift": "e7817a35d492e015a899ac5e256cc7cab2e6e7dfd6b0a1deac92fa7d076ec7ee",
+    "src/app/monomark/apple/Shared/ReaderSession.swift": "41f98a702fed4cc5e84b7ecc82a931245022436faf42bee393fbb8d9212be813",
+    "src/app/monomark/apple/Shared/ReaderSettings.swift": "e9f4e709d927443d825edc14e08f4a5e1298190c696e47d6a52b4f8e0e77a6ac",
+    "src/app/monomark/apple/Shared/ReaderView.swift": "a62118e5f93af768a6b1de09b136fd3872fe03f704cafc034c529ca177adb370",
+    "src/app/monomark/apple/Shared/RemoteImportView.swift": "a7facfa00407fe3fcf8f4e1a95e5cd7386546847ec20b4ff524b473883cf7724",
+    "src/app/monomark/apple/Shared/SidebarView.swift": "76aab673af113b0e6dbfb7a328175cd9973486b46a8440fda67d2e9e1fbbcf76",
+    "src/app/monomark/apple/Tests/AnnotationNavigationTests.swift": "dea1313cc21d0719e94808cf7e30d7594cc0aaa68836ed4d96553a5a43e4ad2d",
+    "src/app/monomark/apple/Tests/ReaderInformationTests.swift": "21389ce8e88f8312c391f715b489971d9a6fd6d6bab80c7fd2a834d6f22bd338",
+    "src/app/monomark/apple/Tests/RemoteMarkdownTests.swift": "05f058bae3449c9fb00a0e5a80b55788cfb48660ce113c00525d93d064912ed1",
+    "src/app/monomark/apple/Tests/StubMarkdownProtocol.swift": "1cbf217b1c77ac50dfecbc1c4399b445327c3a9bfe759d0096d1f8a748010ab5",
+    "src/app/monomark/apple/UITests/ReaderUITests.swift": "3995521064ebd29d24794b4d27235dbcc88675913e04443b2ca56501d0eda949",
+    "src/app/monomark/renderer/index.html": "5bbb7ee213c8474a4c29183f496bddb9e4e6fde4949d1e78a984d92d5ff70321",
+    "src/app/monomark/renderer/reader.css": "280b234cb3519f7d27e892a7ec05b94bf12a6470aae10d8a9a5dde0c616bcc59",
+    "src/app/monomark/renderer/src/annotations.mjs": "c5f89e06c7d532e500e8e3a37920e9b0a4063cb7b1503da97c904a290cd34886",
+    "src/app/monomark/renderer/src/host.mjs": "c0e1fa7c774de1e025073723cc97788504c855bf85f88fdf6ac0910d935ca589",
+    "src/app/monomark/renderer/src/selection-actions.mjs": "f35749509e32e251d98ce411ae5d0542de10ecbe55c9c2cba50bace0eed0be4d",
+    "src/app/monomark/renderer/test/annotations.test.mjs": "212d0eed9e3b59ccb76d667e22cb6a72f58d5b8a9f51310e445ae0b47000ba40",
+    "src/app/monomark/renderer/test/host.test.mjs": "424d255624166cbbfde51f3331357477e9df1577f0b8561907d3dbf5be53a76d",
+    "src/app/monomark/renderer/test/launcher.test.mjs": "cc37a32bf6225d053d12e96e545b60bfe2cacc80fb40a50318ca9c81aa75d066",
+    "src/app/monomark/renderer/test/open-integration.test.mjs": "ac1c909089d9da086c1c38c7855af644b07cdb946b1abab5576394c91671d0d3",
+    "src/app/monomark/renderer/test/selection-actions.test.mjs": "5091c3289e3acf03d96fa788eea078d799c827494ae146ada230ad789ac78295",
+    "src/app/monomark/tools/monomark": "ca8215c48dad1f0fe88c5a99741b8695ac54453f99fe5982c1b63f177e5f7c9b"
+  },
+  "automated": {
+    "command": "./src/app/monomark/build.sh all",
+    "result": "passed",
+    "renderer_tests": 163,
+    "core_tests": 158,
+    "renderer_coverage": {
+      "lines": 98.33,
+      "branches": 88.79,
+      "functions": 95.68
+    },
+    "builds": [
+      "active ARM64 macOS",
+      "generic universal macOS",
+      "generic iOS Simulator",
+      "generic iOS device"
+    ],
+    "log": "/tmp/monoleaf-feedback-final-all.log",
+    "repository": {
+      "command": "./test.sh repository",
+      "result": "passed",
+      "python_tests": 105,
+      "bats_checks": 56,
+      "log": "/tmp/monoleaf-feedback-repository.log"
+    },
+    "style": {
+      "command": "./scripts/check-source-style.sh",
+      "result": "passed",
+      "log": "/tmp/monoleaf-feedback-style-final.log"
+    },
+    "launcher": "Seven launcher tests, ShellCheck and shfmt pass after final formatting."
+  },
+  "native": {
+    "phone": {
+      "devicesAndConfigurations": [
+        {
+          "device": {
+            "architecture": "arm64",
+            "deviceId": "6D9C973A-8E72-4606-8617-5FC24BB4F026",
+            "deviceName": "Monoleaf Dec04 Phone QA",
+            "modelName": "iPhone 12 mini",
+            "osBuildNumber": "23F77",
+            "osVersion": "26.5",
+            "platform": "iOS Simulator"
+          },
+          "expectedFailures": 0,
+          "failedTests": 0,
+          "passedTests": 2,
+          "skippedTests": 0,
+          "testPlanConfiguration": {
+            "configurationId": "1",
+            "configurationName": "Test Scheme Action"
+          }
+        }
+      ],
+      "environmentDescription": "MonoMarkMobileUITests \u00b7 Built with macOS 27.2.1",
+      "expectedFailures": 0,
+      "failedTests": 0,
+      "finishTime": 1796793967.459,
+      "passedTests": 2,
+      "result": "Passed",
+      "runtimeWarnings": [
+        {
+          "issueType": "Runtime Warning",
+          "message": "Adding 'UIKitToolbar' as a subview of UIHostingController.view is not supported and may result in a broken view hierarchy. Add your view above UIHostingController.view in a common superview or insert it into your SwiftUI content in a UIViewRepresentable instead.",
+          "sourceURL": "file:///Users/vijaikalyan/Work/pvk2007/rapid/src/app/monomark/apple/Mobile/MonoMarkMobile.swift"
+        },
+        {
+          "issueType": "Runtime Warning",
+          "message": "Adding 'UIKitToolbar' as a subview of UIHostingController.view is not supported and may result in a broken view hierarchy. Add your view above UIHostingController.view in a common superview or insert it into your SwiftUI content in a UIViewRepresentable instead.",
+          "sourceURL": "file:///Users/vijaikalyan/Work/pvk2007/rapid/src/app/monomark/apple/Mobile/MonoMarkMobile.swift"
+        }
+      ],
+      "skippedTests": 0,
+      "startTime": 1796793931.45,
+      "statistics": [],
+      "testFailures": [],
+      "title": "Test - MonoMarkMobileUITests",
+      "topInsights": [],
+      "totalTestCount": 2
+    },
+    "tablet": {
+      "devicesAndConfigurations": [
+        {
+          "device": {
+            "architecture": "arm64",
+            "deviceId": "30A9258B-F5E8-4508-B539-3A6796B6D82E",
+            "deviceName": "Monoleaf Small iPad Toolbar QA",
+            "modelName": "iPad Air (3rd generation)",
+            "osBuildNumber": "23F77",
+            "osVersion": "26.5",
+            "platform": "iOS Simulator"
+          },
+          "expectedFailures": 0,
+          "failedTests": 0,
+          "passedTests": 2,
+          "skippedTests": 0,
+          "testPlanConfiguration": {
+            "configurationId": "1",
+            "configurationName": "Test Scheme Action"
+          }
+        }
+      ],
+      "environmentDescription": "MonoMarkMobileUITests \u00b7 Built with macOS 27.2.1",
+      "expectedFailures": 0,
+      "failedTests": 0,
+      "finishTime": 1796794034.285,
+      "passedTests": 2,
+      "result": "Passed",
+      "runtimeWarnings": [],
+      "skippedTests": 0,
+      "startTime": 1796794004.353,
+      "statistics": [],
+      "testFailures": [],
+      "title": "Test - MonoMarkMobileUITests",
+      "topInsights": [],
+      "totalTestCount": 2
+    },
+    "passed_cases": [
+      "Open Markdown URL rejects a webpage and preserves the current document",
+      "Quick Comment creates an annotation, preserves exact two-paragraph typing and shows Annotation 1"
+    ],
+    "result_bundles": [
+      "/tmp/monoleaf-feedback-phone-final2.xcresult",
+      "/tmp/monoleaf-feedback-ipad-final2.xcresult"
+    ],
+    "mac": {
+      "executed_tests": 0,
+      "result": "blocked before test initialization",
+      "evidence": [
+        "/tmp/monoleaf-feedback-mac-signed.xcresult",
+        "/tmp/monoleaf-feedback-mac-debug.xcresult"
+      ],
+      "reasons": [
+        "Ad hoc runner and test bundle Team IDs do not match",
+        "Debug-only retry reports Authentication canceled. System authentication is running.",
+        "Direct computer-use fallback reports cmux onboarding is still in progress."
+      ],
+      "harness_build": "Build-for-testing passes after the final window-resize assertion. No test execution is claimed."
+    },
+    "keyboard": {
+      "result": "unverified",
+      "issue": 89,
+      "evidence": "/tmp/monoleaf-comment-key-current.xcresult",
+      "detail": "Exact paragraph entry passes. Synthesized Command-Return does not dismiss the Simulator keyboard. Public native key-command handlers are implemented. No physical external keyboard is available."
+    },
+    "live_url_scheme": {
+      "result": "system consent reached; import not executed",
+      "evidence": "/tmp/monoleaf-feedback-import-phone.png",
+      "detail": "simctl openurl presents Open in Monoleaf. No completed live network import is claimed."
+    }
+  },
+  "fail_first_logs": [
+    "/tmp/monoleaf-feedback-renderer-red.log",
+    "/tmp/monoleaf-feedback-core-red.log",
+    "/tmp/monoleaf-quick-annotation-red.log",
+    "/tmp/monoleaf-touch-action-red.log",
+    "/tmp/monoleaf-remote-open-red.log",
+    "/tmp/monoleaf-system-open-red.log",
+    "/tmp/monoleaf-opening-metadata-red.log",
+    "/tmp/monoleaf-cli-literal-red.log",
+    "/tmp/monoleaf-comment-red.log",
+    "/tmp/monoleaf-comment-tooltip-red.log"
+  ],
+  "integration": {
+    "share_sheet": "Native foreground Open Markdown in Monoleaf AppIntent. The user enables a URL-accepting shortcut in the share sheet. This is not a direct Share Extension.",
+    "app_intent_metadata": "Discoverable URL-parameter action verified in built Mac and mobile Metadata.appintents/extract.actionsdata.",
+    "remote_limits": "Public HTTPS Markdown only, UTF-8, 16 MiB, 30-second request timeout. Relative images and sibling documents are not downloaded.",
+    "defaults": "Explicit File menu and monoleaf --set-default consent flow. No default was changed during verification.",
+    "finder": "Alternate file/folder registration and native Services action. Finder remains the folder default."
+  },
+  "remaining_acceptance": [
+    "Mac narrow-sidebar UI and font-menu inspection",
+    "Mac native multiline and modified Return checks",
+    "Physical mobile keyboard modified Return checks in issue 89",
+    "Enable and execute the share-sheet shortcut",
+    "Live public URL import through the native UI",
+    "Installed-app Markdown default and Finder file/folder Services actions"
+  ],
+  "preserved_owner_file": "src/app/monomark/apple/MonoMark.xcodeproj/xcshareddata/xcschemes/MonoMarkUITests.xcscheme",
+  "issues": [
+    {
+      "number": 94,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/94"
+    },
+    {
+      "number": 95,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/95"
+    },
+    {
+      "number": 96,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/96"
+    },
+    {
+      "number": 97,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/97"
+    },
+    {
+      "number": 98,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/98"
+    },
+    {
+      "number": 99,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/99"
+    },
+    {
+      "number": 100,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/100"
+    },
+    {
+      "number": 101,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/101"
+    },
+    {
+      "number": 102,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/102"
+    },
+    {
+      "number": 103,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/103"
+    }
+  ],
+  "implementation_commit": "82c361e",
+  "local_mac_build": {
+    "version": "1.0.0",
+    "build": 143,
+    "path": "src/app/monomark/build/DerivedData/Build/Products/Release/Monoleaf.app",
+    "source_commit": "82c361e",
+    "log": "/tmp/monoleaf-feedback-local-mac.log",
+    "kind": "unsigned development app, not a signed release",
+    "embedded_source": "82c361ec2367-dirty"
+  }
+}

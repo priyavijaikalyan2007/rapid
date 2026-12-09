@@ -555,5 +555,23 @@
       "MonoMarkPaperLayout",
       "MonoMarkHistory"
     ]
+  },
+  {
+    "name": "MonoleafRemoteMarkdown",
+    "definition": "An explicit URL import resolves public GitHub file links and streams a bounded UTF-8 local copy. Native File/Document Actions, URL routing and a foreground Shortcuts action use the same service. Remote sibling assets are not downloaded.",
+    "anchor_file": "src/app/monomark/apple/Core/RemoteMarkdownLoader.swift",
+    "related": [
+      "MonoMark",
+      "MonoMarkMobileTabs"
+    ]
+  },
+  {
+    "name": "MonoleafQuickAnnotations",
+    "definition": "Selection actions preserve native word and paragraph gestures. The native annotation controller stores numbered highlights and multiline comments separately from source. Focused native text storage owns active comment input. Comment metadata updates do not rebuild document marks.",
+    "anchor_file": "src/app/monomark/apple/Shared/NativeCommentEditor.swift",
+    "related": [
+      "MonoMarkAnnotations",
+      "MonoMarkMobileTabs"
+    ]
   }
 ]

@@ -28,7 +28,7 @@
       "number": 5,
       "id": 6388329169,
       "url": "https://github.com/priyavijaikalyan2007/rapid/issues/5",
-      "progress": "closed",
+      "progress": "in progress",
       "evidence": "specs/monomark.build93-review-smoke.json"
     },
     "notes": {
@@ -598,6 +598,96 @@
       "evidence": "specs/monoleaf.platform-links-deployment.json",
       "commit": "f2c95d3",
       "cloudflareVersionID": "2170e622-0ec7-4126-9079-99145086fd89"
+    },
+    "postrelease-remote-open": {
+      "parent": 8,
+      "category": "feature",
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/94",
+      "number": 94,
+      "progress": "implemented; acceptance pending",
+      "evidence": "specs/monoleaf.postrelease-feedback.json",
+      "commit": "82c361e"
+    },
+    "postrelease-default-markdown": {
+      "parent": 8,
+      "category": "feature",
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/95",
+      "number": 95,
+      "progress": "implemented; acceptance pending",
+      "evidence": "specs/monoleaf.postrelease-feedback.json",
+      "commit": "82c361e"
+    },
+    "postrelease-finder-open-with": {
+      "parent": 8,
+      "category": "feature",
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/96",
+      "number": 96,
+      "progress": "implemented; acceptance pending",
+      "evidence": "specs/monoleaf.postrelease-feedback.json",
+      "commit": "82c361e"
+    },
+    "postrelease-sidebar-sizing": {
+      "parent": 2,
+      "category": "bug",
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/97",
+      "number": 97,
+      "progress": "implemented; acceptance pending",
+      "evidence": "specs/monoleaf.postrelease-feedback.json",
+      "commit": "82c361e"
+    },
+    "postrelease-preview-dismissal": {
+      "parent": 2,
+      "category": "bug",
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/98",
+      "number": 98,
+      "progress": "closed",
+      "evidence": "specs/monoleaf.postrelease-feedback.json",
+      "commit": "82c361e"
+    },
+    "postrelease-monospace-fonts": {
+      "parent": 2,
+      "category": "feature",
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/99",
+      "number": 99,
+      "progress": "implemented; acceptance pending",
+      "evidence": "specs/monoleaf.postrelease-feedback.json",
+      "commit": "82c361e"
+    },
+    "postrelease-annotation-newlines": {
+      "parent": 5,
+      "category": "bug",
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/100",
+      "number": 100,
+      "progress": "implemented; acceptance pending",
+      "evidence": "specs/monoleaf.postrelease-feedback.json",
+      "commit": "82c361e"
+    },
+    "postrelease-annotation-centering": {
+      "parent": 5,
+      "category": "bug",
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/101",
+      "number": 101,
+      "progress": "closed",
+      "evidence": "specs/monoleaf.postrelease-feedback.json",
+      "commit": "82c361e"
+    },
+    "postrelease-annotation-organization": {
+      "parent": 5,
+      "category": "feature",
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/102",
+      "number": 102,
+      "progress": "closed",
+      "evidence": "specs/monoleaf.postrelease-feedback.json",
+      "commit": "82c361e"
+    },
+    "postrelease-quick-annotation": {
+      "parent": 5,
+      "category": "feature",
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/103",
+      "number": 103,
+      "progress": "implemented; acceptance pending",
+      "evidence": "specs/monoleaf.postrelease-feedback.json",
+      "commit": "82c361e"
     }
   },
   "refinements": {

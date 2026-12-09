@@ -417,5 +417,18 @@
       "src/app/monomark/renderer/reader.css",
       "specs/monoleaf.mobile-references-paper.plan.md"
     ]
+  },
+  {
+    "id": "ADR-034",
+    "title": "Route shared Markdown URLs through a foreground Shortcuts action",
+    "date": "2026-12-09",
+    "status": "Accepted",
+    "context": "The owner requested share-sheet opening and direct URL import. Public share-extension APIs do not provide reliable launch of the containing app. A native foreground AppIntent accepts a URL and invokes the app URL scheme. Users enable the action through a share-sheet shortcut. A bounded import service creates a local copy for the existing offline renderer. No universal claim over GitHub web URLs is registered. Shortcuts UI execution remains a manual acceptance check.",
+    "files": [
+      "src/app/monomark/apple/Shared/OpenMarkdownIntent.swift",
+      "src/app/monomark/apple/Core/RemoteMarkdownLocation.swift",
+      "src/app/monomark/apple/Core/RemoteMarkdownLoader.swift",
+      "specs/monoleaf.postrelease-feedback.plan.md"
+    ]
   }
 ]

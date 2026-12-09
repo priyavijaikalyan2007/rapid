@@ -655,3 +655,22 @@ Cloudflare version2170e622-0ec7-4126-9079-99145086fd89 serves both domains.
 Seven live HTTPS checks verify the three actions and Apple's selected platform, including a Mac browser user agent.
 The iPhone selector redirects to the canonical default phone view. Close #93 with monoleaf.platform-links-deployment.json.
 No native binary or App Store setting changed.
+
+
+## Post-release reading and opening refinements — 9 December 2026
+
+Implement the ten owner findings in #94–#103. The local development builds add explicit Markdown URL import,
+a foreground Shortcuts action, Mac Markdown defaults and Finder Services. They also repair adaptive sidebar controls,
+preview dismissal, font grouping, multiline comments, centered annotation navigation, counts and quick annotations.
+Share-sheet setup requires a URL-accepting shortcut. This is not a direct Share Extension.
+
+All163 renderer tests and158 Core tests pass. Active ARM64/universal Mac and Simulator/device mobile builds pass.
+Source style,105 Python tests,56 Bats checks and seven launcher tests pass.
+Two focused native cases pass on each iPhone12mini and iPadAir3 Simulator: URL rejection preserves the document,
+and quick comments preserve exact two-paragraph typing and show an ordinal.
+Mac UI tests cannot initialize because of test-runner signing/authentication. Direct native control reports cmux onboarding incomplete.
+Modified Return on a physical mobile keyboard remains unverified in #89. Ordinary Return now works in the native acceptance cases.
+The URL scheme reaches Apple's Open in Monoleaf consent prompt. A completed live download and Shortcuts execution remain unverified.
+Installed default-handler and Finder Services actions also need manual acceptance. No owner OS default changed.
+See monoleaf.postrelease-feedback.json and the task plan. Preserve the owner-edited Mac UI-test scheme.
+No signed archive, App Store upload, website deployment or public release occurred.

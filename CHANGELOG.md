@@ -10,6 +10,22 @@ Created: 2026
 
 # Changelog
 
+## 9 December 2026
+
+### Added
+
+- Added explicit Markdown URL import, a foreground Shortcuts share action, and local cached web documents.
+- Added Mac Markdown-default selection and Finder file/folder Services actions.
+- Grouped installed monospaced fonts before other font families.
+- Added quick selection highlight/comment actions, annotation counts, numbers, and separators.
+
+### Fixed
+
+- Adapted sidebar navigation to narrow widths through text segments, icon segments, and a menu fallback.
+- Dismissed link previews after the pointer leaves the link and preview.
+- Preserved multiline comment typing through native text storage and metadata-only comment updates.
+- Centered annotation destinations in the document and inspector when possible.
+
 ## 5 December 2026
 
 ### Added
