@@ -35,7 +35,10 @@ test("the catalog exposes all Monoleaf platforms with the published App Store li
     assert.match(card, /href="\/apps\/monoleaf\/"/);
     assert.match(card, /Available on the App Store/);
     assert.match(card, /macOS, iPhone, and iPad/);
-    assert.ok(card.includes(`href="${appStoreUrl}"`));
+    for (const platform of ["iphone", "ipad", "mac"])
+    {
+        assert.ok(card.includes(`href="${appStoreUrl}?platform=${platform}"`));
+    }
     assert.doesNotMatch(card, /review pending|submitted for review|not yet available/i);
 });
 
@@ -47,7 +50,11 @@ test("the product page offers the published download without obsolete review not
     assert.match(product, /itemprop="operatingSystem" content="macOS 15 or later, iOS 18 or later, iPadOS 18 or later"/);
     assert.match(product, /Mac, iPhone, and iPad/);
     assert.doesNotMatch(product, /iPhone and iPad versions are planned/);
-    assert.ok(product.includes(`href="${appStoreUrl}"`));
+    for (const [platform, label] of [["iphone", "iPhone"], ["ipad", "iPad"], ["mac", "Mac"]])
+    {
+        assert.ok(product.includes(`href="${appStoreUrl}?platform=${platform}"`));
+        assert.ok(product.includes(`Download for ${label}</a>`));
+    }
     assert.match(product, /itemprop="downloadUrl"/);
     assert.doesNotMatch(product, /review pending|submitted for review|after release|\.dmg["?]|\.pkg["?]/i);
     const discovery = await readOutput("llms.txt");

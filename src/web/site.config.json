@@ -32,7 +32,8 @@
       "iconOutput": "assets/apps/monoleaf.png",
       "pagePath": "apps/monoleaf/",
       "sourceUrl": "https://github.com/priyavijaikalyan2007/rapid/tree/main/src/app/monomark",
-      "appStoreUrl": "https://apps.apple.com/us/app/monoleaf/id6837811940"
+      "appStoreUrl": "https://apps.apple.com/us/app/monoleaf/id6837811940",
+      "appStorePlatforms": ["iphone", "ipad", "mac"]
     }
   ]
 }

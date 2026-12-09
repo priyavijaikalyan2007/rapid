@@ -100,3 +100,23 @@ test("a canonical Apple app listing is accepted", () =>
     value.apps[0].appStoreUrl = "https://apps.apple.com/us/app/cropprint/id6808373041";
     assert.doesNotThrow(() => validateConfig(value));
 });
+
+for (const platforms of [
+    [], "iphone", null, ["watch"], ["iphone", "iphone"], ["mac", {}], ["iphone", "ipad", "mac", "watch"],
+])
+{
+    test(`invalid App Store platforms are rejected: ${JSON.stringify(platforms)}`, () =>
+    {
+        const value = structuredClone(baseline);
+        value.apps[0].appStorePlatforms = platforms;
+        assert.throws(() => validateConfig(value));
+    });
+}
+
+test("platform download links require a canonical App Store listing", () =>
+{
+    const value = structuredClone(baseline);
+    delete value.apps[0].appStoreUrl;
+    value.apps[0].appStorePlatforms = ["iphone"];
+    assert.throws(() => validateConfig(value));
+});

@@ -1491,3 +1491,12 @@ Pushed website source20fed1f and published Cloudflare versionab893d26-ba6a-4e94-
 Six live HTTPS checks verify the current source, download actions on both domains and public US Apple listing.
 The catalog and Monoleaf guide now show Available on the App Store and link to app6837811940.
 Close #92. Update #72 for public availability while preserving unexecuted acceptance checks.
+
+
+User: "ok. include individual links ot the iPhone, iOS and macOS apps please. You only link the mac App."
+
+Treat the request as separate iPhone, iPad and Mac actions. Apple's shared listing accepts platform selectors.
+Verified public responses select the iPhone, iPad and Mac views. The iphone selector redirects to the default canonical phone view.
+Nine fail-first configuration/publication checks reproduce missing actions and unvalidated platform metadata.
+Add a bounded appStorePlatforms list, a pure URL helper and shared escaped rendering for catalog and product pages.
+Preserve the single-link fallback for applications without platform selection. Track #93 and publish after validation.

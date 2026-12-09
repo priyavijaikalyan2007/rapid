@@ -8,6 +8,8 @@
 // RELATES: build-site.mjs
 // FLOW: Configuration object -> validation -> template build.
 
+import { APP_STORE_PLATFORM_LABELS } from "./app-store-links.mjs";
+
 /** Bounds all configured text before it enters generated markup or a request address. */
 const MAXIMUM_TEXT_LENGTH = 2_000;
 
@@ -143,9 +145,28 @@ function validateApplication(app)
     {
         validateAppStoreAddress(app.appStoreUrl);
     }
+    if (app.appStorePlatforms !== undefined)
+    {
+        validateAppStorePlatforms(app);
+    }
     if (app.sourceUrl)
     {
         validateHttpsAddress(app.sourceUrl, "application sourceUrl");
+    }
+}
+
+/** Reject unbounded, duplicate or unsupported platform actions before output changes. */
+function validateAppStorePlatforms(app)
+{
+    const platforms = app.appStorePlatforms;
+    if (!Array.isArray(platforms) || platforms.length === 0 || platforms.length > 3)
+    {
+        throw new Error("The application appStorePlatforms must contain one to three Apple platforms.");
+    }
+    if (!app.appStoreUrl || new Set(platforms).size !== platforms.length ||
+        !platforms.every((platform) => typeof platform === "string" && Object.hasOwn(APP_STORE_PLATFORM_LABELS, platform)))
+    {
+        throw new Error("Use unique iphone, ipad or mac platforms with an application appStoreUrl.");
     }
 }
 

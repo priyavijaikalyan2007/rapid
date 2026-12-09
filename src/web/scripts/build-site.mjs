@@ -22,6 +22,7 @@ import { fileURLToPath } from "node:url";
 
 import { validateConfig } from "./site-config.mjs";
 import { escapeHtml, escapeAttribute } from "./html.mjs";
+import { appStoreLinks } from "./app-store-links.mjs";
 
 const runFile = promisify(execFile);
 
@@ -99,6 +100,7 @@ function valuesForTemplate(sourcePath, values)
     return {
         ...values,
         appStatus: escapeHtml(app.status),
+        appStoreLinks: createAppStoreLinks(app, false),
         ...(app.appStoreUrl ? { appStoreUrl: escapeAttribute(app.appStoreUrl) } : {}),
     };
 }
@@ -130,7 +132,7 @@ function createAppCards(apps)
     return apps
         .map((app) =>
         {
-            const storeLink = createAppStoreLink(app);
+            const storeLink = createAppStoreLinks(app);
             const detailStyle = app.appStoreUrl ? "btn-outline-primary" : "btn-primary";
             const statusStyle = app.appStoreUrl ? "text-bg-success" : "text-bg-secondary";
             const sourceLink = app.sourceUrl
@@ -161,15 +163,14 @@ function createAppCards(apps)
         .join("\n");
 }
 
-/** Build the explicit Apple download action only when an application has a validated listing. */
-function createAppStoreLink(app)
+/** Build named Apple download actions from validated application metadata. */
+function createAppStoreLinks(app, compact = true)
 {
-    if (!app.appStoreUrl)
-    {
-        return "";
-    }
-    return `<a class="btn btn-primary btn-sm" href="${escapeAttribute(app.appStoreUrl)}"
-      rel="noopener noreferrer">Download on the App Store</a>`;
+    const style = compact ? "btn btn-primary btn-sm" : "btn btn-primary";
+    const metadata = compact ? "" : ' itemprop="downloadUrl"';
+    return appStoreLinks(app).map((link) =>
+        `<a class="${style}" href="${escapeAttribute(link.url)}" rel="noopener noreferrer"${metadata}>` +
+        `${escapeHtml(link.label)}</a>`).join("\n");
 }
 
 /** Loads the configured website analytics property and its local privacy settings. */

@@ -18,6 +18,7 @@ import { readFile, readdir, stat } from "node:fs/promises";
 import path from "node:path";
 import { escapeHtml, escapeAttribute } from "./html.mjs";
 import { validateConfig } from "./site-config.mjs";
+import { appStoreLinks } from "./app-store-links.mjs";
 
 /** Use the same validated application metadata as the template builder. */
 const applicationConfig = JSON.parse(await readFile(new URL("../site.config.json", import.meta.url), "utf8"));
@@ -262,10 +263,13 @@ async function validatePublishedApplications()
     {
         const page = `${app.pagePath}index.html`;
         const product = await readRequiredFile(page);
-        const link = `href="${escapeAttribute(app.appStoreUrl)}"`;
         const status = escapeHtml(app.status);
-        check(home.includes(link), "index.html", `does not link to the ${app.name} App Store listing`);
-        check(product.includes(link), page, "does not link to its configured App Store listing");
+        for (const action of appStoreLinks(app))
+        {
+            const link = `href="${escapeAttribute(action.url)}"`;
+            check(home.includes(link), "index.html", `does not link to ${app.name}: ${action.label}`);
+            check(product.includes(link), page, `does not include ${action.label}`);
+        }
         check(home.includes(status), "index.html", `does not show the ${app.name} availability`);
         check(product.includes(status), page, "does not show its configured availability");
     }

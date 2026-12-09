@@ -221,6 +221,8 @@ The component deploy command requires an explicit mode, matching the root comman
 Monoleaf is available for Mac, iPhone and iPad on the [App Store](https://apps.apple.com/us/app/monoleaf/id6837811940).
 The public listing and Outcrop Inc publisher were verified on 8 December 2026.
 The catalog and product page use the status and appStoreUrl from site.config.json.
+Monoleaf also sets appStorePlatforms to iphone, ipad and mac. Each download button selects that platform on Apple's listing.
+The canonical URL stays unchanged. Applications without appStorePlatforms retain their single download action.
 The crawler summary also links to the same listing. No direct-download package is published by this update.
 
 Public screenshots under site/assets/apps/monoleaf/ include four unchanged Mac synthetic examples
