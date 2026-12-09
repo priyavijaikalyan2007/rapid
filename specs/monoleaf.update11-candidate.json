@@ -410,5 +410,12 @@
       "/tmp/monoleaf-update11-signed-typing.txt"
     ],
     "harness_correction": "Initial follow-up inspected the first of two editors, while Quick Comment focused the second. The corrected check asserts focus and verifies the intended editor."
+  },
+  "signed_store_screenshot_attempt": {
+    "result": "not completed",
+    "reason": "The host denied creation of a new synthetic-fixture folder in the app container. The signed helper could not load the external fixtures, fell back to bundled Welcome and could not find the store-fixture headings. This is a fixture-access limit, not a screenshot comparison pass.",
+    "source_files": "Checked-in AppStore/Fixtures/Welcome.md and Guide.md only",
+    "report": "/tmp/monoleaf-update11-store-screenshots.json",
+    "security_settings_changed": false
   }
 }
