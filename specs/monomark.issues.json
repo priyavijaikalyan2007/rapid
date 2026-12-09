@@ -593,9 +593,11 @@
       "url": "https://github.com/priyavijaikalyan2007/rapid/issues/93",
       "parent": 65,
       "category": "task",
-      "progress": "validated; publication pending",
+      "progress": "closed",
       "plan": "specs/monoleaf.platform-links.plan.md",
-      "evidence": "specs/monoleaf.platform-links-deployment.json"
+      "evidence": "specs/monoleaf.platform-links-deployment.json",
+      "commit": "f2c95d3",
+      "cloudflareVersionID": "2170e622-0ec7-4126-9079-99145086fd89"
     }
   },
   "refinements": {

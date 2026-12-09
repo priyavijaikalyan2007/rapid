@@ -642,3 +642,16 @@ Six live HTTPS checks confirm the source revision, correct download links and pu
 All38 website tests, seven-page validation, lint, source style,105 Python tests and56 Bats checks pass.
 Close #92 with specs/monoleaf.app-store-website-deployment.json. Previously unexecuted mobile acceptance remains open in #72/#89/#90.
 No native binary, store setting or historical submission receipt changed.
+
+
+## Separate platform store actions — 9 December 2026
+
+Source f2c95d3 adds Download for iPhone, Download for iPad and Download for Mac on the catalog and product page.
+The canonical listing stays unchanged. Each action adds the matching Apple platform query parameter.
+The generated-site checker requires every configured action. Other applications keep their existing single-link fallback.
+All52 website tests, seven-page validation, lint, source style,105 Python tests and56 Bats checks pass.
+The pure link helper has100% line, branch and function coverage.
+Cloudflare version2170e622-0ec7-4126-9079-99145086fd89 serves both domains.
+Seven live HTTPS checks verify the three actions and Apple's selected platform, including a Mac browser user agent.
+The iPhone selector redirects to the canonical default phone view. Close #93 with monoleaf.platform-links-deployment.json.
+No native binary or App Store setting changed.

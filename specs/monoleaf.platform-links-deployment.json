@@ -1,0 +1,97 @@
+{
+  "observedAtUTC": "2026-12-09T02:22:24.005276+00:00",
+  "task": 93,
+  "parent": 65,
+  "published": true,
+  "sourceCommit": "f2c95d33c6ca18a9fd64d5ce56d671d15040c91f",
+  "cloudflareVersionID": "2170e622-0ec7-4126-9079-99145086fd89",
+  "canonicalAppStoreUrl": "https://apps.apple.com/us/app/monoleaf/id6837811940",
+  "platformLinks": {
+    "iPhone": "https://apps.apple.com/us/app/monoleaf/id6837811940?platform=iphone",
+    "iPad": "https://apps.apple.com/us/app/monoleaf/id6837811940?platform=ipad",
+    "Mac": "https://apps.apple.com/us/app/monoleaf/id6837811940?platform=mac"
+  },
+  "verification": {
+    "failFirstChecks": 9,
+    "websiteTestsPassed": 52,
+    "htmlPagesValidated": 7,
+    "javascriptLintPassed": true,
+    "sourceStylePassed": true,
+    "smokePassed": true,
+    "repositoryPythonTestsPassed": 105,
+    "repositoryBatsTestsPassed": 56,
+    "newLinkHelperCoverage": {
+      "lines": 100,
+      "branches": 100,
+      "functions": 100
+    },
+    "liveHTTPSChecks": [
+      {
+        "url": "https://apps.apple.com/us/app/monoleaf/id6837811940?platform=iphone",
+        "finalURL": "https://apps.apple.com/us/app/monoleaf/id6837811940",
+        "status": 200,
+        "selectedPlatform": "iPhone"
+      },
+      {
+        "url": "https://apps.apple.com/us/app/monoleaf/id6837811940?platform=ipad",
+        "finalURL": "https://apps.apple.com/us/app/monoleaf/id6837811940?platform=ipad",
+        "status": 200,
+        "selectedPlatform": "iPad"
+      },
+      {
+        "url": "https://apps.apple.com/us/app/monoleaf/id6837811940?platform=mac",
+        "finalURL": "https://apps.apple.com/us/app/monoleaf/id6837811940?platform=mac",
+        "status": 200,
+        "selectedPlatform": "Mac"
+      },
+      {
+        "url": "https://outcrop.us/",
+        "finalURL": "https://outcrop.us/",
+        "status": 200,
+        "visibleGitSHA": "f2c95d33c6ca",
+        "verifiedActions": [
+          "iPhone",
+          "iPad",
+          "Mac"
+        ]
+      },
+      {
+        "url": "https://outcrop.us/apps/monoleaf/",
+        "finalURL": "https://outcrop.us/apps/monoleaf/",
+        "status": 200,
+        "visibleGitSHA": "f2c95d33c6ca",
+        "verifiedActions": [
+          "iPhone",
+          "iPad",
+          "Mac"
+        ]
+      },
+      {
+        "url": "https://www.outcrop.us/",
+        "finalURL": "https://www.outcrop.us/",
+        "status": 200,
+        "visibleGitSHA": "f2c95d33c6ca",
+        "verifiedActions": [
+          "iPhone",
+          "iPad",
+          "Mac"
+        ]
+      },
+      {
+        "url": "https://www.outcrop.us/apps/monoleaf/",
+        "finalURL": "https://www.outcrop.us/apps/monoleaf/",
+        "status": 200,
+        "visibleGitSHA": "f2c95d33c6ca",
+        "verifiedActions": [
+          "iPhone",
+          "iPad",
+          "Mac"
+        ]
+      }
+    ],
+    "appleVerification": "Each public response selected the requested platform, including under a Mac browser user agent. The iPhone URL redirects to the default canonical phone view.",
+    "visualScope": "Existing responsive action styles reused. No new screenshot inspection claimed."
+  },
+  "nativeAppsChanged": false,
+  "storeSettingsChanged": false
+}

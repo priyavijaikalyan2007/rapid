@@ -1500,3 +1500,9 @@ Verified public responses select the iPhone, iPad and Mac views. The iphone sele
 Nine fail-first configuration/publication checks reproduce missing actions and unvalidated platform metadata.
 Add a bounded appStorePlatforms list, a pure URL helper and shared escaped rendering for catalog and product pages.
 Preserve the single-link fallback for applications without platform selection. Track #93 and publish after validation.
+
+
+Published separate iPhone, iPad and Mac App Store actions from sourcef2c95d3 on both domains.
+Cloudflare version2170e622-0ec7-4126-9079-99145086fd89 and seven live HTTPS checks verify the current source and matching Apple platform views.
+All52 website tests and standard checks pass. The link helper has100% line, branch and function coverage.
+Close #93 and push the deployment evidence. Preserve the owner-edited Mac scheme.
