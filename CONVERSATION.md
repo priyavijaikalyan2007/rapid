@@ -1517,3 +1517,8 @@ User: "are you working?"
 Implement issues #94–#103 in the existing Apple targets and bundled renderer. Explain that the supported share-sheet path uses a native foreground Shortcuts action that the user enables. Keep native selection gestures and add explicit fast actions.
 Native acceptance exposes character loss in SwiftUI comment editing. Replace that field with native text storage and avoid rebuilding document highlights after every comment edit. Close the left mobile sidebar when quick comments open the inspector.
 All163 renderer and158 Core tests pass, as do all four platform builds and repository/style checks. Native URL-validation and exact multiline quick-comment cases pass on phone and tablet Simulators. Keep physical keyboard, Mac UI, live URL import, installed defaults/Finder and Shortcuts acceptance open. Record concrete automation limits in specs/monoleaf.postrelease-feedback.json. Preserve the owner's Mac scheme. No public release action is authorized or performed for these changes.
+
+
+User: "quick question - why don't we load remote images or markdown files?"
+
+Current development code supports explicit remote Markdown URL import. Embedded remote images and linked remote documents are not fetched through the reader. The first implementation preserved the offline renderer and downloaded one bounded local file. This was an implementation scope choice. Recommend lazy cached remote images and click-to-open remote Markdown, resolving relative URLs against the original source address. This recommendation is not implemented by this clarification.
