@@ -62,7 +62,18 @@ final class ReaderSession: ObservableObject
     @Published var historyQuery = ""
     @Published var currentPage = 1
     @Published var totalPages = 1
+    var applyingPreferences = false
     @Published var preferences = ReaderPreferences()
+    {
+        didSet
+        {
+            if preferences != oldValue
+            {
+                updatePreferences()
+            }
+        }
+    }
+
     @Published var showSidebar = true
     @Published var rendererReady = false
     @Published var readerZoom = 1.0
@@ -163,9 +174,8 @@ final class ReaderSession: ObservableObject
             if let data = settingsDefaults?.data(forKey: "reader-defaults"),
                let saved = try? JSONDecoder().decode(ReaderPreferences.self, from: data)
             {
-                preferences = saved
+                restorePreferences(saved)
             }
-            preferences.normalize()
         }
         catch
         {
@@ -249,7 +259,7 @@ final class ReaderSession: ObservableObject
                 #else
                 root = folder ?? file
                 #endif
-                state = resume ?? result.1 ?? ReadingState(
+                state = ReadingState.latestForRestore(snapshot: resume, stored: result.1) ?? ReadingState(
                     id: result.0,
                     path: file.path,
                     accessedAt: Date().timeIntervalSince1970
@@ -261,11 +271,10 @@ final class ReaderSession: ObservableObject
                 state?.bookmark = bookmark(file)
                 state?.rootBookmark = root.flatMap(bookmark)
                 readerZoom = ReaderPreferences.bound(state?.zoom ?? 1, 0.5 ... 3, fallback: 1)
-                preferences = ReaderPreferences.forDocument(
+                restorePreferences(ReaderPreferences.forDocument(
                     saved: state?.preferences,
                     defaultsData: settingsDefaults?.data(forKey: "reader-defaults")
-                )
-                preferences.normalize()
+                ))
                 if addHistory
                 {
                     locations = Array(locations.prefix(locationIndex + 1)) + [(file, fragment)]

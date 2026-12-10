@@ -1693,3 +1693,13 @@ Security source tasks #129–133 are closed with implementation and test evidenc
 The default-branch rescan remains #134 under epic #128. The 13 existing Monoleaf issues remain release/quality gates,
 two native investigations and optional numbering. Physical mobile acceptance and refreshed screenshots remain
 pending for this candidate. One universal iOS binary serves iPhone and iPad.
+
+## 10 December 2026: Settings persistence follow-up
+
+The owner reports lost spacing, table, inspector and font settings. Isolated native regressions reproduce two
+failures: preference edits depend on the Settings sheet to write defaults, and restored tab snapshots can win
+over newer durable document settings. The session now saves edits at the model boundary, suppresses writes
+when loading saved choices, and selects the newest same-document checkpoint. New-field serialization tests
+cover the complete value. Both Mac regression paths fail before and pass after the correction. The remaining
+202 Core tests outside the separate in-progress palette cases pass. Mac Release and both mobile destinations
+compile. The owner scheme edit stays untouched. Accessible palettes and About branding follow separately.

@@ -59,10 +59,6 @@ struct ReaderSettings: View
         #if os(macOS)
         .frame(minWidth: 760, idealWidth: 880, minHeight: 560, idealHeight: 640)
         #endif
-        .onChange(of: session.preferences)
-        { _, _ in
-            session.updatePreferences()
-        }
     }
 
     private var detail: some View

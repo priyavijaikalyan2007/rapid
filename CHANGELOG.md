@@ -14,6 +14,9 @@ Created: 2026
 
 ### Fixed
 
+- Persist spacing, fonts, table and inspector edits without relying on Settings view lifetime.
+- Restore newer document checkpoints instead of stale tab settings and preserve app defaults during restoration.
+
 - Avoid formatter-version differences in the mobile device-family build assertion.
 
 - Restrict workflow tokens, validate complete website URL/CSP records, and parse diagram styles through DOMPurify.

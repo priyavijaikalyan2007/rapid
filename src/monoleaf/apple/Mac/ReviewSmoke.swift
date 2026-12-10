@@ -19,7 +19,8 @@ import WebKit
             throw ReaderFailure.unavailable
         }
         defer { defaults.removePersistentDomain(forName: name) }
-        let edited = ReaderSession(defaults: defaults)
+        let directory = source.deletingLastPathComponent().appendingPathComponent("Reading Data")
+        let edited = ReaderSession(defaults: defaults, storageDirectory: directory)
         defer { edited.close() }
         edited.preferences.showLineNumbers = true
         edited.preferences.fontFamily = "JetBrains Mono"
@@ -27,15 +28,42 @@ import WebKit
         edited.preferences.autoReload = false
         edited.preferences.layoutMode = "pages"
         edited.preferences.palette.preset("ocean", dark: true)
-        edited.updatePreferences()
-        let reopened = ReaderSession(defaults: defaults)
+        edited.preferences.characterSpacing = 0.12
+        edited.preferences.lineHeight = 2.1
+        edited.preferences.headingFontFamily = "Courier"
+        edited.preferences.tableFontFamily = "Menlo"
+        edited.preferences.tableAppearance.headerRow = false
+        edited.preferences.tableAppearance.footerRow = true
+        edited.preferences.tableAppearance.lastColumn = true
+        edited.preferences.inspectorAppearance.notesFontFamily = "Courier"
+        edited.preferences.inspectorAppearance.annotationSize = 20
+        let reopened = ReaderSession(defaults: defaults, storageDirectory: directory)
         defer { reopened.close() }
         let retained = reopened.preferences == edited.preferences
         reopened.open(source)
         try await waitForOpen(reopened)
+        let inherited = reopened.preferences == edited.preferences
+        guard let snapshot = reopened.state
+        else
+        {
+            throw ReaderFailure.invalidStore
+        }
+        reopened.preferences.characterSpacing = 0.19
+        reopened.preferences.tableAppearance.firstColumn = true
+        reopened.preferences.inspectorAppearance.notesSize = 23
+        reopened.updatePreferences()
+        reopened.close()
+        let restored = ReaderSession(defaults: defaults, storageDirectory: directory)
+        defer { restored.close() }
+        restored.reopen(snapshot)
+        try await waitForOpen(restored)
         return [
-            "emptyWindowEditsPersist": retained,
-            "firstDocumentUsesSavedSettings": reopened.preferences == edited.preferences
+            "emptyWindowEditsPersistWithoutSheet": retained,
+            "firstDocumentUsesSavedSettings": inherited,
+            "restoredTabUsesLatestDurableSettings": restored.preferences == reopened.preferences,
+            "passiveRestoreKeepsAppDefaults": ReaderPreferences.forDocument(
+                saved: nil, defaultsData: defaults.data(forKey: "reader-defaults")
+            ) == reopened.preferences
         ]
     }
 

@@ -53,6 +53,16 @@ struct ReaderPreferencesPersistenceTests
         preferences.codeSize = 16
         preferences.tableSize = 17
         preferences.captionSize = 15
+        preferences.characterSpacing = 0.12
+        preferences.tableAppearance.headerRow = false
+        preferences.tableAppearance.footerRow = true
+        preferences.tableAppearance.firstColumn = true
+        preferences.tableAppearance.borderWidth = 3
+        preferences.inspectorAppearance.annotationFontFamily = "Menlo"
+        preferences.inspectorAppearance.notesFontFamily = "Courier"
+        preferences.inspectorAppearance.annotationSize = 22
+        preferences.inspectorAppearance.notesSize = 20
+        preferences.inspectorAppearance.commentHeight = 260
         preferences.lineHeight = 1.8
         preferences.pageWidth = 800
         preferences.autoReload = false
@@ -82,5 +92,25 @@ struct ReaderPreferencesPersistenceTests
         #expect(ReaderPreferences.forDocument(
             saved: nil, defaultsData: defaults.data(forKey: "reader-defaults")
         ) == ReaderPreferences())
+    }
+
+    @Test func restoredTabsUseTheNewestSameDocumentRecord()
+    {
+        var snapshot = ReadingState(id: "same", path: "/tmp/Example.md", accessedAt: 10)
+        snapshot.preferences = ReaderPreferences()
+        var checkpoint = snapshot
+        checkpoint.updatedAt = 20
+        checkpoint.preferences?.characterSpacing = 0.12
+        #expect(ReadingState.latestForRestore(snapshot: snapshot, stored: checkpoint) == checkpoint)
+        #expect(ReadingState.latestForRestore(snapshot: checkpoint, stored: snapshot) == checkpoint)
+        #expect(ReadingState.latestForRestore(snapshot: nil, stored: checkpoint) == checkpoint)
+        #expect(ReadingState.latestForRestore(snapshot: snapshot, stored: nil) == snapshot)
+    }
+
+    @Test func restorationDoesNotReplaceAnUnrelatedSnapshot()
+    {
+        let snapshot = ReadingState(id: "first", path: "/tmp/First.md", accessedAt: 10)
+        let unrelated = ReadingState(id: "second", path: "/tmp/Second.md", accessedAt: 20)
+        #expect(ReadingState.latestForRestore(snapshot: snapshot, stored: unrelated) == snapshot)
     }
 }

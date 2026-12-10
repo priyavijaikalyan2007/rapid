@@ -56,8 +56,24 @@ extension ReaderSession
         return value
     }
 
+    /// Restoration must never promote an older document's choices to app defaults.
+    func restorePreferences(_ saved: ReaderPreferences)
+    {
+        applyingPreferences = true
+        defer { applyingPreferences = false }
+        preferences = saved
+        preferences.normalize()
+    }
+
     func updatePreferences()
     {
+        guard !applyingPreferences
+        else
+        {
+            return
+        }
+        applyingPreferences = true
+        defer { applyingPreferences = false }
         preferences.normalize()
         let reparse = appliedFileLinks != preferences.implicitFileLinks ||
             appliedSectionLinks != preferences.implicitSectionLinks

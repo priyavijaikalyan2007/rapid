@@ -1173,5 +1173,28 @@
       "parent": 113,
       "progress": "closed"
     }
+  },
+  "settings_accessibility": {
+    "persistence": {
+      "number": 136,
+      "id": 6922373292,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/136",
+      "parent": 112,
+      "progress": "in progress"
+    },
+    "palettes": {
+      "number": 137,
+      "id": 6922373640,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/137",
+      "parent": 7,
+      "progress": "in progress"
+    },
+    "about": {
+      "number": 138,
+      "id": 6922373965,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/138",
+      "parent": 2,
+      "progress": "in progress"
+    }
   }
 }
