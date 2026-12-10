@@ -170,7 +170,8 @@ import WebKit
         let exported = try AnnotationExporter.render(source: String(decoding: original, as: UTF8.self), notes: notes)
         report["exportSourceHash"] = notes.sourceHash == DocumentStamp.make(String(decoding: original, as: UTF8.self))
         report["exportSectionAndLine"] = exported.contains("**Source lines:** 8") && exported.contains("Three forms")
-        report["passed"] = accessible && checksPass(report, typography: false) && checksPass(before) && annotation.anchors
+        report["passed"] = accessible && checksPass(report, typography: false) && checksPass(before) && annotation
+            .anchors
             .count == 1 &&
             annotation.anchors.first?.quote == "3. Three forms" && report["sourceUnchanged"] as? Bool == true
         report["passed"] = report["passed"] as? Bool == true && report["exportSourceHash"] as? Bool == true &&

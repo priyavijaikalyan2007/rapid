@@ -13,7 +13,7 @@
     },
     "regressions_after": "passed",
     "complete_serialization": "spacing, fonts, inspector layout and table settings preserved",
-    "restore_policy": "newest same-document checkpoint, passive restore does not write app defaults"
+    "restore_policy": "newest same-document preferences, explicit per-tab position and access grants retained; passive restore does not write defaults"
   },
   "palettes": {
     "presets": [
@@ -44,7 +44,7 @@
     "metadata": "native primary text"
   },
   "verification": {
-    "core_tests": 213,
+    "core_tests": 214,
     "renderer_tests": 178,
     "native_builds": 4,
     "phone_cases": 4,
@@ -57,5 +57,11 @@
   },
   "evidence_directory": "local/verification/monoleaf/settings-accessibility-20261210",
   "physical_device_acceptance": "not run for this revision",
-  "publication": "no upload, submission or deployment"
+  "publication": "no upload, submission or deployment",
+  "rejected_candidate": {
+    "build": 178,
+    "reason": "signed lifecycle check caught cached history replacing explicit tab positions",
+    "published": false,
+    "repair": "merge newer preferences into the snapshot while retaining its zoom, anchor, offset and grants"
+  }
 }

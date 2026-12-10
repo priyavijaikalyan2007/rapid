@@ -7,11 +7,11 @@
 
 Reproduce lost spacing, inspector, table and font preferences through actual session restoration. Store edits at
 the session boundary, independently of whether the Settings sheet remains mounted. Restore saved data without
-writing older values into app defaults. Compare restored tab descriptors with the latest durable reading record.
+writing older values into app defaults. Compare restored tab preferences with the latest durable reading record. Preserve explicit per-tab positions and grants.
 Keep existing document-specific choices. Do not replace user data or change published bundle identifiers.
 
 No pattern required - simple function/class suffices. Keep the existing observable session and typed Core values.
-ReaderSession applies preferences. ReadingState chooses the newest eligible record. ReaderPalette resolves
+ReaderSession applies preferences. ReadingState merges fresh preferences into explicit tab snapshots. ReaderPalette resolves
 bounded color choices. Native controls show named presets, explanations and the actual app icon in About.
 
 ## Interfaces and affected files

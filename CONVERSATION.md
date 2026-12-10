@@ -1715,3 +1715,12 @@ repository and source checks pass. Standards and limits are in specs/monoleaf.ac
 About now uses the actual Monoleaf icon on Mac, iPhone and iPad. The title uses American Typewriter Bold,
 a slab-serif family that matches the icon's style. Version and revision details use primary native text.
 The phone screenshot confirms the title, artwork and metadata fit. Both mobile About tests and all builds pass.
+
+The exact signed build 178 lifecycle gate caught a restoration conflict before packaging completion. Choosing
+a complete newer history record also replaced an explicit tab's zoom and offset. The restore policy now merges
+only newer preferences into the tab snapshot. A focused regression reproduces the conflict before the repair.
+Per-tab positions and grants remain authoritative. Candidate 178 is rejected and was not uploaded or installed.
+
+The corrected restore policy passes the full native lifecycle suite, including explicit-tab position precedence.
+All 214 Core and 178 renderer cases and all four builds pass. Source formatting and repository checks pass.
+A replacement clean-source candidate will supersede rejected build 178.

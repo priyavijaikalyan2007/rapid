@@ -94,7 +94,7 @@ struct ReaderPreferencesPersistenceTests
         ) == ReaderPreferences())
     }
 
-    @Test func restoredTabsUseTheNewestSameDocumentRecord()
+    @Test func restoredTabsUseFreshSameDocumentPreferences()
     {
         var snapshot = ReadingState(id: "same", path: "/tmp/Example.md", accessedAt: 10)
         snapshot.preferences = ReaderPreferences()
@@ -112,5 +112,25 @@ struct ReaderPreferencesPersistenceTests
         let snapshot = ReadingState(id: "first", path: "/tmp/First.md", accessedAt: 10)
         let unrelated = ReadingState(id: "second", path: "/tmp/Second.md", accessedAt: 20)
         #expect(ReadingState.latestForRestore(snapshot: snapshot, stored: unrelated) == snapshot)
+    }
+
+    @Test func freshSettingsKeepAnExplicitTabsReadingPosition()
+    {
+        var tab = ReadingState(id: "same", path: "/tmp/Example.md", accessedAt: 10)
+        tab.zoom = 1.4
+        tab.anchor = "chapter"
+        tab.offset = 80
+        tab.preferences = ReaderPreferences()
+        var checkpoint = tab
+        checkpoint.updatedAt = 20
+        checkpoint.zoom = 1
+        checkpoint.anchor = ""
+        checkpoint.offset = 0
+        checkpoint.preferences?.characterSpacing = 0.12
+        let restored = ReadingState.latestForRestore(snapshot: tab, stored: checkpoint)
+        #expect(restored?.zoom == tab.zoom)
+        #expect(restored?.anchor == tab.anchor)
+        #expect(restored?.offset == tab.offset)
+        #expect(restored?.preferences == checkpoint.preferences)
     }
 }

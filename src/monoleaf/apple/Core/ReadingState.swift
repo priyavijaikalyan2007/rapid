@@ -30,7 +30,7 @@ struct ReadingState: Codable, Equatable, Identifiable, Sendable
         URL(fileURLWithPath: path).lastPathComponent
     }
 
-    /// Tab snapshots preserve order and grants. A newer durable checkpoint owns reading settings and position.
+    /// Tab snapshots own position and grants. Newer durable preferences can replace stale appearance choices.
     static func latestForRestore(snapshot: ReadingState?, stored: ReadingState?) -> ReadingState?
     {
         guard let snapshot, let stored
@@ -45,6 +45,14 @@ struct ReadingState: Codable, Equatable, Identifiable, Sendable
         }
         let savedTime = stored.updatedAt ?? stored.accessedAt
         let snapshotTime = snapshot.updatedAt ?? snapshot.accessedAt
-        return savedTime >= snapshotTime ? stored : snapshot
+        guard savedTime >= snapshotTime, let preferences = stored.preferences
+        else
+        {
+            return snapshot
+        }
+        var restored = snapshot
+        restored.preferences = preferences
+        restored.updatedAt = stored.updatedAt
+        return restored
     }
 }
