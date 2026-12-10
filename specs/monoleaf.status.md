@@ -821,3 +821,13 @@ Live verification shows 13 remaining issues: two umbrella trackers, two release 
 follow-ups, two investigations and one deferred proposal. Refreshed descriptions for #1/#8/#107 distinguish
 current signed Mac build 161 from historical candidates. No unresolved check is marked passed.
 See monoleaf.issue-closure-20261210.json. Publication remains separate release work.
+
+## Reader refinements, 10 December 2026
+
+The owner requests eleven refinements, tracked by feature groups #112/#113/#114 and children #115–#125.
+Preferences now include independent table region colors, final-row footer, edge-column emphasis, interior/exterior
+borders, border width and bounded character spacing. Global table boundaries prevent per-group footer repetition.
+The Mac Help menu selects Settings Help. The requested Start page will retain all previous tabs behind it.
+Preference verification passes 184 Core and 172 renderer tests, all four builds, three distinct phone cases,
+three tablet cases and synthetic Mac Help/table inspection. Annotation and reading-library work remains in progress.
+See monoleaf.reading-refinements.plan.md and monoleaf.reading-refinements.json. No release operation occurred.

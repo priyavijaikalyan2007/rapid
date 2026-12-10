@@ -264,6 +264,8 @@ function indexTable(token, context, blockID, table)
     if (table)
     {
         token.attrSet('data-table-key', table.key);
+        token.attrSet('data-table-start', String(table.part === 0));
+        token.attrSet('data-table-end', String(table.rowStart + table.rows === table.totalRows));
         token.attrSet('style', 'table-layout:fixed;width:100%');
         token.attrSet('aria-label', `Table, rows ${table.rowStart + 1}–${table.rowStart + table.rows} of ${table.totalRows}`);
     }

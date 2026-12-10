@@ -135,3 +135,33 @@ table[data-table-key] tr[data-row-alternate="true"] td { background: var(--palet
 #monoleaf-selection-actions:not([hidden]) { display: flex; gap: 8px; }
 #monoleaf-selection-actions button { min-height: 44px; min-width: 88px; font: 14px -apple-system, sans-serif; }
 @media print { #monoleaf-selection-actions { display: none !important; } }
+
+/* Tracking changes text geometry, while math and authored diagrams retain their own layout. */
+body,h1,h2,h3,h4,h5,h6,code,pre,table,figcaption { letter-spacing: var(--reader-letter-spacing, 0em); }
+.katex,.monoleaf-diagram,.monoleaf-diagram * { letter-spacing: normal; }
+/* Borders describe the complete table, including virtual groups. Interior and exterior are independent. */
+table { border: 0 solid var(--palette-tableBorder, GrayText); }
+th,td { border: 0 solid var(--palette-tableBorder, GrayText); }
+.monoleaf-table-inner table tr > :not(:last-child) { border-right-width: var(--table-border-width, 1px); }
+.monoleaf-table-inner table tr:not(:last-child) > *,
+.monoleaf-table-inner table thead > tr:last-child > * { border-bottom-width: var(--table-border-width, 1px); }
+.monoleaf-table-outer table { border-width: var(--table-border-width, 1px); }
+.monoleaf-table-outer table[data-table-start="false"] { border-top-width: 0; }
+.monoleaf-table-outer table[data-table-end="false"] { border-bottom-width: 0; }
+table > thead > tr > th { color: var(--palette-tableHeaderText, CanvasText); }
+.monoleaf-table-first-column :is(table,table[data-table-key]) > tbody > tr > td:first-child
+{ color: var(--palette-firstColumnText, CanvasText); background: var(--palette-firstColumnBackground, Canvas); }
+.monoleaf-table-last-column :is(table,table[data-table-key]) > tbody > tr > td:last-child
+{ color: var(--palette-lastColumnText, CanvasText); background: var(--palette-lastColumnBackground, Canvas); }
+/* Header/footer roles take precedence over column emphasis. Footer means an explicitly selected final body row. */
+.monoleaf-table-footer :is(table,table[data-table-key]):not([data-table-end="false"]) > tbody > tr:last-child > td
+{ color: var(--palette-tableFooterText, CanvasText); background: var(--palette-tableFooterBackground, Canvas); font-weight: 600; }
+@media print
+{
+    table,th,td { border-color: #666666; }
+    table > thead > tr > th,
+    .monoleaf-table-first-column :is(table,table[data-table-key]) > tbody > tr > td:first-child,
+    .monoleaf-table-last-column :is(table,table[data-table-key]) > tbody > tr > td:last-child,
+    .monoleaf-table-footer :is(table,table[data-table-key]):not([data-table-end="false"]) > tbody > tr:last-child > td
+    { color: black; background: #eeeeee; }
+}

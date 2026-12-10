@@ -44,7 +44,7 @@ struct ReaderPaletteSettings: View
                 }
                 roles("Headings", values: Array(PaletteRole.allCases.prefix(6)))
                 roles("Captions, equations, and callouts", values: Array(PaletteRole.allCases[6 ... 10]))
-                roles("Tables", values: Array(PaletteRole.allCases.suffix(5)))
+                roles("Tables", values: PaletteRole.tableRoles)
                 Section("Readability")
                 {
                     Text("Text colors keep at least 4.5:1 contrast. Black or white replaces a color if needed.")
@@ -92,37 +92,8 @@ struct ReaderPaletteSettings: View
         {
             ForEach(values, id: \.rawValue)
             { role in
-                Picker(role.label, selection: Binding(
-                    get: {
-                        session.preferences.palette.choice(role: role, dark: dark)
-                    },
-                    set: {
-                        session.preferences.palette.set(role: role, choice: $0, dark: dark)
-                    }
-                ))
-                {
-                    ForEach(PaletteSwatch.allCases, id: \.rawValue)
-                    { swatch in
-                        HStack
-                        {
-                            Circle().fill(color(swatch, surface: role.isSurface)).frame(width: 12, height: 12)
-                            Text(swatch.label)
-                        }.tag(swatch.rawValue)
-                    }
-                }
+                ReaderPaletteRolePicker(session: session, role: role, dark: dark)
             }
         }
-    }
-
-    private func color(_ swatch: PaletteSwatch, surface: Bool) -> Color
-    {
-        let hex = swatch.hex(dark: dark, surface: surface)
-        let rgb = UInt32(hex.dropFirst(), radix: 16) ?? 0
-        return Color(
-            .sRGB,
-            red: Double((rgb >> 16) & 255) / 255,
-            green: Double((rgb >> 8) & 255) / 255,
-            blue: Double(rgb & 255) / 255
-        )
     }
 }

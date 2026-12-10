@@ -40,6 +40,15 @@ extension ReaderSettings
             size("Code", value: $session.preferences.codeSize)
             size("Tables", value: $session.preferences.tableSize)
             size("Captions", value: $session.preferences.captionSize)
+            Stepper(
+                """
+                Character spacing: \
+                \(session.preferences.characterSpacing.formatted(.number.precision(.fractionLength(2)))) em
+                """,
+                value: $session.preferences.characterSpacing,
+                in: -0.05 ... 0.25,
+                step: 0.01
+            ).accessibilityIdentifier("character-spacing")
             Slider(value: $session.preferences.lineHeight, in: 1.1 ... 2.5)
             {
                 Text("Line spacing")

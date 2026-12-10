@@ -10,6 +10,8 @@ enum PaletteRole: String, CaseIterable, Sendable
     case heading1, heading2, heading3, heading4, heading5, heading6
     case caption, equation, calloutText, calloutBackground, calloutBorder
     case tableText, tableBackground, tableHeaderBackground, rowAlternate, columnAlternate
+    case tableHeaderText, tableFooterText, tableFooterBackground
+    case firstColumnText, firstColumnBackground, lastColumnText, lastColumnBackground, tableBorder
 
     var label: String
     {
@@ -31,22 +33,58 @@ enum PaletteRole: String, CaseIterable, Sendable
         case .tableHeaderBackground: "Table header background"
         case .rowAlternate: "Alternate rows"
         case .columnAlternate: "Alternate columns"
+        case .tableHeaderText: "Header text"
+        case .tableFooterText: "Footer text"
+        case .tableFooterBackground: "Footer background"
+        case .firstColumnText: "First-column text"
+        case .firstColumnBackground: "First-column background"
+        case .lastColumnText: "Last-column text"
+        case .lastColumnBackground: "Last-column background"
+        case .tableBorder: "Table borders"
         }
     }
 
     var isSurface: Bool
     {
-        [.calloutBackground, .tableBackground, .tableHeaderBackground, .rowAlternate, .columnAlternate].contains(self)
+        [
+            .calloutBackground,
+            .tableBackground,
+            .tableHeaderBackground,
+            .rowAlternate,
+            .columnAlternate,
+            .tableFooterBackground,
+            .firstColumnBackground,
+            .lastColumnBackground
+        ].contains(self)
+    }
+
+    static var tableRoles: [Self]
+    {
+        [
+            .tableText,
+            .tableBackground,
+            .tableHeaderText,
+            .tableHeaderBackground,
+            .tableFooterText,
+            .tableFooterBackground,
+            .firstColumnText,
+            .firstColumnBackground,
+            .lastColumnText,
+            .lastColumnBackground,
+            .rowAlternate,
+            .columnAlternate,
+            .tableBorder
+        ]
     }
 
     var defaultChoice: PaletteSwatch
     {
         switch self
         {
-        case .heading1, .heading4, .calloutBackground, .calloutBorder, .columnAlternate: .blue
+        case .heading1, .heading4, .calloutBackground, .calloutBorder, .columnAlternate, .firstColumnBackground: .blue
         case .heading2, .equation: .purple
-        case .heading3: .teal
-        case .caption, .tableHeaderBackground, .rowAlternate: .gray
+        case .heading3, .lastColumnBackground: .teal
+        case .caption, .tableHeaderBackground, .tableFooterBackground, .rowAlternate, .tableBorder: .gray
         default: .neutral
         }
     }

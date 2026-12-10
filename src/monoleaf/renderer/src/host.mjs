@@ -18,6 +18,7 @@ import { cssFontFamily } from './typography.mjs';
 import { paperGeometry, layoutBlocks, pageAt, reconcileViewport, updateViewportSpacers } from './page-layout.mjs';
 import { enhanceContent, refreshImages } from './rich-content.mjs';
 import { applyPalette } from './palette.mjs';
+import { applyTableAppearance, applyCharacterSpacing } from './table-appearance.mjs';
 import { decorateSourceLine } from './source-lines.mjs';
 import { createDocumentSelection } from './selection-controller.mjs';
 import { createSelectionActions } from './selection-actions.mjs';
@@ -499,6 +500,8 @@ function applyPreferences(value)
     }
     (preferences.headingSizes || [30, 25, 21, 18, 16, 15]).forEach((size, index) => style.setProperty(`--h${index + 1}`, `${Number(size)}px`));
     style.setProperty('--line-height', String(preferences.lineHeight || 1.65));
+    applyTableAppearance(document, preferences.tableAppearance);
+    applyCharacterSpacing(document, preferences.characterSpacing);
     document.body.classList.toggle('monoleaf-column-banding', !!preferences.columnBanding);
     document.body.classList.toggle('monoleaf-preserve-breaks', !!preferences.preserveLineBreaks);
     document.body.classList.toggle('monoleaf-line-numbers', !!preferences.showLineNumbers);

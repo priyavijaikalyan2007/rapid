@@ -16,18 +16,14 @@ struct ReaderSettings: View
     @ObservedObject var session: ReaderSession
     @AppStorage("appearance-mode") var appearance = "system"
     @State var palette = false
-    #if os(macOS)
-    @State private var category: ReaderSettingsCategory? = .appearance
-    #else
-    @State private var category: ReaderSettingsCategory?
-    #endif
+    @State var tablePaletteDark = false
     @State private var compactColumn: NavigationSplitViewColumn = .sidebar
 
     var body: some View
     {
         NavigationSplitView(preferredCompactColumn: $compactColumn)
         {
-            List(ReaderSettingsCategory.allCases, selection: $category)
+            List(ReaderSettingsCategory.allCases, selection: $session.settingsCategory)
             { item in
                 NavigationLink(value: item)
                 {
@@ -73,11 +69,11 @@ struct ReaderSettings: View
     {
         Form
         {
-            categorySections(category ?? .appearance)
+            categorySections(session.settingsCategory ?? .appearance)
         }
         .formStyle(.grouped)
-        .navigationTitle((category ?? .appearance).rawValue)
-        .id(category)
+        .navigationTitle((session.settingsCategory ?? .appearance).rawValue)
+        .id(session.settingsCategory)
     }
 
     @ViewBuilder private func categorySections(_ category: ReaderSettingsCategory) -> some View

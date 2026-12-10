@@ -14,6 +14,9 @@ Created: 2026
 
 ### Changed
 
+- Add table region colors, footer/edge-column emphasis, independent borders and character spacing controls.
+- Route the Mac Help menu directly to the Settings Help category.
+
 - Show Help and About directly in separate Settings categories and share their content with Mac menu windows.
 
 - Organize Settings into native categories with split panes on Mac/iPad and stacked navigation on compact mobile screens.

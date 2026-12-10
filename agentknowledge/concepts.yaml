@@ -618,5 +618,15 @@
     "related": [
       "MonoleafSettingsNavigation"
     ]
+  },
+  {
+    "name": "MonoleafTableAppearance",
+    "definition": "Bounded persisted table region/border controls and character tracking use a validated native-to-renderer bridge. Independent light/dark inks retain contrast. Global first/last group metadata prevents repeated footer/exterior styling on large tables.",
+    "anchor_file": "src/monoleaf/apple/Core/TableAppearance.swift",
+    "related": [
+      "MonoleafPalette",
+      "MonoleafRenderer",
+      "MonoleafSettingsNavigation"
+    ]
   }
 ]

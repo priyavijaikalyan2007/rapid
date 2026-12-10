@@ -95,14 +95,6 @@ extension ReaderSettings
         }
     }
 
-    var tablesSection: some View
-    {
-        Section("Tables")
-        {
-            Toggle("Band columns instead of rows", isOn: $session.preferences.columnBanding)
-        }
-    }
-
     var historySection: some View
     {
         Section("History")

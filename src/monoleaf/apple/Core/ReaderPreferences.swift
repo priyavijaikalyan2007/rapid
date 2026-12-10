@@ -14,6 +14,8 @@ import Foundation
 struct ReaderPreferences: Codable, Equatable, Sendable
 {
     var palette = ReaderPalette()
+    var tableAppearance = TableAppearance()
+    var characterSpacing = 0.0
     var fontFamily = "ui-monospace"
     var headingFontFamily = ""
     var codeFontFamily = ""
@@ -42,7 +44,7 @@ struct ReaderPreferences: Codable, Equatable, Sendable
     private enum CodingKeys: String, CodingKey
     {
         case fontFamily, headingFontFamily, codeFontFamily, tableFontFamily, captionFontFamily
-        case paperSize, layoutMode, palette
+        case paperSize, layoutMode, palette, tableAppearance, characterSpacing
         case preserveLineBreaks, showLineNumbers, autoReload
         case implicitFileLinks, implicitSectionLinks
         case bodySize, headingSizes, codeSize, tableSize, captionSize, lineHeight, pageWidth, columnBanding
@@ -73,6 +75,9 @@ struct ReaderPreferences: Codable, Equatable, Sendable
         paperSize = try values.decodeIfPresent(String.self, forKey: .paperSize) ?? "system"
         layoutMode = try values.decodeIfPresent(String.self, forKey: .layoutMode) ?? "pageless"
         palette = try values.decodeIfPresent(ReaderPalette.self, forKey: .palette) ?? ReaderPalette()
+        tableAppearance = try values
+            .decodeIfPresent(TableAppearance.self, forKey: .tableAppearance) ?? TableAppearance()
+        characterSpacing = try values.decodeIfPresent(Double.self, forKey: .characterSpacing) ?? 0
         normalize()
     }
 
@@ -80,6 +85,8 @@ struct ReaderPreferences: Codable, Equatable, Sendable
     mutating func normalize()
     {
         palette.normalize()
+        tableAppearance.normalize()
+        characterSpacing = Self.bound(characterSpacing, -0.05 ... 0.25, fallback: 0)
         if !["system", "a4", "letter", "legal"].contains(paperSize)
         {
             paperSize = "system"

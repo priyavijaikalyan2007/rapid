@@ -15,7 +15,10 @@ extension AppDelegate
 
     @objc func showHelp(_ sender: Any?)
     {
-        information("Monoleaf Help", content: ReaderHelpView(showsDone: false))
+        let controller = current ?? createWindow()
+        controller.session.settingsCategory = .help
+        controller.session.showSettings = true
+        controller.window?.makeKeyAndOrderFront(nil)
     }
 
     private func information<Content: View>(_ title: String, content: Content)

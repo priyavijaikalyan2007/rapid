@@ -43,6 +43,11 @@ final class ReaderSession: ObservableObject
     @Published var message = "Open a Markdown file or folder to begin."
     @Published var isLoading = false
     @Published var showSettings = false
+    #if os(macOS)
+    @Published var settingsCategory: ReaderSettingsCategory? = .appearance
+    #else
+    @Published var settingsCategory: ReaderSettingsCategory?
+    #endif
     @Published var showURLImport = false
     let importDirectory: URL
     var remoteImportTask: Task<Void, Never>?

@@ -5,7 +5,8 @@
 // PURPOSE: Apply validated native palette values only to supported reader elements.
 const ROLES = ['heading1', 'heading2', 'heading3', 'heading4', 'heading5', 'heading6', 'caption', 'equation',
     'calloutText', 'calloutBackground', 'calloutBorder', 'tableText', 'tableBackground', 'tableHeaderBackground',
-    'rowAlternate', 'columnAlternate'];
+    'rowAlternate', 'columnAlternate', 'tableHeaderText', 'tableFooterText', 'tableFooterBackground',
+    'firstColumnText', 'firstColumnBackground', 'lastColumnText', 'lastColumnBackground', 'tableBorder'];
 
 /** Authored diagram SVG and syntax token colors stay under their existing rendering rules. */
 export function applyPalette(document, palettes, dark)

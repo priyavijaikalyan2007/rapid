@@ -67,6 +67,55 @@ final class MobileSettingsUITests: XCTestCase
         app.buttons["Done"].tap()
     }
 
+    func testTableAppearanceControlsPersist() throws
+    {
+        continueAfterFailure = false
+        let app = XCUIApplication()
+        app.launchArguments = ["--smoke-test", "--mobile-ui-test", "--mobile-test-session", UUID().uuidString]
+        app.launch()
+        openSettings(in: app)
+        select("Tables", in: app)
+        let footer = app.switches["Style the final row as a footer"]
+        XCTAssertTrue(footer.waitForExistence(timeout: 5))
+        footer.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5)).tap()
+        app.buttons["Done"].tap()
+        app.terminate()
+        app.launch()
+        openSettings(in: app)
+        select("Tables", in: app)
+        XCTAssertEqual(footer.value as? String, "1")
+        XCTAssertTrue(app.switches["Interior borders"].exists)
+        XCTAssertTrue(app.switches["Exterior border"].exists)
+        select("Text size", in: app)
+        checkCharacterSpacing(in: app)
+        app.buttons["Done"].tap()
+    }
+
+    private func checkCharacterSpacing(in app: XCUIApplication)
+    {
+        let spacing = app.steppers.matching(NSPredicate(format: "label BEGINSWITH 'Character spacing:'"))
+            .firstMatch
+        let increment = app.buttons["character-spacing-Increment"]
+        for _ in 0 ..< 6
+        {
+            if increment.exists, increment.frame.minY > 100, increment.frame.maxY < app.frame.maxY - 100
+            {
+                break
+            }
+            app.swipeUp()
+        }
+        XCTAssertTrue(increment.exists)
+        increment.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
+        let changed = expectation(
+            for: NSPredicate
+            { _, _ in
+                abs((Double(spacing.value as? String ?? "") ?? -1) - 0.01) < 0.0001
+            },
+            evaluatedWith: nil
+        )
+        wait(for: [changed], timeout: 5)
+    }
+
     private func openSettings(in app: XCUIApplication)
     {
         XCTAssertTrue(app.buttons["Document Actions"].waitForExistence(timeout: 15))

@@ -104,6 +104,14 @@ struct ReaderPalette: Codable, Equatable, Sendable
                 values[$0.rawValue]
             }
         }
+        let tableSurfaces: [PaletteRole: PaletteRole] = [
+            .tableHeaderText: .tableHeaderBackground, .tableFooterText: .tableFooterBackground,
+            .firstColumnText: .firstColumnBackground, .lastColumnText: .lastColumnBackground
+        ]
+        if let surface = tableSurfaces[role]
+        {
+            return [values[surface.rawValue] ?? ""]
+        }
         if role == .calloutText || role == .calloutBorder
         {
             return [values[PaletteRole.calloutBackground.rawValue] ?? ""]

@@ -243,3 +243,11 @@ xcodebuild test -project apple/Monoleaf.xcodeproj -scheme MonoleafMobileUITests 
 
 Run this command from `src/monoleaf`. It checks the URL form, actual HTTPS download, rendered heading,
 and a separate document tab using an isolated temporary reading-data store.
+
+### Table appearance and character spacing
+
+Settings > Tables provides separate header colors, optional final-row footer and edge-column emphasis,
+interior/exterior borders, border width, and separate light/dark palettes. Footer styling is explicit because
+Markdown does not identify summary rows. Large tables keep their whole-table boundaries across rendering groups.
+Settings > Text size includes character spacing. Math and authored diagrams keep their original tracking.
+On Mac, Help > Monoleaf Help selects Settings > Help instead of opening another Help window.

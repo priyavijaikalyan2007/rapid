@@ -1,0 +1,121 @@
+{
+  "date": "2026-12-10",
+  "issues": {
+    "preferences": {
+      "number": 112,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/112",
+      "parent": 1,
+      "title": "Feature: extend Monoleaf reading and table preferences"
+    },
+    "annotations": {
+      "number": 113,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/113",
+      "parent": 1,
+      "title": "Feature: improve Monoleaf annotation reading and editing"
+    },
+    "library": {
+      "number": 114,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/114",
+      "parent": 1,
+      "title": "Feature: add Monoleaf reading library and start page"
+    },
+    "table": {
+      "number": 115,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/115",
+      "parent": 112,
+      "title": "Feature: configure Monoleaf table regions and borders"
+    },
+    "spacing": {
+      "number": 116,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/116",
+      "parent": 112,
+      "title": "Feature: configure Monoleaf character spacing"
+    },
+    "annotation-layout": {
+      "number": 117,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/117",
+      "parent": 113,
+      "title": "UX: structure annotation cards and resize comments"
+    },
+    "inspector-fonts": {
+      "number": 118,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/118",
+      "parent": 113,
+      "title": "Feature: configure annotation and note typography"
+    },
+    "bulk-expansion": {
+      "number": 119,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/119",
+      "parent": 113,
+      "title": "UX: make bulk annotation expansion controls visible"
+    },
+    "bulk-delete": {
+      "number": 120,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/120",
+      "parent": 113,
+      "title": "Feature: clear document annotations with confirmation and undo"
+    },
+    "attribution": {
+      "number": 121,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/121",
+      "parent": 113,
+      "title": "Feature: configure annotation timestamps and attribution"
+    },
+    "help-routing": {
+      "number": 122,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/122",
+      "parent": 112,
+      "title": "Bug: route the Mac Help menu to Settings Help"
+    },
+    "badges": {
+      "number": 123,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/123",
+      "parent": 114,
+      "title": "Feature: mark workspace files with saved reading data"
+    },
+    "start-page": {
+      "number": 124,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/124",
+      "parent": 114,
+      "title": "Feature: show recent files and workspaces on Monoleaf start"
+    },
+    "reading-library": {
+      "number": 125,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/125",
+      "parent": 114,
+      "title": "Feature: browse files and workspaces with notes or annotations"
+    }
+  },
+  "status": "Preferences phase verified. Annotation and library implementation follows.",
+  "owner_decisions": {
+    "startup": "Restore previous document tabs behind a selected Start tab. Explicit file opens select that file.",
+    "identity": "Entered labels assumed, identity capture off by default; optional question remains pending."
+  },
+  "existing_behavior": {
+    "bulk_expand_collapse": "Already present as icons; improve labels.",
+    "timestamps": "createdAt and updatedAt already stored.",
+    "comments": "Plain text.",
+    "notes": "Markdown/plain-text storage."
+  },
+  "baseline": {
+    "core": 181,
+    "renderer": 169
+  },
+  "preferences": {
+    "core_tests": 184,
+    "renderer_tests": 172,
+    "platform_builds": 4,
+    "native_acceptance": {
+      "phone_distinct_cases": 3,
+      "tablet_cases": 3,
+      "mac": "Synthetic Help menu selects Settings Help. Table controls and live final-row styling inspected."
+    },
+    "test_correction": "Phone stepper container reports non-hittable. Visible increment-button pointer input changes the value as expected."
+  },
+  "annotations": "planned",
+  "reading_library": "planned",
+  "owner_scheme_preserved": true,
+  "installed_owner_app_replaced": false,
+  "uploaded": false,
+  "submitted": false
+}
