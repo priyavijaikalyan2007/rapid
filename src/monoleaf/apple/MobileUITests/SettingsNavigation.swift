@@ -14,10 +14,34 @@ enum SettingsNavigation
         if !category.waitForExistence(timeout: 3) || !category.isHittable
         {
             let back = app.navigationBars.buttons["Settings"]
-            XCTAssertTrue(back.waitForExistence(timeout: 5))
-            back.tap()
+            if back.exists, back.isHittable
+            {
+                back.tap()
+            }
+            else
+            {
+                revealCategory(category, in: app)
+            }
         }
         XCTAssertTrue(category.waitForExistence(timeout: 5))
         category.tap()
+    }
+
+    /// A split sidebar can scroll independently. An offscreen category does not imply compact navigation.
+    private static func revealCategory(_ category: XCUIElement, in app: XCUIApplication)
+    {
+        let sidebar = app.collectionViews.containing(.button, identifier: "settings-category-Fonts").firstMatch
+        let table = app.tables.containing(.button, identifier: "settings-category-Fonts").firstMatch
+        for _ in 0 ..< 4 where !category.exists || !category.isHittable
+        {
+            if sidebar.exists
+            {
+                sidebar.swipeUp()
+            }
+            else if table.exists
+            {
+                table.swipeUp()
+            }
+        }
     }
 }

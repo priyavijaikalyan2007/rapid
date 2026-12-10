@@ -1739,3 +1739,10 @@ The fresh phone test run passes the visibility regression and About navigation. 
 executed zero cases and is not treated as acceptance. The matching tablet run is in progress. All component
 tests/builds and source/repository checks pass. Build 179 passed its signed suites before this new layout report.
 A fresh candidate will include the clipping correction.
+
+The tablet footer visibility check passes. About navigation also passes after the test helper scrolls the split
+sidebar instead of assuming that an offscreen category means compact navigation. The native acceptance set
+now covers five distinct phone and five tablet cases. Final clean-source build 181 includes all fixes. All four
+exact signed Mac suites, original/extracted signatures, ZIP integrity, installer signing, symbols and renderer
+source checks pass. The receipt records hashes in specs/monoleaf.settings-candidate181.json. Signed universal
+iOS export also verifies. No upload, submission, notarization or replacement of installed owner apps occurred.

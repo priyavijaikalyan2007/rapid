@@ -47,8 +47,8 @@
     "core_tests": 214,
     "renderer_tests": 178,
     "native_builds": 4,
-    "phone_cases": 4,
-    "tablet_cases": 4,
+    "phone_cases": 5,
+    "tablet_cases": 5,
     "mac_webkit_computed_palettes": "three presets in both appearances passed",
     "mac_review_smoke": "passed",
     "repository_checks": "passed",
@@ -68,9 +68,17 @@
     "issue": 139,
     "reproduced": "native Mac AX plus screenshot at terminal scroll position",
     "fix": "explicit footer layout height plus wrapped helper text",
-    "mac_visual_check": "passed in isolated demo instance",
+    "mac_visual_check": "passed in isolated demo instance at the terminal scroll position",
     "fresh_phone_cases": 2,
-    "tablet_cases": "running",
-    "cached_zero_case_run": "not counted"
+    "tablet_cases": 2,
+    "cached_zero_case_run": "not counted",
+    "test_navigation": "iPad helper scrolls split sidebar when About is offscreen; compact navigation still uses Back"
+  },
+  "final_candidate": {
+    "build": 181,
+    "source": "227890743f97a5ff42bfa19948b460de2ec3b054",
+    "receipt": "specs/monoleaf.settings-candidate181.json",
+    "signed_mac_suites": 4,
+    "uploaded": false
   }
 }
