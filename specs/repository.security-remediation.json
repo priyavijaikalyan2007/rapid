@@ -1,0 +1,86 @@
+{
+  "date": "2026-12-10",
+  "baseline": {
+    "dependabot": 37,
+    "code_scanning": 8,
+    "secret_scanning": 0
+  },
+  "issues": {
+    "epic": {
+      "number": 128,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/128"
+    },
+    "tasks": {
+      "website-dependencies": {
+        "number": 129,
+        "url": "https://github.com/priyavijaikalyan2007/rapid/issues/129",
+        "parent": 128,
+        "status": "implemented and verified"
+      },
+      "benchmark-dependencies": {
+        "number": 130,
+        "url": "https://github.com/priyavijaikalyan2007/rapid/issues/130",
+        "parent": 128,
+        "status": "implemented and verified"
+      },
+      "workflow-permissions": {
+        "number": 131,
+        "url": "https://github.com/priyavijaikalyan2007/rapid/issues/131",
+        "parent": 128,
+        "status": "open"
+      },
+      "url-validation": {
+        "number": 132,
+        "url": "https://github.com/priyavijaikalyan2007/rapid/issues/132",
+        "parent": 128,
+        "status": "open"
+      },
+      "diagram-sanitizer": {
+        "number": 133,
+        "url": "https://github.com/priyavijaikalyan2007/rapid/issues/133",
+        "parent": 128,
+        "status": "open"
+      },
+      "default-rescan": {
+        "number": 134,
+        "url": "https://github.com/priyavijaikalyan2007/rapid/issues/134",
+        "parent": 128,
+        "status": "open"
+      }
+    }
+  },
+  "dependency_fixes": {
+    "website": {
+      "eslint": "10.16.0",
+      "wrangler_locked": "4.172.1",
+      "npm_audit_before": {
+        "critical": 1,
+        "high": 3,
+        "moderate": 3
+      },
+      "npm_audit_after": 0,
+      "locked_install": "passed",
+      "lint": "passed",
+      "website_tests": "passed"
+    },
+    "benchmark": {
+      "filelock": "4.4.2",
+      "transformers": "5.10.1",
+      "hash_enforced_install": "passed",
+      "pip_check": "passed",
+      "imports": "passed",
+      "synthetic_tests": 20,
+      "pypi_pins_audited": 34,
+      "current_advisories": 0,
+      "yanked_versions_rejected": true,
+      "models_downloaded": false,
+      "target_machine_performance_revalidated": false
+    },
+    "monoleaf_renderer": {
+      "npm_audit": 0
+    }
+  },
+  "code_scanning": "in progress",
+  "default_branch_alerts_cleared": false,
+  "uploaded_or_deployed": false
+}

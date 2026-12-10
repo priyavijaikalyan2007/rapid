@@ -14,6 +14,8 @@ Created: 2026
 
 ### Fixed
 
+- Patch website tooling and hashed benchmark dependencies against the current dependency advisories.
+
 - Add an independent table header styling switch and clarify its color controls.
 - Keep author/device labels editable with recording off and preserve spaces during typing and relaunch.
 

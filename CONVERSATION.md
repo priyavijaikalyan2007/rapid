@@ -1651,3 +1651,13 @@ The updated 1.1.0 build 168 packages now include both Settings fixes on Mac, iPh
 Developer ID and universal iOS App Store exports verify from clean source 08cdc0b. One iOS binary serves both
 mobile device families. Four exact signed Mac suites pass. Physical mobile acceptance and store assets remain
 separate gates. No upload or submission occurred. GitHub bugs #126 and #127 are closed with evidence.
+
+## 10 December 2026: Security dependency fixes
+
+The live GitHub dependency baseline maps 37 alerts to website tooling and optional benchmark packages. The
+website now pins ESLint 10.16.0 and locks compatible updated tooling, including Wrangler 4.172.1. npm audit
+reports zero known findings after a clean install, lint and website tests. Monoleaf's current renderer also audits
+cleanly. Benchmark pins update filelock to 4.4.2 and transformers to non-withdrawn 5.10.1 with verified wheel
+hashes. All 34 pins have no current PyPI advisories, the isolated hash-enforced install, dependency/import checks
+and 20 synthetic benchmark tests pass. No models were downloaded. Prior reference-machine performance
+results do not establish adoption of the changed environment. Code-scanning work and default-branch rescanning remain.
