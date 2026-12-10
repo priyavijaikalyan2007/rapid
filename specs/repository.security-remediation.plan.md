@@ -42,3 +42,9 @@ build and packaging checks for each change. Build/sign updated Monoleaf artifact
 source changes. Keep alerts pending on GitHub until a default-branch rescan verifies the fix. Do not claim that
 branch commits cleared default-branch alerts. Prepare a concrete reviewable merge/rescan handoff if needed.
 No website deployment, App Store upload/submission, or OS security setting changes are part of remediation.
+
+Exact added test/helper paths: test/test_workflow_permissions.py validates explicit workflow token maps.
+src/web/scripts/artifact-urls.mjs exports hasExactURL(text, expected) and cspAllows(headers, directive, source).
+src/web/test/artifact-urls.test.mjs tests URL tokens and effective root CSP records. Existing
+src/web/test/monoleaf-publication.test.mjs owns real generated-artifact rejection cases so its build fixture
+stays isolated from concurrent test-file execution. Existing sanitizer tests provide the diagram payload checks.

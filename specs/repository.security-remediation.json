@@ -33,7 +33,7 @@
         "number": 132,
         "url": "https://github.com/priyavijaikalyan2007/rapid/issues/132",
         "parent": 128,
-        "status": "open"
+        "status": "implemented and verified"
       },
       "diagram-sanitizer": {
         "number": 133,
@@ -89,5 +89,13 @@
     "release_job": "contents: write for existing GitHub release publication only",
     "policy_tests": 2,
     "repository_tests": "passed"
+  },
+  "url_validation": {
+    "status": "implemented and verified",
+    "behavior": "Complete discovery URLs and effective root CSP source records replace substring assertions. Lookalike hosts, nested attacker URLs, wrong directives, comments and duplicate policies are rejected.",
+    "pure_and_artifact_tests": 10,
+    "website_lint": "passed",
+    "website_tests": "passed",
+    "published_content_changed": false
   }
 }

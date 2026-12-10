@@ -647,5 +647,11 @@
       "MonoleafWorkspaces",
       "MonoleafHistory"
     ]
+  },
+  {
+    "name": "WebsiteArtifactURLs",
+    "definition": "Pure URL/CSP validation compares complete discovery destinations and effective root delivery records. Browser first-directive and multiple-policy restrictions are preserved. Generated artifact tests reject lookalike hosts and nested attacker URLs.",
+    "anchor_file": "src/web/scripts/artifact-urls.mjs",
+    "related": []
   }
 ]

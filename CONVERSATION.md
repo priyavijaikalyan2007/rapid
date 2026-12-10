@@ -1665,3 +1665,8 @@ results do not establish adoption of the changed environment. Code-scanning work
 Workflow token remediation now declares contents: read defaults for build, App Store and signed release workflows.
 Only the existing GitHub release publication job requests contents: write. Two policy tests reproduce the missing
 permissions before the fix and pass afterward. Repository checks pass. Release triggers and upload gates stay intact.
+
+Website URL/CSP validation now compares complete discovery URLs and effective root policy source tokens.
+Failing generated-artifact tests reproduced acceptance of lookalike analytics hosts and canonical URLs nested
+inside attacker destinations. Tests now reject those inputs, wrong directives, comment-only entries and permissive
+second duplicate directives. Ten pure/artifact cases, website lint and the full local website checks pass. No site deployment occurred.

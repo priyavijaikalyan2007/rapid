@@ -19,6 +19,7 @@ import path from "node:path";
 import { escapeHtml, escapeAttribute } from "./html.mjs";
 import { validateConfig } from "./site-config.mjs";
 import { appStoreLinks } from "./app-store-links.mjs";
+import { cspAllows, hasExactURL } from "./artifact-urls.mjs";
 
 /** Use the same validated application metadata as the template builder. */
 const applicationConfig = JSON.parse(await readFile(new URL("../site.config.json", import.meta.url), "utf8"));
@@ -200,18 +201,18 @@ async function validatePublicFiles()
     await validateSecurityContact();
 
     const sitemap = await readRequiredFile("sitemap.xml");
-    check(sitemap.includes("https://outcrop.us/apps/cropprint/"), "sitemap.xml", "does not list the CropPrint page");
+    check(hasExactURL(sitemap, "https://outcrop.us/apps/cropprint/"), "sitemap.xml", "does not list the CropPrint page");
 
     const llms = await readRequiredFile("llms.txt");
-    check(llms.includes("https://outcrop.us/apps/cropprint/"), "llms.txt", "does not describe the CropPrint page");
+    check(hasExactURL(llms, "https://outcrop.us/apps/cropprint/"), "llms.txt", "does not describe the CropPrint page");
 
     const headers = await readRequiredFile("_headers");
     check(
-        headers.includes("https://www.googletagmanager.com"),
+        cspAllows(headers, "script-src", "https://www.googletagmanager.com"),
         "_headers",
         "does not permit the approved analytics script",
     );
-    check(headers.includes("https://*.google-analytics.com"), "_headers", "does not permit Google Analytics requests");
+    check(cspAllows(headers, "connect-src", "https://*.google-analytics.com"), "_headers", "does not permit Google Analytics requests");
 }
 
 /** Requires matching canonical and alias files that use private reporting channels. */
