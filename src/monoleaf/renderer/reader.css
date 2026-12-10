@@ -79,8 +79,9 @@ body.monoleaf-paged
     #monoleaf-stage { width: auto !important; height: auto !important; overflow: visible !important; }
 }
 /* Reader palette roles do not target SVG diagrams or syntax tokens. */
-:root { --reader-surface: light-dark(#ffffff, #1e1e20); }
-body { background: var(--reader-surface); }
+:root { --reader-surface: var(--palette-readerBackground, light-dark(#ffffff, #1e1e20)); }
+body { background: var(--reader-surface); color: var(--palette-readerText, CanvasText); }
+a { color: var(--palette-linkText, LinkText); text-decoration: underline; text-underline-offset: 0.15em; }
 h1 { color: var(--palette-heading1, CanvasText); }
 h2 { color: var(--palette-heading2, CanvasText); }
 h3 { color: var(--palette-heading3, CanvasText); }
@@ -167,3 +168,22 @@ th,td { border: 0 solid var(--palette-tableBorder, GrayText); }
     .monoleaf-table-footer :is(table,table[data-table-key]):not([data-table-end="false"]) > tbody > tr:last-child > td
     { color: black; background: #eeeeee; }
 }
+
+/* Enhanced palettes retain structure without depending on red/green or syntax-token hue. */
+.monoleaf-enhanced-contrast :is(pre, :not(pre) > code)
+{ background: var(--reader-surface); color: var(--palette-readerText, CanvasText); }
+.monoleaf-enhanced-contrast :is(.hljs-type, .hljs-title.class_, .hljs-string) { color: inherit; }
+.monoleaf-enhanced-contrast mark[data-annotation]
+{
+    color: var(--palette-readerText, CanvasText);
+    background: var(--palette-rowAlternate, Canvas);
+    outline: 1px dashed currentColor;
+    text-decoration: underline;
+}
+.monoleaf-enhanced-contrast.monoleaf-table-inner table tr > :not(:last-child)
+{ border-right-width: max(2px, var(--table-border-width, 1px)); }
+.monoleaf-enhanced-contrast.monoleaf-table-inner table tr:not(:last-child) > *,
+.monoleaf-enhanced-contrast.monoleaf-table-inner table thead > tr:last-child > *
+{ border-bottom-width: max(2px, var(--table-border-width, 1px)); }
+.monoleaf-enhanced-contrast.monoleaf-table-outer table
+{ border-width: max(2px, var(--table-border-width, 1px)); }

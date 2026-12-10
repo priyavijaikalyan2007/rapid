@@ -505,7 +505,7 @@ function applyPreferences(value)
     document.body.classList.toggle('monoleaf-column-banding', !!preferences.columnBanding);
     document.body.classList.toggle('monoleaf-preserve-breaks', !!preferences.preserveLineBreaks);
     document.body.classList.toggle('monoleaf-line-numbers', !!preferences.showLineNumbers);
-    applyPalette(document, preferences.palettes, document.documentElement.style.colorScheme === 'dark');
+    applyReaderPalette();
     configureLayout();
 }
 
@@ -551,12 +551,20 @@ function visibleAnchor()
     return visible ? { id: visible.id, offset: -visible.getBoundingClientRect().top } : null;
 }
 
+/** Native colors include a separately checked variant for the operating system's contrast preference. */
+function applyReaderPalette()
+{
+    const dark = document.documentElement.style.colorScheme === 'dark';
+    const increased = typeof matchMedia === 'function' && matchMedia('(prefers-contrast: more)').matches;
+    applyPalette(document, preferences.palettes, dark, increased);
+}
+
 function applyAppearance(mode)
 {
     appearance = ['light', 'dark'].includes(mode) ? mode : 'system';
     const dark = appearance === 'dark' || (appearance === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
     document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
-    applyPalette(document, preferences.palettes, dark);
+    applyReaderPalette();
     document.getElementById('monoleaf-syntax')?.setAttribute('href', dark ? 'highlight-dark.css' : 'highlight-light.css');
     for (const diagram of viewport.querySelectorAll('[data-mermaid]'))
     {
@@ -833,5 +841,6 @@ if (typeof matchMedia === 'function')
     {
         if (appearance === 'system') { applyAppearance('system'); }
     });
+    matchMedia('(prefers-contrast: more)').addEventListener('change', applyReaderPalette);
     applyAppearance('system');
 }

@@ -88,4 +88,98 @@ struct PaletteTests
         #expect(abs(PaletteContrast.ratio("#000000", "#ffffff") - 21) < 0.001)
         #expect(PaletteContrast.ratio("invalid", "#ffffff") == 1)
     }
+
+    @Test(arguments: ["blue-amber", "grayscale", "high-contrast"])
+    func accessiblePresetsKeepEnhancedTextContrast(_ name: String) throws
+    {
+        for dark in [false, true]
+        {
+            var palette = ReaderPalette()
+            palette.preset(name, dark: dark)
+            let values = palette.resolve(dark: dark)
+            let background = try #require(values["readerBackground"])
+            for role in ["readerText", "linkText", "heading1", "heading2", "heading3", "caption", "equation"]
+            {
+                #expect(PaletteContrast.ratio(try #require(values[role]), background) >= 7)
+            }
+            for (foreground, surface) in [
+                ("tableText", "tableBackground"), ("tableText", "rowAlternate"),
+                ("tableText", "columnAlternate"), ("tableHeaderText", "tableHeaderBackground"),
+                ("tableFooterText", "tableFooterBackground"), ("firstColumnText", "firstColumnBackground"),
+                ("lastColumnText", "lastColumnBackground"), ("calloutText", "calloutBackground")
+            ]
+            {
+                #expect(PaletteContrast.ratio(try #require(values[foreground]), try #require(values[surface])) >= 7)
+            }
+        }
+    }
+
+    @Test func blueAmberPresetUsesNoRedGreenPair() throws
+    {
+        var palette = ReaderPalette()
+        palette.preset("blue-amber", dark: false)
+        #expect(palette.choice(role: .tableHeaderBackground, dark: false) == "blue")
+        #expect(palette.choice(role: .tableFooterBackground, dark: false) == "orange")
+        #expect(!palette.light.values.contains("red"))
+        #expect(!palette.light.values.contains("green"))
+    }
+
+    @Test func grayscalePresetHasEqualRGBChannels() throws
+    {
+        var palette = ReaderPalette()
+        for dark in [false, true]
+        {
+            palette.preset("grayscale", dark: dark)
+            for value in palette.resolve(dark: dark).values
+            {
+                let digits = Array(value.dropFirst())
+                #expect(Array(digits[0 ... 1]) == Array(digits[2 ... 3]))
+                #expect(Array(digits[2 ... 3]) == Array(digits[4 ... 5]))
+            }
+        }
+    }
+
+    @Test func enhancedPalettesPersistAndOlderChoicesStillDecode() throws
+    {
+        var palette = ReaderPalette()
+        palette.preset("high-contrast", dark: true)
+        let data = try JSONEncoder().encode(palette)
+        let reopened = try JSONDecoder().decode(ReaderPalette.self, from: data)
+        #expect(reopened == palette)
+        #expect(reopened.enhancedContrast(dark: true))
+        #expect(!reopened.enhancedContrast(dark: false))
+        let legacy = try JSONDecoder().decode(ReaderPalette.self, from: Data(
+            #"{"light":{"heading1":"purple"},"dark":{"caption":"teal"}}"#.utf8
+        ))
+        #expect(legacy.choice(role: .heading1, dark: false) == "purple")
+        #expect(!legacy.enhancedContrast(dark: false))
+        palette.reset(dark: true)
+        #expect(!palette.enhancedContrast(dark: true))
+    }
+
+    @Test func systemContrastKeepsEveryTextRoleReadable()
+    {
+        for dark in [false, true]
+        {
+            let values = ReaderPalette().resolve(dark: dark, increasedContrast: true)
+            for role in PaletteRole.allCases where !role.isSurface
+            {
+                let surfaces: [PaletteRole]
+                switch role
+                {
+                case .tableHeaderText: surfaces = [.tableHeaderBackground]
+                case .tableFooterText: surfaces = [.tableFooterBackground]
+                case .firstColumnText: surfaces = [.firstColumnBackground]
+                case .lastColumnText: surfaces = [.lastColumnBackground]
+                case .calloutText, .calloutBorder: surfaces = [.calloutBackground]
+                case .tableText: surfaces = [.tableBackground, .rowAlternate, .columnAlternate]
+                default: surfaces = PaletteRole.allCases.filter(\.isSurface)
+                }
+                for surface in surfaces
+                {
+                    #expect(PaletteContrast.ratio(values[role.rawValue]!, values[surface.rawValue]!) >= 7)
+                }
+            }
+        }
+    }
 }

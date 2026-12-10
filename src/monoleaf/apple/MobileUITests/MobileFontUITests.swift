@@ -25,6 +25,33 @@ final class MobileFontUITests: XCTestCase
         XCTAssertTrue(menlo.waitForExistence(timeout: 5))
         menlo.tap()
         XCTAssertTrue(bodyFont.label.contains("Menlo") || (bodyFont.value as? String) == "Menlo")
+        for title in ["Annotation font,", "Notes font,"]
+        {
+            let field = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", title)).firstMatch
+            for _ in 0 ..< 8 where !field.exists || !field.isHittable || field.frame.maxY > app.frame.maxY - 130
+            {
+                app.swipeUp()
+            }
+            XCTAssertTrue(field.isHittable)
+            field.tap()
+            XCTAssertTrue(menlo.waitForExistence(timeout: 5))
+            menlo.tap()
+        }
+        app.terminate()
+        app.launch()
+        XCTAssertTrue(app.buttons["Document Actions"].waitForExistence(timeout: 15))
+        app.buttons["Document Actions"].tap()
+        app.buttons["Settings"].tap()
+        SettingsNavigation.select("Fonts", in: app)
+        for title in ["Body font,", "Annotation font,", "Notes font,"]
+        {
+            let field = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", title)).firstMatch
+            for _ in 0 ..< 8 where !field.exists || !field.isHittable || field.frame.maxY > app.frame.maxY - 130
+            {
+                app.swipeUp()
+            }
+            XCTAssertTrue(field.label.contains("Menlo") || (field.value as? String) == "Menlo")
+        }
         attachSelection(in: app)
     }
 

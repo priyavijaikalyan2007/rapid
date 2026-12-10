@@ -18,7 +18,12 @@ globalThis.CSSStyleSheet = dom.window.CSSStyleSheet;
 globalThis.getComputedStyle = dom.window.getComputedStyle.bind(dom.window);
 let systemDark = false;
 const appearanceListeners = [];
-globalThis.matchMedia = () => ({ matches: systemDark, addEventListener(_, callback) { appearanceListeners.push(callback); } });
+let systemIncreasedContrast = false;
+const contrastListeners = [];
+globalThis.matchMedia = query => ({
+    matches: query.includes('prefers-contrast') ? systemIncreasedContrast : systemDark,
+    addEventListener(_, callback) { (query.includes('prefers-contrast') ? contrastListeners : appearanceListeners).push(callback); }
+});
 globalThis.requestAnimationFrame = callback => callback();
 dom.window.scrollTo = () => {};
 dom.window.SVGElement.prototype.getBBox = () => ({ x: 0, y: 0, width: 120, height: 30 });
@@ -791,4 +796,19 @@ test('measurement metadata identifies the current document and clears on replace
     assert.equal(window.Monoleaf.metrics().sourceBytes,0);
     assert.equal(window.Monoleaf.metrics().indexed,false);
     await new Promise(resolve=>setTimeout(resolve,20));
+});
+
+
+test('live system contrast changes apply enhanced colors and preserve the document epoch', () => {
+    window.Monoleaf.command({type:'appearance',mode:'light'});
+    window.Monoleaf.command({type:'preferences',value:{palettes:{light:{heading1:'#123456'},lightIncreasedContrast:{heading1:'#000000'}}}});
+    const worker = workers.at(-1);
+    systemIncreasedContrast = true;
+    for (const listener of contrastListeners) { listener(); }
+    assert.equal(document.documentElement.style.getPropertyValue('--palette-heading1'),'#000000');
+    assert.equal(document.body.classList.contains('monoleaf-enhanced-contrast'), true);
+    assert.equal(workers.at(-1), worker);
+    systemIncreasedContrast = false;
+    for (const listener of contrastListeners) { listener(); }
+    assert.equal(document.documentElement.style.getPropertyValue('--palette-heading1'),'#123456');
 });

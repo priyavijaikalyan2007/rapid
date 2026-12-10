@@ -12,11 +12,15 @@ enum PaletteRole: String, CaseIterable, Sendable
     case tableText, tableBackground, tableHeaderBackground, rowAlternate, columnAlternate
     case tableHeaderText, tableFooterText, tableFooterBackground
     case firstColumnText, firstColumnBackground, lastColumnText, lastColumnBackground, tableBorder
+    case readerText, readerBackground, linkText
 
     var label: String
     {
         switch self
         {
+        case .readerText: "Document text"
+        case .readerBackground: "Document background"
+        case .linkText: "Links"
         case .heading1: "Heading 1"
         case .heading2: "Heading 2"
         case .heading3: "Heading 3"
@@ -47,6 +51,7 @@ enum PaletteRole: String, CaseIterable, Sendable
     var isSurface: Bool
     {
         [
+            .readerBackground,
             .calloutBackground,
             .tableBackground,
             .tableHeaderBackground,
@@ -81,6 +86,7 @@ enum PaletteRole: String, CaseIterable, Sendable
     {
         switch self
         {
+        case .linkText: .blue
         case .heading1, .heading4, .calloutBackground, .calloutBorder, .columnAlternate, .firstColumnBackground: .blue
         case .heading2, .equation: .purple
         case .heading3, .lastColumnBackground: .teal

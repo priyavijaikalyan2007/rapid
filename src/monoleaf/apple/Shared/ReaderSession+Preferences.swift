@@ -31,7 +31,11 @@ extension ReaderSession
         var value = dictionary(preferences)
         value["palettes"] = [
             "light": preferences.palette.resolve(dark: false),
-            "dark": preferences.palette.resolve(dark: true)
+            "dark": preferences.palette.resolve(dark: true),
+            "lightIncreasedContrast": preferences.palette.resolve(dark: false, increasedContrast: true),
+            "darkIncreasedContrast": preferences.palette.resolve(dark: true, increasedContrast: true),
+            "lightEnhancedContrast": preferences.palette.lightEnhancedContrast,
+            "darkEnhancedContrast": preferences.palette.darkEnhancedContrast
         ]
         let paper = paperLayout
         value["paperWidth"] = paper.widthPoints * 4 / 3

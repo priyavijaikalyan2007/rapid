@@ -64,11 +64,11 @@ extension ReaderSettings
             Slider(value: $session.preferences.lineHeight, in: 1.1 ... 2.5)
             {
                 Text("Line spacing")
-            }
+            }.accessibilityIdentifier("line-spacing")
             Slider(value: $session.preferences.pageWidth, in: 320 ... 1800)
             {
                 Text("Document width")
-            }
+            }.accessibilityIdentifier("document-width")
         }
     }
 

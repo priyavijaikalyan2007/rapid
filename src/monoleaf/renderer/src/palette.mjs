@@ -6,12 +6,16 @@
 const ROLES = ['heading1', 'heading2', 'heading3', 'heading4', 'heading5', 'heading6', 'caption', 'equation',
     'calloutText', 'calloutBackground', 'calloutBorder', 'tableText', 'tableBackground', 'tableHeaderBackground',
     'rowAlternate', 'columnAlternate', 'tableHeaderText', 'tableFooterText', 'tableFooterBackground',
-    'firstColumnText', 'firstColumnBackground', 'lastColumnText', 'lastColumnBackground', 'tableBorder'];
+    'firstColumnText', 'firstColumnBackground', 'lastColumnText', 'lastColumnBackground', 'tableBorder',
+    'readerText', 'readerBackground', 'linkText'];
 
 /** Authored diagram SVG and syntax token colors stay under their existing rendering rules. */
-export function applyPalette(document, palettes, dark)
+export function applyPalette(document, palettes, dark, increasedContrast = false)
 {
-    const values = palettes?.[dark ? 'dark' : 'light'] || {};
+    const mode = dark ? 'dark' : 'light';
+    const values = (increasedContrast && palettes?.[`${mode}IncreasedContrast`]) || palettes?.[mode] || {};
+    document.body.classList.toggle('monoleaf-enhanced-contrast',
+        increasedContrast || palettes?.[`${mode}EnhancedContrast`] === true);
     for (const role of ROLES)
     {
         const key = `--palette-${role}`;

@@ -138,6 +138,7 @@ import WebKit
         let before = try await geometry(view)
         trace("epochChanged=\(initialEpoch != session.documentEpoch), " +
             "suspended=\(session.isSuspended), attached=\(view.window != nil)")
+        let accessible = try await ReviewPresentationSmoke.accessiblePalettes(session, view: view)
         trace("heading selection")
         try await selectHeading(view)
         try await Task.sleep(for: .milliseconds(200))
@@ -158,6 +159,7 @@ import WebKit
         session.command(["type": "annotation", "id": annotation.id])
         try await waitFor("!!document.querySelector('h2 mark') && !!document.querySelector('th')", view: view)
         var report = try await geometry(view)
+        report["accessiblePalettes"] = accessible
         report["selectionKeptDocumentEpoch"] = initialEpoch == session.documentEpoch
         report["beforeJump"] = before
         report["headingQuote"] = annotation.anchors.map(\.quote).joined(separator: "\n")
@@ -168,7 +170,7 @@ import WebKit
         let exported = try AnnotationExporter.render(source: String(decoding: original, as: UTF8.self), notes: notes)
         report["exportSourceHash"] = notes.sourceHash == DocumentStamp.make(String(decoding: original, as: UTF8.self))
         report["exportSectionAndLine"] = exported.contains("**Source lines:** 8") && exported.contains("Three forms")
-        report["passed"] = checksPass(report, typography: false) && checksPass(before) && annotation.anchors
+        report["passed"] = accessible && checksPass(report, typography: false) && checksPass(before) && annotation.anchors
             .count == 1 &&
             annotation.anchors.first?.quote == "3. Three forms" && report["sourceUnchanged"] as? Bool == true
         report["passed"] = report["passed"] as? Bool == true && report["exportSourceHash"] as? Bool == true &&

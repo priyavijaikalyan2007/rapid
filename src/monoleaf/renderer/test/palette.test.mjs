@@ -32,3 +32,23 @@ test('only known roles and exact RGB values can enter CSS', () => {
     assert.equal(dom.window.document.documentElement.style.length,0);
     dom.window.close();
 });
+
+test('document ink, paper and links use the same validated palette boundary', () => {
+    const dom = new JSDOM('');
+    applyPalette(dom.window.document, { light: { readerText:'#111111', readerBackground:'#ffffff', linkText:'#164b91' } }, false);
+    const style = dom.window.document.documentElement.style;
+    assert.equal(style.getPropertyValue('--palette-readerText'), '#111111');
+    assert.equal(style.getPropertyValue('--palette-readerBackground'), '#ffffff');
+    assert.equal(style.getPropertyValue('--palette-linkText'), '#164b91');
+    dom.window.close();
+});
+
+test('system increased contrast selects the enhanced palette without losing the normal choice', () => {
+    const dom = new JSDOM('');
+    const palettes = { light:{heading1:'#123456'}, lightIncreasedContrast:{heading1:'#000000'} };
+    applyPalette(dom.window.document, palettes, false, true);
+    assert.equal(dom.window.document.documentElement.style.getPropertyValue('--palette-heading1'), '#000000');
+    applyPalette(dom.window.document, palettes, false, false);
+    assert.equal(dom.window.document.documentElement.style.getPropertyValue('--palette-heading1'), '#123456');
+    dom.window.close();
+});

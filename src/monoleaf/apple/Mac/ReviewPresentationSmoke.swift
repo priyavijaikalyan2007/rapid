@@ -73,6 +73,7 @@ import WebKit
         "dark-fileRowContrast",
         "documentSemantics",
         "enlargedTypography",
+        "accessiblePalettes",
         "singleDisplayPresentation"
     ]
 
@@ -139,6 +140,7 @@ import WebKit
             "nativeAccessibilityAcceptance": "External AX/VoiceOver acceptance remains pending.",
             "documentSemantics": try await semantics(view),
             "enlargedTypography": try await typography(controller.session, view: view),
+            "accessiblePalettes": try await accessiblePalettes(controller.session, view: view),
             "singleDisplayPresentation": windows(application, controller: controller),
             "displayCount": NSScreen.screens.count,
             "reduceMotionEnabled": NSWorkspace.shared.accessibilityDisplayShouldReduceMotion,
@@ -199,6 +201,42 @@ import WebKit
               [...document.querySelectorAll('[role=group]')].every(g=>!!g.getAttribute('aria-label')); })()
             """) as? Bool == true
     }
+
+    /// Check WebKit's actual computed colors rather than only the palette dictionaries.
+    static func accessiblePalettes(_ session: ReaderSession, view: WKWebView) async throws -> Bool
+    {
+        let original = session.preferences
+        defer { session.preferences = original }
+        for dark in [false, true]
+        {
+            session.command(["type": "appearance", "mode": dark ? "dark" : "light"])
+            for preset in ["blue-amber", "grayscale", "high-contrast"]
+            {
+                session.preferences.palette.preset(preset, dark: dark)
+                try await Task.sleep(for: .milliseconds(100))
+                let pairs = try await view.evaluateJavaScript(contrastPairsScript) as? [[String]] ?? []
+                guard pairs.count >= 4, pairs.allSatisfy({
+                    $0.count == 2 && PaletteContrast.ratio($0[0], $0[1]) >= 7
+                }) else
+                {
+                    FileHandle.standardError.write(Data("Palette check \(preset) dark=\(dark): \(pairs)\n".utf8))
+                    return false
+                }
+            }
+        }
+        session.command(["type": "appearance", "mode": "light"])
+        return true
+    }
+
+    private static let contrastPairsScript = """
+        (()=>{ const hex=s=>'#'+(s.match(/[\\d.]+/g)||[]).slice(0,3)
+          .map(n=>Math.round(Number(n)).toString(16).padStart(2,'0')).join('');
+        const background=e=>{for(let n=e;n;n=n.parentElement){
+          const c=getComputedStyle(n).backgroundColor;if(c!=='rgba(0, 0, 0, 0)'&&c!=='transparent')return hex(c);}
+          return '#ffffff';};
+        return ['body','h1','th','td','blockquote','[data-math]'].map(s=>document.querySelector(s)).filter(Boolean)
+          .map(e=>[hex(getComputedStyle(e).color),background(e)]);})()
+        """
 
     private static func typography(_ session: ReaderSession, view: WKWebView) async throws -> Bool
     {

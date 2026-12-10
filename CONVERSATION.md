@@ -1703,3 +1703,11 @@ when loading saved choices, and selects the newest same-document checkpoint. New
 cover the complete value. Both Mac regression paths fail before and pass after the correction. The remaining
 202 Core tests outside the separate in-progress palette cases pass. Mac Release and both mobile destinations
 compile. The owner scheme edit stays untouched. Accessible palettes and About branding follow separately.
+
+Accessible reader colors now include Blue / Amber, Grayscale and High Contrast choices for each appearance.
+The enhanced target is 7:1, with a 4.5:1 standard floor, explicit document/link colors, named swatches and
+non-color link/header/highlight cues. System Increase Contrast selects a separate enhanced palette without
+replacing normal choices. Tests preserve legacy custom palettes. Native WebKit computed-color checks pass
+for all three presets in light and dark. Phone and tablet each pass four affected cases, including font,
+spacing/table and palette persistence without Done. All 213 Core and 178 renderer tests, four native builds,
+repository and source checks pass. Standards and limits are in specs/monoleaf.accessible-appearance.md.

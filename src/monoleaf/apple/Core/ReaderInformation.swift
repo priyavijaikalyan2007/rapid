@@ -106,6 +106,12 @@ struct ReaderInformation: Sendable
             title: "Appearance and printing",
             detail:
             """
+            Settings save automatically, including spacing, table styles and annotation or note typography.
+            Each document keeps its saved reader choices. New documents inherit the latest app defaults.
+            Customize Colors offers Blue / Amber, Grayscale and High Contrast for light and dark appearances.
+            Enhanced text contrast targets 7:1. System Increase Contrast also selects enhanced reader colors.
+            Links stay underlined and enhanced highlights have outlines. Author diagram colors are unchanged.
+
             Settings offers System, Light, and Dark appearance, installed font families, and sizes for document \
             elements. Customize Colors provides separate Light and Dark palettes, presets, and reset controls. \
             Font menus group monospaced families before other installed families. \

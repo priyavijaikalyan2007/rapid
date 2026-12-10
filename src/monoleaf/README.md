@@ -31,7 +31,7 @@ Annotation panels support expansion, collapse, quote jumps, and search. Notes pr
 Font selectors include installed system families. Settings has separate Help and About categories with their content directly in the detail pane.
 About shows version/build/revision details, and Help works offline. The Mac menu windows share the same content.
 Reading Layout switches between Pages and Pageless. Settings offers System, A4, US Letter, and US Legal paper sizes.
-The status bar shows estimated current and total pages. Use as Defaults applies these settings to new documents.
+The status bar shows estimated current and total pages. Settings save automatically. New documents inherit the latest defaults.
 Pages keeps whole blocks inside separate paper boxes and expands sheets for oversized objects.
 Page counts change with width, fonts, and measured content. Printed page breaks can differ.
 Mac printing uses a private copy of printer settings. Mobile chooses the nearest paper supported by the printer.
@@ -153,10 +153,14 @@ Multi-display behavior and physical mobile devices need direct acceptance tests.
 Selections span unloaded blocks without mounting them. Clipboard text has a 128 MiB UTF-8 limit. Highlights retain at most 128 anchors and 16,000 UTF-16 units per quoted block.
 Reading notes support up to 1 MiB of UTF-8 text. Unattached quotations remain visible in the inspector.
 Quote reattachment across extensive external edits needs further acceptance work.
-Settings > Appearance > Customize Colors edits separate light and dark palettes for headings, captions, equations, block quotes, and tables.
-Eight named swatches and Default/Neutral/Ocean/Forest presets keep choices bounded and readable.
-Reset affects only the selected palette. Use as Defaults also retains palette choices for new documents.
-Reader text colors use at least 4.5:1 contrast against their selected surfaces. Diagram colors and syntax tokens remain separate.
+Settings > Appearance > Customize Colors edits separate light and dark palettes for document text, links, headings, captions, equations, block quotes and tables.
+Named swatches and Standard, Neutral, Ocean and Forest presets keep choices bounded and readable.
+Reset affects only the selected palette. Choices save automatically for this document and new-document defaults.
+Blue / Amber avoids red–green pairs. Grayscale and High Contrast also provide choices that do not depend on hue.
+These presets enable a 7:1 text contrast target. System Increase Contrast selects enhanced colors automatically.
+Links remain underlined, headers remain bold, and enhanced highlights have visible outlines.
+See [accessible appearance](../../specs/monoleaf.accessible-appearance.md) for standards, checks and limits.
+Reader text colors use at least 4.5:1 contrast against their selected surfaces. Author diagram colors stay separate. Enhanced contrast uses document ink for syntax tokens.
 
 See the [product specification](../../specs/monoleaf.product.md),
 [implementation plan](../../specs/monoleaf.implementation.md), and

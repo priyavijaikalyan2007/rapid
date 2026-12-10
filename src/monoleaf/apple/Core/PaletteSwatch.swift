@@ -7,11 +7,16 @@ import Foundation
 
 enum PaletteSwatch: String, CaseIterable, Sendable
 {
-    case neutral, gray, blue, teal, green, purple, orange, red
+    case neutral, gray, blue, teal, green, purple, orange, red, monochrome, blackWhite
 
     var label: String
     {
-        rawValue.capitalized
+        switch self
+        {
+        case .monochrome: "Grayscale"
+        case .blackWhite: "Black / White"
+        default: rawValue.capitalized
+        }
     }
 
     func hex(dark: Bool, surface: Bool) -> String
@@ -19,6 +24,8 @@ enum PaletteSwatch: String, CaseIterable, Sendable
         let values: [String]
         switch self
         {
+        case .monochrome: values = ["#222222", "#eeeeee", "#eeeeee", "#303030"]
+        case .blackWhite: values = ["#000000", "#ffffff", "#ffffff", "#000000"]
         case .neutral: values = ["#222226", "#ededf0", "#ffffff", "#1e1e20"]
         case .gray: values = ["#575761", "#b4b4bd", "#f1f2f5", "#29292e"]
         case .blue: values = ["#164b91", "#9ecbff", "#eaf2ff", "#222f44"]

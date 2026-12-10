@@ -67,6 +67,32 @@ final class MobileSettingsUITests: XCTestCase
         app.buttons["Done"].tap()
     }
 
+    func testAccessiblePalettePersistsWithoutDone() throws
+    {
+        continueAfterFailure = false
+        let app = XCUIApplication()
+        app.launchArguments = ["--smoke-test", "--mobile-ui-test", "--mobile-test-session", UUID().uuidString]
+        app.launch()
+        openSettings(in: app)
+        select("Appearance", in: app)
+        app.buttons["Customize Colors…"].tap()
+        app.buttons["Apply Preset"].tap()
+        app.buttons["Blue / Amber"].tap()
+        let enhanced = app.switches["palette-enhanced-contrast"]
+        XCTAssertTrue(enhanced.waitForExistence(timeout: 5))
+        XCTAssertEqual(enhanced.value as? String, "1")
+        app.terminate()
+        app.launch()
+        openSettings(in: app)
+        select("Appearance", in: app)
+        app.buttons["Customize Colors…"].tap()
+        XCTAssertEqual(enhanced.value as? String, "1")
+        let capture = XCTAttachment(screenshot: app.screenshot())
+        capture.name = "Accessible reader palette preview"
+        capture.lifetime = .keepAlways
+        add(capture)
+    }
+
     func testTableAppearanceControlsPersist() throws
     {
         continueAfterFailure = false
@@ -88,6 +114,29 @@ final class MobileSettingsUITests: XCTestCase
         XCTAssertTrue(app.switches["Exterior border"].exists)
         select("Text size", in: app)
         checkCharacterSpacing(in: app)
+        let lineSpacing = app.sliders["line-spacing"]
+        for _ in 0 ..< 4 where !lineSpacing.isHittable
+        {
+            app.swipeUp()
+        }
+        XCTAssertTrue(lineSpacing.isHittable)
+        lineSpacing.adjust(toNormalizedSliderPosition: 0.75)
+        let savedSpacing = lineSpacing.value as? String
+        // Termination with the sheet open verifies automatic model-owned saving, without pressing Done.
+        app.terminate()
+        app.launch()
+        openSettings(in: app)
+        select("Tables", in: app)
+        XCTAssertEqual(footer.value as? String, "1")
+        select("Text size", in: app)
+        for _ in 0 ..< 8 where !lineSpacing.isHittable
+        {
+            app.swipeUp()
+        }
+        let characterSpacing = app.steppers.matching(NSPredicate(format: "label BEGINSWITH 'Character spacing:'"))
+            .firstMatch
+        XCTAssertEqual(Double(characterSpacing.value as? String ?? ""), 0.01)
+        XCTAssertEqual(lineSpacing.value as? String, savedSpacing)
         app.buttons["Done"].tap()
     }
 

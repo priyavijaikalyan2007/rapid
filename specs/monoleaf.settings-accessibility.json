@@ -1,0 +1,61 @@
+{
+  "date": "2026-12-10",
+  "status": "implemented and verified; release preparation separate",
+  "issues": [
+    136,
+    137,
+    138
+  ],
+  "persistence": {
+    "regressions_before": {
+      "model_owned_automatic_save": false,
+      "latest_document_restore": false
+    },
+    "regressions_after": "passed",
+    "complete_serialization": "spacing, fonts, inspector layout and table settings preserved",
+    "restore_policy": "newest same-document checkpoint, passive restore does not write app defaults"
+  },
+  "palettes": {
+    "presets": [
+      "Standard",
+      "Blue / Amber",
+      "Grayscale",
+      "High Contrast",
+      "Neutral",
+      "Ocean",
+      "Forest"
+    ],
+    "minimum_text_contrast": 4.5,
+    "enhanced_text_contrast": 7,
+    "system_increase_contrast": "live enhanced palette, normal choices retained",
+    "non_color_cues": [
+      "underlined links",
+      "semantic bold headers",
+      "outlined enhanced highlights",
+      "named swatches"
+    ],
+    "legacy_custom_choices": "preserved",
+    "authored_diagram_colors": "unchanged",
+    "full_wcag_conformance_claimed": false
+  },
+  "about": {
+    "icon": "existing Monoleaf artwork reused in both asset catalogs",
+    "wordmark": "AmericanTypewriter-Bold slab-serif title",
+    "metadata": "native primary text"
+  },
+  "verification": {
+    "core_tests": 213,
+    "renderer_tests": 178,
+    "native_builds": 4,
+    "phone_cases": 4,
+    "tablet_cases": 4,
+    "mac_webkit_computed_palettes": "three presets in both appearances passed",
+    "mac_review_smoke": "passed",
+    "repository_checks": "passed",
+    "source_checks": "passed",
+    "visual_review": "phone About and tablet palette preview inspected"
+  },
+  "evidence_directory": "local/verification/monoleaf/settings-accessibility-20261210",
+  "physical_device_acceptance": "not run for this revision",
+  "publication": "no upload, submission or deployment"
+}

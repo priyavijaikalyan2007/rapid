@@ -35,8 +35,13 @@ extension ReaderSettings
             {
                 palette = true
             }
-            Text("Separate light and dark palettes for headings, objects, and tables.")
-                .font(.caption).foregroundStyle(.secondary)
+            Text(
+                """
+                Light and dark palettes for document text, links, headings and tables. Includes Blue / Amber, \
+                Grayscale and High Contrast.
+                """
+            )
+            .font(.caption).foregroundStyle(.secondary)
         }
     }
 
