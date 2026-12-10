@@ -864,3 +864,12 @@ source revision. The ZIP is local/release-artifacts/monoleaf/ReleaseCandidate/1.
 Receipt: specs/monoleaf.reading-refinements-candidate166.json. Implementation issues #112 through #125 are closed.
 This local test build is not notarized, uploaded or submitted. The owner app was not replaced. No personal
 reading data was migrated during testing. Mobile signed release packaging remains separate from simulator acceptance.
+
+## Header and attribution Settings fixes
+
+Issues #126 and #127 are verified. Tables now has a Style header row switch, enabled for old records by default.
+The existing header palette group is labeled Header row. Disabling style retains semantic header cells and uses
+table body colors. Footer and column options remain independent. Author/device labels stay editable while
+recording is off. Editing and relaunch preserve spaces. Only captured identities trim padding. Recording stays
+opt-in and existing creation labels stay unchanged. Core 206, renderer 173, all four native builds, two distinct
+phone cases, two tablet cases, repository and source checks pass. Signed multi-platform candidate preparation follows.

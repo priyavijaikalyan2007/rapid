@@ -6,6 +6,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { JSDOM } from 'jsdom';
+import { readFileSync } from 'node:fs';
 import { parseDocument } from '../src/parser.mjs';
 import { applyTableAppearance, applyCharacterSpacing } from '../src/table-appearance.mjs';
 import { applyPalette } from '../src/palette.mjs';
@@ -51,5 +52,28 @@ test('only global first and last groups receive whole-table boundary markers', (
         assert.equal(element.querySelector('table').getAttribute('data-table-start'), String(index === 0));
         assert.equal(element.querySelector('table').getAttribute('data-table-end'), String(index === groups.length - 1));
     }
+    dom.window.close();
+});
+
+
+test('header colors can be disabled independently and old preferences keep them enabled', () => {
+    const colors = { '--palette-tableHeaderText': '#123456', '--palette-tableHeaderBackground': '#ddeeff',
+        '--palette-tableText': '#111111', '--palette-tableBackground': '#fafafa' };
+    const css = readFileSync(new URL('../reader.css', import.meta.url), 'utf8')
+        .replace(/var\((--[\w-]+),\s*([^()]+)\)/g, (_, role, fallback) => colors[role] || fallback);
+    const dom = new JSDOM(`<style>${css}</style><table><thead><tr><th>Column</th></tr></thead>
+        <tbody><tr><td>Value</td></tr></tbody></table>`);
+    const doc = dom.window.document;
+    const header = doc.querySelector('th');
+    applyTableAppearance(doc, {});
+    assert.equal(doc.body.classList.contains('monoleaf-table-header'), true);
+    assert.equal(dom.window.getComputedStyle(header).backgroundColor, 'rgb(221, 238, 255)');
+    applyTableAppearance(doc, { headerRow: false, footerRow: true });
+    assert.equal(dom.window.getComputedStyle(header).backgroundColor, 'rgb(250, 250, 250)');
+    assert.equal(dom.window.getComputedStyle(header).color, 'rgb(17, 17, 17)');
+    assert.equal(header.tagName, 'TH');
+    assert.equal(doc.body.classList.contains('monoleaf-table-footer'), true);
+    applyTableAppearance(doc, { headerRow: true });
+    assert.equal(dom.window.getComputedStyle(header).color, 'rgb(18, 52, 86)');
     dom.window.close();
 });

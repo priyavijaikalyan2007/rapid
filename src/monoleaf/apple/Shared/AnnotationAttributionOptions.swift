@@ -19,10 +19,15 @@ struct AnnotationAttributionOptions: View
         Section("Optional attribution")
         {
             Toggle("Record author and device labels", isOn: $settings.policy.captureIdentity)
-            TextField("Author label", text: $settings.policy.author).disabled(!settings.policy.captureIdentity)
-            TextField("Device label", text: $settings.policy.device).disabled(!settings.policy.captureIdentity)
-            Text("Enter the labels to record. Monoleaf does not read your account or computer name.")
-                .font(.caption).foregroundStyle(.secondary)
+            TextField("Author label", text: $settings.policy.author)
+            TextField("Device label", text: $settings.policy.device)
+            Text(
+                """
+                You can edit labels while recording is off. Enable recording to attach them to future annotation \
+                changes.
+                """
+            )
+            .font(.caption).foregroundStyle(.secondary)
             Text(
                 "Applies to future changes. Existing attribution is kept. Exports include metadata only when selected."
             )

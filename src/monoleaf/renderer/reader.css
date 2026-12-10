@@ -101,7 +101,7 @@ blockquote
 blockquote :is(h1,h2,h3,h4,h5,h6,[data-math]) { color: inherit; }
 table { color: var(--palette-tableText, CanvasText); }
 td { background: var(--palette-tableBackground, Canvas); }
-th { background: var(--palette-tableHeaderBackground, Canvas); }
+th { color: var(--palette-tableText, CanvasText); background: var(--palette-tableBackground, Canvas); }
 tr:nth-child(even) td { background: var(--palette-rowAlternate, Canvas); }
 .monoleaf-column-banding tr:nth-child(even) td { background: var(--palette-tableBackground, Canvas); }
 .monoleaf-column-banding td:nth-child(even) { background: var(--palette-columnAlternate, Canvas); }
@@ -148,7 +148,8 @@ th,td { border: 0 solid var(--palette-tableBorder, GrayText); }
 .monoleaf-table-outer table { border-width: var(--table-border-width, 1px); }
 .monoleaf-table-outer table[data-table-start="false"] { border-top-width: 0; }
 .monoleaf-table-outer table[data-table-end="false"] { border-bottom-width: 0; }
-table > thead > tr > th { color: var(--palette-tableHeaderText, CanvasText); }
+.monoleaf-table-header table > thead > tr > th
+{ color: var(--palette-tableHeaderText, CanvasText); background: var(--palette-tableHeaderBackground, Canvas); }
 .monoleaf-table-first-column :is(table,table[data-table-key]) > tbody > tr > td:first-child
 { color: var(--palette-firstColumnText, CanvasText); background: var(--palette-firstColumnBackground, Canvas); }
 .monoleaf-table-last-column :is(table,table[data-table-key]) > tbody > tr > td:last-child
@@ -160,6 +161,7 @@ table > thead > tr > th { color: var(--palette-tableHeaderText, CanvasText); }
 {
     table,th,td { border-color: #666666; }
     table > thead > tr > th,
+    .monoleaf-table-header table > thead > tr > th,
     .monoleaf-table-first-column :is(table,table[data-table-key]) > tbody > tr > td:first-child,
     .monoleaf-table-last-column :is(table,table[data-table-key]) > tbody > tr > td:last-child,
     .monoleaf-table-footer :is(table,table[data-table-key]):not([data-table-end="false"]) > tbody > tr:last-child > td

@@ -18,6 +18,8 @@ extension ReaderSettings
     {
         Section("Table regions")
         {
+            Toggle("Style header row", isOn: $session.preferences.tableAppearance.headerRow)
+                .help("Choose its text and background colors under Table colors > Header row.")
             Toggle("Band columns instead of rows", isOn: $session.preferences.columnBanding)
             Toggle("Style the final row as a footer", isOn: $session.preferences.tableAppearance.footerRow)
             Toggle("Emphasize first column", isOn: $session.preferences.tableAppearance.firstColumn)
@@ -52,7 +54,7 @@ extension ReaderSettings
                 Text("Light").tag(false)
                 Text("Dark").tag(true)
             }.pickerStyle(.segmented)
-            tableColors("Header", roles: [.tableHeaderText, .tableHeaderBackground])
+            tableColors("Header row", roles: [.tableHeaderText, .tableHeaderBackground])
             tableColors("Footer", roles: [.tableFooterText, .tableFooterBackground])
             tableColors("First column", roles: [.firstColumnText, .firstColumnBackground])
             tableColors("Last column", roles: [.lastColumnText, .lastColumnBackground])

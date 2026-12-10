@@ -17,12 +17,14 @@ struct AnnotationAttributionPolicy: Codable, Equatable, Sendable
     {
         var normalized = self
         normalized.normalize()
-        guard normalized.captureIdentity, !normalized.author.isEmpty || !normalized.device.isEmpty
+        let author = normalized.author.trimmingCharacters(in: .whitespacesAndNewlines)
+        let device = normalized.device.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard normalized.captureIdentity, !author.isEmpty || !device.isEmpty
         else
         {
             return nil
         }
-        return AnnotationIdentity(author: normalized.author, device: normalized.device)
+        return AnnotationIdentity(author: author, device: device)
     }
 
     mutating func normalize()
@@ -37,6 +39,6 @@ struct AnnotationAttributionPolicy: Codable, Equatable, Sendable
             {
                 !CharacterSet.controlCharacters.contains($0)
             })
-            .trimmingCharacters(in: .whitespacesAndNewlines).prefix(128))
+            .prefix(128))
     }
 }

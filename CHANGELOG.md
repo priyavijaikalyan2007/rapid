@@ -12,6 +12,11 @@ Created: 2026
 
 ## 10 December 2026
 
+### Fixed
+
+- Add an independent table header styling switch and clarify its color controls.
+- Keep author/device labels editable with recording off and preserve spaces during typing and relaunch.
+
 ### Changed
 
 - Restore previous document tabs behind a selected Start page on normal launch.

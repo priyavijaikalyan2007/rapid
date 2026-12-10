@@ -91,6 +91,78 @@ final class MobileSettingsUITests: XCTestCase
         app.buttons["Done"].tap()
     }
 
+    func testHeaderRowStylingHasItsOwnPersistentSwitch() throws
+    {
+        continueAfterFailure = false
+        let app = XCUIApplication()
+        app.launchArguments = ["--smoke-test", "--mobile-ui-test", "--mobile-test-session", UUID().uuidString]
+        app.launch()
+        openSettings(in: app)
+        select("Tables", in: app)
+        let header = app.switches["Style header row"]
+        XCTAssertTrue(header.waitForExistence(timeout: 5))
+        XCTAssertEqual(header.value as? String, "1")
+        header.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5)).tap()
+        app.buttons["Done"].tap()
+        app.terminate()
+        app.launch()
+        openSettings(in: app)
+        select("Tables", in: app)
+        XCTAssertEqual(header.value as? String, "0")
+        XCTAssertEqual(app.switches["Style the final row as a footer"].value as? String, "0")
+        app.buttons["Done"].tap()
+    }
+
+    func testAttributionLabelsCanBeEditedBeforeOptingInAndPersistWithSpaces() throws
+    {
+        continueAfterFailure = false
+        let app = XCUIApplication()
+        app.launchArguments = ["--smoke-test", "--mobile-ui-test", "--mobile-test-session", UUID().uuidString]
+        app.launch()
+        openSettings(in: app)
+        select("Annotations", in: app)
+        let capture = app.switches["Record author and device labels"]
+        XCTAssertTrue(capture.waitForExistence(timeout: 5))
+        XCTAssertEqual(capture.value as? String, "0")
+        editLabel("Author label", value: "Alice Reader", in: app)
+        app.buttons["Done"].tap()
+        openSettings(in: app)
+        select("Annotations", in: app)
+        editLabel("Device label", value: "Review Tablet", in: app)
+        app.buttons["Done"].tap()
+        app.terminate()
+        app.launch()
+        openSettings(in: app)
+        select("Annotations", in: app)
+        XCTAssertEqual(capture.value as? String, "0")
+        XCTAssertEqual(app.textFields["Author label"].value as? String, "Alice Reader")
+        XCTAssertEqual(app.textFields["Device label"].value as? String, "Review Tablet")
+        let attachment = XCTAttachment(screenshot: app.screenshot())
+        attachment.name = "Editable attribution labels with recording off"
+        attachment.lifetime = .keepAlways
+        add(attachment)
+        app.buttons["Done"].tap()
+    }
+
+    private func editLabel(_ title: String, value: String, in app: XCUIApplication)
+    {
+        let field = app.textFields[title]
+        XCTAssertTrue(field.waitForExistence(timeout: 5))
+        XCTAssertTrue(field.isEnabled)
+        for _ in 0 ..< 6
+        {
+            if field.isHittable, field.frame.minY > 100, field.frame.maxY < app.frame.maxY - 140
+            {
+                break
+            }
+            app.swipeUp()
+        }
+        XCTAssertTrue(field.isHittable)
+        field.tap()
+        field.typeText(value)
+        XCTAssertEqual(field.value as? String, value)
+    }
+
     private func checkCharacterSpacing(in app: XCUIApplication)
     {
         let spacing = app.steppers.matching(NSPredicate(format: "label BEGINSWITH 'Character spacing:'"))

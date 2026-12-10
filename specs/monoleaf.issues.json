@@ -1157,5 +1157,21 @@
       6
     ],
     "evidence": "specs/monoleaf.issue-closure-20261210.json"
+  },
+  "settings_bug_fixes": {
+    "header-row": {
+      "number": 126,
+      "id": 6918928305,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/126",
+      "parent": 112,
+      "progress": "verified; ready to close"
+    },
+    "attribution-fields": {
+      "number": 127,
+      "id": 6918928828,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/127",
+      "parent": 113,
+      "progress": "verified; ready to close"
+    }
   }
 }

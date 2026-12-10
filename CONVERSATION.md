@@ -1630,3 +1630,19 @@ keyboard dismissal. An inline iPad right pane preserves editing focus. Explicit 
 history. Final verification includes 203 Core and 172 renderer tests, four native builds, four phone cases,
 four tablet cases and real Mac tab/renderer lifecycle checks. Local signed test packaging follows. No upload,
 submission, installed-app replacement or personal reading-data migration is part of this work.
+
+## 10 December 2026: Header and attribution bugs, mobile update and security follow-up
+
+The user reported: "in tables, there is an option to style last row, but not first / header row" and
+"Author & device labels are not editable in annotations. Everything else looks good!"
+The user then asked what repository issues remain, asked about updating the iPhone/iPad apps, and requested
+that GitHub code-scanning, security and dependency vulnerabilities be addressed next.
+
+The two Settings fixes add an independent header-row switch and enable attribution fields before recording
+opt-in. Regression tests also caught draft-space removal. Spaces now survive typing and relaunch. Capture
+stays opt-in. Core 206 and renderer 173 tests, four builds, phone/tablet controls and repository/source checks pass.
+Source changes are shared across Mac, iPhone and iPad. Updated mobile release preparation follows this commit.
+A live metadata-only audit found 37 dependency alerts, eight code-scanning alerts and no open secret-scanning
+alerts. No secret values were retrieved. The 13 remaining Monoleaf issues after these bug closures concern
+release/acceptance gates, investigations and optional numbering. Security findings will be checked against the
+current branch and addressed in separate commits. Upload, submission and publication remain separate operations.

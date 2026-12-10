@@ -10,6 +10,7 @@ struct TableAppearance: Codable, Equatable, Sendable
     var borderWidth = 1.0
     var innerBorders = true
     var outerBorders = true
+    var headerRow = true
     var footerRow = false
     var firstColumn = false
     var lastColumn = false
@@ -20,7 +21,7 @@ struct TableAppearance: Codable, Equatable, Sendable
 
     private enum CodingKeys: String, CodingKey
     {
-        case borderWidth, innerBorders, outerBorders, footerRow, firstColumn, lastColumn
+        case borderWidth, innerBorders, outerBorders, headerRow, footerRow, firstColumn, lastColumn
     }
 
     init(from decoder: Decoder) throws
@@ -29,6 +30,7 @@ struct TableAppearance: Codable, Equatable, Sendable
         borderWidth = try values.decodeIfPresent(Double.self, forKey: .borderWidth) ?? 1
         innerBorders = try values.decodeIfPresent(Bool.self, forKey: .innerBorders) ?? true
         outerBorders = try values.decodeIfPresent(Bool.self, forKey: .outerBorders) ?? true
+        headerRow = try values.decodeIfPresent(Bool.self, forKey: .headerRow) ?? true
         footerRow = try values.decodeIfPresent(Bool.self, forKey: .footerRow) ?? false
         firstColumn = try values.decodeIfPresent(Bool.self, forKey: .firstColumn) ?? false
         lastColumn = try values.decodeIfPresent(Bool.self, forKey: .lastColumn) ?? false

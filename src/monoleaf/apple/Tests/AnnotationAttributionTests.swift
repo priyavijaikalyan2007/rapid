@@ -60,6 +60,40 @@ struct AnnotationAttributionTests
         #expect(defaults.data(forKey: "reader-defaults") == nil)
     }
 
+    @Test func editingLabelsWhileCaptureIsOffPreservesSpacesAcrossReloads() async throws
+    {
+        let name = "monoleaf-attribution-draft-\(UUID())"
+        let defaults = try #require(UserDefaults(suiteName: name))
+        defer { defaults.removePersistentDomain(forName: name) }
+        let settings = AnnotationAttributionSettings(defaults: defaults)
+        settings.policy.author = "Alice "
+        settings.policy.device = "Review "
+        try await Task.sleep(for: .milliseconds(30))
+        #expect(settings.policy.author == "Alice ")
+        #expect(settings.policy.device == "Review ")
+        settings.policy.author += "Reader"
+        settings.policy.device += "Mac"
+        try await Task.sleep(for: .milliseconds(30))
+        let reopened = AnnotationAttributionSettings(defaults: defaults)
+        #expect(reopened.policy.author == "Alice Reader")
+        #expect(reopened.policy.device == "Review Mac")
+        #expect(reopened.policy.identity == nil)
+        reopened.policy.captureIdentity = true
+        #expect(reopened.policy.identity == AnnotationIdentity(author: "Alice Reader", device: "Review Mac"))
+    }
+
+    @Test func recordedLabelsTrimDraftPaddingAndIgnoreWhitespaceOnlyLabels()
+    {
+        var policy = AnnotationAttributionPolicy()
+        policy.captureIdentity = true
+        policy.author = "   "
+        policy.device = " "
+        #expect(policy.identity == nil)
+        policy.author = " Alice Reader "
+        policy.device = " Review Mac "
+        #expect(policy.identity == AnnotationIdentity(author: "Alice Reader", device: "Review Mac"))
+    }
+
     @Test func changingCommentsRetainsCreationMetadataAndRecordsTheCurrentEditor() async throws
     {
         let url = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)

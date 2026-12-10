@@ -13,7 +13,7 @@ export function applyTableAppearance(document, value = {})
     value = value || {};
     document.documentElement.style.setProperty('--table-border-width', `${bound(value.borderWidth, 0, 6, 1)}px`);
     for (const [key, name, fallback] of [['innerBorders', 'inner', true], ['outerBorders', 'outer', true],
-        ['footerRow', 'footer', false], ['firstColumn', 'first-column', false], ['lastColumn', 'last-column', false]])
+        ['headerRow', 'header', true], ['footerRow', 'footer', false], ['firstColumn', 'first-column', false], ['lastColumn', 'last-column', false]])
     {
         const enabled = typeof value[key] === 'boolean' ? value[key] : fallback;
         document.body.classList.toggle(`monoleaf-table-${name}`, enabled);

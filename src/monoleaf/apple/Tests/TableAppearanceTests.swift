@@ -21,6 +21,16 @@ struct TableAppearanceTests
         #expect(palette["lastColumnBackground"] != palette["tableBackground"])
     }
 
+    @Test func headerStylingDefaultsOnAndAnExplicitOffValuePersists() throws
+    {
+        let legacy = try JSONDecoder().decode(TableAppearance.self, from: Data("{}".utf8))
+        #expect(legacy.headerRow)
+        var preferences = ReaderPreferences()
+        preferences.tableAppearance.headerRow = false
+        let restored = try JSONDecoder().decode(ReaderPreferences.self, from: JSONEncoder().encode(preferences))
+        #expect(!restored.tableAppearance.headerRow)
+    }
+
     @Test func newPreferencesRoundTripAndNormalize() throws
     {
         var preferences = ReaderPreferences()
