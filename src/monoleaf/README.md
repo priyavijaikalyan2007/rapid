@@ -25,7 +25,7 @@ Forget This Workspace removes its menu record and keeps files, history, highligh
 Workspace records and granted folder bookmarks live in a separate local SQLite database.
 Settings groups controls by category. Mac and iPad show a category sidebar and a focused detail pane.
 Compact mobile windows use native navigation between categories and controls. Reset and Done stay available.
-Settings > Appearance offers System, Light, and Dark modes. Mac presentation fills only the active window's display.
+The sun/moon toolbar control switches Light/Dark immediately. Its menu offers System, Light and Dark. Settings > Appearance uses the same saved choice. Mac presentation fills only the active window's display.
 The right inspector provides colored highlights, quote comments, and Markdown or plain-text reading notes.
 Annotation panels support expansion, collapse, quote jumps, and search. Notes provide separate search with standard Mac Find commands.
 Font selectors include installed system families. Settings has separate Help and About categories with their content directly in the detail pane.

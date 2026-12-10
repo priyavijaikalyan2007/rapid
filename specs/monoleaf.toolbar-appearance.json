@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-10",
+  "issue": 140,
+  "status": "implemented and verified",
+  "control": "Native Menu primary action toggles resolved Light/Dark; secondary menu selects System/Light/Dark",
+  "storage": "existing appearance-mode AppStorage, shared with Settings",
+  "placement": {
+    "mac": "main toolbar",
+    "ipad": "expanded top toolbar",
+    "iphone": "compact bottom toolbar"
+  },
+  "verification": {
+    "regression": "native absent-control test fails before implementation",
+    "small_iphone_cases": 2,
+    "ipad_cases": 2,
+    "mac_cua": "one-click Dark, one-click Light, secondary System verified; original System choice restored",
+    "core": 214,
+    "renderer": 178,
+    "native_builds": 4,
+    "previous_large_phone_launch": "simulator Busy preflight failure; not counted as a product failure or acceptance"
+  },
+  "uploaded": false
+}

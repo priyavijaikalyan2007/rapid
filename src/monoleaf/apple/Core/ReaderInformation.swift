@@ -112,7 +112,8 @@ struct ReaderInformation: Sendable
             Enhanced text contrast targets 7:1. System Increase Contrast also selects enhanced reader colors.
             Links stay underlined and enhanced highlights have outlines. Author diagram colors are unchanged.
 
-            Settings offers System, Light, and Dark appearance, installed font families, and sizes for document \
+            The sun/moon toolbar control switches Light/Dark directly. Open its menu to follow System again.
+            Settings offers the same System, Light, and Dark appearance, installed font families, and sizes for document \
             elements. Customize Colors provides separate Light and Dark palettes, presets, and reset controls. \
             Font menus group monospaced families before other installed families. \
             Text colors keep at least 4.5:1 contrast. Diagram colors remain separate. Settings save automatically, \

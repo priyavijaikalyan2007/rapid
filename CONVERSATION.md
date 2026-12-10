@@ -1746,3 +1746,14 @@ now covers five distinct phone and five tablet cases. Final clean-source build 1
 exact signed Mac suites, original/extracted signatures, ZIP integrity, installer signing, symbols and renderer
 source checks pass. The receipt records hashes in specs/monoleaf.settings-candidate181.json. Signed universal
 iOS export also verifies. No upload, submission, notarization or replacement of installed owner apps occurred.
+
+## 10 December 2026: Direct toolbar appearance
+
+A shared native sun/moon control now toggles Light/Dark with one primary action. Its secondary menu retains
+System, Light and Dark. Mac and expanded iPad use top toolbars. Compact phones use the bottom toolbar.
+The existing appearance-mode setting stays shared with Settings. A failing native absent-control case precedes
+the change. Two small iPhone and two tablet cases pass, including persistence and existing quick-action fit.
+Native Mac CUA verifies direct toggles and the System menu, then restores the original System choice. All
+214 Core/178 renderer tests and four native builds pass. An unrelated busy large-phone simulator launch is
+not counted as product acceptance. Post-export cleanup, library layout, sidebar text labels and CodeQL health
+are separately requested follow-on work. Existing owner scheme edits remain untouched.

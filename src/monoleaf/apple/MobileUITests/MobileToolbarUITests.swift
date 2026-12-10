@@ -28,6 +28,33 @@ final class MobileToolbarUITests: XCTestCase
         XCTAssertTrue(app.webViews.staticTexts[title].firstMatch.waitForExistence(timeout: 15))
     }
 
+    func testAppearanceToggleIsDirectAndPersists() throws
+    {
+        let app = example()
+        let appearance = app.buttons["reader-appearance-toggle"]
+        XCTAssertTrue(appearance.waitForExistence(timeout: 5))
+        XCTAssertTrue(appearance.isHittable)
+        appearance.tap()
+        let chosen = appearance.value as? String
+        XCTAssertTrue(["Light", "Dark"].contains(chosen ?? ""))
+        XCTAssertFalse(app.buttons["Done"].exists)
+        app.terminate()
+        app.launch()
+        expectDocument("Mobile first document", in: app)
+        XCTAssertEqual(appearance.value as? String, chosen)
+        appearance.tap()
+        XCTAssertNotEqual(appearance.value as? String, chosen)
+        appearance.press(forDuration: 1)
+        let system = app.buttons["System"]
+        XCTAssertTrue(system.waitForExistence(timeout: 5))
+        system.tap()
+        XCTAssertEqual(appearance.value as? String, "System")
+        let capture = XCTAttachment(screenshot: app.screenshot())
+        capture.name = "Direct appearance toolbar control"
+        capture.lifetime = .keepAlways
+        add(capture)
+    }
+
     func testHistoryNavigationIsDirectAndShowsAvailability() throws
     {
         let app = example()

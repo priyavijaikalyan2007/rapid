@@ -1206,5 +1206,12 @@
       "progress": "closed; implemented and verified",
       "evidence": "specs/monoleaf.settings-accessibility.json"
     }
+  },
+  "toolbar_appearance": {
+    "number": 140,
+    "url": "https://github.com/priyavijaikalyan2007/rapid/issues/140",
+    "parent": 2,
+    "progress": "implemented and verified",
+    "evidence": "specs/monoleaf.toolbar-appearance.json"
   }
 }

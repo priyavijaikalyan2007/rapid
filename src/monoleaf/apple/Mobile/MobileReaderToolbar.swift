@@ -39,6 +39,7 @@ struct MobileReaderToolbar: ToolbarContent
             }.keyboardShortcut("o")
             if expanded
             {
+                ReaderAppearanceControl()
                 layoutButton
                 zoomOutButton
                 zoomMenu
@@ -60,6 +61,7 @@ struct MobileReaderToolbar: ToolbarContent
                 Spacer()
                 sidebarButton
                 Spacer()
+                ReaderAppearanceControl()
                 layoutButton
                 zoomMenu
             }

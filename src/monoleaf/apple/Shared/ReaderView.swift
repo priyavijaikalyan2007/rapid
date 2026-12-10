@@ -156,6 +156,7 @@ struct ReaderView: View
                 } label: {
                     Label("Reading Layout", systemImage: "rectangle.split.1x2")
                 }.help("Switch between Pages and Pageless")
+                ReaderAppearanceControl()
                 Button
                 {
                     session.showSettings = true

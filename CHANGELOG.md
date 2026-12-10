@@ -34,6 +34,8 @@ Created: 2026
 
 ### Changed
 
+- Add direct toolbar Light/Dark switching and native menu access to System appearance on every platform.
+
 - Add Blue / Amber, Grayscale and High Contrast reader/table palettes, 7:1 enhanced text contrast and live system contrast support.
 
 - Restore previous document tabs behind a selected Start page on normal launch.
