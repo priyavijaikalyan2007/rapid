@@ -1604,3 +1604,7 @@ User: "continue"
 Result: Removed the intermediate Information category and nested sheet buttons. Help and About now show shared native sections directly in Settings. Standalone Mac windows reuse those sections. Two phone and two tablet native tests pass. Separate synthetic Mac inspection checks inline content, Help scrolling and both menu windows. Core, renderer, four platform builds, repository and style checks pass. Owner app and scheme edits remain untouched. A fresh signed Mac test build follows.
 
 Inline Help/About handoff: clean source 914b3c9 produces Outcrop-signed universal Mac build 161. Four synthetic signed suites, signatures, dSYMs and ZIP extraction pass. Issue #111 is closed. A new local test ZIP is ready. The installed app remains untouched. No notarization, upload, submission or website deployment occurred.
+
+User: "ok. what about the remaiing issues in the repo?"
+User: "Let's close issues that are done even if not published to the app store yet."
+Result: Audited all 16 live open repository issues. All concern Monoleaf. Closed completed feature trackers #2, #3 and #6 with implementation/test evidence, while retaining independent open quality checks. Refreshed epic, acceptance and release descriptions. Thirteen remain: two umbrella trackers, two release issues, six acceptance follow-ups, two investigations and optional deferred numbering. No unexecuted check is recorded as passed. Added the implementation-versus-publication closure rule to local instructions.

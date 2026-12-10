@@ -9,13 +9,17 @@
       "number": 2,
       "id": 6388328527,
       "url": "https://github.com/priyavijaikalyan2007/rapid/issues/2",
-      "progress": "in progress"
+      "progress": "closed",
+      "closure": "Implementation complete and tested. Publication is separate. Remaining quality checks retain independent open issues.",
+      "evidence": "specs/monoleaf.settings-information-candidate161.json"
     },
     "rendering": {
       "number": 3,
       "id": 6388328755,
       "url": "https://github.com/priyavijaikalyan2007/rapid/issues/3",
-      "progress": "in progress"
+      "progress": "closed",
+      "closure": "Implementation complete and tested. Publication is separate. Remaining quality checks retain independent open issues.",
+      "evidence": "specs/monoleaf.settings-information-candidate161.json"
     },
     "copy": {
       "number": 4,
@@ -35,7 +39,9 @@
       "number": 6,
       "id": 6388329546,
       "url": "https://github.com/priyavijaikalyan2007/rapid/issues/6",
-      "progress": "in progress"
+      "progress": "closed",
+      "closure": "Implementation complete and tested. Publication is separate. Remaining quality checks retain independent open issues.",
+      "evidence": "specs/monoleaf.settings-information-candidate161.json"
     },
     "palette": {
       "number": 7,
@@ -1013,5 +1019,31 @@
       "progress": "closed",
       "commit": "7d0d53e"
     }
+  },
+  "closure_audit": {
+    "date": "2026-12-10",
+    "policy": "Close completed/tested implementation independently of publication. Keep unexecuted checks and release operations open.",
+    "open_count": 13,
+    "open_issues": [
+      107,
+      94,
+      90,
+      89,
+      65,
+      53,
+      28,
+      27,
+      24,
+      14,
+      11,
+      8,
+      1
+    ],
+    "closed_this_review": [
+      2,
+      3,
+      6
+    ],
+    "evidence": "specs/monoleaf.issue-closure-20261210.json"
   }
 }

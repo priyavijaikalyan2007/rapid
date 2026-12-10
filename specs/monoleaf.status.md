@@ -812,3 +812,12 @@ both architectures, matching dSYMs, four synthetic signed-app suites, ZIP integr
 signature checks pass. Issue #111 is closed. Build 159 remains historical and is superseded for current testing.
 The owner app remains untouched. New notarization, uploads, submission and website deployment did not occur.
 See monoleaf.settings-information-candidate161.json. A refreshed signed mobile candidate remains separate work.
+
+## Implementation issue closure, 10 December 2026
+
+The owner requests that completed/tested features close before App Store publication. GitHub feature
+trackers #2, #3 and #6 are now closed with evidence. Their separate acceptance/investigation tasks stay open.
+Live verification shows 13 remaining issues: two umbrella trackers, two release records, six acceptance
+follow-ups, two investigations and one deferred proposal. Refreshed descriptions for #1/#8/#107 distinguish
+current signed Mac build 161 from historical candidates. No unresolved check is marked passed.
+See monoleaf.issue-closure-20261210.json. Publication remains separate release work.

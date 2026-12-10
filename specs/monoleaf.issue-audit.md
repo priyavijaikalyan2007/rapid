@@ -3,7 +3,42 @@
 <!-- File GUID: 32df7014-a621-40be-b068-78edd84a4a3e -->
 <!-- AGENT: Current Monoleaf issue disposition and remaining work. -->
 
-# Monoleaf issue audit — 9 December 2026
+# Monoleaf issue audit — 10 December 2026
+
+## Current disposition
+
+The owner requests closure of completed implementation independently of App Store publication.
+Close feature #2 reader/navigation, #3 complex Markdown and #6 notes/export. Their implementations and
+relevant tests pass. Remaining quality tasks stay open and are not recorded as passed by these closures.
+Source 914b3c9 and the signed Mac build 161 receipt provide current evidence. All 181 Core tests,
+169 renderer tests, four platform builds and focused phone/tablet Simulator cases pass. The exported
+Mac app passes four synthetic signed suites, signature, symbol and ZIP checks.
+
+Live GitHub verification after closure shows 13 open issues. Two are umbrella trackers, #1 and #8.
+The other eleven are listed below. These are not eleven missing reader features.
+
+| Issue | Disposition | Remaining action |
+| --- | --- | --- |
+| #11 | Acceptance | Distant saved position in the normal app and offline/evicted provider recovery. |
+| #14 | Acceptance | Reference-hardware resource/energy budgets and broader workloads. |
+| #24 | Acceptance | Physical mobile third-party provider export/recovery. |
+| #27 | Tooling | Restore Mac XCTest UI-runner execution. CUA and signed synthetic checks remain distinct. |
+| #28 | Acceptance | Hardware, minimum-runtime, keyboard and VoiceOver listening coverage. |
+| #53 | Deferred | Optional subsection numbering. Not selected for this update. |
+| #65 | Release | Notarize and distribute the current direct-download candidate. |
+| #89 | Investigation | Distinguish synthesized keyboard failures from physical keyboard behavior. |
+| #90 | Investigation | Identify and repair the anonymous WebKit accessibility hit-region finding. |
+| #94 | Acceptance | Select the configured shortcut through Safari's share picker. |
+| #107 | Release | Refresh signed mobile/store candidates and complete approved store release operations. |
+
+App Store publication remains separate from completed feature implementation. Current signed Mac test
+build 161 is local and not notarized or uploaded. The refreshed signed mobile candidate remains pending.
+See [the closure receipt](monoleaf.issue-closure-20261210.json) and [the candidate receipt](monoleaf.settings-information-candidate161.json).
+
+## Earlier audit snapshots
+
+The following records describe earlier candidates and counts. The current disposition above supersedes them.
+
 
 The 1.1 checks close #97/#100/#103 and #95/#96/#99 after native acceptance.
 Annotation parent #5 is also complete. There are now 16 open issues, including five parent trackers.

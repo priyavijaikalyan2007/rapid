@@ -38,6 +38,8 @@ The website's existing external theme and website-only analytics remain separate
 Track application work in GitHub issues as epic, feature, and task or bug hierarchies.
 For Monoleaf, use https://github.com/priyavijaikalyan2007/rapid/issues/1 and specs/monoleaf.issues.json.
 Link implementation and test evidence before closing tasks. Keep unexecuted acceptance checks open.
+Close completed and tested implementation features independently of App Store publication.
+Keep remaining quality checks in their own issues. Track upload, submission and publication in release issues.
 
 ## Operations
 
