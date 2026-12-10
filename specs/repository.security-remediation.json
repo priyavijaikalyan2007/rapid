@@ -39,7 +39,7 @@
         "number": 133,
         "url": "https://github.com/priyavijaikalyan2007/rapid/issues/133",
         "parent": 128,
-        "status": "open"
+        "status": "implemented and verified"
       },
       "default-rescan": {
         "number": 134,
@@ -80,7 +80,7 @@
       "npm_audit": 0
     }
   },
-  "code_scanning": "in progress",
+  "code_scanning": "All eight reported finding locations have tested source remediation. Fresh GitHub analysis remains pending.",
   "default_branch_alerts_cleared": false,
   "uploaded_or_deployed": false,
   "workflow_permissions": {
@@ -97,5 +97,21 @@
     "website_lint": "passed",
     "website_tests": "passed",
     "published_content_changed": false
-  }
+  },
+  "diagram_sanitizer": {
+    "status": "implemented and verified",
+    "behavior": "DOMPurify observes actual style elements and removes them before insertion. Regex HTML stripping and regex stylesheet extraction are removed. Literal CDATA markup stays text. Local SVG paint references survive; active/remote content is rejected.",
+    "regression": "A failing literal style-label case reproduced data loss and accidental stylesheet interpretation.",
+    "renderer_tests": 175,
+    "core_tests": 206,
+    "native_builds": 4,
+    "repository_tests": 114,
+    "source_style": "passed"
+  },
+  "advisory_sources": [
+    "https://github.com/advisories/GHSA-w3gc-668g-rf8f",
+    "https://github.com/advisories/GHSA-c859-jr93-m5j4",
+    "https://github.com/advisories/GHSA-5qxg-3g64-7g62",
+    "https://github.com/advisories/GHSA-xrqw-3rrv-vx5w"
+  ]
 }

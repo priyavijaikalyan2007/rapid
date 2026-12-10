@@ -22,15 +22,16 @@ const diagramProperties = new Set([
 export function sanitizeDiagram(window, source)
 {
     const container = window.document.createElement('div');
-    container.innerHTML = sanitizeDocument(window, source.replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, ''));
+    const { html, styles } = diagramSource(window, source);
+    container.innerHTML = html;
     const svg = container.querySelector('svg');
     if (!svg) { return ''; }
     const original = new Map([...svg.querySelectorAll('[style]'), svg].map(node => [node, node.getAttribute('style')]));
     for (const node of original.keys()) { node.removeAttribute('style'); }
-    for (const match of source.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi))
+    for (const style of styles)
     {
         const sheet = new window.CSSStyleSheet();
-        sheet.replaceSync(match[1]);
+        sheet.replaceSync(style);
         applyDiagramRules(svg, sheet.cssRules);
     }
     for (const [node, value] of original)
@@ -72,7 +73,25 @@ function copyDiagramStyle(source, target)
 /** Application-owned generated HTML is still sanitized before insertion. */
 export function sanitizeDocument(window, html)
 {
-    return createDOMPurify(window).sanitize(html, {
+    return cleanHTML(createDOMPurify(window), html);
+}
+
+/** Read actual style elements during sanitization, so text/CDATA never becomes executable stylesheet data. */
+function diagramSource(window, source)
+{
+    const styles = [];
+    const purifier = createDOMPurify(window);
+    purifier.addHook('uponSanitizeElement', (node, data) =>
+    {
+        if (data.tagName === 'style') { styles.push(node.textContent || ''); }
+    });
+    return { html: cleanHTML(purifier, source), styles };
+}
+
+/** Apply the same active-content boundary to ordinary HTML and generated diagrams. */
+function cleanHTML(purifier, html)
+{
+    return purifier.sanitize(html, {
         FORBID_TAGS: ['script', 'iframe', 'object', 'embed', 'form', 'input', 'style', 'link', 'meta', 'foreignObject'],
         FORBID_ATTR: ['srcdoc', 'formaction'],
         ADD_ATTR: ['data-src', 'data-mermaid', 'data-math', 'data-display'],

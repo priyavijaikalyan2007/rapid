@@ -1670,3 +1670,9 @@ Website URL/CSP validation now compares complete discovery URLs and effective ro
 Failing generated-artifact tests reproduced acceptance of lookalike analytics hosts and canonical URLs nested
 inside attacker destinations. Tests now reject those inputs, wrong directives, comment-only entries and permissive
 second duplicate directives. Ten pure/artifact cases, website lint and the full local website checks pass. No site deployment occurred.
+
+The diagram sanitizer now uses DOMPurify element hooks to collect actual styles while removing forbidden markup.
+Regex stripping/extraction of style tags is removed. A new failing test proved that literal style markup in CDATA
+was erased and could become stylesheet input. The fix preserves literal labels. Additional tests retain local SVG
+paint references while rejecting active and remote content. All 175 renderer and 206 Core tests, four native builds,
+114 repository tests and source checks pass. A fresh signed candidate is required because bundled renderer code changed.

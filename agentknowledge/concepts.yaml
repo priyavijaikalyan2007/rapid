@@ -653,5 +653,13 @@
     "definition": "Pure URL/CSP validation compares complete discovery destinations and effective root delivery records. Browser first-directive and multiple-policy restrictions are preserved. Generated artifact tests reject lookalike hosts and nested attacker URLs.",
     "anchor_file": "src/web/scripts/artifact-urls.mjs",
     "related": []
+  },
+  {
+    "name": "MonoleafDiagramStyles",
+    "definition": "A local DOMPurify hook reads actual style elements during sanitization. CSS is flattened only onto sanitized SVG nodes. Style tags never enter the live document. CDATA and literal labels cannot become stylesheet input. Final sanitization and safe property/local-paint checks remain enforced.",
+    "anchor_file": "src/monoleaf/renderer/src/sanitizer.mjs",
+    "related": [
+      "MonoleafRenderer"
+    ]
   }
 ]

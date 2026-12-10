@@ -46,3 +46,33 @@ test('diagram styling survives sanitization without global style injection', asy
     assert.match(safe, /fill:.*(?:#ffffff|rgb\(255, 255, 255\))/);
     assert.doesNotMatch(safe, /<style|<script/);
 });
+
+
+test('diagram labels keep literal style markup and never treat CDATA as a stylesheet', async () => {
+    const { sanitizeDiagram } = await import('../src/sanitizer.mjs');
+    const window = new JSDOM('').window;
+    const source = '<svg><text><![CDATA[<style>text {fill:red}</style>]]></text></svg>';
+    const holder = window.document.createElement('div');
+    holder.innerHTML = sanitizeDiagram(window, source);
+    const text = holder.querySelector('text');
+    assert.equal(text.textContent, '<style>text {fill:red}</style>');
+    assert.equal(text.style.fill, '');
+    assert.equal(holder.querySelector('style'), null);
+    window.close();
+});
+
+
+test('diagram styles retain local paint references and reject active or remote content', async () => {
+    const { sanitizeDiagram } = await import('../src/sanitizer.mjs');
+    const window = new JSDOM('').window;
+    const source = '<svg onload="alert(1)"><style>rect {fill:url(#paint);stroke:url(https://attacker.invalid/x)}</style>' +
+        '<defs><linearGradient id="paint"/></defs><rect/><script>alert(1)</script>' +
+        '<foreignObject><iframe src="https://attacker.invalid/x"/></foreignObject></svg>';
+    const safe = sanitizeDiagram(window, source);
+    const holder = window.document.createElement('div'); holder.innerHTML = safe;
+    assert.equal(holder.querySelector('script,style,foreignObject,iframe,[onload]'), null);
+    assert.match(holder.querySelector('rect').style.fill, /#paint/);
+    assert.equal(holder.querySelector('rect').style.stroke, '');
+    assert.doesNotMatch(safe, /attacker\.invalid/);
+    window.close();
+});

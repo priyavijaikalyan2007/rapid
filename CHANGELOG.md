@@ -14,6 +14,8 @@ Created: 2026
 
 ### Fixed
 
+- Restrict workflow tokens, validate complete website URL/CSP records, and parse diagram styles through DOMPurify.
+
 - Patch website tooling and hashed benchmark dependencies against the current dependency advisories.
 
 - Add an independent table header styling switch and clarify its color controls.
