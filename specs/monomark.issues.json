@@ -28,8 +28,8 @@
       "number": 5,
       "id": 6388329169,
       "url": "https://github.com/priyavijaikalyan2007/rapid/issues/5",
-      "progress": "in progress",
-      "evidence": "specs/monomark.build93-review-smoke.json"
+      "progress": "closed",
+      "evidence": "specs/monoleaf.update11-completion.json"
     },
     "notes": {
       "number": 6,
@@ -87,7 +87,8 @@
       "url": "https://github.com/priyavijaikalyan2007/rapid/issues/11",
       "progress": "in progress",
       "evidence": "specs/monomark.lifecycle-smoke.json",
-      "remaining": "Signed user-selected/provider reopening and export grants."
+      "remaining": "External file/folder access, QA notes and highlighted multiline comments survive restart. Downloaded Proton Drive export reopens after restart. Far reading-position and offline/evicted-provider recovery remain.",
+      "currentEvidence": "specs/monoleaf.update11-completion.json"
     },
     "formats": {
       "number": 12,
@@ -183,7 +184,8 @@
       "url": "https://github.com/priyavijaikalyan2007/rapid/issues/24",
       "progress": "needs provider/write-grant verification",
       "commit": "639ab63",
-      "remaining": "Physical local iPad Files export passes. Mac write-grant recovery/cancellation and third-party cloud-provider export/recovery remain."
+      "remaining": "Physical mobile third-party provider export/recovery. Mac read-only bookmark write grants, cancellation and Proton Drive downloaded-file export/recovery pass.",
+      "currentEvidence": "specs/monoleaf.update11-completion.json"
     },
     "palette-controls": {
       "number": 25,
@@ -635,20 +637,20 @@
       "category": "feature",
       "url": "https://github.com/priyavijaikalyan2007/rapid/issues/95",
       "number": 95,
-      "progress": "implemented; needs verification",
+      "progress": "closed",
       "evidence": "specs/monoleaf.postrelease-feedback.json",
       "commit": "82c361e",
-      "currentEvidence": "specs/monoleaf.issue-audit.json"
+      "currentEvidence": "specs/monoleaf.update11-completion.json"
     },
     "postrelease-finder-open-with": {
       "parent": 8,
       "category": "feature",
       "url": "https://github.com/priyavijaikalyan2007/rapid/issues/96",
       "number": 96,
-      "progress": "implemented; needs verification",
+      "progress": "closed",
       "evidence": "specs/monoleaf.postrelease-feedback.json",
       "commit": "82c361e",
-      "currentEvidence": "specs/monoleaf.issue-audit.json"
+      "currentEvidence": "specs/monoleaf.update11-completion.json"
     },
     "postrelease-sidebar-sizing": {
       "parent": 2,
@@ -675,11 +677,11 @@
       "category": "feature",
       "url": "https://github.com/priyavijaikalyan2007/rapid/issues/99",
       "number": 99,
-      "progress": "implemented; needs verification",
+      "progress": "closed",
       "evidence": "specs/monoleaf.postrelease-feedback.json",
       "commit": "82c361e",
-      "currentEvidence": "specs/monoleaf.issue-audit.json",
-      "remaining": "Native mobile font-menu inspection. Native Mac grouping and JetBrains Mono selection pass."
+      "currentEvidence": "specs/monoleaf.update11-completion.json",
+      "remaining": "None. Native Mac, phone and tablet font groups and selection pass."
     },
     "postrelease-annotation-newlines": {
       "parent": 5,
@@ -753,8 +755,10 @@
       "url": "https://github.com/priyavijaikalyan2007/rapid/issues/107",
       "parent": 8,
       "category": "release",
-      "progress": "Local signed 1.1.0 build151 candidates verified. Selected QA and upload approval remain.",
-      "evidence": "specs/monoleaf.update11-candidate.json"
+      "progress": "Signed1.1.0 build154 and selected native checks verified. Manual/provider decisions and release operations remain.",
+      "evidence": "specs/monoleaf.update11-candidate154.json",
+      "currentEvidence": "specs/monoleaf.update11-candidate154.json",
+      "remaining": "Manual sharing, selected device checks and approved release operations. Clean signed 1.1.0 build 154 is verified and installed locally."
     }
   },
   "refinements": {

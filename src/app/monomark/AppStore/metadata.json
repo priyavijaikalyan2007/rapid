@@ -1,5 +1,5 @@
 {
-  "status": "Draft for 1.1.0 local candidate preparation. The first 1.0 release is published. No 1.1 upload or submission.",
+  "status": "Draft 1.1.0 update. Local signed candidates and integration checks are recorded in specs/monoleaf.update11-completion.json. No new upload or submission.",
   "name": "Monoleaf",
   "subtitle": "Markdown, diagrams, and notes",
   "bundleIdentifier": "us.outcrop.MonoMark",
@@ -32,9 +32,9 @@
   "reviewContact": null,
   "releaseMode": "manual",
   "pending": [
-    "Exact signed 1.1 candidate validation and selected native acceptance",
-    "Review updated release metadata, screenshots and remote-content wording",
-    "Explicit upload/submission authorization and manual public release"
+    "Complete or explicitly defer the selected manual/provider/device acceptance",
+    "Use the verified replacement candidate and review updated screenshots and store answers",
+    "Upload/submission decision and manual public release"
   ],
   "publisher": "Outcrop Inc",
   "reviewContactSource": "Reuse existing CropPrint private App Review contact; do not store details here",

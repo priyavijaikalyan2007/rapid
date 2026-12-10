@@ -1,0 +1,522 @@
+{
+  "date": "2026-12-09",
+  "status": "Verified local 1.1 update candidate, installed for QA. Manual/device checks and release operations remain.",
+  "version": "1.1.0",
+  "build": 154,
+  "source_revision": "6c3babd53e5bc87787e669e22d13efac14a6e7a0",
+  "clean_archive_source": true,
+  "artifact_root": "local/release-artifacts/monoleaf/ReleaseCandidate/1.1.0-154",
+  "validation": {
+    "version": "1.1.0",
+    "build": 154,
+    "source": "6c3babd",
+    "clean_source": true,
+    "payloads": {
+      "mac_archive": {
+        "version": "1.1.0",
+        "build": "154",
+        "source": "6c3babd53e5b",
+        "bundle_id": "us.outcrop.MonoMark",
+        "nonexempt_encryption": false,
+        "signature_verified": true,
+        "team": "4JD5A6Q2HL",
+        "icons_renderer_privacy_licenses": true,
+        "sandbox": true,
+        "application_identifier": null,
+        "secure_timestamp": false,
+        "architectures": [
+          "x86_64",
+          "arm64"
+        ]
+      },
+      "mac_store_payload": {
+        "version": "1.1.0",
+        "build": "154",
+        "source": "6c3babd53e5b",
+        "bundle_id": "us.outcrop.MonoMark",
+        "nonexempt_encryption": false,
+        "signature_verified": true,
+        "team": "4JD5A6Q2HL",
+        "icons_renderer_privacy_licenses": true,
+        "sandbox": true,
+        "application_identifier": "4JD5A6Q2HL.us.outcrop.MonoMark",
+        "secure_timestamp": false,
+        "architectures": [
+          "x86_64",
+          "arm64"
+        ]
+      },
+      "mac_developer_id": {
+        "version": "1.1.0",
+        "build": "154",
+        "source": "6c3babd53e5b",
+        "bundle_id": "us.outcrop.MonoMark",
+        "nonexempt_encryption": false,
+        "signature_verified": true,
+        "team": "4JD5A6Q2HL",
+        "icons_renderer_privacy_licenses": true,
+        "sandbox": true,
+        "application_identifier": null,
+        "secure_timestamp": true,
+        "architectures": [
+          "x86_64",
+          "arm64"
+        ],
+        "signing_authorities": [
+          "Authority=Developer ID Application: Outcrop Inc (4JD5A6Q2HL)",
+          "Authority=Developer ID Certification Authority",
+          "Authority=Apple Root CA"
+        ]
+      },
+      "mobile_archive": {
+        "version": "1.1.0",
+        "build": "154",
+        "source": "6c3babd53e5b",
+        "bundle_id": "us.outcrop.MonoMark",
+        "nonexempt_encryption": false,
+        "signature_verified": true,
+        "team": "4JD5A6Q2HL",
+        "icons_renderer_privacy_licenses": true,
+        "sandbox": null,
+        "application_identifier": "4JD5A6Q2HL.us.outcrop.MonoMark",
+        "secure_timestamp": false,
+        "architectures": [
+          "arm64"
+        ]
+      },
+      "mobile_store_payload": {
+        "version": "1.1.0",
+        "build": "154",
+        "source": "6c3babd53e5b",
+        "bundle_id": "us.outcrop.MonoMark",
+        "nonexempt_encryption": false,
+        "signature_verified": true,
+        "team": "4JD5A6Q2HL",
+        "icons_renderer_privacy_licenses": true,
+        "sandbox": null,
+        "application_identifier": "4JD5A6Q2HL.us.outcrop.MonoMark",
+        "secure_timestamp": false,
+        "architectures": [
+          "arm64"
+        ],
+        "signing_authorities": [
+          "Authority=Apple Distribution: Outcrop Inc (4JD5A6Q2HL)",
+          "Authority=Apple Worldwide Developer Relations Certification Authority",
+          "Authority=Apple Root CA"
+        ]
+      }
+    },
+    "symbols": {
+      "mac": {
+        "match": true,
+        "uuids": [
+          [
+            "UUID:",
+            "8816A715-3EA8-3CC6-92A0-7B4B72890A20",
+            "(x86_64)"
+          ],
+          [
+            "UUID:",
+            "D5D1BDE0-686B-3912-9465-491F54EBDA84",
+            "(arm64)"
+          ]
+        ]
+      },
+      "mobile": {
+        "match": true,
+        "uuids": [
+          [
+            "UUID:",
+            "4098AB20-318B-31E2-B76E-9F61C3FCF2F9",
+            "(arm64)"
+          ]
+        ]
+      }
+    },
+    "mobile_profile": {
+      "distribution": true,
+      "matches_team_and_app": true,
+      "expiration": "2027-09-04T19:16:21"
+    },
+    "mac_installer_signature_verified": true,
+    "files": {
+      "Mac/AppStore/Monoleaf.pkg": {
+        "size_bytes": 7282350,
+        "sha256": "78e7714ec242bf7f59dd5b63ea77113edbe6495f7168b4bfd0401abeda72189f"
+      },
+      "Mobile/AppStore/Monoleaf.ipa": {
+        "size_bytes": 6320222,
+        "sha256": "71f3e6daf1e036d0579e59a819c5d6e5ff5be04e0afd783b19d4e3fce58871d3"
+      }
+    }
+  },
+  "signed_mac_suites": {
+    "review": {
+      "anchorCount": 1,
+      "beforeJump": {
+        "bodyLefts": [
+          923.65625,
+          994.65625,
+          1191.75
+        ],
+        "codeFont": "ui-monospace, monospace",
+        "columnLefts": [
+          923.65625,
+          994.65625,
+          1191.75
+        ],
+        "columnsAligned": true,
+        "headingMarked": false,
+        "headingText": "3. Three forms",
+        "layout": "pageless",
+        "monospaceCode": true,
+        "scrollY": 0,
+        "separatePreambleLines": true,
+        "sourceGutter": true,
+        "uniqueIDs": true,
+        "validTableMarks": true,
+        "viewportHeight": 1503
+      },
+      "bodyLefts": [
+        770.65625,
+        841.65625,
+        1038.75
+      ],
+      "codeFont": "ui-monospace, monospace",
+      "columnLefts": [
+        770.65625,
+        841.65625,
+        1038.75
+      ],
+      "columnsAligned": true,
+      "exportSectionAndLine": true,
+      "exportSourceHash": true,
+      "externalEditReattachment": {
+        "ambiguousQuoteUnattached": true,
+        "boundedViewport": true,
+        "deletedQuoteUnattached": true,
+        "exportUsesCurrentSectionAndLine": true,
+        "reattachedBeyondViewport": true,
+        "savedAnchorPreserved": true
+      },
+      "headingMarked": true,
+      "headingQuote": "3. Three forms",
+      "headingText": "3. Three forms",
+      "implicitLinks": {
+        "boundedViewport": true,
+        "fileNewTabDispatch": true,
+        "numberedSectionJump": true,
+        "sourceUnchanged": true,
+        "spaceFilename": true
+      },
+      "inlineAndSelectiveExports": {
+        "inlineComment": true,
+        "notesOnlySidecar": true,
+        "onlyOriginalHighlighted": true,
+        "repeatInlineExportStable": true,
+        "sourcePreserved": true
+      },
+      "largeTableAndPrint": {
+        "boundedRows": true,
+        "columnsAligned": true,
+        "completeGridCopy": true,
+        "consistentWidths": true,
+        "mountedRows": 352,
+        "passed": true,
+        "print": {
+          "allRowsPresent": true,
+          "pages": 12,
+          "passed": true,
+          "restoredDocument": true,
+          "sourceUnchanged": true
+        },
+        "rows": 20000,
+        "sourceUnchanged": true,
+        "uniqueIDs": true
+      },
+      "layout": "pageless",
+      "longSelection": {
+        "boundedViewport": true,
+        "copyBeyondFourMiB": true,
+        "fullDocumentCopy": true,
+        "partialCopy": true,
+        "sourceUnchanged": true,
+        "unloadedAnchors": true
+      },
+      "monospaceCode": true,
+      "passed": true,
+      "scrollY": 247,
+      "selectionKeptDocumentEpoch": true,
+      "separatePreambleLines": true,
+      "settingsPersistence": {
+        "emptyWindowEditsPersist": true,
+        "firstDocumentUsesSavedSettings": true
+      },
+      "sourceGutter": true,
+      "sourceUnchanged": true,
+      "uniqueIDs": true,
+      "validTableMarks": true,
+      "viewportHeight": 1503
+    },
+    "lifecycle": {
+      "automaticReload": true,
+      "deletedFileRecovers": true,
+      "displayCount": 2,
+      "duplicateFilenamesIndependent": true,
+      "emptyWorkspaceClearsDocument": true,
+      "findGetsKeyboardFocus": true,
+      "inactiveRendererReleased": true,
+      "manualRefresh": true,
+      "manualReloadPreservesOldView": true,
+      "nativeTabsGrouped": true,
+      "notesSurviveReplacementAndRename": true,
+      "passed": true,
+      "reactivatedRenderer": true,
+      "renameRetainsIdentity": true,
+      "tabSnapshotRestored": true,
+      "workspaceReopens": true,
+      "workspaceSwitch": true
+    },
+    "artifact": {
+      "artifacts": {
+        "diagram": {
+          "bytes": 15786,
+          "height": 132,
+          "pasteboardRoundTrip": true,
+          "pixelsVerified": true,
+          "width": 1920
+        },
+        "equation": {
+          "bytes": 5786,
+          "height": 90,
+          "pasteboardRoundTrip": true,
+          "pixelsVerified": true,
+          "width": 214
+        },
+        "image": {
+          "bytes": 726,
+          "height": 80,
+          "pasteboardRoundTrip": true,
+          "pixelsVerified": true,
+          "width": 160
+        }
+      },
+      "hiddenWindowArtifacts": {
+        "diagram": {
+          "bytes": 15786,
+          "height": 132,
+          "pasteboardRoundTrip": true,
+          "pixelsVerified": true,
+          "width": 1920
+        },
+        "equation": {
+          "bytes": 5786,
+          "height": 90,
+          "pasteboardRoundTrip": true,
+          "pixelsVerified": true,
+          "width": 214
+        },
+        "image": {
+          "bytes": 726,
+          "height": 80,
+          "pasteboardRoundTrip": true,
+          "pixelsVerified": true,
+          "width": 160
+        },
+        "windowStayedHidden": true
+      },
+      "newerTextWins": true,
+      "passed": true,
+      "replacementCancelledCopy": true,
+      "sourceUnchanged": true
+    },
+    "presentation": {
+      "dark": true,
+      "dark-fileRowContrast": true,
+      "displayCount": 2,
+      "documentSemantics": true,
+      "enlargedTypography": true,
+      "increaseContrastEnabled": true,
+      "launchMaximizedInWindowMode": true,
+      "light": true,
+      "light-fileRowContrast": true,
+      "nativeAccessibilityAcceptance": "External AX/VoiceOver acceptance remains pending.",
+      "passed": true,
+      "reduceMotionEnabled": true,
+      "reloadRetainsMode": true,
+      "singleDisplayPresentation": true,
+      "system-dark": true,
+      "system-light": true
+    }
+  },
+  "mac_screenshots": {
+    "alpha": false,
+    "capture": "Actual compositor images of this process's own window. Synthetic fixtures only.",
+    "files": [
+      "monomark-smoke-56141.json.01-reader.png",
+      "monomark-smoke-56141.json.02-rich-dark.png",
+      "monomark-smoke-56141.json.03-comments.png",
+      "monomark-smoke-56141.json.04-notes.png"
+    ],
+    "height": 1600,
+    "passed": true,
+    "sourceUnchanged": true,
+    "width": 2560,
+    "exported_files": [
+      {
+        "file": "01-reader.png",
+        "sha256": "11598e6c9051095059165e8b04afa38b5a0eae7187fc2af2ce5f1c4d2b1f785e",
+        "size_bytes": 251225,
+        "width": 2560,
+        "height": 1600,
+        "alpha": false
+      },
+      {
+        "file": "02-rich-dark.png",
+        "sha256": "32f71a8c0ce8af5402e4ba9cca28fa473d54bd6b76063fe8b7b28489eed5e0e7",
+        "size_bytes": 250244,
+        "width": 2560,
+        "height": 1600,
+        "alpha": false
+      },
+      {
+        "file": "03-comments.png",
+        "sha256": "ae8f722cfa86d8b2bc9bec51e01216e28d3396e86dc44aea4dad0336715b7c7e",
+        "size_bytes": 357831,
+        "width": 2560,
+        "height": 1600,
+        "alpha": false
+      },
+      {
+        "file": "04-notes.png",
+        "sha256": "2eb55334fded5a02579f97ab105da18cba2b06e1e7b0433b201994d68a17e225",
+        "size_bytes": 316169,
+        "width": 2560,
+        "height": 1600,
+        "alpha": false
+      }
+    ],
+    "version": "1.1.0",
+    "build": 154,
+    "source": "6c3babd53e5b",
+    "visual_inspection": "passed: all four signed views inspected for readable text, aligned tables, equations, diagram labels, comment and Notes controls"
+  },
+  "integration_evidence": "specs/monoleaf.update11-completion.json",
+  "mobile_release_checks": {
+    "phone": {
+      "result": "Passed",
+      "passedTests": 2,
+      "failedTests": 0,
+      "skippedTests": 0,
+      "devicesAndConfigurations": [
+        {
+          "device": {
+            "architecture": "arm64",
+            "deviceId": "85C7B9A5-8A04-4410-91DA-8478A6D63872",
+            "deviceName": "Monoleaf Release133 Screenshot Phone",
+            "modelName": "iPhone 17 Pro Max",
+            "osBuildNumber": "23F77",
+            "osVersion": "26.5",
+            "platform": "iOS Simulator"
+          },
+          "expectedFailures": 0,
+          "failedTests": 0,
+          "passedTests": 2,
+          "skippedTests": 0,
+          "testPlanConfiguration": {
+            "configurationId": "1",
+            "configurationName": "Test Scheme Action"
+          }
+        }
+      ]
+    },
+    "ipad": {
+      "result": "Passed",
+      "passedTests": 2,
+      "failedTests": 0,
+      "skippedTests": 0,
+      "devicesAndConfigurations": [
+        {
+          "device": {
+            "architecture": "arm64",
+            "deviceId": "E0AEAC17-C17B-49A0-8761-BB27E0233701",
+            "deviceName": "Monoleaf Release133 Screenshot Tablet",
+            "modelName": "iPad Pro 13-inch (M5)",
+            "osBuildNumber": "23F77",
+            "osVersion": "26.5",
+            "platform": "iOS Simulator"
+          },
+          "expectedFailures": 0,
+          "failedTests": 0,
+          "passedTests": 2,
+          "skippedTests": 0,
+          "testPlanConfiguration": {
+            "configurationId": "1",
+            "configurationName": "Test Scheme Action"
+          }
+        }
+      ]
+    },
+    "visual_comparison": {
+      "source": "Release Simulator counterparts with production paths matching clean build 154 source",
+      "physical_device_or_signed_ipa_execution": false,
+      "visual_inspection": "Passed for the phone and tablet reader and reopened Notes. Synthetic public fixtures only.",
+      "files": [
+        {
+          "file": "phone-reader.png",
+          "width": 1320,
+          "height": 2868,
+          "sha256": "4564be26aee7949f2acf8479b2e4ba9e915dd0cca74b00bc7188b5b8ccc5a480"
+        },
+        {
+          "file": "phone-notes.png",
+          "width": 1320,
+          "height": 2868,
+          "sha256": "7af79bdcbe95788375ffe11ba3fa6eda7b763df2c61bba6ae919ac442b46460e"
+        },
+        {
+          "file": "ipad-reader.png",
+          "width": 2064,
+          "height": 2752,
+          "sha256": "88bfa2e391b1d27fb4ce4544c29e15d58441ab3418910e76793b0329d4c39c8a"
+        },
+        {
+          "file": "ipad-notes.png",
+          "width": 2064,
+          "height": 2752,
+          "sha256": "d26fdf4b78eec2820a8862155550b9562a71abab1b516ea5d43e4d89d4ed3628"
+        }
+      ],
+      "path": "local/release-artifacts/monoleaf/ReleaseCandidate/1.1.0-154/Mobile/SimulatorScreenshots"
+    }
+  },
+  "qa_followup": "Subsequent changes affect the acceptance test and release handoff only. Production native/renderer/project/public-fixture paths match the clean archived source.",
+  "signed_mobile_device_ui": "not executed for this candidate. Release Simulator counterparts are separate evidence.",
+  "mac_xctest_runner": "Signing succeeds with existing Developer ID. Initialization times out enabling automation and executes zero cases.",
+  "notarization": {
+    "uploaded": false,
+    "accepted": false
+  },
+  "app_store": {
+    "uploaded": false,
+    "submitted": false,
+    "published_update": false
+  },
+  "website_deployed": false,
+  "owner_scheme_preserved": true,
+  "private_documents_modified": false,
+  "remaining": [
+    "Manual Shortcuts share-picker selection",
+    "Far reading-position and offline/evicted-provider recovery under #11",
+    "Physical mobile third-party provider export/recovery under #24",
+    "Physical keyboard, listening, minimum runtime and reference-machine checks requiring unavailable hardware",
+    "Existing keyboard/accessibility investigations #89/#90 retain two expected failures",
+    "Notarization and approved store/direct distribution operations"
+  ],
+  "installed_mac": {
+    "path": "/Applications/Monoleaf.app",
+    "build": 154,
+    "signature_verified": true,
+    "qa_note_and_annotation_recovery": "passed"
+  }
+}

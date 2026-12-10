@@ -6,7 +6,8 @@
 # Proposed App Store answers
 
 These are draft engineering answers for the 1.1.0 update on Mac, iPhone and iPad.
-The first 1.0.0 release is published. The signed 1.1.0 candidate and final saved store answers remain unverified.
+The first 1.0.0 release is published. Local signed 1.1.0 candidates verify.
+Use the replacement candidate receipt for the selected numeric build. Final saved store answers remain unverified.
 Use the existing app record, Free price, Outcrop Inc publisher and manual release.
 Keep the private CropPrint review contact in App Store Connect. Do not copy private contact details into source.
 
@@ -24,7 +25,7 @@ Keep the private CropPrint review contact in App Store Connect. Do not copy priv
 | Primary category | Productivity |
 | Secondary category | Utilities |
 | Price | Free |
-| Version and build | 1.1.0, numeric build pending |
+| Version and build | 1.1.0, verified numeric build in the current candidate receipt |
 | Minimum systems | macOS 15.0, iOS/iPadOS 18.0 |
 | Login or demo account | None required |
 | Purchases, subscriptions, advertising | None |

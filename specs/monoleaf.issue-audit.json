@@ -349,5 +349,23 @@
     "remaining_share": "Shortcuts share sheet",
     "remaining_font": "Mobile native font menu",
     "upload": false
+  },
+  "followup_completion": {
+    "closed_after_native_verification": [
+      95,
+      96,
+      99,
+      5
+    ],
+    "open_after": 16,
+    "parent_trackers": 5,
+    "concrete_items": 11,
+    "selected_candidate": 154,
+    "evidence": "specs/monoleaf.update11-candidate154.json",
+    "provider_approval": "Approved. Mac Proton Drive export and downloaded-file recovery pass. Offline/evicted and physical mobile provider coverage remain.",
+    "manual_share_confirmation": "Owner confirmed file-copy export only. Safari picker selection remains unconfirmed.",
+    "upload": false,
+    "installed_candidate": 154,
+    "investigations": "Fresh probes retain two expected failures. Neither is a passing acceptance result."
   }
 }

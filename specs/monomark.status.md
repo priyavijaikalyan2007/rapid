@@ -734,3 +734,31 @@ The signed store-screenshot attempt remains incomplete. The host denies staging 
 Installed build151 passes real Finder file/folder Services, approved Markdown-default changes, and shell open. Broad text and folder defaults stay unchanged. Native phone and tablet font grouping/selection pass. The Shortcuts action itself executes a public GitHub URL and opens a rendered document in a second tab. Safari’s Shortcuts share extension remains an inaccessible empty system dialog. Cross-process restored folder reading passes without another grant. Notes/annotations and provider recovery remain separate checks.
 
 The screenshot helper now bundles the public store examples and can return PNG data through an opt-in stdout report. Package and native capture contracts run red before the fix, then pass. All166 renderer/Core tests, four builds, repository checks and style pass. Prepare the replacement signed candidate from a clean commit. See monoleaf.update11-completion.json. No upload, submission, notarization or deployment occurred.
+
+
+Selected1.1.0 build154 from clean6c3babd passes both App Store exports, Developer ID export, exact payload verification, four Mac suites and four signed screenshot inspections. Release Simulator native file-picker and exact note-reopen checks pass two cases on phone and tablet. A repeatability repair changes only the test harness: native Select All/Cut replaces repeated Backspace input, and exact assertions run before quit and after reopen. Production persistence code is unchanged.
+
+Close #95/#96/#99. Keep17 issues open: six parent trackers and11 concrete follow-ups. The normal-process external folder/document and synthetic note reopen pass. A read-only bookmark reaches the real write-grant panel. Cancel preserves source hashes, and explicit grant exports the note once. Provider testing awaits specific approval after automatic review rejected Proton Drive selection. Manual share-picker confirmation is pending. The standalone Shortcuts action works. Mac XCTest still times out enabling automation after successful signing. No new upload, notarization, submission or deployment occurred.
+
+
+## Installed candidate and provider checks, 10 December 2026
+
+Signed 1.1.0 build 154 is installed in Applications after whole-bundle replacement. Build 151 remains backed up.
+The signature verifies outside the sandbox. Source-line display and the synthetic note survive the update.
+A native quick comment highlights a word. Its exact multiline comment and annotation identity survive a normal quit/reopen.
+The source hash remains unchanged. Close completed annotation parent #5 after its selected children pass.
+
+The owner approved the synthetic Proton Drive test after the initial metadata-access rejection.
+Native export creates only the new QA folder and document. Native reopen renders the original synthetic content and exported note.
+The downloaded provider file also reopens after a process restart and after the build 154 update without another file grant.
+No existing provider document is opened. Cloud server sync, offline eviction and physical mobile provider recovery are unexecuted.
+
+The owner clarifies that only file-copy export worked. Safari sharing is not confirmed.
+The registered Shortcuts action works, but its Safari picker remains inaccessible to automation.
+Fresh phone investigation probes record two expected failures and zero passing cases for #89/#90.
+The anonymous accessibility region remains unidentified. VoiceOver and security controls stay unchanged.
+
+Release phone/tablet counterparts each pass the two file-picker and exact Notes recovery cases.
+Their reader and Notes screenshots pass visual inspection. These are Simulator checks, not execution of the signed device package.
+There are 16 open issues after closing #5, including five parent trackers and 11 concrete follow-ups.
+See monoleaf.update11-completion.json and monoleaf.update11-candidate154.json. No new notarization, upload, submission or deployment occurred.

@@ -2,13 +2,17 @@
   "date": "2026-12-09",
   "scope": "Remaining 1.1 integration acceptance and self-contained signed screenshots",
   "source_before": "80a611f0dd4c8eb9074a48a747519de2d997439b",
-  "installed_test_version": "1.1.0 build151",
+  "installed_test_version": "1.1.0 build 154",
   "installed_original_backup": "local/release-artifacts/monoleaf/InstalledBackup/1.0.0-111/Monoleaf.app",
   "installation": {
     "verified": true,
     "whole_bundle_replacement": true,
     "first_overlay_rejected_before_launch": true,
-    "reading_data_migration_or_reset": false
+    "reading_data_migration_or_reset": false,
+    "previous_build_backup": "local/release-artifacts/monoleaf/InstalledBackup/1.1.0-151/Monoleaf.app",
+    "signature_verified_outside_sandbox": true,
+    "qa_notes_survive_upgrade": true,
+    "settings_observation": "Source-line gutter remains enabled after quit/reopen and whole-bundle upgrade."
   },
   "default_application": {
     "result": "passed",
@@ -47,8 +51,9 @@
     "input": "https://github.com/github/markup/blob/master/README.md",
     "execution": "shortcuts run with the public URL as input returns zero",
     "observed_result": "GitHub Markup renders in a second native document tab",
-    "share_sheet_ui": "Safari exposes Shortcuts, but its system extension shows an empty inaccessible dialog. A direct extension binding stalls and returns noWindowsAvailable. Do not claim complete share-sheet UI acceptance.",
-    "log": "/tmp/monoleaf-finish-shortcut-run.log"
+    "share_sheet_ui": "Automation sees an empty host dialog and cannot access the extension window. Direct action execution passes. This is an automation limit, not proof of a product or system UI defect. Manual confirmation is pending.",
+    "log": "/tmp/monoleaf-finish-shortcut-run.log",
+    "owner_clarification": "The owner confirms only file-copy export worked. This is not a Safari sharing confirmation."
   },
   "fonts": {
     "phone": {
@@ -109,8 +114,18 @@
   "cross_process": {
     "document_and_folder_access": "passed",
     "observation": "After normal quit/reopen, selecting the restored Guide.md tab renders Folder check and its synthetic paragraph without another file grant.",
-    "notes_and_annotations": "remaining",
-    "provider_recovery": "remaining"
+    "notes_and_annotations": "Passed: the synthetic note and highlighted word with an exact multiline comment survive normal quit/reopen.",
+    "provider_recovery": "Passed for the downloaded Proton Drive QA file, including a normal process restart. Evicted/offline provider recovery is unexecuted.",
+    "notes": "passed: exact synthetic note survives normal quit/reopen",
+    "annotation": {
+      "tested_build": 154,
+      "document": "Finder.md in the synthetic integration fixture directory",
+      "quotation": "content",
+      "comment": "Synthetic recovery comment.\nSecond paragraph survives quit and reopen.",
+      "same_annotation_identity_after_restart": true,
+      "highlight_and_comment_visible_after_restart": true,
+      "source_unchanged": true
+    }
   },
   "screenshot_fix": {
     "bundled_public_fixtures": true,
@@ -138,7 +153,7 @@
       "sourceUnchanged": true,
       "width": 2560
     },
-    "signed_replacement_capture": "next step"
+    "signed_replacement_capture": "passed: four opaque RGB2560x1600 captures from signed build 154, visually inspected"
   },
   "verification": {
     "renderer_tests": 166,
@@ -158,6 +173,160 @@
   },
   "owner_scheme_preserved": true,
   "private_document_content_read": false,
-  "normal_app_test_records": "Synthetic document history, workspace and one QA note were added through the app. Existing user records were not removed or inspected.",
-  "current_remaining": "Share-sheet extension UI, notes/annotation cross-process and provider cases, hardware/runtime/accessibility follow-ups, exact replacement signing/screenshots and release approvals."
+  "normal_app_test_records": "Synthetic document history, workspace, QA notes and one multiline QA annotation were added through the app. Existing owner records were not removed or inspected.",
+  "current_remaining": "Safari share-picker selection, far reading-position and offline/evicted-provider recovery, physical mobile provider tests, unavailable hardware/runtime coverage, accessibility/keyboard investigations and release operations.",
+  "write_grants": {
+    "result": "passed",
+    "tested_app": "Installed signed 1.1.0 build 151",
+    "read_only_reopen": true,
+    "native_panel": "Allow Export to This Markdown File",
+    "cancel_preserves_all_source_hashes": true,
+    "approved_export_replaces_generated_section_once": true,
+    "exported_note_visible": true,
+    "fixture": "Guide.md and public QA note only",
+    "existing_private_documents_used": false
+  },
+  "provider_gate": {
+    "status": "approved synthetic export and downloaded-file recovery passed",
+    "provider": "Proton Drive",
+    "provider_backing": "Native panel URL is under Library/CloudStorage. Account and full path are omitted.",
+    "folder": "Monoleaf QA 2026-12-09",
+    "file": "Monoleaf-Provider-QA.md",
+    "owner_explicit_approval": true,
+    "initial_review_block_resolved_by_specific_approval": true,
+    "native_save_panel_export": true,
+    "native_open_panel_reopen": true,
+    "expected_source_and_exported_note_render": true,
+    "normal_quit_reopen_without_new_grant": true,
+    "still_readable_after_installed_build154_upgrade": true,
+    "existing_cloud_files_opened": false,
+    "cloud_server_sync_or_eviction_tested": false,
+    "mobile_provider_export_tested": false,
+    "tested_builds": [
+      151,
+      154
+    ],
+    "limit": "Downloaded provider access is verified. Offline or evicted recovery, server sync and physical mobile provider export are separate checks."
+  },
+  "release_simulator": {
+    "phone": {
+      "result": "Passed",
+      "passedTests": 2,
+      "failedTests": 0,
+      "skippedTests": 0,
+      "devicesAndConfigurations": [
+        {
+          "device": {
+            "architecture": "arm64",
+            "deviceId": "85C7B9A5-8A04-4410-91DA-8478A6D63872",
+            "deviceName": "Monoleaf Release133 Screenshot Phone",
+            "modelName": "iPhone 17 Pro Max",
+            "osBuildNumber": "23F77",
+            "osVersion": "26.5",
+            "platform": "iOS Simulator"
+          },
+          "expectedFailures": 0,
+          "failedTests": 0,
+          "passedTests": 2,
+          "skippedTests": 0,
+          "testPlanConfiguration": {
+            "configurationId": "1",
+            "configurationName": "Test Scheme Action"
+          }
+        }
+      ]
+    },
+    "ipad": {
+      "result": "Passed",
+      "passedTests": 2,
+      "failedTests": 0,
+      "skippedTests": 0,
+      "devicesAndConfigurations": [
+        {
+          "device": {
+            "architecture": "arm64",
+            "deviceId": "E0AEAC17-C17B-49A0-8761-BB27E0233701",
+            "deviceName": "Monoleaf Release133 Screenshot Tablet",
+            "modelName": "iPad Pro 13-inch (M5)",
+            "osBuildNumber": "23F77",
+            "osVersion": "26.5",
+            "platform": "iOS Simulator"
+          },
+          "expectedFailures": 0,
+          "failedTests": 0,
+          "passedTests": 2,
+          "skippedTests": 0,
+          "testPlanConfiguration": {
+            "configurationId": "1",
+            "configurationName": "Test Scheme Action"
+          }
+        }
+      ]
+    },
+    "harness_repair": "The repeated Backspace setup did not clear pre-existing iPad notes. Native Select All/Cut passes exact assertions before quit and after reopen. Production persistence code is unchanged.",
+    "screenshots": {
+      "source": "Release Simulator counterparts with production paths matching clean build 154 source",
+      "physical_device_or_signed_ipa_execution": false,
+      "visual_inspection": "Passed for the phone and tablet reader and reopened Notes. Synthetic public fixtures only.",
+      "files": [
+        {
+          "file": "phone-reader.png",
+          "width": 1320,
+          "height": 2868,
+          "sha256": "4564be26aee7949f2acf8479b2e4ba9e915dd0cca74b00bc7188b5b8ccc5a480"
+        },
+        {
+          "file": "phone-notes.png",
+          "width": 1320,
+          "height": 2868,
+          "sha256": "7af79bdcbe95788375ffe11ba3fa6eda7b763df2c61bba6ae919ac442b46460e"
+        },
+        {
+          "file": "ipad-reader.png",
+          "width": 2064,
+          "height": 2752,
+          "sha256": "88bfa2e391b1d27fb4ce4544c29e15d58441ab3418910e76793b0329d4c39c8a"
+        },
+        {
+          "file": "ipad-notes.png",
+          "width": 2064,
+          "height": 2752,
+          "sha256": "d26fdf4b78eec2820a8862155550b9562a71abab1b516ea5d43e4d89d4ed3628"
+        }
+      ],
+      "path": "local/release-artifacts/monoleaf/ReleaseCandidate/1.1.0-154/Mobile/SimulatorScreenshots"
+    }
+  },
+  "mac_ui_runner": {
+    "executed_cases": 0,
+    "signing": "Existing Developer ID key signs successfully without changing runtime protections",
+    "result": "Timed out while enabling automation mode",
+    "bundle": "/private/tmp/monoleaf-finish-mac-ui.xcresult"
+  },
+  "closed_after_verification": [
+    95,
+    96,
+    99,
+    5
+  ],
+  "selected_candidate": {
+    "version": "1.1.0",
+    "build": 154,
+    "source": "6c3babd53e5b",
+    "receipt": "specs/monoleaf.update11-candidate154.json"
+  },
+  "investigations": {
+    "issues": [
+      89,
+      90
+    ],
+    "result_bundle": "/private/tmp/monoleaf-finish-investigations.xcresult",
+    "result": "Expected Failure",
+    "expected_failures": 2,
+    "passed_tests": 0,
+    "finding": "WebAccessibilityObjectWrapper hit area is too small. The audit identifies no element.",
+    "repair_claimed": false,
+    "physical_keyboard_or_VoiceOver_enabled": false
+  },
+  "completed_followup_date": "2026-12-10"
 }

@@ -10,10 +10,12 @@ The owner keeps Free pricing, Outcrop Inc publishing and manual release. The exi
 
 The new draft includes remote Markdown/raster images, independent remote-loading/offline controls, native reading fixes and annotation improvements.
 Use metadata.json for both platform descriptions and What’s New. Use REVIEW.md for the review workflow.
-Local signed 1.1.0 build 151 candidates use clean source 2cb9dfc286b6. Both App Store exports and the Developer ID export verify.
-Signed Mac review, lifecycle, artifact-copy and presentation suites pass. See specs/monoleaf.update11-candidate.json and issue #107.
-The candidate is preserved under local/release-artifacts/monoleaf/ReleaseCandidate/1.1.0-151.
-Selected native integration/device checks and screenshot comparison remain open. The Developer ID export is not notarized.
+The selected local candidate is signed 1.1.0 build 154 from clean source 6c3babd53e5b. Both App Store exports and the Developer ID export verify.
+All four exact signed Mac suites pass. Four signed Mac screenshots pass PNG checks and visual inspection.
+Native default/Finder checks and phone/tablet font-menu cases pass. Release Simulator file-picker and note-reopen cases pass on both device classes.
+See specs/monoleaf.update11-candidate154.json and specs/monoleaf.update11-completion.json for exact limits.
+Artifacts are under local/release-artifacts/monoleaf/ReleaseCandidate/1.1.0-154. The Developer ID copy is not notarized.
+Manual sharing, provider approval and unavailable hardware coverage remain separate checks.
 No upload, submission, notarization or website publication is authorized by this preparation step.
 
 <details>
@@ -74,9 +76,9 @@ Use metadata.json, STORE-ANSWERS.md, and REVIEW.md. Proposed store answers are n
 Use the restored record under Outcrop Inc with name Monoleaf, bundle ID us.outcrop.MonoMark and its existing SKU monomark-2026.
 The owner confirmed that Monoleaf is available after Apple rejected MonoMark.
 
-Choose New App. New App Bundle groups separate products and is not the intended model for platform versions of Monoleaf.
-Use macOS and iOS platform versions in that record. The iOS build supports both iPhone and iPad.
-The iOS platform can be added later if the Mac version ships first.
+Create a new 1.1.0 version under each existing platform in the same record.
+Keep the existing macOS and iOS platforms. One iOS build supports iPhone and iPad.
+Do not create another app or App Bundle for this update.
 
 Apple requires the platform targets to share the bundle ID for universal purchase.
 The mobile target uses us.outcrop.MonoMark and the Outcrop signing team. Its first store release is published. Issue #107 tracks the next update. Remaining physical/provider coverage is separate in #24/#28/#89/#90.
@@ -96,20 +98,25 @@ Bundled libraries retain their own notices. The current bundled-runtime audit re
 
 ## Screenshots and remaining acceptance
 
-Screenshots contains four new inspected 2560 × 1600 RGB drafts from the Monoleaf development app and synthetic documents.
-Verify these captures against the replacement signed candidate before submission.
+The selected build 154 has four inspected 2560 × 1600 RGB captures from the exact signed Mac app and synthetic documents.
+Use its Mac/Screenshots manifest under the preserved release-artifact directory. The older Screenshots folder remains historical.
+Phone and tablet reader/Notes captures also pass visual comparison on Release Simulator counterparts.
+These Simulator checks do not establish physical execution of the signed iOS package.
 The capture uses only the app's own window. It does not require general Screen Recording access.
 The desktop must be unlocked for compositor captures. Native CUA and XCTest UI limitations remain separate.
 
 Keep these gates open until executed:
 
-- Real external/provider reopen and export-write grants under #11 and #24.
+- Far reading-position and offline/evicted provider recovery under #11.
+- Physical mobile third-party provider export/recovery under #24. Mac write grants and downloaded Proton Drive recovery pass.
+- Safari share-picker selection under #94. Direct Shortcuts action execution passes.
 - VoiceOver, additional physical displays, Intel and minimum-macOS runtime under #28.
 - Reference-machine resource budgets and calibrated energy under #14.
-- Final store record, listing, privacy, contact, and selected testing under #68.
+- Updated store version, listing, privacy, contact, and selected testing under #107.
 
 The owner has no second display or another supported Mac available. Those hardware checks remain unexecuted.
-Mobile physical acceptance is outside the first Mac submission. Optional subsection numbering #53 is a future proposal.
+The current update covers both platforms. Keep unexecuted physical acceptance visible in #28.
+Optional subsection numbering #53 remains a future proposal.
 Use specs/monomark.manual-release-checks.md and GitHub release #65 to track the remaining work.
 Notarization uploads, App Store uploads, review submission, and public distribution remain separate release actions.
 

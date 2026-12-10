@@ -51,8 +51,10 @@ For the new remote-reading flow:
 8. Reopen the same URL to read its cached copy.
 
 Uncached remote content is unavailable offline. Remote SVG images are unsupported.
-To check sharing, create a URL-accepting shortcut with Open Markdown in Monoleaf and enable Show in Share Sheet.
-Run that shortcut from a public Markdown file link in the browser. This share-handoff check remains pending in the local acceptance record.
+To check sharing, create a shortcut with Open Markdown in Monoleaf.
+Set its Markdown URL parameter to Shortcut Input and enable Show in Share Sheet.
+Run that shortcut from a public Markdown file link in the browser.
+The action executes successfully in local acceptance. The system share-picker UI remains a separate manual check.
 
 The optional command-line launcher opens a folder or multiple files through the installed Mac application.
 It is not required for any review workflow. The viewer and local Notes remain usable without installing it.

@@ -5,10 +5,28 @@
 
 # Monoleaf issue audit — 9 December 2026
 
-The later 1.1 preparation closes #97/#100/#103 after real Mac acceptance. There are now 20 open issues, including six parent trackers.
-Local signed 1.1.0 build151 exports pass exact payload checks and four Mac acceptance suites. No upload occurred.
-Mac font-menu selection and external URL handoff pass. Keep #99 for mobile font menus and #94 for the Shortcuts share sheet.
-See [the new candidate receipt](monoleaf.update11-candidate.json). The sections below preserve the initial audit snapshot.
+The 1.1 checks close #97/#100/#103 and #95/#96/#99 after native acceptance.
+Annotation parent #5 is also complete. There are now 16 open issues, including five parent trackers.
+Signed 1.1.0 build 154 passes exact payload checks and four Mac acceptance suites. The Mac copy is installed for QA.
+Keep #94 for the Shortcuts share-sheet selection. The registered action and external URL handoff pass.
+See [the selected candidate receipt](monoleaf.update11-candidate154.json). The sections below preserve the initial audit snapshot.
+
+## Latest completion update
+
+Close #95/#96/#99 after native default, Finder Services and phone/tablet font-menu acceptance.
+Close parent #5 after its annotation children pass. Exact multiline comments and highlights survive a normal restart on installed build 154.
+The selected signed candidate passes four Mac suites and four inspected screenshots.
+Release Simulator file-picker and exact note-recovery cases pass twice per device class. Reader and Notes screenshots pass visual inspection.
+
+Read-only bookmark write grants and cancellation pass. The owner approved one synthetic Proton Drive folder and file.
+Native export, native reopen and normal-process recovery pass for that downloaded provider file.
+This result does not establish cloud sync, offline eviction or mobile provider recovery. The initial approval block is resolved for this test.
+The owner confirmed file-copy export only. Safari share-picker selection remains unconfirmed. The registered Shortcuts action itself runs successfully.
+
+Fresh #89/#90 probes retain two expected failures, with no passing cases. Keep those investigations open.
+Hardware/runtime and the remaining provider checks also stay open.
+See [the candidate receipt](monoleaf.update11-candidate154.json) and [completion evidence](monoleaf.update11-completion.json).
+No new notarization, App Store upload, submission or deployment occurred.
 
 ## Initial audit snapshot
 

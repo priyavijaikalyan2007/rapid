@@ -1554,3 +1554,23 @@ Prepare signed1.1.0 build151 candidates from clean source2cb9dfc286b6 in an isol
 User: "go ahead and finish the remaining work please."
 
 Continue native acceptance. Preserve installed111, replace its whole bundle with signed151 and verify the signature. Enable the new Services entry under the Internet category and verify real Finder file/folder handoff. Ask before leaving Markdown defaults changed because one prior handler lacks a viewer override. The owner approves leaving Monoleaf as the default. Native consent, three-extension shell open and unchanged broad text/folder handlers pass. Native phone/tablet font menus pass. The QA Shortcut action runs a public URL and opens rendered GitHub Markdown, while Safari’s system share extension remains inaccessible. Cross-process external folder/document reading passes. Fix the store-capture harness with bundled public fixtures and optional PNG data through stdout. Observe failing package/native contracts before implementation, then passing captures. Preserve owner scheme and private document contents. Prepare a clean replacement signed candidate next.
+
+
+Finish the read-only bookmark export checks after a normal process restart. Native cancellation preserves all synthetic hashes. Granting the same-file save access and confirming Replace exports exactly one generated QA note section. The synthetic note itself also survives normal quit/reopen. Automatic approval review blocks selecting Proton Drive because it could expose private cloud content. Request specific approval and cancel the panel while waiting. A separate manual share-picker confirmation is pending. Close #95/#96/#99 with committed native evidence.
+
+Extra Release phone/tablet checks expose a repeated-Backspace setup failure before quit on the tablet. Wait-for-enabled alone does not clear it. Replace the test setup with native Select All/Cut and retain exact assertions before quit and after reopen. Final two-case Release counterparts pass on both phone and tablet. Production persistence code stays unchanged. Signed154 archives and all four exact Mac suites pass, and four real signed screenshots pass PNG checks and visual inspection.
+
+
+User approval: "Approve the synthetic Proton Drive test"
+User: "Yes, that worked."
+Clarification: "Only the file-copy export worked"
+User: "continue"
+
+Complete the approved native Proton Drive export and downloaded-file reopen through one new QA folder and file.
+Normal quit/reopen and the build 154 update retain access without a new grant. Existing cloud documents stay unopened.
+Preserve build 151 and install the verified whole build 154 bundle in Applications. Synthetic notes and settings remain.
+A selected word, highlight and exact multiline comment also survive normal process restart without changing the source hash.
+Close completed annotation parent #5. Keep Safari share-picker selection, offline/evicted provider cases and mobile provider coverage open.
+Fresh investigation probes retain two expected failures. Neither establishes keyboard or accessibility acceptance.
+Inspect the final Release Simulator reader and Notes screenshots on phone and tablet. Preserve the owner's separate scheme change.
+Record the exact candidate and current release handoff. No new notarization, App Store upload, review submission or website deployment occurs.

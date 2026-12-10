@@ -232,10 +232,7 @@ final class MobileToolbarUITests: XCTestCase
         openPublicExample(in: app)
         waitForPublicDocument(in: app)
         let editor = publicNotes(in: app)
-        editor.tap()
-        let old = editor.value as? String ?? ""
-        editor.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: old.utf16.count))
-        editor.typeText("Public example reading note.\nCompare the table, equation, and diagram before exporting.")
+        replacePublicNote(editor, in: app)
         app.buttons["Done"].tap()
         app.terminate()
         app.launch()
@@ -267,7 +264,39 @@ final class MobileToolbarUITests: XCTestCase
         notes.tap()
         let editor = app.descendants(matching: .any).matching(identifier: "reading-notes").firstMatch
         XCTAssertTrue(editor.waitForExistence(timeout: 5))
+        let editable = expectation(for: NSPredicate(format: "enabled == true"), evaluatedWith: editor)
+        wait(for: [editable], timeout: 5)
         return editor
+    }
+
+    private func replacePublicNote(_ editor: XCUIElement, in app: XCUIApplication)
+    {
+        editor.tap()
+        let old = editor.value as? String ?? ""
+        if !old.isEmpty
+        {
+            editor.press(forDuration: 1)
+            publicEditAction("Select All", in: app).tap()
+            publicEditAction("Cut", in: app).tap()
+        }
+        XCTAssertEqual(editor.value as? String, "")
+        editor.typeText("Public example reading note.\nCompare the table, equation, and diagram before exporting.")
+        XCTAssertEqual(
+            editor.value as? String,
+            "Public example reading note.\nCompare the table, equation, and diagram before exporting."
+        )
+    }
+
+    private func publicEditAction(_ title: String, in app: XCUIApplication) -> XCUIElement
+    {
+        let menu = app.menuItems[title].firstMatch
+        if menu.waitForExistence(timeout: 1)
+        {
+            return menu
+        }
+        let button = app.buttons[title].firstMatch
+        XCTAssertTrue(button.waitForExistence(timeout: 5))
+        return button
     }
 
     private func openPublicExample(in app: XCUIApplication)
