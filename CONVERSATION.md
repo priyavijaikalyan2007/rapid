@@ -1711,3 +1711,7 @@ replacing normal choices. Tests preserve legacy custom palettes. Native WebKit c
 for all three presets in light and dark. Phone and tablet each pass four affected cases, including font,
 spacing/table and palette persistence without Done. All 213 Core and 178 renderer tests, four native builds,
 repository and source checks pass. Standards and limits are in specs/monoleaf.accessible-appearance.md.
+
+About now uses the actual Monoleaf icon on Mac, iPhone and iPad. The title uses American Typewriter Bold,
+a slab-serif family that matches the icon's style. Version and revision details use primary native text.
+The phone screenshot confirms the title, artwork and metadata fit. Both mobile About tests and all builds pass.

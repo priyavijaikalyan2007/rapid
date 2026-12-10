@@ -24,8 +24,14 @@ struct ReaderAboutContent: View
     {
         Section
         {
-            Label("Monoleaf", systemImage: "doc.richtext").font(.largeTitle.bold())
-            Text(information.versionDescription).foregroundStyle(.secondary).textSelection(.enabled)
+            HStack(spacing: 16)
+            {
+                Image("MonoleafBrand").resizable().scaledToFit().frame(width: 72, height: 72)
+                    .accessibilityHidden(true)
+                // The icon uses slab serifs. Keep the wordmark in the same typographic family.
+                Text("Monoleaf").font(.custom("AmericanTypewriter-Bold", size: 32, relativeTo: .largeTitle))
+            }.accessibilityIdentifier("about-monoleaf-brand")
+            Text(information.versionDescription).textSelection(.enabled)
             Text(information.copyright).textSelection(.enabled)
             Text("A local Markdown reader with highlights, comments, and reading notes.")
         }

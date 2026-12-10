@@ -14,6 +14,8 @@ Created: 2026
 
 ### Fixed
 
+- Match About branding to the actual Monoleaf icon and use a compatible slab-serif title.
+
 - Persist spacing, fonts, table and inspector edits without relying on Settings view lifetime.
 - Restore newer document checkpoints instead of stale tab settings and preserve app defaults during restoration.
 
