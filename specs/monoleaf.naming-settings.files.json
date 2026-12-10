@@ -370,5 +370,10 @@
     "Published us.outcrop.MonoMark bundle identifier and its sandbox container",
     "Read-only recognition of previous storage folder, URL aliases and generated export markers",
     "Immutable historical release payloads and append-only conversation/history records"
+  ],
+  "additional_implementation_files": [
+    "src/monoleaf/apple/Tests/LegacyReadingDataTests.swift",
+    "src/monoleaf/renderer/test/legacy-compatibility.test.mjs",
+    "src/monoleaf/renderer/src/reader-destinations.mjs"
   ]
 }

@@ -351,233 +351,233 @@
     ]
   },
   {
-    "name": "MonoMark",
+    "name": "Monoleaf",
     "definition": "Native local monospace Markdown viewer for Mac, iPhone, and iPad.",
-    "anchor_file": "src/app/monomark/README.md",
+    "anchor_file": "src/monoleaf/README.md",
     "related": [
-      "MonoMarkHistory",
-      "MonoMarkRenderer"
+      "MonoleafHistory",
+      "MonoleafRenderer"
     ]
   },
   {
-    "name": "MonoMarkHistory",
+    "name": "MonoleafHistory",
     "definition": "SQLite-backed complete local viewing history and per-file reading state.",
-    "anchor_file": "src/app/monomark/apple/Core/HistoryStore.swift",
+    "anchor_file": "src/monoleaf/apple/Core/HistoryStore.swift",
     "related": [
-      "MonoMark"
+      "Monoleaf"
     ]
   },
   {
-    "name": "MonoMarkRenderer",
+    "name": "MonoleafRenderer",
     "definition": "Bundled worker-based Markdown parsing and bounded WebKit display that retains overlapping rendered blocks and separates reader scrolling from explicit destination restoration.",
-    "anchor_file": "src/app/monomark/renderer/src/host.mjs",
+    "anchor_file": "src/monoleaf/renderer/src/host.mjs",
     "related": [
-      "MonoMark"
+      "Monoleaf"
     ]
   },
   {
-    "name": "MonoMarkAnnotations",
+    "name": "MonoleafAnnotations",
     "definition": "App-local highlights, quote comments, and reading notes with explicit generated-section Markdown export.",
-    "anchor_file": "src/app/monomark/apple/Core/AnnotationStore.swift",
+    "anchor_file": "src/monoleaf/apple/Core/AnnotationStore.swift",
     "related": [
-      "MonoMark",
-      "MonoMarkRenderer"
+      "Monoleaf",
+      "MonoleafRenderer"
     ]
   },
   {
-    "name": "MonoMarkPaperLayout",
+    "name": "MonoleafPaperLayout",
     "definition": "Canonical paper dimensions and bounded whole-block pagination, with a separate compositor fit/reader scale and print overrides. Narrow screens preserve line wrapping and page content.",
-    "anchor_file": "src/app/monomark/renderer/src/page-layout.mjs",
+    "anchor_file": "src/monoleaf/renderer/src/page-layout.mjs",
     "related": [
-      "MonoMark",
-      "MonoMarkRenderer"
+      "Monoleaf",
+      "MonoleafRenderer"
     ]
   },
   {
-    "name": "MonoMarkPalette",
+    "name": "MonoleafPalette",
     "definition": "Independent light/dark named reader swatches with contrast-checked native resolution and a bounded CSS bridge.",
-    "anchor_file": "src/app/monomark/apple/Core/ReaderPalette.swift",
+    "anchor_file": "src/monoleaf/apple/Core/ReaderPalette.swift",
     "related": [
-      "MonoMark",
-      "MonoMarkRenderer"
+      "Monoleaf",
+      "MonoleafRenderer"
     ]
   },
   {
-    "name": "MonoMarkWorkspaces",
+    "name": "MonoleafWorkspaces",
     "definition": "Persisted granted folder workspaces with last-document resumption, a shared recent menu, and independent document tabs.",
-    "anchor_file": "src/app/monomark/apple/Core/WorkspaceStore.swift",
+    "anchor_file": "src/monoleaf/apple/Core/WorkspaceStore.swift",
     "related": [
-      "MonoMark",
-      "MonoMarkHistory",
-      "MonoMarkAnnotations"
+      "Monoleaf",
+      "MonoleafHistory",
+      "MonoleafAnnotations"
     ]
   },
   {
-    "name": "MonoMarkReload",
+    "name": "MonoleafReload",
     "definition": "Coalesced file/directory observation reloads actual writes, replacements, and readability changes. Metadata-only notifications are ignored. Write flags preserve detection when size and mtime remain unchanged.",
-    "anchor_file": "src/app/monomark/apple/Core/DocumentWatcher.swift",
+    "anchor_file": "src/monoleaf/apple/Core/DocumentWatcher.swift",
     "related": [
-      "MonoMark"
+      "Monoleaf"
     ]
   },
   {
-    "name": "MonoMarkExportLocations",
+    "name": "MonoleafExportLocations",
     "definition": "Detached quote resolution supplies section/source-line references and a canonical source stamp checked before coordinated export writes.",
-    "anchor_file": "src/app/monomark/apple/Shared/ReaderSession+Export.swift",
+    "anchor_file": "src/monoleaf/apple/Shared/ReaderSession+Export.swift",
     "related": [
-      "MonoMarkAnnotations",
-      "MonoMarkRenderer"
+      "MonoleafAnnotations",
+      "MonoleafRenderer"
     ]
   },
   {
-    "name": "MonoMarkCommandLine",
+    "name": "MonoleafCommandLine",
     "definition": "A bundled symlink-aware launcher opens dot/parent workspaces or multiple Markdown files through native open-file handling.",
-    "anchor_file": "src/app/monomark/tools/monomark",
+    "anchor_file": "src/monoleaf/tools/monoleaf",
     "related": [
-      "MonoMark",
-      "MonoMarkWorkspaces"
+      "Monoleaf",
+      "MonoleafWorkspaces"
     ]
   },
   {
-    "name": "MonoMarkInlineExports",
+    "name": "MonoleafInlineExports",
     "definition": "Selective native exports write annotations after complete source blocks, notes at the end, or reading data to a separate file. Validated markers, source stamps, alias checks, and line translation protect unowned source.",
-    "anchor_file": "src/app/monomark/apple/Core/InlineAnnotationExporter.swift",
+    "anchor_file": "src/monoleaf/apple/Core/InlineAnnotationExporter.swift",
     "related": [
-      "MonoMarkExportLocations",
-      "MonoMarkAnnotations"
+      "MonoleafExportLocations",
+      "MonoleafAnnotations"
     ]
   },
   {
-    "name": "MonoMarkImplicitReferences",
+    "name": "MonoleafImplicitReferences",
     "definition": "Optional unique Markdown filenames and numbered section references become view-only links. App-owned mobile files can resolve siblings in their containing directory. External files retain their grant limits. Touch taps navigate directly while mouse hover and keyboard focus show previews.",
-    "anchor_file": "src/app/monomark/renderer/src/implicit-links.mjs",
+    "anchor_file": "src/monoleaf/renderer/src/implicit-links.mjs",
     "related": [
-      "MonoMarkWorkspaces",
-      "MonoMarkRenderer"
+      "MonoleafWorkspaces",
+      "MonoleafRenderer"
     ]
   },
   {
-    "name": "MonoMarkRendererRecovery",
+    "name": "MonoleafRendererRecovery",
     "definition": "A bounded crash budget prevents repeated WebKit helper failures from creating an automatic restart loop. Explicit Refresh restarts the offline shell.",
-    "anchor_file": "src/app/monomark/apple/Core/RendererRecovery.swift",
+    "anchor_file": "src/monoleaf/apple/Core/RendererRecovery.swift",
     "related": [
-      "MonoMarkRenderer"
+      "MonoleafRenderer"
     ]
   },
   {
-    "name": "MonoMarkSubmission",
+    "name": "MonoleafSubmission",
     "definition": "Mac-first App Store listing, private contact reuse, synthetic review fixtures, clean-source local archive/export, and separate upload/submission gates under Outcrop Inc.",
-    "anchor_file": "src/app/monomark/AppStore/README.md",
+    "anchor_file": "src/monoleaf/AppStore/README.md",
     "related": [
-      "MonoMark"
+      "Monoleaf"
     ]
   },
   {
-    "name": "MonoMarkDocumentSelection",
+    "name": "MonoleafDocumentSelection",
     "definition": "Logical block/UTF-16 selection endpoints survive bounded viewport replacement. Worker-backed clipboard and quote resolution include unloaded content, with explicit byte and annotation limits.",
-    "anchor_file": "src/app/monomark/renderer/src/selection-controller.mjs",
+    "anchor_file": "src/monoleaf/renderer/src/selection-controller.mjs",
     "related": [
-      "MonoMarkRenderer",
-      "MonoMarkAnnotations"
+      "MonoleafRenderer",
+      "MonoleafAnnotations"
     ]
   },
   {
-    "name": "MonoMarkBoundedTables",
+    "name": "MonoleafBoundedTables",
     "definition": "Complete-row table groups retain shared widths, stable destinations and source ranges. Worker-owned grids support whole-table copy. Print budgets reject incomplete jobs and AppKit completion restores the reader.",
-    "anchor_file": "src/app/monomark/renderer/src/table-groups.mjs",
+    "anchor_file": "src/monoleaf/renderer/src/table-groups.mjs",
     "related": [
-      "MonoMarkRenderer",
-      "MonoMarkDocumentSelection"
+      "MonoleafRenderer",
+      "MonoleafDocumentSelection"
     ]
   },
   {
-    "name": "MonoMarkQuoteRecovery",
+    "name": "MonoleafQuoteRecovery",
     "definition": "Worker-owned canonical text resolves unique quote context across unloaded blocks. Temporary destinations drive highlights, navigation, and current export locations without mutating saved anchors. Obsolete revisions cancel and quote cache entries stay bounded.",
-    "anchor_file": "src/app/monomark/renderer/src/anchor-resolution.mjs",
+    "anchor_file": "src/monoleaf/renderer/src/anchor-resolution.mjs",
     "related": [
-      "MonoMarkAnnotations",
-      "MonoMarkDocumentSelection"
+      "MonoleafAnnotations",
+      "MonoleafDocumentSelection"
     ]
   },
   {
-    "name": "MonoMarkLifecycle",
+    "name": "MonoleafLifecycle",
     "definition": "Native tab selection drives renderer release/reactivation. Coordinated source identity follows replacement and rename without discarding drafts. Transactional history cutoffs and update timestamps preserve deletion and checkpoint order. Regular Mac reader windows start maximized within usable screen bounds, while explicit presentation remains separate.",
-    "anchor_file": "src/app/monomark/apple/Mac/ReaderWindowController.swift",
+    "anchor_file": "src/monoleaf/apple/Mac/ReaderWindowController.swift",
     "related": [
-      "MonoMarkHistory",
-      "MonoMarkAnnotations",
-      "MonoMarkWorkspaces"
+      "MonoleafHistory",
+      "MonoleafAnnotations",
+      "MonoleafWorkspaces"
     ]
   },
   {
-    "name": "MonoMarkNativeProfile",
+    "name": "MonoleafNativeProfile",
     "definition": "Synthetic native WebKit timing plus separate app counters and conservative all-WebKit upper bounds. Development host only.",
-    "anchor_file": "scripts/monomark_native_profile.py",
+    "anchor_file": "scripts/monoleaf_native_profile.py",
     "related": [
-      "MonoMark",
-      "MonoMarkRenderer"
+      "Monoleaf",
+      "MonoleafRenderer"
     ]
   },
   {
-    "name": "MonoMarkWindowCapture",
+    "name": "MonoleafWindowCapture",
     "definition": "Test-only own-process ScreenCaptureKit window capture for opaque RGB Mac screenshots and native presentation acceptance. External accessibility and physical displays remain separate.",
-    "anchor_file": "src/app/monomark/apple/Mac/ReviewWindowCapture.swift",
+    "anchor_file": "src/monoleaf/apple/Mac/ReviewWindowCapture.swift",
     "related": [
-      "MonoMark",
-      "MonoMarkNativeProfile"
+      "Monoleaf",
+      "MonoleafNativeProfile"
     ]
   },
   {
-    "name": "MonoMarkReaderDefaults",
+    "name": "MonoleafReaderDefaults",
     "definition": "Explicit reader-setting edits persist normalized app defaults even without a document. Existing per-file preferences take precedence. Synthetic sessions use injected domains or no personal defaults.",
-    "anchor_file": "src/app/monomark/apple/Shared/ReaderSession+Preferences.swift",
+    "anchor_file": "src/monoleaf/apple/Shared/ReaderSession+Preferences.swift",
     "related": [
-      "MonoMarkHistory",
-      "MonoMarkPalette"
+      "MonoleafHistory",
+      "MonoleafPalette"
     ]
   },
   {
-    "name": "MonoMarkMobileTabs",
+    "name": "MonoleafMobileTabs",
     "definition": "A native mobile coordinator configures every document session and binds each visible webview to a stable tab identity.",
-    "anchor_file": "src/app/monomark/apple/Mobile/MobileReaderTabs.swift",
+    "anchor_file": "src/monoleaf/apple/Mobile/MobileReaderTabs.swift",
     "related": [
-      "MonoMark",
-      "MonoMarkLifecycle",
-      "MonoMarkAnnotations"
+      "Monoleaf",
+      "MonoleafLifecycle",
+      "MonoleafAnnotations"
     ]
   },
   {
-    "name": "MonoMarkMobileToolbar",
+    "name": "MonoleafMobileToolbar",
     "definition": "Native controls adapt to horizontal space. iPad exposes history, both sidebars, layout and zoom steps. Compact layouts keep navigation and reading controls in a bottom toolbar. Zoom presets use bounded absolute renderer commands and existing per-file state.",
-    "anchor_file": "src/app/monomark/apple/Mobile/MobileReaderToolbar.swift",
+    "anchor_file": "src/monoleaf/apple/Mobile/MobileReaderToolbar.swift",
     "related": [
-      "MonoMarkMobileTabs",
-      "MonoMarkPaperLayout",
-      "MonoMarkHistory"
+      "MonoleafMobileTabs",
+      "MonoleafPaperLayout",
+      "MonoleafHistory"
     ]
   },
   {
     "name": "MonoleafRemoteMarkdown",
     "definition": "Explicit URL imports retain validated source provenance. Relative images and clicked Markdown links resolve against the original content URL. Policy-aware imports support cached offline reading and preserve linked fragments in new tabs.",
-    "anchor_file": "src/app/monomark/apple/Core/RemoteMarkdownLoader.swift",
+    "anchor_file": "src/monoleaf/apple/Core/RemoteMarkdownLoader.swift",
     "related": [
-      "MonoMark",
-      "MonoMarkMobileTabs"
+      "Monoleaf",
+      "MonoleafMobileTabs"
     ]
   },
   {
     "name": "MonoleafQuickAnnotations",
     "definition": "Selection actions preserve native word and paragraph gestures. The native annotation controller stores numbered highlights and multiline comments separately from source. Focused native text storage owns active comment input. Comment metadata updates do not rebuild document marks.",
-    "anchor_file": "src/app/monomark/apple/Shared/NativeCommentEditor.swift",
+    "anchor_file": "src/monoleaf/apple/Shared/NativeCommentEditor.swift",
     "related": [
-      "MonoMarkAnnotations",
-      "MonoMarkMobileTabs"
+      "MonoleafAnnotations",
+      "MonoleafMobileTabs"
     ]
   },
   {
     "name": "MonoleafRemoteContent",
     "definition": "App-wide remote-content permission and independent cache-only offline mode persist separately from document appearance and synchronize across windows/tabs. Policy changes cancel remote work.",
-    "anchor_file": "src/app/monomark/apple/Core/RemoteContentSettings.swift",
+    "anchor_file": "src/monoleaf/apple/Core/RemoteContentSettings.swift",
     "related": [
       "MonoleafRemoteMarkdown",
       "MonoleafRemoteImages"
@@ -586,7 +586,7 @@
   {
     "name": "MonoleafRemoteImages",
     "definition": "A bounded native cache actor proxies lazy HTTPS raster images through the existing custom scheme. ImageIO validates formats/dimensions. The renderer has no direct HTTPS resource permission.",
-    "anchor_file": "src/app/monomark/apple/Core/RemoteImageLoader.swift",
+    "anchor_file": "src/monoleaf/apple/Core/RemoteImageLoader.swift",
     "related": [
       "MonoleafRemoteContent",
       "MonoleafRemoteMarkdown"
@@ -595,11 +595,11 @@
   {
     "name": "MonoleafReadingDataMigration",
     "definition": "Moves legacy app-owned storage to the canonical Monoleaf folder before opening SQLite stores. A durable marker supports retry. Bounded updates relocate only app-owned paths while preserving reading data and external grants.",
-    "anchor_file": "src/app/monomark/apple/Core/ReadingDataDirectory.swift",
+    "anchor_file": "src/monoleaf/apple/Core/ReadingDataDirectory.swift",
     "related": [
-      "MonoMarkHistory",
-      "MonoMarkAnnotations",
-      "MonoMarkWorkspaces"
+      "MonoleafHistory",
+      "MonoleafAnnotations",
+      "MonoleafWorkspaces"
     ]
   }
 ]

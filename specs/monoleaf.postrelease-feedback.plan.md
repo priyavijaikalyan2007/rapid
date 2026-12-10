@@ -49,7 +49,7 @@ Any new paths or final interface choices are recorded here before their implemen
 Write and run failing regressions before each implementation. Verify renderer and Swift package tests independently.
 Run source style, repository contracts and active/generic Mac plus mobile builds.
 Execute applicable native acceptance on isolated fixtures. Keep unavailable or unexecuted checks explicit.
-Commit and push verified logical groups. Update specs/monomark.issues.json, specs/monomark.status.md,
+Commit and push verified logical groups. Update specs/monoleaf.issues.json, specs/monoleaf.status.md,
 CONVERSATION.md and agentknowledge/history.jsonl with actual results.
 
 ## Quick selection interface

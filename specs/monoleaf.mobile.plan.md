@@ -48,7 +48,7 @@ Mobile UI: apple/Mobile/MobileReaderView.swift and new mobile-specific tab/toolb
 Shared UI: apple/Shared/ReaderView.swift and ReaderWebView.swift, with iOS-only adaptations where possible.
 Tests: apple/MobileUITests and its new shared scheme, plus Core tests for extracted state/lifecycle policies.
 Documentation/evidence: AppStore/MOBILE-LISTING.md, specs/monoleaf.mobile-*.json,
-specs/monomark.status.md, specs/monomark.issues.json, CONVERSATION.md and agentknowledge records.
+specs/monoleaf.status.md, specs/monoleaf.issues.json, CONVERSATION.md and agentknowledge records.
 
 Use a small observable mobile tab coordinator for session creation, selection and closure.
 Keep document parsing/storage in the existing ReaderSession/Core services. Keep SwiftUI event handlers thin.

@@ -1,6 +1,6 @@
 {
   "date": "2026-12-10",
-  "status": "Storage migration implemented and verified. Source rename and settings navigation remain in progress.",
+  "status": "Storage migration and canonical source layout verified. Settings navigation remains in progress.",
   "issues": {
     "naming": 108,
     "storage": 109,
@@ -172,17 +172,22 @@
     "repository": "passed"
   },
   "verification": {
-    "core": 178,
-    "renderer": 166,
+    "core": 181,
+    "renderer": 169,
     "platform_builds": 4,
-    "repository": "passed",
+    "repository": "112 Python cases with one explicit capture skip; 56 Bats passed",
     "source_style": "passed",
     "logs": [
       "/tmp/monoleaf-migration-red.log",
       "/tmp/monoleaf-migration-final-all.log",
       "/tmp/monoleaf-migration-final-repository.log",
-      "/tmp/monoleaf-migration-final-style.log"
-    ]
+      "/tmp/monoleaf-migration-final-style.log",
+      "/tmp/monoleaf-canonical-all.log",
+      "/tmp/monoleaf-canonical-repository.log",
+      "/tmp/monoleaf-canonical-web.log",
+      "/tmp/monoleaf-canonical-style.log"
+    ],
+    "website": "52 tests and 7 pages passed"
   },
   "owner_scheme_preserved": true,
   "release_actions": {
@@ -190,5 +195,20 @@
     "submitted": false,
     "notarized": false,
     "website_deployed": false
+  },
+  "naming": {
+    "source": "src/monoleaf",
+    "module": "MonoleafCore",
+    "project": "apple/Monoleaf.xcodeproj",
+    "native_targets": [
+      "Monoleaf",
+      "MonoleafMobile",
+      "MonoleafUITests",
+      "MonoleafMobileUITests"
+    ],
+    "legacy_markers_read": true,
+    "new_markers": "monoleaf",
+    "legacy_generated_destinations_read": true,
+    "published_identifier_unchanged": true
   }
 }

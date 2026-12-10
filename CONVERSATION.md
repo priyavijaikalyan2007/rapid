@@ -1592,3 +1592,5 @@ File #108/#109/#110 and rename the GitHub label to monoleaf.
 The first phase adds a resumable app-data migration with bounded SQLite path relocation.
 Twelve synthetic cases, all 178 Core and 166 renderer tests, four platform builds, repository and style checks pass.
 No live personal data is moved. Source layout and category navigation remain in progress. Build 154 is superseded.
+
+Canonical source phase: moved the app to src/monoleaf and renamed its targets, module, renderer and commands. Preserved published store identity, legacy exports and owner scheme edits. Verified 181 Core and 169 renderer tests, four builds, repository, website and source style checks. Settings navigation remains in progress.

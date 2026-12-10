@@ -315,83 +315,83 @@
   {
     "name": "ReadingState",
     "table": null,
-    "file": "src/app/monomark/apple/Core/ReadingState.swift",
+    "file": "src/monoleaf/apple/Core/ReadingState.swift",
     "description": "Serialized per-file identity, bookmark, appearance override, and reading checkpoint. Optional update timestamps order same-visit writes. Version-2 history deletion cutoffs reject writes from visits opened before deletion.",
     "related": [
-      "MonoMarkHistory"
+      "MonoleafHistory"
     ]
   },
   {
     "name": "ReadingAnnotation",
     "table": null,
-    "file": "src/app/monomark/apple/Core/ReadingAnnotation.swift",
+    "file": "src/monoleaf/apple/Core/ReadingAnnotation.swift",
     "description": "Serialized quotation anchors, color, comment, and timestamps stored in the local annotations SQLite table. Reading notes live in the documents table.",
     "related": [
-      "MonoMarkAnnotations"
+      "MonoleafAnnotations"
     ]
   },
   {
     "name": "ReaderPalette",
     "table": null,
-    "file": "src/app/monomark/apple/Core/ReaderPalette.swift",
+    "file": "src/monoleaf/apple/Core/ReaderPalette.swift",
     "description": "Per-document light/dark role-to-swatch overrides inside ReaderPreferences and history payloads. Missing palette fields inherit defaults.",
     "related": [
-      "MonoMarkPalette",
+      "MonoleafPalette",
       "ReadingState"
     ]
   },
   {
     "name": "WorkspaceRecord",
     "table": null,
-    "file": "src/app/monomark/apple/Core/WorkspaceRecord.swift",
+    "file": "src/monoleaf/apple/Core/WorkspaceRecord.swift",
     "description": "Folder location, scoped bookmark, most recent document checkpoint, and access time in the workspaces table of the native workspaces.sqlite file. No source content is copied.",
     "related": [
-      "MonoMarkWorkspaces",
+      "MonoleafWorkspaces",
       "ReadingState"
     ]
   },
   {
-    "name": "MonoMarkSmokeOutput",
+    "name": "MonoleafSmokeOutput",
     "table": null,
-    "file": "src/app/monomark/apple/Core/SmokeOutput.swift",
+    "file": "src/monoleaf/apple/Core/SmokeOutput.swift",
     "description": "Resolves stdout diagnostics to app-owned temporary artifact paths for signed sandbox acceptance.",
     "related": [
-      "MonoMark"
+      "Monoleaf"
     ]
   },
   {
     "name": "ReaderPreferences",
     "table": null,
-    "file": "src/app/monomark/apple/Core/ReaderPreferences.swift",
+    "file": "src/monoleaf/apple/Core/ReaderPreferences.swift",
     "description": "Normalized typography, layout, navigation, reload, and palette values. User edits save to native application defaults and per-file history. New documents inherit app defaults.",
     "related": [
-      "MonoMarkReaderDefaults",
-      "MonoMarkHistory",
-      "MonoMarkPalette"
+      "MonoleafReaderDefaults",
+      "MonoleafHistory",
+      "MonoleafPalette"
     ]
   },
   {
     "name": "FileFingerprint",
     "table": null,
-    "file": "src/app/monomark/apple/Core/FileFingerprint.swift",
+    "file": "src/monoleaf/apple/Core/FileFingerprint.swift",
     "description": "Transient modification date, byte count, inode, and readability used to filter metadata-only file notifications. No stored schema change.",
     "related": [
-      "MonoMarkReload"
+      "MonoleafReload"
     ]
   },
   {
     "name": "DocumentTabSelection",
     "table": null,
-    "file": "src/app/monomark/apple/Core/DocumentTabSelection.swift",
+    "file": "src/monoleaf/apple/Core/DocumentTabSelection.swift",
     "description": "Ordered stable document identities preserve selection when asynchronous close operations complete.",
     "related": [
-      "MonoMarkMobileTabs"
+      "MonoleafMobileTabs"
     ]
   },
   {
     "name": "RemoteLoadingPolicy",
     "table": null,
-    "file": "src/app/monomark/apple/Core/RemoteLoadingPolicy.swift",
+    "file": "src/monoleaf/apple/Core/RemoteLoadingPolicy.swift",
     "description": "Codable enabled/offline flags stored under the remote-content UserDefaults key. App-wide settings do not enter per-file ReaderPreferences.",
     "related": [
       "MonoleafRemoteContent",

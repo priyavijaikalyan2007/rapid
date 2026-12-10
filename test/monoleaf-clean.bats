@@ -12,7 +12,7 @@ setup() {
 }
 
 prepare_component() {
-    cp "$repository_root/src/app/monomark/clean.sh" "$clean_fixture/clean.sh"
+    cp "$repository_root/src/monoleaf/clean.sh" "$clean_fixture/clean.sh"
 }
 
 prepare_repository() {
@@ -42,7 +42,7 @@ prepare_repository() {
         mkdir -p "$clean_fixture/$directory"
         touch "$clean_fixture/$directory/generated"
     done
-    mkdir -p "$clean_fixture/build/MonoMark.app" "$clean_fixture/build/Monoleaf.app"
+    mkdir -p "$clean_fixture/build/Monoleaf.app" "$clean_fixture/build/Monoleaf.app"
     mkdir -p "$clean_fixture/apple" "$clean_fixture/renderer/node_modules/library" "$clean_fixture/.swiftpm/configuration"
     touch "$clean_fixture/apple/Keep.swift" "$clean_fixture/renderer/node_modules/library/index.js"
     touch "$clean_fixture/.swiftpm/configuration/keep.json" "$BATS_TEST_TMPDIR/reading-notes.sqlite"

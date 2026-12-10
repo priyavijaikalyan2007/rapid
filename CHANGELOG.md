@@ -12,6 +12,10 @@ Created: 2026
 
 ## 10 December 2026
 
+### Changed
+
+- Move Monoleaf to src/monoleaf and standardize active project, module, renderer and command names.
+
 ### Fixed
 
 - Migrate existing reading data to the Monoleaf folder and preserve imported-document paths and local notes.

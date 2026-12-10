@@ -28,10 +28,10 @@
       "platforms": "macOS, iPhone, and iPad",
       "status": "Available on the App Store",
       "description": "Read Markdown in a configurable monospace layout. Browse folders, follow links, and keep highlights, comments, and notes beside your documents.",
-      "iconSource": "../app/monomark/apple/Mac/Assets.xcassets/AppIcon.appiconset/AppIcon-512@2x.png",
+      "iconSource": "../monoleaf/apple/Mac/Assets.xcassets/AppIcon.appiconset/AppIcon-512@2x.png",
       "iconOutput": "assets/apps/monoleaf.png",
       "pagePath": "apps/monoleaf/",
-      "sourceUrl": "https://github.com/priyavijaikalyan2007/rapid/tree/main/src/app/monomark",
+      "sourceUrl": "https://github.com/priyavijaikalyan2007/rapid/tree/main/src/monoleaf",
       "appStoreUrl": "https://apps.apple.com/us/app/monoleaf/id6837811940",
       "appStorePlatforms": ["iphone", "ipad", "mac"]
     }
