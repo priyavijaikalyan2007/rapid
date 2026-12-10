@@ -1757,3 +1757,11 @@ Native Mac CUA verifies direct toggles and the System menu, then restores the or
 214 Core/178 renderer tests and four native builds pass. An unrelated busy large-phone simulator launch is
 not counted as product acceptance. Post-export cleanup, library layout, sidebar text labels and CodeQL health
 are separately requested follow-on work. Existing owner scheme edits remain untouched.
+
+## 10 December 2026: CodeQL configuration health
+
+GitHub managed default setup remains unchanged. The latest pushed head 4adfb6b passes Swift,
+JavaScript/TypeScript and Actions analyses with empty error/warning fields. The aggregate CodeQL check and
+repository test/package job pass. The earlier missing-Swift-category warning reflected a pending scan,
+not a checked-in configuration error. Historical failures remain intact. Default-branch security rescan
+after merge remains separate under issue 134. Receipt: specs/monoleaf.codeql-health.json.
