@@ -1,20 +1,20 @@
 {
   "date": "2026-12-10",
-  "status": "implemented and verified",
+  "status": "implemented, verified and closed",
   "issues": {
     "header-row": {
       "number": 126,
       "id": 6918928305,
       "url": "https://github.com/priyavijaikalyan2007/rapid/issues/126",
       "parent": 112,
-      "progress": "verified; ready to close"
+      "progress": "closed"
     },
     "attribution-fields": {
       "number": 127,
       "id": 6918928828,
       "url": "https://github.com/priyavijaikalyan2007/rapid/issues/127",
       "parent": 113,
-      "progress": "verified; ready to close"
+      "progress": "closed"
     }
   },
   "table_header": "Independent switch defaults on for legacy records. Existing header text/background palette is labeled Header row. Styling off uses table body colors and keeps semantic header cells.",
@@ -33,5 +33,6 @@
   "owner_scheme_preserved": true,
   "installed_app_replaced": false,
   "uploaded": false,
-  "submitted": false
+  "submitted": false,
+  "candidate_receipt": "specs/monoleaf.settings-fixes-candidate168.json"
 }

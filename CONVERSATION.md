@@ -1646,3 +1646,8 @@ A live metadata-only audit found 37 dependency alerts, eight code-scanning alert
 alerts. No secret values were retrieved. The 13 remaining Monoleaf issues after these bug closures concern
 release/acceptance gates, investigations and optional numbering. Security findings will be checked against the
 current branch and addressed in separate commits. Upload, submission and publication remain separate operations.
+
+The updated 1.1.0 build 168 packages now include both Settings fixes on Mac, iPhone and iPad. The Mac App Store,
+Developer ID and universal iOS App Store exports verify from clean source 08cdc0b. One iOS binary serves both
+mobile device families. Four exact signed Mac suites pass. Physical mobile acceptance and store assets remain
+separate gates. No upload or submission occurred. GitHub bugs #126 and #127 are closed with evidence.

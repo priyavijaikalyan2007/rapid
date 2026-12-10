@@ -10,12 +10,15 @@ The owner keeps Free pricing, Outcrop Inc publishing and manual release. The exi
 
 The new draft includes remote Markdown/raster images, independent remote-loading/offline controls, native reading fixes and annotation improvements.
 Use metadata.json for both platform descriptions and What’s New. Use REVIEW.md for the review workflow.
-The selected local candidate is signed 1.1.0 build 154 from clean source 6c3babd53e5b. Both App Store exports and the Developer ID export verify.
-All four exact signed Mac suites pass. Four signed Mac screenshots pass PNG checks and visual inspection.
-Native default/Finder checks and phone/tablet font-menu cases pass. Release Simulator file-picker and note-reopen cases pass on both device classes.
-See specs/monoleaf.update11-candidate154.json and specs/monoleaf.update11-completion.json for exact limits.
-Artifacts are under local/release-artifacts/monoleaf/ReleaseCandidate/1.1.0-154. The Developer ID copy is not notarized.
-Manual sharing, provider approval and unavailable hardware coverage remain separate checks.
+The current local candidate is signed 1.1.0 build 168 from clean source 08cdc0b.
+Mac App Store, Developer ID and universal iOS App Store exports verify. One iOS package supports iPhone and iPad.
+All four exact signed Mac suites pass. Core 206 and renderer 173 tests pass, with both Settings fixes verified
+on phone and tablet simulators. Header styling, editable attribution labels, saved-reading library, restored Start
+and the inline iPad notes pane are included.
+Artifacts: local/release-artifacts/monoleaf/ReleaseCandidate/1.1.0-168. Exact receipt: specs/monoleaf.settings-fixes-candidate168.json.
+The local Mac test ZIP is Mac/Monoleaf-1.1.0-168-macOS-test.zip. It is not notarized. The iOS package is Mobile/AppStore/Monoleaf.ipa.
+Signed physical iPhone/iPad acceptance, refreshed store screenshots and remaining provider/hardware gates remain pending.
+The earlier build 154 screenshots and evidence remain historical. No build 168 upload, submission or publication occurred.
 No upload, submission, notarization or website publication is authorized by this preparation step.
 
 <details>

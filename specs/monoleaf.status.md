@@ -873,3 +873,12 @@ table body colors. Footer and column options remain independent. Author/device l
 recording is off. Editing and relaunch preserve spaces. Only captured identities trim padding. Recording stays
 opt-in and existing creation labels stay unchanged. Core 206, renderer 173, all four native builds, two distinct
 phone cases, two tablet cases, repository and source checks pass. Signed multi-platform candidate preparation follows.
+
+## Updated local Mac and iPhone/iPad packages
+
+Clean source 08cdc0b produced Monoleaf 1.1.0 build 168. The Mac App Store installer, Developer ID test ZIP
+and universal iOS App Store package are exported locally. iOS device families 1 and 2, matching version/build,
+embedded renderer revision, archive/extracted signatures and debug symbols verify. All four exact signed Mac
+suites pass. The receipt is specs/monoleaf.settings-fixes-candidate168.json. Native mobile acceptance covers the
+simulator controls. Signed physical-device acceptance and refreshed store assets remain open release gates.
+No owner app was replaced. Nothing was uploaded, submitted or notarized. Security remediation follows separately.
