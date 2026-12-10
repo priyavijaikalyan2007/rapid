@@ -1680,3 +1680,16 @@ paint references while rejecting active and remote content. All 175 renderer and
 GitHub PR #135 exposed a shell formatter-version difference in CropPrint's existing device-family assertion.
 The assertion now names the two family values before one short condition. Validation behavior is unchanged.
 Source checks and repository tests pass locally. This isolated tooling repair does not change Monoleaf build 173.
+
+## 10 December 2026: Final security candidate and remaining gates
+
+Signed Monoleaf 1.1.0 build 173 includes the sanitizer correction on Mac, iPhone and iPad. All four exact signed
+Mac suites pass. The presentation capture service failed initially, then passed after the owner confirmed an
+awake, unlocked desktop. Original and extracted signatures, archive CRCs, installer signing, matching symbols,
+version/device-family metadata and bundled renderer source all verify. The clean-source receipt records hashes
+in specs/monoleaf.security-candidate173.json. Owner applications remain untouched. No upload or submission occurred.
+
+Security source tasks #129–133 are closed with implementation and test evidence. Draft PR #135 contains the fixes.
+The default-branch rescan remains #134 under epic #128. The 13 existing Monoleaf issues remain release/quality gates,
+two native investigations and optional numbering. Physical mobile acceptance and refreshed screenshots remain
+pending for this candidate. One universal iOS binary serves iPhone and iPad.

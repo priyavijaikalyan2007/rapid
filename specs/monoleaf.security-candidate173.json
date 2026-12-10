@@ -1,0 +1,66 @@
+{
+  "date": "2026-12-10",
+  "version": "1.1.0",
+  "build": 173,
+  "source": "5bf55dcb5407e57398af28b7c1e954656f4edc32",
+  "source_worktree_clean": true,
+  "artifacts": {
+    "mac_test": {
+      "path": "local/release-artifacts/monoleaf/ReleaseCandidate/1.1.0-173/Mac/Monoleaf-1.1.0-173-macOS-test.zip",
+      "sha256": "65964a4c4ba179af2e9e2718d2c678cb86a4ab4cfd86520640ebc8550e5f8c20"
+    },
+    "mac_store": {
+      "path": "local/release-artifacts/monoleaf/ReleaseCandidate/1.1.0-173/Mac/AppStore/Monoleaf.pkg",
+      "sha256": "37aff146aa65ac0715479c798a587ff7616421d0464b6cfbfb47fb30121de427"
+    },
+    "ios_store": {
+      "path": "local/release-artifacts/monoleaf/ReleaseCandidate/1.1.0-173/Mobile/AppStore/Monoleaf.ipa",
+      "sha256": "bd7c83fc5f589ba41b6336b39b85b7b005fce843a8a8ecd93f57bace3d9f3dc8"
+    }
+  },
+  "mac_signed_suites": {
+    "review": {
+      "passed": true,
+      "report": "local/release-artifacts/monoleaf/ReleaseCandidate/1.1.0-173/Evidence/review-smoke.json"
+    },
+    "lifecycle": {
+      "passed": true,
+      "report": "local/release-artifacts/monoleaf/ReleaseCandidate/1.1.0-173/Evidence/lifecycle-smoke.json"
+    },
+    "artifacts": {
+      "passed": true,
+      "report": "local/release-artifacts/monoleaf/ReleaseCandidate/1.1.0-173/Evidence/artifacts-smoke.json"
+    },
+    "presentation": {
+      "passed": true,
+      "report": "local/release-artifacts/monoleaf/ReleaseCandidate/1.1.0-173/Evidence/presentation-smoke-unlocked.json"
+    }
+  },
+  "mobile_device_families": [
+    "iPhone",
+    "iPad"
+  ],
+  "archive_and_extracted_signatures": "passed",
+  "matching_debug_symbols": {
+    "Mac": [
+      "UUID: BB162BF0-994A-38CF-B12E-0F2ADACFA6F5",
+      "UUID: E07AF38C-D7C3-38DE-B3B2-94B482958E14"
+    ],
+    "Mobile": [
+      "UUID: 3161B045-3D63-359F-948A-B0CF69BF8841"
+    ]
+  },
+  "renderer_embedded_source": "verified on both platforms",
+  "mac_installer_signature": "passed",
+  "core_tests": 206,
+  "renderer_tests": 175,
+  "phone_settings_cases": 2,
+  "tablet_settings_cases": 2,
+  "native_settings_test_source": "08cdc0b; no later Settings changes",
+  "physical_mobile_acceptance": "pending for this candidate",
+  "notarized": false,
+  "uploaded": false,
+  "submitted": false,
+  "installed_owner_apps_replaced": false,
+  "presentation_retry": "Capture stream failed on early attempts. Retry after the owner confirmed an awake, unlocked desktop passed. Failed reports retained."
+}
