@@ -86,7 +86,7 @@
       "title": "Feature: browse files and workspaces with notes or annotations"
     }
   },
-  "status": "All eleven requested refinements implemented and verified. Local signed test candidate preparation follows.",
+  "status": "All eleven requested refinements verified and closed. Signed local Mac test candidate 1.1.0 build 166 is ready.",
   "owner_decisions": {
     "startup": "Restore previous document tabs behind a selected Start tab. Explicit file opens select that file.",
     "identity": "Entered labels assumed, identity capture off by default; optional question remains pending."
@@ -161,5 +161,6 @@
   "owner_scheme_preserved": true,
   "installed_owner_app_replaced": false,
   "uploaded": false,
-  "submitted": false
+  "submitted": false,
+  "candidate_receipt": "specs/monoleaf.reading-refinements-candidate166.json"
 }

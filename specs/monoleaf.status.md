@@ -854,3 +854,13 @@ four tablet cases pass for notes, restart, Start selection, saved tabs, live bad
 The real Mac lifecycle harness passes selected Start, native tab order, suspension, restoration and position checks.
 The iPad now uses an inline right pane because its modal inspector dismissed when Notes acquired keyboard focus.
 Temporary focus diagnostics were removed. Native Mac XCTest, physical hardware and VoiceOver limits remain separate.
+
+## Signed local test candidate 166
+
+Monoleaf 1.1.0 build 166 comes from clean source 53f5810. Outcrop's Developer ID signature passes strict
+verification before and after ZIP extraction. Both Mac architectures and matching debug symbols are verified.
+All four signed-app suites pass: review, lifecycle, artifacts and presentation. The renderer embeds the expected
+source revision. The ZIP is local/release-artifacts/monoleaf/ReleaseCandidate/1.1.0-166/Mac/Monoleaf-1.1.0-166-macOS-test.zip.
+Receipt: specs/monoleaf.reading-refinements-candidate166.json. Implementation issues #112 through #125 are closed.
+This local test build is not notarized, uploaded or submitted. The owner app was not replaced. No personal
+reading data was migrated during testing. Mobile signed release packaging remains separate from simulator acceptance.
