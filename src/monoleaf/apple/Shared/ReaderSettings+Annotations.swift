@@ -1,0 +1,27 @@
+// SPDX-FileCopyrightText: 2026 Outcrop Inc
+// SPDX-License-Identifier: GPL-3.0-or-later
+// File GUID: cd79f749-a9e9-48b7-828d-ab1ddca0d7d1
+// COMPONENT: Native annotation inspector preferences
+// PURPOSE: Expose comment layout and app-wide metadata choices in one focused category.
+import SwiftUI
+
+extension ReaderSettings
+{
+    @ViewBuilder var annotationsSection: some View
+    {
+        Section("Comment layout")
+        {
+            Stepper(
+                "Default comment height: \(Int(session.preferences.inspectorAppearance.commentHeight)) pt",
+                value: $session.preferences.inspectorAppearance.commentHeight,
+                in: 96 ... 600,
+                step: 20
+            )
+            Text("Drag the handle below a comment to resize that editor. Fonts and sizes are in Fonts and Text size.")
+                .font(.caption).foregroundStyle(.secondary)
+            Text("Comments use plain text. Notes can be stored as Markdown or plain text.")
+                .font(.caption).foregroundStyle(.secondary)
+        }
+        AnnotationAttributionOptions(settings: session.attributionSettings)
+    }
+}

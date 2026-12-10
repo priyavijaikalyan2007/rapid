@@ -22,6 +22,10 @@ struct ReadingExportView: View
                 {
                     Toggle("Annotations", isOn: $options.includeAnnotations)
                     Toggle("Notes", isOn: $options.includeNotes)
+                    Toggle("Annotation timestamps", isOn: $options.metadata.timestamps)
+                        .disabled(!options.includeAnnotations)
+                    Toggle("Recorded author/device labels", isOn: $options.metadata.identities)
+                        .disabled(!options.includeAnnotations)
                 }
                 Section("Destination")
                 {

@@ -1612,3 +1612,11 @@ Result: Audited all 16 live open repository issues. All concern Monoleaf. Closed
 User: Found bugs/features: table header/footer/edge-column colors and borders, character spacing, structured/resizable annotation cards, annotation/notes typography, bulk expansion and deletion, configurable provenance, and routing Mac Help to Settings. Also requested workspace reading-data badges, a start page, and a complete reading-data library.
 User selected a start page and clarified: "But remember and open all previous tabs with the start page the starting point."
 Result: Filed #112–#125. First phase implements verified table/spacing controls and Help routing. Expand/collapse-all and timestamps already exist and will become more discoverable/configurable. Comments currently store plain text. Notes support Markdown/plain-text storage. Attribution defaults to entered labels with capture off; optional preference remains pending. Annotation and library phases continue.
+
+## 10 December 2026: Startup tab clarification and annotation refinements
+
+The user requested that Monoleaf remember every previous document tab and select Start on launch.
+Implementation will retain suspended document tabs behind Start, including saved reading positions and grants.
+The annotation phase adds structured cards, bounded resizing, inspector typography, visible bulk controls,
+confirmed clearing with Undo and optional entered identity labels. Comments remain plain text. Notes support
+Markdown/plain-text storage. Identity capture defaults off. Export metadata requires explicit selection.

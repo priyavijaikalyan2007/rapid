@@ -86,7 +86,7 @@
       "title": "Feature: browse files and workspaces with notes or annotations"
     }
   },
-  "status": "Preferences phase verified. Annotation and library implementation follows.",
+  "status": "Preferences and annotation phases verified. Reading library/start page follows.",
   "owner_decisions": {
     "startup": "Restore previous document tabs behind a selected Start tab. Explicit file opens select that file.",
     "identity": "Entered labels assumed, identity capture off by default; optional question remains pending."
@@ -112,7 +112,28 @@
     },
     "test_correction": "Phone stepper container reports non-hittable. Visible increment-button pointer input changes the value as expected."
   },
-  "annotations": "planned",
+  "annotations": {
+    "status": "verified",
+    "core_tests": 197,
+    "renderer_tests": 172,
+    "platform_builds": 4,
+    "comments": "Plain text, native multiline editing and bounded per-card resizing.",
+    "metadata": "Entered labels, capture off by default. Export timestamps and labels require explicit selection.",
+    "bulk": "Confirmed document-only clear and conflict-safe durable undo. Notes and source unchanged.",
+    "native_acceptance": {
+      "phone_cases": 2,
+      "tablet_cases": 2,
+      "checks": [
+        "native multiline drafts",
+        "resizing",
+        "collapse and expand",
+        "cancel clear",
+        "confirmed durable clear",
+        "undo restores comment"
+      ],
+      "test_adjustments": "Match accessible header buttons and first native alert action. Dismiss the keyboard through Done before resizing. Native alert preserves an explicit Cancel action."
+    }
+  },
   "reading_library": "planned",
   "owner_scheme_preserved": true,
   "installed_owner_app_replaced": false,

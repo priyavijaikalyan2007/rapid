@@ -25,6 +25,8 @@ extension ReaderSettings
             font("Code font", value: $session.preferences.codeFontFamily)
             font("Table font", value: $session.preferences.tableFontFamily)
             font("Caption font", value: $session.preferences.captionFontFamily)
+            inspectorFont("Annotation font", value: $session.preferences.inspectorAppearance.annotationFontFamily)
+            inspectorFont("Notes font", value: $session.preferences.inspectorAppearance.notesFontFamily)
         }
     }
 
@@ -40,6 +42,16 @@ extension ReaderSettings
             size("Code", value: $session.preferences.codeSize)
             size("Tables", value: $session.preferences.tableSize)
             size("Captions", value: $session.preferences.captionSize)
+            Stepper(
+                "Annotations: \(Int(session.preferences.inspectorAppearance.annotationSize)) pt",
+                value: $session.preferences.inspectorAppearance.annotationSize,
+                in: 9 ... 40
+            )
+            Stepper(
+                "Notes: \(Int(session.preferences.inspectorAppearance.notesSize)) pt",
+                value: $session.preferences.inspectorAppearance.notesSize,
+                in: 9 ... 40
+            )
             Stepper(
                 """
                 Character spacing: \
@@ -57,6 +69,15 @@ extension ReaderSettings
             {
                 Text("Document width")
             }
+        }
+    }
+
+    private func inspectorFont(_ title: String, value: Binding<String>) -> some View
+    {
+        Picker(title, selection: value)
+        {
+            Text("System Monospace").tag("ui-monospace")
+            fontOptions(current: value.wrappedValue)
         }
     }
 

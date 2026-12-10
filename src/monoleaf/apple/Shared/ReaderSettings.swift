@@ -89,6 +89,7 @@ struct ReaderSettings: View
         case .tables: tablesSection
         case .remoteContent: RemoteContentOptions(settings: session.remoteSettings)
         case .history: historySection
+        case .annotations: annotationsSection
         case .help: ReaderHelpContent()
         case .about: ReaderAboutContent()
         }

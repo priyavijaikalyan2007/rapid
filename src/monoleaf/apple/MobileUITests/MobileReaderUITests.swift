@@ -128,7 +128,7 @@ final class MobileReaderUITests: XCTestCase
             actual.contains("First paragraph\nSecond paragraph"),
             "Actual comment: \(String(reflecting: actual))"
         )
-        XCTAssertTrue(app.staticTexts["Annotation 1"].exists)
+        XCTAssertTrue(app.buttons["Annotation 1"].exists)
     }
 
     func testCommentFinishShortcutNeedsHardwareConfirmation() throws

@@ -10,6 +10,8 @@ import AppKit
 struct NativeNotesEditor: NSViewRepresentable
 {
     @ObservedObject var controller: AnnotationController
+    var fontFamily = "ui-monospace"
+    var fontSize = 14.0
     func makeCoordinator() -> NativeNotesCoordinator
     {
         NativeNotesCoordinator(controller)
@@ -24,7 +26,7 @@ struct NativeNotesEditor: NSViewRepresentable
         editor.allowsUndo = true
         editor.isAutomaticQuoteSubstitutionEnabled = false
         editor.isAutomaticDashSubstitutionEnabled = false
-        editor.font = .monospacedSystemFont(ofSize: 14, weight: .regular)
+        editor.font = NativeEditorFont.resolve(family: fontFamily, size: fontSize)
         editor.textColor = .textColor
         editor.backgroundColor = .textBackgroundColor
         editor.isVerticallyResizable = true
@@ -47,6 +49,14 @@ struct NativeNotesEditor: NSViewRepresentable
             return
         }
         editor.isEditable = context.environment.isEnabled && controller.ready
+        let font = NativeEditorFont.resolve(family: fontFamily, size: fontSize)
+        if editor.font != font
+        {
+            let selection = editor.selectedRanges
+            editor.font = font
+            editor.typingAttributes[.font] = font
+            editor.selectedRanges = selection
+        }
         if context.coordinator.documentToken != controller.documentToken
         {
             context.coordinator.documentToken = controller.documentToken
@@ -73,6 +83,8 @@ import UIKit
 struct NativeNotesEditor: UIViewRepresentable
 {
     @ObservedObject var controller: AnnotationController
+    var fontFamily = "ui-monospace"
+    var fontSize = 14.0
     func makeCoordinator() -> NativeNotesCoordinator
     {
         NativeNotesCoordinator(controller)
@@ -81,8 +93,9 @@ struct NativeNotesEditor: UIViewRepresentable
     func makeUIView(context: Context) -> UITextView
     {
         let editor = UITextView()
-        editor.font = .monospacedSystemFont(ofSize: 14, weight: .regular)
+        editor.font = NativeEditorFont.resolve(family: fontFamily, size: fontSize)
         editor.textColor = .label
+        editor.adjustsFontForContentSizeCategory = true
         editor.backgroundColor = .systemBackground
         editor.autocorrectionType = .no
         editor.smartQuotesType = .no
@@ -96,6 +109,14 @@ struct NativeNotesEditor: UIViewRepresentable
     func updateUIView(_ editor: UITextView, context: Context)
     {
         editor.isEditable = context.environment.isEnabled && controller.ready
+        let font = NativeEditorFont.resolve(family: fontFamily, size: fontSize)
+        if editor.font != font
+        {
+            let selection = editor.selectedRange
+            editor.font = font
+            editor.typingAttributes[.font] = font
+            editor.selectedRange = selection
+        }
         if context.coordinator.documentToken != controller.documentToken
         {
             context.coordinator.documentToken = controller.documentToken

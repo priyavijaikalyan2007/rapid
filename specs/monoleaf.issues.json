@@ -76,7 +76,7 @@
       "url": "https://github.com/priyavijaikalyan2007/rapid/issues/112",
       "parent": 1,
       "title": "Feature: extend Monoleaf reading and table preferences",
-      "progress": "in progress",
+      "progress": "completed and verified; closed before publication",
       "evidence": "specs/monoleaf.reading-refinements.json"
     },
     "reading-refinement-annotations": {
@@ -84,7 +84,7 @@
       "url": "https://github.com/priyavijaikalyan2007/rapid/issues/113",
       "parent": 1,
       "title": "Feature: improve Monoleaf annotation reading and editing",
-      "progress": "in progress",
+      "progress": "completed and verified; closed before publication",
       "evidence": "specs/monoleaf.reading-refinements.json"
     },
     "reading-refinement-library": {
@@ -831,7 +831,7 @@
       "url": "https://github.com/priyavijaikalyan2007/rapid/issues/115",
       "parent": 112,
       "title": "Feature: configure Monoleaf table regions and borders",
-      "progress": "in progress",
+      "progress": "completed and verified; closed before publication",
       "evidence": "specs/monoleaf.reading-refinements.json"
     },
     "reading-refinement-spacing": {
@@ -839,7 +839,7 @@
       "url": "https://github.com/priyavijaikalyan2007/rapid/issues/116",
       "parent": 112,
       "title": "Feature: configure Monoleaf character spacing",
-      "progress": "in progress",
+      "progress": "completed and verified; closed before publication",
       "evidence": "specs/monoleaf.reading-refinements.json"
     },
     "reading-refinement-annotation-layout": {
@@ -847,7 +847,7 @@
       "url": "https://github.com/priyavijaikalyan2007/rapid/issues/117",
       "parent": 113,
       "title": "UX: structure annotation cards and resize comments",
-      "progress": "in progress",
+      "progress": "completed and verified; closed before publication",
       "evidence": "specs/monoleaf.reading-refinements.json"
     },
     "reading-refinement-inspector-fonts": {
@@ -855,7 +855,7 @@
       "url": "https://github.com/priyavijaikalyan2007/rapid/issues/118",
       "parent": 113,
       "title": "Feature: configure annotation and note typography",
-      "progress": "in progress",
+      "progress": "completed and verified; closed before publication",
       "evidence": "specs/monoleaf.reading-refinements.json"
     },
     "reading-refinement-bulk-expansion": {
@@ -863,7 +863,7 @@
       "url": "https://github.com/priyavijaikalyan2007/rapid/issues/119",
       "parent": 113,
       "title": "UX: make bulk annotation expansion controls visible",
-      "progress": "in progress",
+      "progress": "completed and verified; closed before publication",
       "evidence": "specs/monoleaf.reading-refinements.json"
     },
     "reading-refinement-bulk-delete": {
@@ -871,7 +871,7 @@
       "url": "https://github.com/priyavijaikalyan2007/rapid/issues/120",
       "parent": 113,
       "title": "Feature: clear document annotations with confirmation and undo",
-      "progress": "in progress",
+      "progress": "completed and verified; closed before publication",
       "evidence": "specs/monoleaf.reading-refinements.json"
     },
     "reading-refinement-attribution": {
@@ -879,7 +879,7 @@
       "url": "https://github.com/priyavijaikalyan2007/rapid/issues/121",
       "parent": 113,
       "title": "Feature: configure annotation timestamps and attribution",
-      "progress": "in progress",
+      "progress": "completed and verified; closed before publication",
       "evidence": "specs/monoleaf.reading-refinements.json"
     },
     "reading-refinement-help-routing": {
@@ -887,7 +887,7 @@
       "url": "https://github.com/priyavijaikalyan2007/rapid/issues/122",
       "parent": 112,
       "title": "Bug: route the Mac Help menu to Settings Help",
-      "progress": "in progress",
+      "progress": "completed and verified; closed before publication",
       "evidence": "specs/monoleaf.reading-refinements.json"
     },
     "reading-refinement-badges": {

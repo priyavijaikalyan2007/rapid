@@ -41,6 +41,10 @@ struct ReaderInformation: Sendable
             text, use Highlight or Comment in the selection toolbar. On Mac, Command-Shift-H highlights and \
             Command-Shift-K adds a comment. Return starts a new paragraph in comments. Command-Return or \
             Control-Return finishes editing. Normal word and paragraph selection gestures remain available.
+            Comments are plain text. Drag the handle below a comment to resize it. Settings > Annotations sets
+            the default comment height. Fonts and Text size also control annotation and note typography.
+            Delete All Annotations affects only the current document and requires confirmation. Undo Delete
+            restores the cleared set until another annotation edit. Notes and Markdown stay unchanged.
             """
         ),
         ReaderHelpTopic(
@@ -58,6 +62,9 @@ struct ReaderInformation: Sendable
             """
             Highlights, comments, notes, reading positions, and settings stay on this device. On Mac, the \
             Application Support folder contains a Monoleaf folder. Existing reading data moves there on upgrade. Reading data is separate from Markdown files. \
+            Optional author and device labels use values you enter in Settings > Annotations. Capture is off
+            by default and applies to future changes. Display choices do not erase recorded metadata. Export
+            includes timestamps or labels only when you select those options.
             Clearing viewing history does not delete notes or highlights. Quit the Mac app before copying that \
             folder for a backup. On iPhone and iPad, the data stays in the app container.
             """

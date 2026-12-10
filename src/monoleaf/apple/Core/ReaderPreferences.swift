@@ -15,6 +15,7 @@ struct ReaderPreferences: Codable, Equatable, Sendable
 {
     var palette = ReaderPalette()
     var tableAppearance = TableAppearance()
+    var inspectorAppearance = InspectorAppearance()
     var characterSpacing = 0.0
     var fontFamily = "ui-monospace"
     var headingFontFamily = ""
@@ -44,7 +45,7 @@ struct ReaderPreferences: Codable, Equatable, Sendable
     private enum CodingKeys: String, CodingKey
     {
         case fontFamily, headingFontFamily, codeFontFamily, tableFontFamily, captionFontFamily
-        case paperSize, layoutMode, palette, tableAppearance, characterSpacing
+        case paperSize, layoutMode, palette, tableAppearance, characterSpacing, inspectorAppearance
         case preserveLineBreaks, showLineNumbers, autoReload
         case implicitFileLinks, implicitSectionLinks
         case bodySize, headingSizes, codeSize, tableSize, captionSize, lineHeight, pageWidth, columnBanding
@@ -78,6 +79,8 @@ struct ReaderPreferences: Codable, Equatable, Sendable
         tableAppearance = try values
             .decodeIfPresent(TableAppearance.self, forKey: .tableAppearance) ?? TableAppearance()
         characterSpacing = try values.decodeIfPresent(Double.self, forKey: .characterSpacing) ?? 0
+        inspectorAppearance = try values.decodeIfPresent(InspectorAppearance.self, forKey: .inspectorAppearance)
+            ?? InspectorAppearance()
         normalize()
     }
 
@@ -86,6 +89,7 @@ struct ReaderPreferences: Codable, Equatable, Sendable
     {
         palette.normalize()
         tableAppearance.normalize()
+        inspectorAppearance.normalize()
         characterSpacing = Self.bound(characterSpacing, -0.05 ... 0.25, fallback: 0)
         if !["system", "a4", "letter", "legal"].contains(paperSize)
         {
@@ -132,7 +136,7 @@ struct ReaderPreferences: Codable, Equatable, Sendable
         defaults.set(data, forKey: "reader-defaults")
     }
 
-    private static func safeFamily(_ value: String, fallback: String = "") -> String
+    static func safeFamily(_ value: String, fallback: String = "") -> String
     {
         let allowed = CharacterSet.alphanumerics.union(CharacterSet(charactersIn: " -_"))
         if value.isEmpty || value.count > 80 || value.unicodeScalars.contains(where: {

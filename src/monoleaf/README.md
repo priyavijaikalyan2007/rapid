@@ -251,3 +251,16 @@ interior/exterior borders, border width, and separate light/dark palettes. Foote
 Markdown does not identify summary rows. Large tables keep their whole-table boundaries across rendering groups.
 Settings > Text size includes character spacing. Math and authored diagrams keep their original tracking.
 On Mac, Help > Monoleaf Help selects Settings > Help instead of opening another Help window.
+
+## Annotation layout and attribution
+
+Annotation cards show their number, exact quotation, then a plain-text comment. Drag the handle below a comment
+or use its context menu to change its height. Settings > Annotations sets the default height. Fonts and Text size
+control annotation and note typography independently. Notes retain Markdown or plain-text storage.
+Expand All and Collapse All appear above annotation search. Delete All Annotations requires confirmation and
+clears only the current document. Undo Delete restores the set until another annotation edit. Notes and source
+Markdown remain unchanged. Concurrent changes reject a clear or undo instead of overwriting another edit.
+
+Timestamps already belong to each annotation. Settings > Annotations controls their display and optional author
+and device labels. Capture starts off. Labels use values you enter and apply to future annotation changes.
+Creation labels remain unchanged after edits. Export timestamps and recorded labels require explicit choices.

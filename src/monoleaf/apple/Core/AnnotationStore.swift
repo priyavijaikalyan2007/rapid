@@ -125,6 +125,56 @@ actor AnnotationStore
         }
     }
 
+    /// Clear exactly the reviewed set. Concurrent edits reject the entire transaction.
+    func removeAll(expected: [ReadingAnnotation], document: String, path: String) throws
+    {
+        try replaceAnnotations([], expected: expected, document: document, path: path)
+    }
+
+    /// Undo a clear only while the document remains empty, so another reader's changes survive.
+    func restoreAll(_ annotations: [ReadingAnnotation], document: String, path: String) throws
+    {
+        guard Set(annotations.map(\.id)).count == annotations.count
+        else
+        {
+            throw AnnotationFailure.invalidData
+        }
+        try annotations.forEach
+        {
+            try $0.validate()
+        }
+        try replaceAnnotations(annotations, expected: [], document: document, path: path)
+    }
+
+    private func replaceAnnotations(
+        _ annotations: [ReadingAnnotation], expected: [ReadingAnnotation], document: String, path: String
+    ) throws
+    {
+        try database.transaction
+        {
+            try ensure(document, path)
+            let current = try database.execute(
+                "SELECT payload FROM annotations WHERE document_id=? ORDER BY rowid",
+                [document]
+            )
+            .map
+            {
+                try JSONDecoder().decode(ReadingAnnotation.self, from: Data($0[0].utf8))
+            }
+            guard current == expected
+            else
+            {
+                throw AnnotationFailure.notesConflict
+            }
+            try database.execute("DELETE FROM annotations WHERE document_id=?", [document])
+            for value in annotations
+            {
+                let payload = String(decoding: try JSONEncoder().encode(value), as: UTF8.self)
+                try database.execute("INSERT INTO annotations VALUES(?,?,?)", [document, value.id, payload])
+            }
+        }
+    }
+
     private func ensure(_ id: String, _ path: String) throws
     {
         let match = try database.execute(

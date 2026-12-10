@@ -628,5 +628,14 @@
       "MonoleafRenderer",
       "MonoleafSettingsNavigation"
     ]
+  },
+  {
+    "name": "MonoleafAnnotationActions",
+    "definition": "Native numbered cards show exact quotations, plain-text resizable comments and optional attribution. Ordered transactional clear/restore rejects concurrent changes. Entered identity capture defaults off. Native typography changes preserve selection.",
+    "anchor_file": "src/monoleaf/apple/Core/AnnotationController.swift",
+    "related": [
+      "MonoleafAnnotations",
+      "MonoleafSettingsNavigation"
+    ]
   }
 ]

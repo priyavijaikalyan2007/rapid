@@ -12,6 +12,8 @@ struct NativeCommentEditor: NSViewRepresentable
     @Binding var text: String
     var identifier: String
     var focusRequested: Bool
+    var fontFamily = "ui-monospace"
+    var fontSize = 14.0
 
     final class Coordinator: NSObject, NSTextViewDelegate
     {
@@ -43,7 +45,7 @@ struct NativeCommentEditor: NSViewRepresentable
         let editor = NativeCommentTextView(frame: NSRect(origin: .zero, size: scroll.contentSize))
         editor.isRichText = false
         editor.allowsUndo = true
-        editor.font = .monospacedSystemFont(ofSize: 14, weight: .regular)
+        editor.font = NativeEditorFont.resolve(family: fontFamily, size: fontSize)
         editor.textColor = .textColor
         editor.backgroundColor = .textBackgroundColor
         editor.isVerticallyResizable = true
@@ -67,6 +69,15 @@ struct NativeCommentEditor: NSViewRepresentable
             return
         }
         context.coordinator.text = $text
+        editor.isEditable = context.environment.isEnabled
+        let font = NativeEditorFont.resolve(family: fontFamily, size: fontSize)
+        if editor.font != font
+        {
+            let selection = editor.selectedRanges
+            editor.font = font
+            editor.typingAttributes[.font] = font
+            editor.selectedRanges = selection
+        }
         if editor.window?.firstResponder !== editor, editor.string != text
         {
             editor.string = text
@@ -89,6 +100,8 @@ struct NativeCommentEditor: UIViewRepresentable
     @Binding var text: String
     var identifier: String
     var focusRequested: Bool
+    var fontFamily = "ui-monospace"
+    var fontSize = 14.0
 
     final class Coordinator: NSObject, UITextViewDelegate
     {
@@ -113,8 +126,7 @@ struct NativeCommentEditor: UIViewRepresentable
     func makeUIView(context: Context) -> NativeCommentTextView
     {
         let editor = NativeCommentTextView()
-        editor.font = .monospacedSystemFont(ofSize: 14, weight: .regular)
-        editor.font = UIFontMetrics.default.scaledFont(for: .monospacedSystemFont(ofSize: 14, weight: .regular))
+        editor.font = NativeEditorFont.resolve(family: fontFamily, size: fontSize)
         editor.adjustsFontForContentSizeCategory = true
         editor.backgroundColor = .secondarySystemBackground
         editor.autocorrectionType = .no
@@ -131,6 +143,15 @@ struct NativeCommentEditor: UIViewRepresentable
     func updateUIView(_ editor: NativeCommentTextView, context: Context)
     {
         context.coordinator.text = $text
+        editor.isEditable = context.environment.isEnabled
+        let font = NativeEditorFont.resolve(family: fontFamily, size: fontSize)
+        if editor.font != font
+        {
+            let selection = editor.selectedRange
+            editor.font = font
+            editor.typingAttributes[.font] = font
+            editor.selectedRange = selection
+        }
         if !editor.isFirstResponder, editor.text != text
         {
             editor.text = text

@@ -24,6 +24,7 @@ import UIKit
 final class ReaderSession: ObservableObject
 {
     let remoteSettings: RemoteContentSettings
+    let attributionSettings: AnnotationAttributionSettings
     private var remoteChanges: AnyCancellable?
     var remoteSource: URL?
     var remoteImageDirectory: URL
@@ -107,6 +108,7 @@ final class ReaderSession: ObservableObject
         importDirectory = base.appendingPathComponent("Imported Documents")
         settingsDefaults = defaults ?? (temporary ? nil : UserDefaults.standard)
         remoteSettings = RemoteContentSettings(defaults: settingsDefaults)
+        attributionSettings = AnnotationAttributionSettings(defaults: settingsDefaults)
         configureStore(base: base, failure: failure)
         observeRemoteSettings()
         refreshHistory()
@@ -115,6 +117,10 @@ final class ReaderSession: ObservableObject
 
     private func bindAnnotations()
     {
+        let attribution = attributionSettings
+        annotations.identityProvider = { [weak attribution] in
+            attribution?.policy.identity
+        }
         annotations.changed = { [weak self] in
             self?.sendAnnotations()
         }

@@ -9,6 +9,7 @@ struct ReadingExportOptions: Equatable, Sendable
     var includeNotes = true
     var layout = ReadingExportLayout.endSection
     var dataOnly = false
+    var metadata = AnnotationMetadataOptions()
 
     func selected(_ notes: ReadingNotes) -> ReadingNotes
     {
@@ -39,13 +40,13 @@ struct ReadingExportOptions: Equatable, Sendable
         }
         if dataOnly
         {
-            return try AnnotationExporter.render(source: "", notes: notes)
+            return try AnnotationExporter.render(source: "", notes: notes, metadata: metadata)
         }
         if layout == .inline
         {
-            return try InlineAnnotationExporter.render(source: source, notes: notes)
+            return try InlineAnnotationExporter.render(source: source, notes: notes, metadata: metadata)
         }
         let clean = try GeneratedReadingSections.clean(source, includeFooter: false)
-        return try AnnotationExporter.render(source: clean.text, notes: clean.translating(notes))
+        return try AnnotationExporter.render(source: clean.text, notes: clean.translating(notes), metadata: metadata)
     }
 }

@@ -831,3 +831,12 @@ The Mac Help menu selects Settings Help. The requested Start page will retain al
 Preference verification passes 184 Core and 172 renderer tests, all four builds, three distinct phone cases,
 three tablet cases and synthetic Mac Help/table inspection. Annotation and reading-library work remains in progress.
 See monoleaf.reading-refinements.plan.md and monoleaf.reading-refinements.json. No release operation occurred.
+
+## Annotation refinements verified on 10 December 2026
+
+Numbered cards now show exact quotations and resizable plain-text comments. Inspector typography, labeled bulk
+expansion and confirmed document-only clearing with Undo are implemented. Optional entered author/device
+labels default off. Export metadata requires explicit selection. Source Markdown and notes survive bulk clearing.
+Core 197 and renderer 172 tests pass. All four builds pass. Two native phone and two tablet cases pass for
+multiline entry, resizing, expand/collapse, Cancel, Delete and Undo. Repository and source checks pass.
+Start page, complete saved-reading library, file badges and restoration behind Start remain in progress.

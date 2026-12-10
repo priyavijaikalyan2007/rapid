@@ -7,7 +7,11 @@ import Foundation
 
 enum InlineAnnotationExporter
 {
-    static func render(source: String, notes: ReadingNotes) throws -> String
+    static func render(
+        source: String,
+        notes: ReadingNotes,
+        metadata: AnnotationMetadataOptions = .init()
+    ) throws -> String
     {
         guard notes.annotations.isEmpty || notes.sourceHash == DocumentStamp.make(source)
         else
@@ -17,13 +21,13 @@ enum InlineAnnotationExporter
         let clean = try GeneratedReadingSections.clean(source)
         let translated = clean.translating(notes)
         let newline = source.contains("\r\n") ? "\r\n" : source.contains("\r") ? "\r" : "\n"
-        var placements = try plan(translated, newline: newline)
+        var placements = try plan(translated, newline: newline, metadata: metadata)
         let offsets = InlineSourceOffsets(placements)
         for index in placements.indices
         {
             placements[index].annotation = offsets.applying(to: placements[index].annotation)
         }
-        var output = try insert(placements, into: clean.text, newline: newline)
+        var output = try insert(placements, into: clean.text, newline: newline, metadata: metadata)
         if !translated.text.isEmpty
         {
             let lines = [
@@ -39,7 +43,11 @@ enum InlineAnnotationExporter
         return output
     }
 
-    private static func plan(_ notes: ReadingNotes, newline: String) throws -> [InlineAnnotationPlacement]
+    private static func plan(
+        _ notes: ReadingNotes,
+        newline: String,
+        metadata: AnnotationMetadataOptions
+    ) throws -> [InlineAnnotationPlacement]
     {
         try notes.annotations.enumerated().map
         { index, annotation in
@@ -52,7 +60,7 @@ enum InlineAnnotationExporter
             {
                 throw AnnotationFailure.unresolvedLocations
             }
-            let lines = AnnotationExporter.annotationLines(annotation, index: index, inline: true)
+            let lines = AnnotationExporter.annotationLines(annotation, index: index, inline: true, metadata: metadata)
             let added = wrapped(lines, id: annotation.id, join: false, newline: newline)
                 .components(separatedBy: newline).count - 1
             return InlineAnnotationPlacement(annotation: annotation, index: index, endLine: end, addedLines: added)
@@ -65,7 +73,7 @@ enum InlineAnnotationExporter
     private static func insert(
         _ placements: [InlineAnnotationPlacement],
         into source: String,
-        newline: String
+        newline: String, metadata: AnnotationMetadataOptions
     ) throws -> String
     {
         var output = ""
@@ -89,7 +97,7 @@ enum InlineAnnotationExporter
                 let lines = AnnotationExporter.annotationLines(
                     placement.annotation,
                     index: placement.index,
-                    inline: true
+                    inline: true, metadata: metadata
                 )
                 output += wrapped(lines, id: placement.annotation.id, join: needsBreak(output), newline: newline)
                 next += 1

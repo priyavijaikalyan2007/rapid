@@ -14,6 +14,9 @@ Created: 2026
 
 ### Changed
 
+- Structure annotation cards with exact quotations, resizable comments, independent inspector fonts and visible bulk actions.
+- Add confirmed annotation clearing with Undo and optional entered author/device labels and export metadata.
+
 - Add table region colors, footer/edge-column emphasis, independent borders and character spacing controls.
 - Route the Mac Help menu directly to the Settings Help category.
 

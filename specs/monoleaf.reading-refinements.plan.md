@@ -82,3 +82,14 @@ CHANGELOG.md and CONVERSATION.md. Add any further files to the inventory before 
    Do not claim physical-device, VoiceOver or unavailable hardware acceptance from simulator checks.
 8. Commit and push verified work in logical steps, close completed child issues before publication, and prepare a fresh local test build.
    Do not upload, submit, install over the owner app or publish a website as part of this implementation.
+
+Annotation implementation also adds Core/AnnotationAttributionPolicy.swift, AnnotationMetadataOptions.swift,
+AnnotationMetadataField.swift and AnnotationController+Inspector.swift. Shared/AnnotationMetadataView.swift and
+CommentResizeHandle.swift render configurable metadata and an accessible bounded resize control. Optional export
+metadata uses the same fields and remains off unless selected in ReadingExportView. Core tests live in
+InspectorAppearanceTests.swift, AnnotationAttributionTests.swift and AnnotationBulkTests.swift.
+
+Shared/AnnotationActions.swift provides labeled bulk actions, scoped native confirmation and Undo. Native editor
+font updates preserve selected ranges. Per-card resize heights are transient inspector state; the default height
+persists with InspectorAppearance. ReaderSettings+Annotations.swift and AnnotationAttributionOptions.swift expose
+layout and independent app-wide metadata preferences. Metadata export stays off unless explicitly selected.

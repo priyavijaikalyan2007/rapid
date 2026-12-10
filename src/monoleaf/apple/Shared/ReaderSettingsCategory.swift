@@ -19,6 +19,7 @@ enum ReaderSettingsCategory: String, CaseIterable, Identifiable
     case tables = "Tables"
     case remoteContent = "Remote content"
     case history = "History"
+    case annotations = "Annotations"
     case help = "Help"
     case about = "About"
 
@@ -39,6 +40,7 @@ enum ReaderSettingsCategory: String, CaseIterable, Identifiable
         case .tables: "tablecells"
         case .remoteContent: "network"
         case .history: "clock"
+        case .annotations: "highlighter"
         case .help: "questionmark.circle"
         case .about: "info.circle"
         }

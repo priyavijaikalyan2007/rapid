@@ -134,25 +134,9 @@ struct AnnotationInspector: View
                     controller.addSelection()
                 }.disabled(controller.selection.isEmpty)
             }
-            HStack
-            {
-                TextField("Search annotations", text: $controller.annotationQuery).textFieldStyle(.roundedBorder)
-                    .accessibilityLabel("Search annotations")
-                Button
-                {
-                    controller.expandAll()
-                } label: {
-                    Label("Expand All", systemImage: "chevron.down.2")
-                }
-                .labelStyle(.iconOnly).help("Expand all annotations")
-                Button
-                {
-                    controller.collapseAll()
-                } label: {
-                    Label("Collapse All", systemImage: "chevron.up.2")
-                }
-                .labelStyle(.iconOnly).help("Collapse all annotations")
-            }
+            AnnotationActions(controller: controller, documentName: session.url?.lastPathComponent ?? "this document")
+            TextField("Search annotations", text: $controller.annotationQuery).textFieldStyle(.roundedBorder)
+                .accessibilityLabel("Search annotations")
             ScrollViewReader
             { proxy in
                 ScrollView
@@ -166,6 +150,8 @@ struct AnnotationInspector: View
                                 number: numbers[annotation.id] ?? 1,
                                 focusRequested: controller.commentFocusID == annotation.id,
                                 attached: controller.visibleIDs.contains(annotation.id),
+                                appearance: session.preferences.inspectorAppearance,
+                                attribution: session.attributionSettings,
                                 expanded: Binding(
                                     get: {
                                         controller.isExpanded(annotation.id)
@@ -174,17 +160,29 @@ struct AnnotationInspector: View
                                         controller.setExpanded(annotation.id, $0)
                                     }
                                 ),
+                                commentHeight: Binding(get: {
+                                    controller.commentHeights[annotation.id] ?? session.preferences.inspectorAppearance
+                                        .commentHeight
+                                }, set: {
+                                    controller.commentHeights[annotation.id] = ReaderPreferences.bound(
+                                        $0,
+                                        96 ... 600,
+                                        fallback: 140
+                                    )
+                                }),
                                 update: controller.update,
                                 remove: controller.remove
                             )
                             {
                                 controller.selectAnnotation(annotation.id)
                                 session.navigateAnnotation(annotation)
-                            }.id(annotation.id)
+                            }.id(annotation.id).disabled(controller.bulkOperation)
                             Divider()
                         }
                     }
                 }
+                .accessibilityIdentifier("annotation-list")
+                .scrollDismissesKeyboard(.interactively)
                 .onChange(of: controller.revealToken)
                 { _, _ in
                     if let id = controller.selectedID
@@ -243,8 +241,12 @@ struct AnnotationInspector: View
             {
                 Text(controller.noteMatchLabel).font(.caption).foregroundStyle(.secondary)
             }
-            NativeNotesEditor(controller: controller)
-                .frame(minHeight: 120).frame(height: editorHeight)
+            NativeNotesEditor(
+                controller: controller,
+                fontFamily: session.preferences.inspectorAppearance.notesFontFamily,
+                fontSize: session.preferences.inspectorAppearance.notesSize
+            )
+            .frame(minHeight: 120).frame(height: editorHeight)
         }
         .disabled(!controller.ready)
     }

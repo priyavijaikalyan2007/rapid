@@ -122,4 +122,25 @@ struct InlineExportTests
         #expect(!result.contains("### Annotation"))
         #expect(!result.contains("## Next"))
     }
+
+    @Test func optionalMetadataPreservesInlineReferencesAndRepeatExports() throws
+    {
+        var firstMark = annotation("First source.", line: 3)
+        firstMark.createdIdentity = AnnotationIdentity(author: "Reader <A>", device: "Review tablet")
+        var secondMark = annotation("Second source.", line: 7)
+        let metadata = AnnotationMetadataOptions(timestamps: true, identities: true)
+        let first = try InlineAnnotationExporter.render(
+            source: source,
+            notes: notes(source, annotations: [firstMark, secondMark]), metadata: metadata
+        )
+        let currentLine = try #require(first.components(separatedBy: "\n").firstIndex(of: "Second source.")) + 1
+        secondMark.anchors[0].location = SourceLocation(line: currentLine, endLine: currentLine, section: "Document")
+        let repeated = try InlineAnnotationExporter.render(
+            source: first,
+            notes: notes(first, annotations: [firstMark, secondMark]), metadata: metadata
+        )
+        #expect(repeated == first)
+        #expect(first.contains("**Source lines:** \(currentLine)"))
+        #expect(try GeneratedReadingSections.clean(first).text == source)
+    }
 }

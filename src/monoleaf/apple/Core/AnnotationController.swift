@@ -22,6 +22,16 @@ final class AnnotationController: ObservableObject
     private(set) var hasFailedEdits = false
     @Published var selection: [TextAnchor] = []
     @Published var shown = false
+    {
+        didSet
+        {
+            if !shown
+            {
+                commentFocusID = nil
+            }
+        }
+    }
+
     @Published var selectedID: String?
     @Published var commentFocusID: String?
     @Published var color = "yellow"
@@ -29,6 +39,7 @@ final class AnnotationController: ObservableObject
     @Published var inspectorTab = "Annotations"
     @Published var annotationQuery = ""
     @Published var collapsedIDs: Set<String> = []
+    @Published var commentHeights: [String: Double] = [:]
     @Published var revealToken = UUID()
     @Published var noteQuery = ""
     {
@@ -41,8 +52,16 @@ final class AnnotationController: ObservableObject
     @Published var noteSearchFocus = UUID()
     var notesEditorFocused = false
     var notesSearchFocused = false
-    private var noteMatchIndex = -1
+    var noteMatchIndex = -1
     var changed: (() -> Void)?
+    var identityProvider: (() -> AnnotationIdentity?)?
+    @Published private(set) var bulkOperation = false
+    private var undoAnnotations: [ReadingAnnotation]?
+    var canUndoClear: Bool
+    {
+        undoAnnotations != nil && records.isEmpty && !bulkOperation
+    }
+
     var commentChanged: ((ReadingAnnotation) -> Void)?
     private var store: AnnotationStore?
     private var document = ""
@@ -94,6 +113,8 @@ final class AnnotationController: ObservableObject
         selectedID = nil
         commentFocusID = nil
         records = []
+        undoAnnotations = nil
+        commentHeights = [:]
         text = ""
         collapsedIDs = []
         annotationQuery = ""
@@ -130,6 +151,8 @@ final class AnnotationController: ObservableObject
         document = ""
         path = ""
         records = []
+        undoAnnotations = nil
+        commentHeights = [:]
         text = ""
         queuedText = ""
         selection = []
@@ -210,17 +233,21 @@ final class AnnotationController: ObservableObject
 
     func update(_ value: ReadingAnnotation)
     {
-        guard ready
+        guard ready, !bulkOperation
         else
         {
             return
         }
+        undoAnnotations = nil
         var annotation = value
         annotation.updatedAt = Date().timeIntervalSince1970
         let previous = records.first
         {
             $0.id == annotation.id
         }
+        annotation.createdAt = previous?.createdAt ?? annotation.createdAt
+        annotation.createdIdentity = previous?.createdIdentity ?? (previous == nil ? identityProvider?() : nil)
+        annotation.updatedIdentity = identityProvider?()
         if let index = records.firstIndex(where: {
             $0.id == annotation.id
         })
@@ -250,6 +277,12 @@ final class AnnotationController: ObservableObject
 
     func remove(_ annotation: ReadingAnnotation)
     {
+        guard !bulkOperation
+        else
+        {
+            return
+        }
+        undoAnnotations = nil
         records.removeAll
         {
             $0.id == annotation.id
@@ -261,6 +294,64 @@ final class AnnotationController: ObservableObject
             try await $0.remove(annotation.id, document: id, path: file)
         }
         changed?()
+    }
+
+    /// The inspector confirms scope before invoking this durable, undoable operation.
+    func clearAllAnnotations()
+    {
+        guard ready, !bulkOperation, pending == 0, !records.isEmpty
+        else
+        {
+            return
+        }
+        let snapshot = records
+        let ticket = generation
+        let id = document
+        let file = path
+        bulkOperation = true
+        enqueue(onSuccess: { [weak self] in
+            guard let self, generation == ticket
+            else
+            {
+                return
+            }
+            records = []
+            undoAnnotations = snapshot
+            changed?()
+        }, onCompletion: { [weak self] in
+            self?.bulkOperation = false
+        })
+        {
+            try await $0.removeAll(expected: snapshot, document: id, path: file)
+        }
+    }
+
+    func undoClearAnnotations()
+    {
+        guard ready, !bulkOperation, pending == 0, let snapshot = undoAnnotations, records.isEmpty
+        else
+        {
+            return
+        }
+        let ticket = generation
+        let id = document
+        let file = path
+        bulkOperation = true
+        enqueue(onSuccess: { [weak self] in
+            guard let self, generation == ticket
+            else
+            {
+                return
+            }
+            records = snapshot
+            undoAnnotations = nil
+            changed?()
+        }, onCompletion: { [weak self] in
+            self?.bulkOperation = false
+        })
+        {
+            try await $0.restoreAll(snapshot, document: id, path: file)
+        }
     }
 
     func editNotes(_ value: String, format: String? = nil)
@@ -353,6 +444,7 @@ final class AnnotationController: ObservableObject
 
     private func enqueue(
         recovering: Bool = false,
+        onSuccess: (() -> Void)? = nil, onCompletion: (() -> Void)? = nil,
         _ operation: @escaping @Sendable (AnnotationStore) async throws -> Void
     )
     {
@@ -369,6 +461,7 @@ final class AnnotationController: ObservableObject
             do
             {
                 try await operation(store)
+                onSuccess?()
                 if recovering
                 {
                     error = nil
@@ -383,121 +476,18 @@ final class AnnotationController: ObservableObject
                 shown = true
             }
             pending -= 1
+            onCompletion?()
         }
     }
 
-    var filteredRecords: [ReadingAnnotation]
+    func updateNoteMatches(_ ranges: [NSRange])
     {
-        guard !annotationQuery.isEmpty
-        else
-        {
-            return records
-        }
-        return records.filter
-        { record in
-            record.comment.range(of: annotationQuery, options: [.caseInsensitive, .diacriticInsensitive]) != nil ||
-                record.anchors.contains { $0.quote.range(
-                    of: annotationQuery,
-                    options: [.caseInsensitive, .diacriticInsensitive]
-                ) != nil }
-        }
+        noteMatches = ranges
     }
 
-    /// Original document-order numbers remain stable while the search filters visible records.
-    var annotationNumbers: [String: Int]
+    func selectNoteRange(_ range: NSRange?)
     {
-        Dictionary(uniqueKeysWithValues: records.enumerated().map
-        {
-            ($0.element.id, $0.offset + 1)
-        })
-    }
-
-    var annotationCountLabel: String
-    {
-        annotationQuery.isEmpty ? "\(records.count) \(records.count == 1 ? "annotation" : "annotations")" :
-            "\(filteredRecords.count) of \(records.count) annotations"
-    }
-
-    func isExpanded(_ id: String) -> Bool
-    {
-        !collapsedIDs.contains(id)
-    }
-
-    func expandAll()
-    {
-        collapsedIDs = []
-    }
-
-    func collapseAll()
-    {
-        collapsedIDs = Set(records.map(\.id))
-    }
-
-    func setExpanded(_ id: String, _ value: Bool)
-    {
-        if value
-        {
-            collapsedIDs.remove(id)
-        }
-        else
-        {
-            collapsedIDs.insert(id)
-        }
-    }
-
-    func selectAnnotation(_ id: String)
-    {
-        guard records.contains(where: {
-            $0.id == id
-        }) else
-        {
-            return
-        }
-        if !filteredRecords.contains(where: {
-            $0.id == id
-        })
-        {
-            annotationQuery = ""
-        }
-        collapsedIDs.remove(id)
-        inspectorTab = "Annotations"
-        selectedID = id
-        revealToken = UUID()
-        shown = true
-    }
-
-    private func refreshNoteMatches(selectFirst: Bool)
-    {
-        noteMatches = TextSearch.ranges(in: text, query: noteQuery)
-        noteMatchIndex = -1
-        if selectFirst
-        {
-            findNote(1)
-        }
-    }
-
-    func findNote(_ direction: Int)
-    {
-        guard !noteMatches.isEmpty
-        else
-        {
-            noteSelection = nil
-            return
-        }
-        if noteMatchIndex < 0
-        {
-            noteMatchIndex = direction < 0 ? noteMatches.count - 1 : 0
-        }
-        else
-        {
-            noteMatchIndex = (noteMatchIndex + (direction < 0 ? -1 : 1) + noteMatches.count) % noteMatches.count
-        }
-        noteSelection = noteMatches[noteMatchIndex]
+        noteSelection = range
         noteSelectionGeneration = UUID()
-    }
-
-    var noteMatchLabel: String
-    {
-        noteMatches.isEmpty ? "No matches" : "\(max(0, noteMatchIndex + 1)) of \(noteMatches.count)\(noteMatches.count == 10000 ? "+" : "")"
     }
 }
