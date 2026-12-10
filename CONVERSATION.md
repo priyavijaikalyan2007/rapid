@@ -1574,3 +1574,11 @@ Close completed annotation parent #5. Keep Safari share-picker selection, offlin
 Fresh investigation probes retain two expected failures. Neither establishes keyboard or accessibility acceptance.
 Inspect the final Release Simulator reader and Notes screenshots on phone and tablet. Preserve the owner's separate scheme change.
 Record the exact candidate and current release handoff. No new notarization, App Store upload, review submission or website deployment occurs.
+
+
+Finish the release handoff after live GitHub confirms #5 closed and 16 Monoleaf issues open.
+Prepare and verify the exact build 154 notarization ZIP and its extracted signature.
+The isolated website notice draft, commit 878f1b6, passes 52 website tests, seven generated-page checks, lint and local visual review.
+Request the concrete Apple upload/notarization and website publication decisions. Neither action has started.
+A later app-state refresh finds that the owner resumed normal reading. Preserve that session and leave distant-position acceptance unexecuted.
+No private source is opened or changed by the task, and no owner-selected document content enters the evidence records.

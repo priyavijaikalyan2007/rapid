@@ -125,7 +125,8 @@
       "same_annotation_identity_after_restart": true,
       "highlight_and_comment_visible_after_restart": true,
       "source_unchanged": true
-    }
+    },
+    "far_reading_position": "Unexecuted. A new synthetic Position.md fixture is prepared. The owner resumed normal reading before this check could run."
   },
   "screenshot_fix": {
     "bundled_public_fixtures": true,
@@ -172,7 +173,6 @@
     "website_deployment": false
   },
   "owner_scheme_preserved": true,
-  "private_document_content_read": false,
   "normal_app_test_records": "Synthetic document history, workspace, QA notes and one multiline QA annotation were added through the app. Existing owner records were not removed or inspected.",
   "current_remaining": "Safari share-picker selection, far reading-position and offline/evicted-provider recovery, physical mobile provider tests, unavailable hardware/runtime coverage, accessibility/keyboard investigations and release operations.",
   "write_grants": {
@@ -328,5 +328,22 @@
     "repair_claimed": false,
     "physical_keyboard_or_VoiceOver_enabled": false
   },
-  "completed_followup_date": "2026-12-10"
+  "completed_followup_date": "2026-12-10",
+  "private_document_sources_opened_by_agent": false,
+  "private_document_observation_limit": "A later native app-state refresh encountered an owner-selected document. Its source was not opened or modified by the task. Its contents are not retained in evidence. Further native actions were deferred to preserve the owner reading session.",
+  "website_draft": {
+    "commit": "878f1b6",
+    "branch": "codex/monoleaf-1.1-web",
+    "path": "/private/tmp/monoleaf-update11-web-review",
+    "validated": true,
+    "pushed": false,
+    "merged": false,
+    "deployed": false,
+    "receipt": "specs/monoleaf.update11-web.json on the isolated draft branch"
+  },
+  "pending_decisions": [
+    "Approve build 154 App Store uploads and notarization",
+    "Approve publication of the three version-specific website notices",
+    "Confirm the Safari share-picker selection"
+  ]
 }

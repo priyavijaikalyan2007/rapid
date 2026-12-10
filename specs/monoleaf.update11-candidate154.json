@@ -518,5 +518,16 @@
     "build": 154,
     "signature_verified": true,
     "qa_note_and_annotation_recovery": "passed"
+  },
+  "upload_input_preparation": {
+    "date": "2026-12-10",
+    "mac_store_pkg_sha256": "78e7714ec242bf7f59dd5b63ea77113edbe6495f7168b4bfd0401abeda72189f",
+    "mobile_store_ipa_sha256": "71f3e6daf1e036d0579e59a819c5d6e5ff5be04e0afd783b19d4e3fce58871d3",
+    "notary_zip": "Mac/Notarization/Monoleaf-1.1.0-154-notary-input.zip",
+    "notary_zip_sha256": "13bfc5a2461122c13f7a995cc8405b5cf7229beef219e904c9315d465ead588d",
+    "zip_integrity": "passed",
+    "extracted_app_signature": "passed: strict deep verification outside the sandbox",
+    "extracted_app_build": 154,
+    "uploaded": false
   }
 }

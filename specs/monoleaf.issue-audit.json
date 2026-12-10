@@ -366,6 +366,173 @@
     "manual_share_confirmation": "Owner confirmed file-copy export only. Safari picker selection remains unconfirmed.",
     "upload": false,
     "installed_candidate": 154,
-    "investigations": "Fresh probes retain two expected failures. Neither is a passing acceptance result."
+    "investigations": "Fresh probes retain two expected failures. Neither is a passing acceptance result.",
+    "live_refreshed_date": "2026-12-10",
+    "annotation_parent_closure_verified": true,
+    "open_issues": [
+      {
+        "labels": [
+          "monomark",
+          "task",
+          "needs verification"
+        ],
+        "number": 107,
+        "title": "Release: prepare the next Monoleaf update",
+        "url": "https://github.com/priyavijaikalyan2007/rapid/issues/107"
+      },
+      {
+        "labels": [
+          "monomark",
+          "feature",
+          "needs verification"
+        ],
+        "number": 94,
+        "title": "Verification: Monoleaf share-sheet and external URL handoff",
+        "url": "https://github.com/priyavijaikalyan2007/rapid/issues/94"
+      },
+      {
+        "labels": [
+          "accessibility",
+          "monomark",
+          "task",
+          "needs verification"
+        ],
+        "number": 90,
+        "title": "Investigate Monoleaf WebKit accessibility hit-region finding",
+        "url": "https://github.com/priyavijaikalyan2007/rapid/issues/90"
+      },
+      {
+        "labels": [
+          "monomark",
+          "task",
+          "needs verification"
+        ],
+        "number": 89,
+        "title": "Investigate Monoleaf synthesized keyboard command failures",
+        "url": "https://github.com/priyavijaikalyan2007/rapid/issues/89"
+      },
+      {
+        "labels": [
+          "monomark",
+          "task",
+          "needs verification"
+        ],
+        "number": 65,
+        "title": "Release: finish Monoleaf direct-download distribution",
+        "url": "https://github.com/priyavijaikalyan2007/rapid/issues/65"
+      },
+      {
+        "labels": [
+          "enhancement",
+          "monomark"
+        ],
+        "number": 53,
+        "title": "Deferred: Monoleaf optional subsection numbering",
+        "url": "https://github.com/priyavijaikalyan2007/rapid/issues/53"
+      },
+      {
+        "labels": [
+          "accessibility",
+          "monomark",
+          "task",
+          "needs verification"
+        ],
+        "number": 28,
+        "title": "Task: complete Monoleaf hardware, accessibility and runtime coverage",
+        "url": "https://github.com/priyavijaikalyan2007/rapid/issues/28"
+      },
+      {
+        "labels": [
+          "monomark",
+          "task",
+          "needs verification",
+          "blocked"
+        ],
+        "number": 27,
+        "title": "Task: restore Monoleaf Mac UI test execution",
+        "url": "https://github.com/priyavijaikalyan2007/rapid/issues/27"
+      },
+      {
+        "labels": [
+          "monomark",
+          "task",
+          "needs verification"
+        ],
+        "number": 24,
+        "title": "Task: verify Monoleaf provider exports and Mac write grants",
+        "url": "https://github.com/priyavijaikalyan2007/rapid/issues/24"
+      },
+      {
+        "labels": [
+          "monomark",
+          "task",
+          "needs verification"
+        ],
+        "number": 14,
+        "title": "Task: Monoleaf set and validate large-document resource budgets",
+        "url": "https://github.com/priyavijaikalyan2007/rapid/issues/14"
+      },
+      {
+        "labels": [
+          "monomark",
+          "task",
+          "needs verification"
+        ],
+        "number": 11,
+        "title": "Task: Monoleaf verify scoped reopening, native tabs, and window lifecycle",
+        "url": "https://github.com/priyavijaikalyan2007/rapid/issues/11"
+      },
+      {
+        "labels": [
+          "monomark",
+          "feature",
+          "needs verification"
+        ],
+        "number": 8,
+        "title": "Feature: Monoleaf native acceptance and packaging",
+        "url": "https://github.com/priyavijaikalyan2007/rapid/issues/8"
+      },
+      {
+        "labels": [
+          "monomark",
+          "feature",
+          "needs verification"
+        ],
+        "number": 6,
+        "title": "Feature: Monoleaf reading notes and explicit markdown export",
+        "url": "https://github.com/priyavijaikalyan2007/rapid/issues/6"
+      },
+      {
+        "labels": [
+          "monomark",
+          "feature",
+          "needs verification"
+        ],
+        "number": 3,
+        "title": "Feature: Monoleaf complex markdown and large documents",
+        "url": "https://github.com/priyavijaikalyan2007/rapid/issues/3"
+      },
+      {
+        "labels": [
+          "monomark",
+          "feature",
+          "needs verification"
+        ],
+        "number": 2,
+        "title": "Feature: Monoleaf reader foundation and navigation",
+        "url": "https://github.com/priyavijaikalyan2007/rapid/issues/2"
+      },
+      {
+        "labels": [
+          "monomark",
+          "epic",
+          "in progress"
+        ],
+        "number": 1,
+        "title": "Epic: Monoleaf Markdown reader and reading workspace",
+        "url": "https://github.com/priyavijaikalyan2007/rapid/issues/1"
+      }
+    ],
+    "website_draft": "Validated local commit 878f1b6. Explicit publication decision pending."
   }
 }
