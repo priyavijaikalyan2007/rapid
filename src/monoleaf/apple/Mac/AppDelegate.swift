@@ -19,13 +19,15 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate
     var controllers: [ReaderWindowController] = []
     var informationWindows: [String: NSWindowController] = [:]
     var smokeStarted = false
+    var restoringTabs = false
+    weak var selectedController: ReaderWindowController?
     private var recentMenu = NSMenu(title: "Open Recent")
     var current: ReaderWindowController?
     {
         controllers.first
         {
             $0.window === NSApp.keyWindow
-        } ?? controllers.last
+        } ?? selectedController ?? controllers.last
     }
 
     func applicationDidFinishLaunching(_ notification: Notification)
@@ -156,58 +158,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate
         {
             controller.session.close()
         }
-    }
-
-    func saveTabs()
-    {
-        let arguments = ProcessInfo.processInfo.arguments
-        guard !arguments.contains("--demo"), !arguments.contains("--smoke-test")
-        else
-        {
-            return
-        }
-        let records = controllers.compactMap
-        {
-            $0.session.state ?? $0.pendingRecord
-        }
-        if let data = try? JSONEncoder().encode(records)
-        {
-            UserDefaults.standard.set(data, forKey: "open-documents")
-        }
-    }
-
-    private func restoreTabs()
-    {
-        guard let data = UserDefaults.standard.data(forKey: "open-documents"),
-              let records = try? JSONDecoder().decode([ReadingState].self, from: data), !records.isEmpty
-        else
-        {
-            createWindow()
-            return
-        }
-        var first: NSWindow?
-        for saved in records.prefix(100)
-        {
-            let record = saved.relocated(
-                from: ReadingDataDirectory.legacy(in: .applicationSupportDirectory),
-                to: ReadingDataDirectory.canonical(in: .applicationSupportDirectory)
-            )
-            let controller = ReaderWindowController(application: self)
-            controller.pendingRecord = record
-            controller.session.isSuspended = true
-            controller.window?.title = record.title
-            controllers.append(controller)
-            if let first, let window = controller.window
-            {
-                first.addTabbedWindow(window, ordered: .above)
-            }
-            else
-            {
-                first = controller.window
-            }
-        }
-        controllers.last?.showWindow(nil)
-        controllers.last?.window?.makeKeyAndOrderFront(nil)
     }
 
     @discardableResult
@@ -477,6 +427,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate
         item("Find Next", #selector(nextMatch(_:)), key: "g", on: edit)
         item("Find Previous", #selector(previousMatch(_:)), key: "G", on: edit)
         let view = submenu("View", on: bar)
+        item("Start Page", #selector(showStart(_:)), on: view)
+        item("Reading Library", #selector(showReadingLibrary(_:)), on: view)
         item("Show or Hide Sidebar", #selector(toggleSidebar(_:)), on: view)
         item(
             "Enter or Exit Full Screen",

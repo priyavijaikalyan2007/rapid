@@ -29,6 +29,10 @@ struct SidebarView: View
             }
             .padding(10)
             Divider()
+            Button("Reading Library")
+            {
+                session.showReadingLibrary = true
+            }.padding(.vertical, 6)
             content
         }
         .frame(minWidth: 210, idealWidth: 260, maxWidth: 420)
@@ -67,6 +71,16 @@ struct SidebarView: View
             List(session.entries)
             {
                 FolderRow(entry: $0, session: session)
+            }
+            .task(id: session.entries.map(\.id))
+            {
+                await session.library.observeFiles(session.entries.filter
+                {
+                    !$0.isFolder
+                }.map
+                {
+                    $0.url.path
+                })
             }
             .overlay
             {

@@ -32,6 +32,7 @@ final class ReaderSession: ObservableObject
         importDirectory.deletingLastPathComponent().appendingPathComponent("Remote Images")
     }
 
+    let library: ReadingLibrary
     let annotations: AnnotationController
     let workspaces = WorkspaceLibrary.shared
     @Published var url: URL?
@@ -43,6 +44,8 @@ final class ReaderSession: ObservableObject
     @Published var section = "Files"
     @Published var message = "Open a Markdown file or folder to begin."
     @Published var isLoading = false
+    @Published var showReadingLibrary = false
+    var showStart: (() -> Void)?
     @Published var showSettings = false
     #if os(macOS)
     @Published var settingsCategory: ReaderSettingsCategory? = .appearance
@@ -72,13 +75,13 @@ final class ReaderSession: ObservableObject
     var exportAction: ((ReadingExportOptions, ReadingExportDestination) -> Void)?
     var smokeRendered: (() -> Void)?
     var state: ReadingState?
-    private var store: HistoryStore?
+    var store: HistoryStore?
     let settingsDefaults: UserDefaults?
     var generation = UUID()
     var scopes: [URL] = []
     private(set) var locations: [(URL, String?)] = []
     @Published private(set) var locationIndex = -1
-    private var forgotten = false
+    var forgotten = false
     private let logger = Logger(subsystem: "us.outcrop.Monoleaf", category: "Reader")
     var watcher: DocumentWatcher?
     @Published var hasExternalChanges = false
@@ -105,6 +108,7 @@ final class ReaderSession: ObservableObject
         annotations = AnnotationController(
             databaseURL: base.appendingPathComponent("annotations.sqlite"), initializationError: failure
         )
+        library = ReadingLibrary(store: annotations.store, workspaces: workspaces)
         importDirectory = base.appendingPathComponent("Imported Documents")
         settingsDefaults = defaults ?? (temporary ? nil : UserDefaults.standard)
         remoteSettings = RemoteContentSettings(defaults: settingsDefaults)
@@ -245,7 +249,7 @@ final class ReaderSession: ObservableObject
                 #else
                 root = folder ?? file
                 #endif
-                state = result.1 ?? resume ?? ReadingState(
+                state = resume ?? result.1 ?? ReadingState(
                     id: result.0,
                     path: file.path,
                     accessedAt: Date().timeIntervalSince1970
@@ -423,115 +427,6 @@ final class ReaderSession: ObservableObject
         readerZoom = ReaderPreferences.bound(data["zoom"] as? Double ?? 1, 0.5 ... 3, fallback: 1)
         state?.zoom = readerZoom
         checkpoint()
-    }
-
-    func checkpoint()
-    {
-        guard var saved = state, !forgotten, let store
-        else
-        {
-            return
-        }
-        saved.preferences = preferences
-        saved.updatedAt = Date().timeIntervalSince1970
-        state = saved
-        Task
-        {
-            do
-            {
-                try await Task.detached(priority: .utility)
-                {
-                    try store.record(saved)
-                }.value
-                if section == "History"
-                {
-                    refreshHistory()
-                }
-            }
-            catch
-            {
-                fail(ReaderFailure.invalidStore)
-            }
-        }
-    }
-
-    func refreshHistory(append: Bool = false)
-    {
-        guard let store
-        else
-        {
-            return
-        }
-        let query = historyQuery
-        let offset = append ? history.count : 0
-        Task
-        {
-            do
-            {
-                let page = try await Task.detached
-                {
-                    try store.page(query: query, offset: offset, limit: 100)
-                }.value
-                guard query == historyQuery
-                else
-                {
-                    return
-                }
-                if append
-                {
-                    history += page
-                }
-                else
-                {
-                    history = page
-                }
-            }
-            catch
-            {
-                fail(error)
-            }
-        }
-    }
-
-    func reopen(_ record: ReadingState)
-    {
-        let file = resolve(record.bookmark) ?? URL(fileURLWithPath: record.path)
-        let folder = resolve(record.rootBookmark) ?? record.rootPath.map
-        {
-            URL(fileURLWithPath: $0)
-        }
-        open(file, folder: folder, resume: record)
-    }
-
-    func forget(_ record: ReadingState)
-    {
-        if state?.id == record.id
-        {
-            forgotten = true
-        }
-        do
-        {
-            try store?.forget(record.id)
-            refreshHistory()
-        }
-        catch
-        {
-            fail(error)
-        }
-    }
-
-    func clearHistory()
-    {
-        forgotten = true
-        do
-        {
-            try store?.clear()
-            refreshHistory()
-        }
-        catch
-        {
-            fail(error)
-        }
     }
 
     func go(_ direction: Int)

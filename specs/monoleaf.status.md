@@ -840,3 +840,17 @@ labels default off. Export metadata requires explicit selection. Source Markdown
 Core 197 and renderer 172 tests pass. All four builds pass. Two native phone and two tablet cases pass for
 multiline entry, resizing, expand/collapse, Cancel, Delete and Undo. Repository and source checks pass.
 Start page, complete saved-reading library, file badges and restoration behind Start remain in progress.
+
+## Reading library and Start verified on 10 December 2026
+
+All eleven requested refinements are implemented. Start is selected on a normal launch, with every previous
+reading-document descriptor restored behind it. Tab order, bookmarks, position, zoom and preferences survive.
+Restored renderers load on selection. Explicit restored state takes priority over stale viewing history.
+Reading Library searches and pages every saved-reading file and known workspace. File badges show annotations
+and notes separately. Queries use metadata and directory boundaries. Clearing viewing history retains reading data.
+
+Core 203 and renderer 172 tests pass. All four native builds, repository and source checks pass. Four phone and
+four tablet cases pass for notes, restart, Start selection, saved tabs, live badges, search and annotation actions.
+The real Mac lifecycle harness passes selected Start, native tab order, suspension, restoration and position checks.
+The iPad now uses an inline right pane because its modal inspector dismissed when Notes acquired keyboard focus.
+Temporary focus diagnostics were removed. Native Mac XCTest, physical hardware and VoiceOver limits remain separate.

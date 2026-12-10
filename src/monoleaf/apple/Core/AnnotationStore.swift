@@ -10,7 +10,8 @@ import Foundation
 /// Actor isolation keeps note writes off the main actor. SQLite also serializes separate windows and connections.
 actor AnnotationStore
 {
-    private let database: SQLiteDatabase
+    let database: SQLiteDatabase
+    nonisolated let storagePath: String
 
     init(url: URL) throws
     {
@@ -38,6 +39,7 @@ actor AnnotationStore
             try db.execute("PRAGMA user_version=1")
         }
         database = db
+        storagePath = url.standardizedFileURL.path
     }
 
     /// Rekey metadata and its cascading annotation rows without reading or replacing note content.
@@ -47,6 +49,7 @@ actor AnnotationStore
         {
             try ensure(document, path)
         }
+        notifyDataChanged()
     }
 
     func load(document: String, path: String) throws -> ReadingNotes
@@ -94,6 +97,7 @@ actor AnnotationStore
                 INSERT INTO annotations VALUES(?,?,?) ON CONFLICT(document_id,id) DO UPDATE SET payload=excluded.payload
                 """, [document, annotation.id, payload])
         }
+        notifyDataChanged()
     }
 
     func remove(_ id: String, document: String, path: String) throws
@@ -103,6 +107,7 @@ actor AnnotationStore
             try ensure(document, path)
             try database.execute("DELETE FROM annotations WHERE document_id=? AND id=?", [document, id])
         }
+        notifyDataChanged()
     }
 
     func writeNotes(_ text: String, format: String, expected: String, document: String, path: String) throws
@@ -123,6 +128,7 @@ actor AnnotationStore
             }
             try database.execute("UPDATE documents SET notes=?, format=? WHERE id=?", [text, format, document])
         }
+        notifyDataChanged()
     }
 
     /// Clear exactly the reviewed set. Concurrent edits reject the entire transaction.
@@ -173,6 +179,7 @@ actor AnnotationStore
                 try database.execute("INSERT INTO annotations VALUES(?,?,?)", [document, value.id, payload])
             }
         }
+        notifyDataChanged()
     }
 
     private func ensure(_ id: String, _ path: String) throws

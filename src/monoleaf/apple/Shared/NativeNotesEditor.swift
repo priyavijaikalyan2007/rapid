@@ -109,6 +109,7 @@ struct NativeNotesEditor: UIViewRepresentable
     func updateUIView(_ editor: UITextView, context: Context)
     {
         editor.isEditable = context.environment.isEnabled && controller.ready
+
         let font = NativeEditorFont.resolve(family: fontFamily, size: fontSize)
         if editor.font != font
         {
@@ -137,4 +138,5 @@ struct NativeNotesEditor: UIViewRepresentable
         }
     }
 }
+
 #endif

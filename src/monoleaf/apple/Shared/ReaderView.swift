@@ -97,6 +97,12 @@ struct ReaderView: View
             #if os(macOS)
             ToolbarItemGroup
             {
+                Button
+                {
+                    session.showStart?()
+                } label: {
+                    Label("Start Page", systemImage: "house")
+                }
                 DocumentLocationView(session: session)
                 Button
                 {
@@ -162,6 +168,20 @@ struct ReaderView: View
             {
                 exportCopy()
             }
+            #endif
+        }
+        .sheet(isPresented: $session.showReadingLibrary)
+        {
+            VStack(alignment: .trailing)
+            {
+                Button("Done")
+                {
+                    session.showReadingLibrary = false
+                }.keyboardShortcut(.cancelAction)
+                ReadingLibraryView(session: session, library: session.library)
+            }.padding().frame(minWidth: 280, minHeight: 350)
+            #if os(macOS)
+            .frame(width: 700, height: 600)
             #endif
         }
         .preferredColorScheme(appearance == "dark" ? .dark : appearance == "light" ? .light : nil)
@@ -307,11 +327,29 @@ struct ReaderView: View
     @ViewBuilder private var inspectedDocument: some View
     {
         #if os(iOS)
-        // The regular-width inspector must attach to the split view's detail column.
-        document.inspector(isPresented: $annotations.shown)
+        if horizontalSizeClass == .regular
         {
-            AnnotationInspector(session: session, controller: annotations)
-                .inspectorColumnWidth(min: 260, ideal: 320, max: 480)
+            // Keep the tablet pane inline. A modal inspector can dismiss when its text view opens the keyboard.
+            GeometryReader
+            { geometry in
+                HStack(spacing: 0)
+                {
+                    document.frame(maxWidth: .infinity, maxHeight: .infinity)
+                    if annotations.shown
+                    {
+                        Divider()
+                        AnnotationInspector(session: session, controller: annotations)
+                            .frame(width: min(320, max(260, geometry.size.width * 0.48)))
+                    }
+                }
+            }
+        }
+        else
+        {
+            document.inspector(isPresented: $annotations.shown)
+            {
+                AnnotationInspector(session: session, controller: annotations)
+            }
         }
         #else
         document
@@ -322,7 +360,7 @@ struct ReaderView: View
     {
         ZStack
         {
-            if session.isSuspended
+            if session.isSuspended || session.url == nil
             {
                 Color.clear
             }
@@ -330,20 +368,24 @@ struct ReaderView: View
             {
                 ReaderWebView(session: session)
             }
-            if session.url == nil
+            if session.url == nil && !session.isSuspended
             {
-                ContentUnavailableView
+                if session.root == nil
                 {
-                    Label(session.root?.lastPathComponent ?? "Monoleaf", systemImage: "doc.richtext")
+                    ReaderStartView(
+                        session: session,
+                        workspaces: session.workspaces,
+                        openFile: openFile,
+                        openFolder: openFolder
+                    )
                 }
-                description: {
-                    Text(session
-                        .root == nil ? "Read Markdown without editing it." :
-                        "Select a Markdown file in Files, or open a file.")
-                }
-                actions: {
-                    Button("Open File", action: openFile)
-                    Button("Open Folder", action: openFolder)
+                else
+                {
+                    ContentUnavailableView(
+                        "Select a Markdown file",
+                        systemImage: "folder",
+                        description: Text("Select a file in Files, or open a Markdown file.")
+                    )
                 }
             }
         }

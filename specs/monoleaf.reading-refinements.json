@@ -86,7 +86,7 @@
       "title": "Feature: browse files and workspaces with notes or annotations"
     }
   },
-  "status": "Preferences and annotation phases verified. Reading library/start page follows.",
+  "status": "All eleven requested refinements implemented and verified. Local signed test candidate preparation follows.",
   "owner_decisions": {
     "startup": "Restore previous document tabs behind a selected Start tab. Explicit file opens select that file.",
     "identity": "Entered labels assumed, identity capture off by default; optional question remains pending."
@@ -134,7 +134,30 @@
       "test_adjustments": "Match accessible header buttons and first native alert action. Dismiss the keyboard through Done before resizing. Native alert preserves an explicit Cancel action."
     }
   },
-  "reading_library": "planned",
+  "reading_library": {
+    "status": "verified",
+    "core_tests": 203,
+    "renderer_tests": 172,
+    "platform_builds": 4,
+    "native_acceptance": {
+      "phone_cases": 4,
+      "tablet_cases": 4,
+      "mac": "Real native lifecycle smoke passes, including selected Start, retained tab order, suspended renderers, loading on selection, explicit positions over stale history and return to Start."
+    },
+    "startup": "Restore every previous document descriptor behind a selected transient Start tab. Keep bookmarks, preferences, positions and zoom. Explicit file opens select their file.",
+    "metadata": "Page all saved-reading files and known workspaces. Batch visible file badges. Retain records after viewing-history deletion.",
+    "regressions_fixed": [
+      "Deliver saved-store notifications on the main run loop before UI observers.",
+      "Use an inline iPad right pane so keyboard focus does not dismiss Notes.",
+      "Keep independent file and workspace page cursors.",
+      "Use explicit restored tab state before cached history.",
+      "Handle document-level annotation keyboard events without requiring an Element target."
+    ],
+    "limits": [
+      "Simulator checks do not replace physical-device or VoiceOver acceptance.",
+      "Signed local test packaging is separate from notarization, upload and submission."
+    ]
+  },
   "owner_scheme_preserved": true,
   "installed_owner_app_replaced": false,
   "uploaded": false,

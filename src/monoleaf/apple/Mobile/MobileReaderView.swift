@@ -121,20 +121,28 @@ struct MobileReaderView: View
         {
             ForEach(tabs.selection.ids, id: \.self)
             { id in
-                if let session = tabs.session(id)
+                if tabs.session(id) != nil
                 {
                     Button
                     {
                         tabs.select(id)
                     } label: {
                         Label(
-                            session.url?.lastPathComponent ?? "Untitled",
+                            tabs.title(id),
                             systemImage: id == tabs.selection.selectedID ? "checkmark" : "doc"
                         )
-                    }
+                    }.accessibilityIdentifier("document-tab-" + id.uuidString)
                 }
             }
             Divider()
+            Button("Start Page")
+            {
+                tabs.showStart()
+            }
+            Button("Reading Library")
+            {
+                tabs.current.showReadingLibrary = true
+            }
             Button("New Tab")
             {
                 tabs.newTab()
@@ -170,6 +178,10 @@ struct MobileReaderView: View
             return
         }
         preparedTestFixture = true
+        if ProcessInfo.processInfo.arguments.contains("--restore-tabs-test"), tabs.selection.ids.count > 1
+        {
+            return
+        }
         do
         {
             if let folder = try MobileReviewFixture.create()

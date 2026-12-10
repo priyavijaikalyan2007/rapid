@@ -59,11 +59,11 @@ final class AnnotationController: ObservableObject
     private var undoAnnotations: [ReadingAnnotation]?
     var canUndoClear: Bool
     {
-        undoAnnotations != nil && records.isEmpty && !bulkOperation
+        undoAnnotations != nil && records.isEmpty && !bulkOperation && pending == 0
     }
 
     var commentChanged: ((ReadingAnnotation) -> Void)?
-    private var store: AnnotationStore?
+    private(set) var store: AnnotationStore?
     private var document = ""
     private var path = ""
     private var generation = UUID()

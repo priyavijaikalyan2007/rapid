@@ -38,7 +38,7 @@ final class ReaderWindowController: NSWindowController, NSWindowDelegate
             defer: false
         )
         super.init(window: window)
-        window.title = "Monoleaf"
+        window.title = "Start"
         window.minSize = NSSize(width: 650, height: 400)
         window.tabbingMode = .preferred
         window.tabbingIdentifier = "Monoleaf-Documents"
@@ -70,15 +70,19 @@ final class ReaderWindowController: NSWindowController, NSWindowDelegate
             session.showFind = false
             return true
         }
-        session.titleChanged = { [weak window, weak session, weak application] _ in
+        session.showStart = { [weak application] in
+            application?.showStart(nil)
+        }
+        session.titleChanged = { [weak self, weak window, weak session, weak application] _ in
             if let file = session?.url
             {
+                self?.pendingRecord = nil
                 window?.title = DocumentPresentation.title(file)
                 window?.representedURL = file
             }
             else
             {
-                window?.title = session?.root?.path ?? "Monoleaf"
+                window?.title = session?.root?.path ?? "Start"
                 window?.representedURL = session?.root
             }
             application?.saveTabs()
@@ -180,6 +184,7 @@ final class ReaderWindowController: NSWindowController, NSWindowDelegate
         {
             $0 === self
         }
+        application?.saveTabs()
     }
 
     override func showWindow(_ sender: Any?)
@@ -204,11 +209,16 @@ final class ReaderWindowController: NSWindowController, NSWindowDelegate
 
     private func activateSession()
     {
+        guard application?.restoringTabs != true
+        else
+        {
+            return
+        }
+        application?.selectedController = self
         suspensionTask?.cancel()
         session.isSuspended = false
-        if let pendingRecord
+        if let pendingRecord, session.url == nil, !session.isLoading
         {
-            self.pendingRecord = nil
             session.reopen(pendingRecord)
         }
     }

@@ -613,7 +613,7 @@
   },
   {
     "name": "MonoleafInformationContent",
-    "definition": "Native Help and About sections are shared between the Settings detail Form and standalone Mac information windows. Content views do not own navigation, scrolling, sizing or dismissal.",
+    "definition": "Native Help and About sections appear directly in Settings. The Mac Help menu selects Settings Help. About also supplies the standard Mac About window. Content views do not own navigation, scrolling, sizing or dismissal.",
     "anchor_file": "src/monoleaf/apple/Shared/ReaderHelpContent.swift",
     "related": [
       "MonoleafSettingsNavigation"
@@ -636,6 +636,16 @@
     "related": [
       "MonoleafAnnotations",
       "MonoleafSettingsNavigation"
+    ]
+  },
+  {
+    "name": "MonoleafReadingLibrary",
+    "definition": "Paged annotation-store metadata supplies saved-reading files, known workspace summaries and batched file badges. Committed-write notifications reach the main run loop before UI observers. Viewing-history deletion does not remove saved reading data. Start stays transient and selected ahead of suspended restored document tabs.",
+    "anchor_file": "src/monoleaf/apple/Core/ReadingLibrary.swift",
+    "related": [
+      "MonoleafAnnotations",
+      "MonoleafWorkspaces",
+      "MonoleafHistory"
     ]
   }
 ]

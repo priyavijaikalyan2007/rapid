@@ -93,3 +93,19 @@ Shared/AnnotationActions.swift provides labeled bulk actions, scoped native conf
 font updates preserve selected ranges. Per-card resize heights are transient inspector state; the default height
 persists with InspectorAppearance. ReaderSettings+Annotations.swift and AnnotationAttributionOptions.swift expose
 layout and independent app-wide metadata preferences. Metadata export stays off unless explicitly selected.
+
+The library phase adds Core/AnnotationStore+Summaries.swift, ReadingDataSummary.swift, ReadingLibrary.swift,
+WorkspaceStore+ReadingLibrary.swift and DocumentTabsStore.swift. File rows batch metadata requests and update
+from committed-store notifications. Root changes reset the badge cache. Workspace discovery scans bounded
+pages of all known roots and matches saved metadata with directory boundaries. Separate file/workspace cursors
+prevent duplicate roots while loading more files. Metadata survives viewing-history deletion.
+Shared/ReaderStartView.swift, ReadingLibraryView.swift, ReadingDataBadges.swift and ReaderSession+ReadingLibrary.swift
+provide native navigation. Mac/AppDelegate+Tabs.swift and ReviewStartTabsSmoke.swift cover real native restored
+tab order, selected Start and suspended renderers. MobileReaderTabs stores ordered ReadingState descriptors and
+keeps Start transient. MobileUITests/ReadingLibraryUITests.swift verifies relaunch, notes, live badges and search.
+Core tests are ReadingLibraryTests.swift and ReadingLibraryModelTests.swift.
+
+Shared/ReaderSession+History.swift now owns existing checkpoint/history operations so ReaderSession remains
+under 500 lines. iPad uses an inline right pane after real focus traces showed UIKit focus followed by modal
+inspector dismissal. Phone keeps its compact inspector. Temporary focus probes were removed. The Mac smoke
+also verifies that explicit restored positions take priority over a stale record in the same real history database.

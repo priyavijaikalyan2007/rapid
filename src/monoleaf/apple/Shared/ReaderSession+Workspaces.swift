@@ -34,6 +34,16 @@ extension ReaderSession
             }
             root = folder
             entries = nodes
+            await library.observeWorkspace(
+                folder,
+                files: nodes.filter
+                {
+                    !$0.isFolder
+                }.map
+                {
+                    $0.url.path
+                }
+            )
             return true
         }
         catch

@@ -37,6 +37,25 @@ import Combine
         }
     }
 
+    func readingPage(
+        using annotations: AnnotationStore,
+        query: String,
+        offset: Int
+    ) async throws -> WorkspaceReadingPage
+    {
+        guard let store
+        else
+        {
+            throw WorkspaceFailure.invalidRecord
+        }
+        return try await store.readingPage(using: annotations, query: query, offset: offset)
+    }
+
+    func containing(path: String) async throws -> WorkspaceRecord?
+    {
+        try await store?.containing(path: path)
+    }
+
     func refresh() async
     {
         guard let store

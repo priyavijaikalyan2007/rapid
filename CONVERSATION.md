@@ -1620,3 +1620,13 @@ Implementation will retain suspended document tabs behind Start, including saved
 The annotation phase adds structured cards, bounded resizing, inspector typography, visible bulk controls,
 confirmed clearing with Undo and optional entered identity labels. Comments remain plain text. Notes support
 Markdown/plain-text storage. Identity capture defaults off. Export metadata requires explicit selection.
+
+## 10 December 2026: Complete reading library and restored Start
+
+The user asked to continue. All eleven refinements are implemented and verified. Normal launch selects Start
+and retains previous document tabs. Paged saved-reading files, known workspace summaries and live file badges
+are available. Native tests caught and resolved a main-run-loop notification error and an iPad modal-inspector
+keyboard dismissal. An inline iPad right pane preserves editing focus. Explicit tab state now overrides stale
+history. Final verification includes 203 Core and 172 renderer tests, four native builds, four phone cases,
+four tablet cases and real Mac tab/renderer lifecycle checks. Local signed test packaging follows. No upload,
+submission, installed-app replacement or personal reading-data migration is part of this work.

@@ -264,3 +264,15 @@ Markdown remain unchanged. Concurrent changes reject a clear or undo instead of 
 Timestamps already belong to each annotation. Settings > Annotations controls their display and optional author
 and device labels. Capture starts off. Labels use values you enter and apply to future annotation changes.
 Creation labels remain unchanged after edits. Export timestamps and recorded labels require explicit choices.
+
+## Start and reading library
+
+A normal launch selects Start and restores previous document tabs behind it. Restored tabs load when selected
+and retain their saved position, zoom and access references. Start does not enter the saved document list.
+An explicit file open selects that file. On Mac, View > Start Page returns to Start. On mobile, use Documents > Start Page.
+
+Start lists recent files and workspaces. Reading Library searches and pages all files and known workspaces
+with saved notes or annotations. It uses local metadata and does not scan Markdown contents. Separate file
+badges show saved notes and annotation counts. Clearing viewing history keeps those records. Forgetting a
+workspace removes its workspace entry, while file notes remain in the library. If access expires, open the file
+or folder through the normal picker to grant access again.

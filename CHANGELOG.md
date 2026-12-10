@@ -14,6 +14,9 @@ Created: 2026
 
 ### Changed
 
+- Restore previous document tabs behind a selected Start page on normal launch.
+- Add a paged saved-reading library and separate note/annotation file badges.
+
 - Structure annotation cards with exact quotations, resizable comments, independent inspector fonts and visible bulk actions.
 - Add confirmed annotation clearing with Undo and optional entered author/device labels and export metadata.
 

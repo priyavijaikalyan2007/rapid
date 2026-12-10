@@ -92,7 +92,7 @@
       "url": "https://github.com/priyavijaikalyan2007/rapid/issues/114",
       "parent": 1,
       "title": "Feature: add Monoleaf reading library and start page",
-      "progress": "in progress",
+      "progress": "completed and verified; closed before publication",
       "evidence": "specs/monoleaf.reading-refinements.json"
     }
   },
@@ -895,7 +895,7 @@
       "url": "https://github.com/priyavijaikalyan2007/rapid/issues/123",
       "parent": 114,
       "title": "Feature: mark workspace files with saved reading data",
-      "progress": "in progress",
+      "progress": "completed and verified; closed before publication",
       "evidence": "specs/monoleaf.reading-refinements.json"
     },
     "reading-refinement-start-page": {
@@ -903,7 +903,7 @@
       "url": "https://github.com/priyavijaikalyan2007/rapid/issues/124",
       "parent": 114,
       "title": "Feature: show recent files and workspaces on Monoleaf start",
-      "progress": "in progress",
+      "progress": "completed and verified; closed before publication",
       "evidence": "specs/monoleaf.reading-refinements.json"
     },
     "reading-refinement-reading-library": {
@@ -911,7 +911,7 @@
       "url": "https://github.com/priyavijaikalyan2007/rapid/issues/125",
       "parent": 114,
       "title": "Feature: browse files and workspaces with notes or annotations",
-      "progress": "in progress",
+      "progress": "completed and verified; closed before publication",
       "evidence": "specs/monoleaf.reading-refinements.json"
     }
   },

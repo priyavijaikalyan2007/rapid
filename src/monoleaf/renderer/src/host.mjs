@@ -810,7 +810,7 @@ document.addEventListener('pointerdown', () => { pointerFocus = true; }, { captu
 document.addEventListener('keydown', () => { pointerFocus = false; }, { capture: true });
 document.addEventListener('keydown', event =>
 {
-    const mark = event.target.closest('mark[data-annotation]');
+    const mark = event.target?.closest?.('mark[data-annotation]');
     if (mark && ['Enter', ' '].includes(event.key))
     {
         event.preventDefault();

@@ -28,6 +28,10 @@ import WebKit
         { _, new in
             new
         }
+        report.merge(try await ReviewStartTabsSmoke.run(application: application))
+        { _, new in
+            new
+        }
         report["displayCount"] = NSScreen.screens.count
         report["passed"] = report.filter
         {
@@ -219,8 +223,7 @@ import WebKit
         {
             throw ReaderFailure.unavailable
         }
-        let clear = try await session.webView?
-            .evaluateJavaScript("window.Monoleaf.metrics().blocks===0") as? Bool == true
+        let clear = session.webView == nil
         session.openWorkspace(root.appendingPathComponent("B"))
         try await rendered(session, heading: "beta")
         return ["workspaceSwitch": folder, "emptyWorkspaceClearsDocument": clear, "workspaceReopens": true]

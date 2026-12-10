@@ -31,6 +31,19 @@ struct ReaderInformation: Sendable
             """
         ),
         ReaderHelpTopic(
+            title: "Start and reading library",
+            detail:
+            """
+            A normal launch selects Start and restores previous document tabs behind it. Each tab loads when
+            selected and returns to its saved reading position. An explicit file open selects that file.
+            Start lists recent files and workspaces. Reading Library lists files and known workspaces with saved
+            annotations or notes. Search and Load More reach older records. Files shows separate note and annotation
+            badges. Clearing viewing history keeps saved reading data in the library. Forgetting a workspace removes
+            its workspace entry. Its saved file notes remain available. If file access expires, open the file or folder
+            again to grant access. On Mac, View > Start Page returns to Start. On mobile, use Documents > Start Page.
+            """
+        ),
+        ReaderHelpTopic(
             title: "Highlights and comments",
             detail:
             """

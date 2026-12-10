@@ -18,6 +18,14 @@ struct FolderRow: View
 {
     let entry: FolderEntry
     @ObservedObject var session: ReaderSession
+    @ObservedObject private var library: ReadingLibrary
+    init(entry: FolderEntry, session: ReaderSession)
+    {
+        self.entry = entry
+        self.session = session
+        library = session.library
+    }
+
     @State private var children: [FolderEntry] = []
     @State private var expanded = false
 
@@ -50,6 +58,13 @@ struct FolderRow: View
                         {
                             try FolderEntry.children(of: entry.url)
                         }.value
+                        await library.observeFiles(children.filter
+                        {
+                            !$0.isFolder
+                        }.map
+                        {
+                            $0.url.path
+                        })
                     }
                     catch
                     {
@@ -68,6 +83,13 @@ struct FolderRow: View
                         {
                             try FolderEntry.children(of: entry.url)
                         }.value
+                        await library.observeFiles(children.filter
+                        {
+                            !$0.isFolder
+                        }.map
+                        {
+                            $0.url.path
+                        })
                     }
                     catch
                     {
@@ -87,6 +109,10 @@ struct FolderRow: View
                 {
                     Label(entry.title, systemImage: "doc.text")
                     Spacer()
+                    if let saved = library.badges[entry.url.standardizedFileURL.path]
+                    {
+                        ReadingDataBadges(summary: saved)
+                    }
                     if DocumentPresentation.isSelected(session.url, file: entry.url)
                     {
                         Image(systemName: "checkmark").accessibilityLabel("Current document")
@@ -103,7 +129,8 @@ struct FolderRow: View
             .buttonStyle(.plain)
             .help(entry.url
                 .path + "\nUse Open in New Tab from the context menu. On Mac, Command-click also opens a new tab.")
-            .accessibilityValue(DocumentPresentation.isSelected(session.url, file: entry.url) ? "Current document" : "")
+            .accessibilityLabel(entry.title)
+            .accessibilityValue(accessibilitySummary)
             .contextMenu
             {
                 Button("Open in New Tab")
@@ -112,6 +139,27 @@ struct FolderRow: View
                 }
             }
         }
+    }
+
+    private var accessibilitySummary: String
+    {
+        var values: [String] = []
+        if DocumentPresentation.isSelected(session.url, file: entry.url)
+        {
+            values.append("Current document")
+        }
+        if let summary = library.badges[entry.url.standardizedFileURL.path]
+        {
+            if summary.annotationCount > 0
+            {
+                values.append("\(summary.annotationCount) saved annotations")
+            }
+            if summary.hasNotes
+            {
+                values.append("Saved notes")
+            }
+        }
+        return values.joined(separator: ", ")
     }
 
     /// Follow Mac file navigation conventions while preserving the ordinary single-tab action.

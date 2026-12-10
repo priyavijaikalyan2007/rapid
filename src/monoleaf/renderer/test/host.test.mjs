@@ -442,7 +442,12 @@ test('touch links navigate on the first tap without opening the hover preview', 
     anchor.click();
     assert.equal(messages.slice(start).filter(message => message.type === 'preview').length, 0);
     assert.equal(messages.at(-1).type, 'navigate');
+    const keyboardErrors = [];
+    const recordKeyboardError = event => { keyboardErrors.push(event.error); event.preventDefault(); };
+    window.addEventListener('error', recordKeyboardError);
     document.dispatchEvent(new window.KeyboardEvent('keydown', { key: 'Tab', bubbles: true }));
+    window.removeEventListener('error', recordKeyboardError);
+    assert.equal(keyboardErrors.length, 0, 'Document-level keyboard input must not require an Element target.');
     anchor.dispatchEvent(new window.Event('focusin', { bubbles: true }));
     assert.equal(messages.at(-1).type, 'preview', 'Keyboard focus retains preview access.');
 });

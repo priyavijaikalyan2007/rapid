@@ -7,7 +7,7 @@ import Foundation
 
 actor WorkspaceStore
 {
-    private let database: SQLiteDatabase
+    let database: SQLiteDatabase
 
     init(url: URL) throws
     {
@@ -79,12 +79,23 @@ actor WorkspaceStore
         }
     }
 
+    func containing(path: String) throws -> WorkspaceRecord?
+    {
+        try database.execute("""
+            SELECT payload FROM workspaces WHERE substr(?,1,length(id)+1)=id||'/' OR id='/'
+            ORDER BY length(id) DESC LIMIT 1
+            """, [path]).first.map
+        {
+            try decode($0[0])
+        }
+    }
+
     func remove(_ id: String) throws
     {
         try database.execute("DELETE FROM workspaces WHERE id=?", [id])
     }
 
-    private func decode(_ value: String) throws -> WorkspaceRecord
+    func decode(_ value: String) throws -> WorkspaceRecord
     {
         guard value.utf8.count <= 4 * 1024 * 1024
         else
