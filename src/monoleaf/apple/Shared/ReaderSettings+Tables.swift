@@ -26,6 +26,7 @@ extension ReaderSettings
             Toggle("Emphasize last column", isOn: $session.preferences.tableAppearance.lastColumn)
             Text("Markdown does not identify footer rows. Enable footer styling only when the final row is a summary.")
                 .font(.caption).foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
         }
     }
 
@@ -63,6 +64,8 @@ extension ReaderSettings
                 "Text colors keep at least 4.5:1 contrast. Header and footer colors take precedence over column colors."
             )
             .font(.caption).foregroundStyle(.secondary)
+            .fixedSize(horizontal: false, vertical: true)
+            .accessibilityIdentifier("table-contrast-guidance")
         }
     }
 

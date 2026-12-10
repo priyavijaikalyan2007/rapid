@@ -93,6 +93,29 @@ final class MobileSettingsUITests: XCTestCase
         add(capture)
     }
 
+    func testTableContrastGuidanceStaysAboveFooter() throws
+    {
+        continueAfterFailure = false
+        let app = XCUIApplication()
+        app.launchArguments = ["--smoke-test", "--mobile-ui-test", "--mobile-test-session", UUID().uuidString]
+        app.launch()
+        openSettings(in: app)
+        select("Tables", in: app)
+        let guidance = app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH 'Text colors keep at least'"))
+            .firstMatch
+        for _ in 0 ..< 4
+        {
+            app.swipeUp()
+        }
+        XCTAssertTrue(guidance.exists)
+        XCTAssertTrue(guidance.isHittable)
+        XCTAssertLessThan(guidance.frame.maxY, app.buttons["Done"].frame.minY)
+        let capture = XCTAttachment(screenshot: app.screenshot())
+        capture.name = "Table guidance above reserved Settings footer"
+        capture.lifetime = .keepAlways
+        add(capture)
+    }
+
     func testTableAppearanceControlsPersist() throws
     {
         continueAfterFailure = false

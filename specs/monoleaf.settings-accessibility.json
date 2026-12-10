@@ -13,7 +13,7 @@
     },
     "regressions_after": "passed",
     "complete_serialization": "spacing, fonts, inspector layout and table settings preserved",
-    "restore_policy": "newest same-document preferences, explicit per-tab position and access grants retained; passive restore does not write defaults"
+    "restore_policy": "newest same-document preferences merged into explicit per-tab positions and access grants; passive restore does not write defaults"
   },
   "palettes": {
     "presets": [
@@ -63,5 +63,14 @@
     "reason": "signed lifecycle check caught cached history replacing explicit tab positions",
     "published": false,
     "repair": "merge newer preferences into the snapshot while retaining its zoom, anchor, offset and grants"
+  },
+  "table_guidance_clipping": {
+    "issue": 139,
+    "reproduced": "native Mac AX plus screenshot at terminal scroll position",
+    "fix": "explicit footer layout height plus wrapped helper text",
+    "mac_visual_check": "passed in isolated demo instance",
+    "fresh_phone_cases": 2,
+    "tablet_cases": "running",
+    "cached_zero_case_run": "not counted"
   }
 }

@@ -1198,6 +1198,12 @@
       "parent": 2,
       "progress": "completed and verified; closed before publication",
       "evidence": "specs/monoleaf.settings-accessibility.json"
+    },
+    "table-help-clipping": {
+      "number": 139,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/139",
+      "parent": 112,
+      "progress": "in progress"
     }
   }
 }

@@ -21,36 +21,27 @@ struct ReaderSettings: View
 
     var body: some View
     {
-        NavigationSplitView(preferredCompactColumn: $compactColumn)
+        VStack(spacing: 0)
         {
-            List(ReaderSettingsCategory.allCases, selection: $session.settingsCategory)
-            { item in
-                NavigationLink(value: item)
-                {
-                    Label(item.rawValue, systemImage: item.symbol)
-                }
-                .accessibilityIdentifier("settings-category-" + item.rawValue)
-            }
-            .navigationTitle("Settings")
-            .navigationSplitViewColumnWidth(min: 180, ideal: 210, max: 240)
-        }
-        detail:
-        {
-            detail
-        }
-        .navigationSplitViewStyle(.balanced)
-        .safeAreaInset(edge: .bottom)
-        {
-            VStack(spacing: 0)
+            NavigationSplitView(preferredCompactColumn: $compactColumn)
             {
-                Divider()
-                HStack
-                {
-                    reset
-                    Spacer()
-                    done
-                }.padding(12)
-            }.background(.regularMaterial)
+                List(ReaderSettingsCategory.allCases, selection: $session.settingsCategory)
+                { item in
+                    NavigationLink(value: item)
+                    {
+                        Label(item.rawValue, systemImage: item.symbol)
+                    }
+                    .accessibilityIdentifier("settings-category-" + item.rawValue)
+                }
+                .navigationTitle("Settings")
+                .navigationSplitViewColumnWidth(min: 180, ideal: 210, max: 240)
+            }
+            detail:
+            {
+                detail
+            }
+            .navigationSplitViewStyle(.balanced)
+            footer
         }
         .sheet(isPresented: $palette)
         {
@@ -59,6 +50,21 @@ struct ReaderSettings: View
         #if os(macOS)
         .frame(minWidth: 760, idealWidth: 880, minHeight: 560, idealHeight: 640)
         #endif
+    }
+
+    /// Reserve real layout height so native Form content cannot extend behind the action bar.
+    private var footer: some View
+    {
+        VStack(spacing: 0)
+        {
+            Divider()
+            HStack
+            {
+                reset
+                Spacer()
+                done
+            }.padding(12)
+        }.background(.regularMaterial)
     }
 
     private var detail: some View

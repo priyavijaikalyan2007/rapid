@@ -14,6 +14,8 @@ Created: 2026
 
 ### Fixed
 
+- Reserve Settings footer space so table contrast guidance stays fully visible at the scroll limit.
+
 - Install locked Markdown renderer tools before clean GitHub application builds.
 
 - Match About branding to the actual Monoleaf icon and use a compatible slab-serif title.

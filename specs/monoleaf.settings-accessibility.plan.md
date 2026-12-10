@@ -45,3 +45,11 @@ Test light/dark, every table region, system increased contrast, legacy decoding 
 Write and run failing regressions first. Then run Core/renderer suites, all four native builds, affected native
 phone/tablet checks, exact Mac smoke, source checks and repository checks. Commit and push each verified scope.
 Close implementation issues after evidence. Archive, upload, publication and broader device gates stay separate.
+
+## Follow-up: clipped table guidance
+
+The owner's Mac shows the last table help paragraph behind the Reset/Done bar at the scroll limit. Replace
+ReaderSettings' outer safeAreaInset with a VStack containing the NavigationSplitView and a separately measured
+footer. ReaderSettings+Tables gives both explanatory Text rows full vertical size. A native mobile geometry
+case checks the paragraph stays above Done. Verify the compact Mac sheet through CUA using a synthetic app
+instance, without changing the owner's reader preferences. Rebuild the final candidate after this correction.

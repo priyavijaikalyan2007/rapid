@@ -1728,3 +1728,14 @@ A replacement clean-source candidate will supersede rejected build 178.
 A clean GitHub runner exposed a missing renderer dependency installation before the root application build.
 The Build workflow now runs the existing locked npm install command for src/monoleaf/renderer. A clean install
 and all 178 renderer tests pass. Repository checks pass. No dependency versions or workflow permissions change.
+
+## 10 December 2026: Table guidance clipping
+
+The owner reports clipped contrast help at the bottom of Settings > Tables. Native CUA inspection reproduces
+the full paragraph beneath the action bar at the Mac scroll limit. Settings now lays out NavigationSplitView
+and its footer as separate VStack children. Table help rows use their complete wrapped height. A synthetic
+Mac instance shows the entire paragraph above the footer. The owner's app and preferences stay untouched.
+The fresh phone test run passes the visibility regression and About navigation. The initial cached test run
+executed zero cases and is not treated as acceptance. The matching tablet run is in progress. All component
+tests/builds and source/repository checks pass. Build 179 passed its signed suites before this new layout report.
+A fresh candidate will include the clipping correction.
