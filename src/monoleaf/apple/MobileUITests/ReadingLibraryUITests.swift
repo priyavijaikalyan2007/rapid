@@ -14,6 +14,22 @@ final class ReadingLibraryUITests: XCTestCase
         XCUIDevice.shared.orientation = .portrait
     }
 
+    func testSidebarKeepsAllNavigationLabels() throws
+    {
+        let app = application()
+        app.launch()
+        expect("Mobile first document", in: app)
+        showFiles(in: app)
+        for name in ["Contents", "Links", "History", "Files"]
+        {
+            let button = app.buttons[name].firstMatch
+            XCTAssertTrue(button.waitForExistence(timeout: 5))
+            XCTAssertTrue(button.isHittable)
+            button.tap()
+        }
+        attach(app, "Text navigation in the compact sidebar")
+    }
+
     func testRelaunchSelectsStartAndRestoresPreviousFileTabsAndNotes() throws
     {
         let app = application()

@@ -14,6 +14,8 @@ Created: 2026
 
 ### Fixed
 
+- Reflow narrow sidebar navigation into two text rows instead of hiding labels behind icons.
+
 - Reserve Settings footer space so table contrast guidance stays fully visible at the scroll limit.
 
 - Install locked Markdown renderer tools before clean GitHub application builds.

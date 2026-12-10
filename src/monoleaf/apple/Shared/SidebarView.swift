@@ -23,9 +23,8 @@ struct SidebarView: View
             Divider()
             ViewThatFits(in: .horizontal)
             {
-                sectionPicker(compact: false).pickerStyle(.segmented).fixedSize(horizontal: true, vertical: false)
-                sectionPicker(compact: true).pickerStyle(.segmented).fixedSize(horizontal: true, vertical: false)
-                sectionPicker(compact: false).pickerStyle(.menu).frame(maxWidth: .infinity)
+                sectionPicker.pickerStyle(.segmented).fixedSize(horizontal: true, vertical: false)
+                compactSections
             }
             .padding(10)
             Divider()
@@ -45,22 +44,44 @@ struct SidebarView: View
         }
     }
 
-    private func sectionPicker(compact: Bool) -> some View
+    private var sectionPicker: some View
     {
-        let icons = ["Files": "folder", "Contents": "list.bullet", "Links": "link", "History": "clock"]
-        return Picker("Navigation", selection: $session.section)
+        Picker("Navigation", selection: $session.section)
         {
             ForEach(["Files", "Contents", "Links", "History"], id: \.self)
             {
-                if compact
-                {
-                    Image(systemName: icons[$0] ?? "list.bullet").tag($0).accessibilityLabel($0).help($0)
-                }
-                else { Text($0).tag($0).help($0) }
+                Text($0).tag($0).help($0)
             }
-        }
-        .labelsHidden()
-        .accessibilityIdentifier("navigation-sections")
+        }.labelsHidden().accessibilityIdentifier("navigation-sections")
+    }
+
+    private var compactSections: some View
+    {
+        LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 6)
+        {
+            ForEach(["Files", "Contents", "Links", "History"], id: \.self)
+            { name in
+                Button
+                {
+                    session.section = name
+                }
+                label:
+                {
+                    HStack(spacing: 4)
+                    {
+                        Text(name).lineLimit(1)
+                        if session.section == name
+                        {
+                            Image(systemName: "checkmark").imageScale(.small).accessibilityHidden(true)
+                        }
+                    }.frame(maxWidth: .infinity)
+                }
+                .buttonStyle(.bordered).controlSize(.small)
+                .accessibilityLabel(name)
+                .accessibilityAddTraits(session.section == name ? .isSelected : [])
+                .accessibilityIdentifier("navigation-section-" + name.lowercased())
+            }
+        }.accessibilityElement(children: .contain).accessibilityLabel("Navigation")
     }
 
     @ViewBuilder private var content: some View

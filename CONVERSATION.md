@@ -1776,3 +1776,10 @@ Nine cleanup Core cases pass, including notes typed during cleanup and concurren
 Mac review suite passes eight actual-write cleanup contracts. Policy persistence passes on small iPhone and
 iPad. All 223 Core/178 renderer tests, four native builds, style and repository checks pass. The first new
 write-boundary regression fails before the service exists. Receipt: specs/monoleaf.export-cleanup.json.
+
+## 10 December 2026: Keep sidebar labels readable
+
+Files, Contents, Links and History remain text. The full native segmented control is used when it fits.
+Narrow sidebars use two rows of native text buttons with a checkmark and selected accessibility trait.
+Native Mac CUA confirms the two-row presentation. Phone and tablet tests select every named control.
+All native builds and source/repository checks pass. Receipt: specs/monoleaf.sidebar-text.json.
