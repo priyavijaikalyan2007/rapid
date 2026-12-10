@@ -788,3 +788,10 @@ Selected native acceptance passes 11 distinct phone cases and two tablet cases. 
 corrects an obsolete menu assumption. Separate synthetic Mac inspection verifies the split layout, controls
 and Help path. All 181 Core and 169 renderer tests, four platform builds, repository, website and style checks pass.
 The installed owner app remains unchanged. Build 154 is superseded and a new signed candidate remains to prepare.
+
+Clean source fcf15a7 produces signed local Mac test build 1.1.0 (159). Outcrop Developer ID signing, both
+architectures and matching dSYM UUIDs validate. Review, lifecycle, artifact-copy and presentation suites pass
+on the exported sandboxed app through synthetic fixtures. Reports use standard output because the sandbox
+cannot write directly to repository evidence paths. The installed owner app remains unchanged.
+No new notarization, upload, submission or website deployment occurred. See monoleaf.naming-settings-candidate159.json.
+Owner upgrade acceptance and the new signed mobile candidate remain release work.

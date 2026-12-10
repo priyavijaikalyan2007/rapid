@@ -755,10 +755,10 @@
       "url": "https://github.com/priyavijaikalyan2007/rapid/issues/107",
       "parent": 8,
       "category": "release",
-      "progress": "Build 154 superseded. Canonical naming, storage migration and category Settings need a fresh signed candidate.",
+      "progress": "Signed local Mac test build 159 verified. Owner upgrade test, fresh mobile candidate and release operations remain.",
       "evidence": "specs/monoleaf.update11-candidate154.json",
-      "currentEvidence": "specs/monoleaf.naming-settings.json",
-      "remaining": "Prepare a clean signed candidate after source completion. Existing manual and external acceptance gaps remain tracked separately."
+      "currentEvidence": "specs/monoleaf.naming-settings-candidate159.json",
+      "remaining": "Owner upgrade check of reading data and category Settings. Prepare the new signed mobile candidate, then complete release decisions. Existing external acceptance gaps remain separate."
     },
     "canonical-naming": {
       "number": 108,
@@ -783,8 +783,9 @@
       "url": "https://github.com/priyavijaikalyan2007/rapid/issues/110",
       "parent": 2,
       "category": "feature",
-      "progress": "implemented and verified; committed evidence pending final issue update",
-      "evidence": "specs/monoleaf.naming-settings.json"
+      "progress": "closed",
+      "evidence": "specs/monoleaf.naming-settings.json",
+      "implementation": "fcf15a7"
     }
   },
   "refinements": {

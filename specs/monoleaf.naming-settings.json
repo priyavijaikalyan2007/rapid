@@ -1,6 +1,6 @@
 {
   "date": "2026-12-10",
-  "status": "Canonical storage, source naming/layout and category Settings implemented and verified. Fresh signed release preparation remains separate.",
+  "status": "All requested source and Settings changes verified. Signed local Mac test build 159 passes four synthetic suites. Owner upgrade test and release operations remain.",
   "issues": {
     "naming": 108,
     "storage": 109,
@@ -263,5 +263,6 @@
       "iPhone category detail and horizontal footer",
       "iPad sidebar and focused detail pane"
     ]
-  }
+  },
+  "fresh_signed_mac_candidate": "specs/monoleaf.naming-settings-candidate159.json"
 }

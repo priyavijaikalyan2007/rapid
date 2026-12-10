@@ -1,0 +1,60 @@
+{
+  "date": "2026-12-10",
+  "version": "1.1.0",
+  "build": 159,
+  "source": "fcf15a75b958c2c9dcea3f74063e062e62e6994d",
+  "source_worktree_clean": true,
+  "scope": "Signed local Mac test candidate. Mobile sources and simulator acceptance verified separately.",
+  "app": "local/release-artifacts/monoleaf/ReleaseCandidate/1.1.0-159/Mac/DeveloperID/Monoleaf.app",
+  "zip": "local/release-artifacts/monoleaf/ReleaseCandidate/1.1.0-159/Mac/Monoleaf-1.1.0-159-macOS-test.zip",
+  "zip_sha256": "f9460c429635ea78914771f9be100e5396fb0df9dabbf0c5ce44682894721643",
+  "identity": {
+    "bundle_id": "us.outcrop.MonoMark",
+    "publisher": "Outcrop Inc",
+    "team": "4JD5A6Q2HL",
+    "certificate": "Developer ID Application"
+  },
+  "architectures": [
+    "arm64",
+    "x86_64"
+  ],
+  "signature_deep_strict": "passed",
+  "debug_symbol_uuids_match": true,
+  "synthetic_signed_mac_suites": {
+    "review": {
+      "passed": true,
+      "report": "local/release-artifacts/monoleaf/ReleaseCandidate/1.1.0-159/Evidence/review-smoke.json",
+      "sha256": "6fd54269f29e16c9a2cb21ec552136f71745a574bbb29093e2a1aea9feb13326"
+    },
+    "lifecycle": {
+      "passed": true,
+      "report": "local/release-artifacts/monoleaf/ReleaseCandidate/1.1.0-159/Evidence/lifecycle-smoke.json",
+      "sha256": "d2911c9d05f1edc37df5b015dc4e6f86fc6a45838b284a3e0d9214a35754d9bd"
+    },
+    "artifacts": {
+      "passed": true,
+      "report": "local/release-artifacts/monoleaf/ReleaseCandidate/1.1.0-159/Evidence/artifacts-smoke.json",
+      "sha256": "5b5142bebae156999a883a57aad5c3a90f064d888423fbf4bfc04b91a8448520"
+    },
+    "presentation": {
+      "passed": true,
+      "report": "local/release-artifacts/monoleaf/ReleaseCandidate/1.1.0-159/Evidence/presentation-smoke.json",
+      "sha256": "1507ff27d16ca20f245e5bee7bbdbec6cb2a28b5c9fee97b56e04740acf93341"
+    }
+  },
+  "notarized": false,
+  "uploaded": false,
+  "submitted": false,
+  "installed_owner_app_replaced": false,
+  "live_personal_data_migrated": false,
+  "supersedes_build": 154,
+  "remaining": [
+    "Owner upgrade test of existing reading data and Settings",
+    "Fresh signed mobile candidate for the updated source",
+    "Notarization and release decisions after acceptance"
+  ],
+  "installed_app_observed_build": 153,
+  "receipt_repository_checks": "passed",
+  "zip_crc": "passed",
+  "extracted_zip_signature_deep_strict": "passed"
+}
