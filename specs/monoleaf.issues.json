@@ -755,9 +755,9 @@
       "url": "https://github.com/priyavijaikalyan2007/rapid/issues/107",
       "parent": 8,
       "category": "release",
-      "progress": "Signed local Mac test build 159 verified. Owner upgrade test, fresh mobile candidate and release operations remain.",
+      "progress": "Signed local Mac test build 161 verified with inline Help/About. Owner acceptance, fresh mobile candidate and release operations remain.",
       "evidence": "specs/monoleaf.update11-candidate154.json",
-      "currentEvidence": "specs/monoleaf.naming-settings-candidate159.json",
+      "currentEvidence": "specs/monoleaf.settings-information-candidate161.json",
       "remaining": "Owner upgrade check of reading data and category Settings. Prepare the new signed mobile candidate, then complete release decisions. Existing external acceptance gaps remain separate."
     },
     "canonical-naming": {
@@ -792,8 +792,9 @@
       "url": "https://github.com/priyavijaikalyan2007/rapid/issues/111",
       "parent": 2,
       "category": "ux",
-      "progress": "implemented and verified; final commit pending",
-      "evidence": "specs/monoleaf.settings-information.json"
+      "progress": "closed",
+      "evidence": "specs/monoleaf.settings-information.json",
+      "implementation": "914b3c9"
     }
   },
   "refinements": {

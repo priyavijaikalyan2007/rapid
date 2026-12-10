@@ -1602,3 +1602,5 @@ Prepared clean-source signed Mac test build 1.1.0 (159), source fcf15a7, without
 User: "ok - that works. why can't you split the information tab in settings into Help & About separately instead of having buttons and include the information directly? Seems like an odd choice?"
 User: "continue"
 Result: Removed the intermediate Information category and nested sheet buttons. Help and About now show shared native sections directly in Settings. Standalone Mac windows reuse those sections. Two phone and two tablet native tests pass. Separate synthetic Mac inspection checks inline content, Help scrolling and both menu windows. Core, renderer, four platform builds, repository and style checks pass. Owner app and scheme edits remain untouched. A fresh signed Mac test build follows.
+
+Inline Help/About handoff: clean source 914b3c9 produces Outcrop-signed universal Mac build 161. Four synthetic signed suites, signatures, dSYMs and ZIP extraction pass. Issue #111 is closed. A new local test ZIP is ready. The installed app remains untouched. No notarization, upload, submission or website deployment occurred.

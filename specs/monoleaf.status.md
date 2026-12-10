@@ -806,3 +806,9 @@ version/publisher visibility, exactly one Done action and saved reader settings 
 Separate synthetic Mac inspection verifies both inline pages, Help scrolling and both standalone menu windows.
 All 181 Core tests, 169 renderer tests, four platform builds, repository and style checks pass.
 See monoleaf.settings-information.json and issue #111. The installed owner app remains untouched.
+
+Clean source 914b3c9 produces signed local Mac build 1.1.0 (161) with inline Help/About. Outcrop signing,
+both architectures, matching dSYMs, four synthetic signed-app suites, ZIP integrity and extracted-app
+signature checks pass. Issue #111 is closed. Build 159 remains historical and is superseded for current testing.
+The owner app remains untouched. New notarization, uploads, submission and website deployment did not occur.
+See monoleaf.settings-information-candidate161.json. A refreshed signed mobile candidate remains separate work.

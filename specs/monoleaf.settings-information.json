@@ -1,7 +1,7 @@
 {
   "date": "2026-12-10",
   "issue": 111,
-  "status": "Implemented and verified. Fresh signed Mac test candidate preparation follows.",
+  "status": "Implemented, verified and committed. Signed local Mac build 161 passes four synthetic signed suites and packaging checks.",
   "help_category_inline": true,
   "about_category_inline": true,
   "information_intermediate_page_removed": true,
@@ -39,5 +39,7 @@
   "installed_owner_app_replaced": false,
   "uploaded": false,
   "submitted": false,
-  "website_deployed": false
+  "website_deployed": false,
+  "implementation": "914b3c9",
+  "candidate": "specs/monoleaf.settings-information-candidate161.json"
 }
