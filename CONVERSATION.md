@@ -1783,3 +1783,15 @@ Files, Contents, Links and History remain text. The full native segmented contro
 Narrow sidebars use two rows of native text buttons with a checkmark and selected accessibility trait.
 Native Mac CUA confirms the two-row presentation. Phone and tablet tests select every named control.
 All native builds and source/repository checks pass. Receipt: specs/monoleaf.sidebar-text.json.
+
+## 10 December 2026: Native Start and library layout
+
+Captured the current synthetic Start, Files and Workspaces screens before editing. Bounded Start content,
+existing icon artwork, horizontal opening actions, workspace folder cards and clear file rows replace the
+path-heavy presentation. A searchable native folder-card popover/sheet replaces the workspace menu. Saved
+data badges, full-path hover/copy actions, bounded paging, tab restoration and search remain available.
+The first native card tap fails because List exposes a full-row hit area. Moving grids into a scroll container
+fixes the actual hit area without relaxing the assertion. Six tablet/five small-phone cases pass in total.
+The iPad-only comparison case skips on phone. Light comparison screens and dark picker screens on both sizes
+were inspected. All 223 Core/178 renderer tests, four native builds, style and repository checks pass.
+Receipts and local image IDs are in specs/monoleaf.library-layout.json and its review document.

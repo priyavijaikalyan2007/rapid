@@ -36,6 +36,9 @@ Created: 2026
 
 ### Changed
 
+- Present workspaces as folder cards and history/library files as clear file rows in a bounded native layout.
+- Add a searchable folder-card workspace picker that adapts to phone, tablet and Mac.
+
 - Add selective post-write cleanup choices, conflict protection and Undo for exported app reading data.
 
 - Add direct toolbar Light/Dark switching and native menu access to System appearance on every platform.

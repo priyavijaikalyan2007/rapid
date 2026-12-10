@@ -1213,5 +1213,33 @@
     "parent": 2,
     "progress": "implemented and verified",
     "evidence": "specs/monoleaf.toolbar-appearance.json"
+  },
+  "reading_polish": {
+    "export-cleanup": {
+      "number": 142,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/142",
+      "parent": 5,
+      "progress": "completed and verified; closed before publication",
+      "evidence": "specs/monoleaf.export-cleanup.json"
+    },
+    "library-layout": {
+      "number": 143,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/143",
+      "parent": 114,
+      "progress": "completed and verified; closed before publication",
+      "evidence": "specs/monoleaf.library-layout.json"
+    },
+    "sidebar-text": {
+      "number": 144,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/144",
+      "parent": 2,
+      "progress": "completed and verified; closed before publication",
+      "evidence": "specs/monoleaf.sidebar-text.json"
+    }
+  },
+  "codeql_health": {
+    "number": 141,
+    "progress": "completed and verified",
+    "evidence": "specs/monoleaf.codeql-health.json"
   }
 }

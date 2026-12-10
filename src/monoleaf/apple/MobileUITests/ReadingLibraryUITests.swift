@@ -14,6 +14,29 @@ final class ReadingLibraryUITests: XCTestCase
         XCUIDevice.shared.orientation = .portrait
     }
 
+    func testWorkspaceBrowserUsesFolderCardsInDarkMode() throws
+    {
+        let app = application()
+        app.launch()
+        expect("Mobile first document", in: app)
+        let appearance = app.buttons["reader-appearance-toggle"]
+        appearance.press(forDuration: 1)
+        app.buttons["Dark"].tap()
+        showFiles(in: app)
+        let browser = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Workspace: '")).firstMatch
+        XCTAssertTrue(browser.waitForExistence(timeout: 5))
+        browser.tap()
+        let search = app.textFields["Search workspaces"]
+        XCTAssertTrue(search.waitForExistence(timeout: 5))
+        let card = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'workspace-card-'")).firstMatch
+        XCTAssertTrue(card.waitForExistence(timeout: 5))
+        XCTAssertTrue(card.isHittable)
+        attach(app, "Dark workspace folder picker")
+        card.tap()
+        XCTAssertFalse(search.exists)
+        expect("Mobile first document", in: app)
+    }
+
     func testSidebarKeepsAllNavigationLabels() throws
     {
         let app = application()
@@ -28,6 +51,28 @@ final class ReadingLibraryUITests: XCTestCase
             button.tap()
         }
         attach(app, "Text navigation in the compact sidebar")
+    }
+
+    func testWorkspaceCardsAndFileRowsSupportLibraryNavigation() throws
+    {
+        try XCTSkipUnless(UIDevice.current.userInterfaceIdiom == .pad)
+        let app = application()
+        app.launch()
+        expect("Mobile first document", in: app)
+        writeNote("A synthetic library note", in: app)
+        showStart(in: app)
+        XCTAssertTrue(app.staticTexts["reader-start-page"].waitForExistence(timeout: 8))
+        attach(app, "01 Start layout")
+        app.buttons["Reading Library"].firstMatch.tap()
+        XCTAssertTrue(app.textFields["reading-library-search"].waitForExistence(timeout: 8))
+        attach(app, "02 Reading library files")
+        app.buttons["Workspaces"].tap()
+        attach(app, "03 Reading library workspaces")
+        let folder = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'workspace-card-'"))
+            .firstMatch
+        XCTAssertTrue(folder.waitForExistence(timeout: 8))
+        folder.tap()
+        expect("Mobile first document", in: app)
     }
 
     func testRelaunchSelectsStartAndRestoresPreviousFileTabsAndNotes() throws

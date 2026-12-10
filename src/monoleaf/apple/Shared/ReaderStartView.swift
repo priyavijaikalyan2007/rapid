@@ -15,102 +15,138 @@ struct ReaderStartView: View
 
     var body: some View
     {
-        VStack(alignment: .leading, spacing: 16)
+        VStack(alignment: .leading, spacing: 20)
         {
-            HStack
+            ViewThatFits(in: .horizontal)
             {
-                VStack(alignment: .leading)
+                HStack(spacing: 24)
                 {
-                    Text("Monoleaf").font(.largeTitle)
-                    Text("Start").font(.title2).foregroundStyle(.secondary).accessibilityIdentifier("reader-start-page")
+                    identity
+                    Spacer(minLength: 16)
+                    openingButtons
                 }
-                Spacer()
-                ViewThatFits
+                VStack(alignment: .leading, spacing: 16)
                 {
-                    HStack
-                    {
-                        openingButtons
-                    }
-                    VStack(alignment: .trailing)
-                    {
-                        openingButtons
-                    }
+                    identity
+                    openingButtons
                 }
             }
             Picker("Start", selection: $section)
             {
                 Text("Recent").tag("Recent")
                 Text("Reading Library").tag("Reading Library")
-            }.pickerStyle(.segmented)
+            }.pickerStyle(.segmented).labelsHidden()
             if section == "Reading Library"
             {
-                ReadingLibraryView(session: session, library: session.library)
+                ReadingLibraryView(session: session, library: session.library, showsTitle: false)
             }
             else
             {
                 recent
             }
-        }.padding().frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+        }
+        .padding(24).frame(maxWidth: 1060)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
         .task
-        { session.refreshHistory()
+        {
+            session.refreshHistory()
             await workspaces.refresh()
         }
     }
 
+    private var identity: some View
+    {
+        HStack(spacing: 14)
+        {
+            Image("MonoleafBrand").resizable().scaledToFit().frame(width: 56, height: 56).accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: 2)
+            {
+                Text("Monoleaf").font(.title.weight(.semibold))
+                Text("Start").font(.subheadline).foregroundStyle(.secondary)
+                    .accessibilityIdentifier("reader-start-page")
+            }
+        }.fixedSize(horizontal: true, vertical: false)
+    }
+
     private var openingButtons: some View
     {
-        Group
+        HStack(spacing: 12)
         {
-            Button("Open File", action: openFile)
-            Button("Open Folder", action: openFolder)
-        }
+            Button(action: openFile)
+            {
+                Label("Open File", systemImage: "doc.badge.plus")
+            }
+            Button(action: openFolder)
+            {
+                Label("Open Folder", systemImage: "folder.badge.plus")
+            }
+        }.buttonStyle(.bordered).controlSize(.large)
     }
 
     private var recent: some View
     {
-        VStack(alignment: .leading)
+        VStack(alignment: .leading, spacing: 12)
         {
             TextField("Search recent files", text: $session.historyQuery).textFieldStyle(.roundedBorder)
                 .onChange(of: session.historyQuery)
                 { _, _ in
                     session.refreshHistory()
                 }
-            List
+            ScrollView
             {
-                Section("Recent workspaces")
+                LazyVStack(alignment: .leading, spacing: 16)
                 {
-                    ForEach(workspaces.records)
-                    { record in
-                        Button
-                        {
-                            session.switchWorkspace(record)
+                    Text("Recent workspaces").font(.headline).accessibilityAddTraits(.isHeader)
+                    LazyVGrid(columns: [GridItem(.adaptive(minimum: 200), alignment: .top)], spacing: 12)
+                    {
+                        ForEach(workspaces.records)
+                        { record in
+                            WorkspaceCard(
+                                record: record,
+                                selected: DocumentPresentation.isSelected(session.root, file: record.folder)
+                            )
+                            {
+                                session.switchWorkspace(record)
+                            }
+                            .contextMenu
+                            {
+                                Button("Forget Workspace", role: .destructive)
+                                {
+                                    Task
+                                    {
+                                        await workspaces.forget(record)
+                                    }
+                                }
+                                Button("Copy Path")
+                                {
+                                    session.copy(record.path)
+                                }
+                            }
                         }
-                        label: { Label(record.title, systemImage: "folder")
-                            Text(record.path).font(.caption).foregroundStyle(.secondary)
-                        }
-                    }
-                    if workspaces.records
-                        .isEmpty
+                    }.padding(.vertical, 4)
+                    if workspaces.records.isEmpty
                     {
                         Text("Open a folder to start a workspace.").foregroundStyle(.secondary)
                     }
-                }
-                Section("Recent files")
-                {
+                    Text("Recent files").font(.headline).accessibilityAddTraits(.isHeader)
                     ForEach(session.history)
                     { record in
                         Button
                         {
                             session.reopen(record)
                         }
-                        label:
+                        label: {
+                            ReaderFileRow(title: record.title, path: record.path)
+                        }
+                        .buttonStyle(.plain)
+                        .contextMenu
                         {
-                            VStack(alignment: .leading)
+                            Button("Copy Path")
                             {
-                                Text(record.title)
-                                Text(record.path).font(.caption).foregroundStyle(.secondary).lineLimit(2)
-                            }.frame(maxWidth: .infinity, alignment: .leading).contentShape(Rectangle())
-                        }.buttonStyle(.plain)
+                                session.copy(record.path)
+                            }
+                        }
+                        Divider()
                     }
                     if session.history.count > 0 && session.history.count % 100 == 0
                     {
@@ -119,13 +155,12 @@ struct ReaderStartView: View
                             session.refreshHistory(append: true)
                         }
                     }
-                    if session.history
-                        .isEmpty
+                    if session.history.isEmpty
                     {
                         Text("Open a Markdown file to start reading.").foregroundStyle(.secondary)
                     }
                 }
-            }.listStyle(.plain)
+            }
         }
     }
 }

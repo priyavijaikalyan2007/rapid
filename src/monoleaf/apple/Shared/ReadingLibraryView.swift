@@ -9,6 +9,7 @@ struct ReadingLibraryView: View
 {
     @ObservedObject var session: ReaderSession
     @ObservedObject var library: ReadingLibrary
+    var showsTitle = true
     @State private var section = "Files"
     @FocusState private var searchFocused: Bool
 
@@ -16,7 +17,10 @@ struct ReadingLibraryView: View
     {
         VStack(alignment: .leading, spacing: 12)
         {
-            Text("Reading Library").font(.title2).accessibilityAddTraits(.isHeader)
+            if showsTitle
+            {
+                Text("Reading Library").font(.title2).accessibilityAddTraits(.isHeader)
+            }
             Text("Files and workspaces with saved annotations or notes on this device.")
                 .font(.callout).foregroundStyle(.secondary)
             TextField("Search files or workspaces", text: $library.query).textFieldStyle(.roundedBorder)
@@ -30,7 +34,7 @@ struct ReadingLibraryView: View
             {
                 Text("Files").tag("Files")
                 Text("Workspaces").tag("Workspaces")
-            }.pickerStyle(.segmented)
+            }.pickerStyle(.segmented).labelsHidden()
             if section == "Files"
             {
                 Picker("Saved data", selection: $library.filter)
@@ -56,71 +60,64 @@ struct ReadingLibraryView: View
             {
                 ProgressView().controlSize(.small)
             }
-            List
+            if section == "Files"
             {
-                if section == "Files"
+                List
                 {
                     ForEach(library.files)
                     { summary in
                         Button
-                        { session.showReadingLibrary = false
+                        {
+                            session.showReadingLibrary = false
                             session.openSavedReading(summary)
                         }
-                        label:
-                        {
-                            VStack(alignment: .leading, spacing: 4)
-                            {
-                                HStack
-                                { Text(summary.title)
-                                    Spacer()
-                                    ReadingDataBadges(summary: summary)
-                                }
-                                Text(summary.path).font(.caption).foregroundStyle(.secondary).lineLimit(2)
-                            }.frame(maxWidth: .infinity, alignment: .leading).contentShape(Rectangle())
-                        }.buttonStyle(.plain).accessibilityIdentifier("reading-file-" + summary.id)
-                    }
-                }
-                else
-                {
-                    ForEach(library.workspaces)
-                    { summary in
-                        Button
-                        { session.showReadingLibrary = false
-                            session.switchWorkspace(summary.record)
+                        label: {
+                            ReaderFileRow(title: summary.title, path: summary.path, summary: summary)
                         }
-                        label:
+                        .buttonStyle(.plain).accessibilityIdentifier("reading-file-" + summary.id)
+                        .contextMenu
                         {
-                            VStack(alignment: .leading, spacing: 4)
+                            Button("Copy Path")
                             {
-                                Label(summary.record.title, systemImage: "folder")
-                                Text(summary.record.path).font(.caption).foregroundStyle(.secondary).lineLimit(2)
-                                Text(
-                                    """
-                                    \(summary.fileCount) files · \(summary.annotationCount) annotations · \
-                                    \(summary.notesFileCount) with notes
-                                    """
-                                )
-                                .font(.caption).foregroundStyle(.secondary)
-                            }.frame(maxWidth: .infinity, alignment: .leading).contentShape(Rectangle())
-                        }.buttonStyle(.plain)
+                                session.copy(summary.path)
+                            }
+                        }
                     }
-                }
-                if section == "Files" ? library.moreFiles : library.moreWorkspaces
+                    libraryFooter
+                }.listStyle(.plain)
+            }
+            else
+            {
+                ScrollView
                 {
-                    Button("Load More")
+                    LazyVGrid(columns: [GridItem(.adaptive(minimum: 200), alignment: .top)], spacing: 12)
                     {
-                        Task
-                        {
-                            await library.refresh(append: true)
+                        ForEach(library.workspaces)
+                        { summary in
+                            WorkspaceCard(
+                                record: summary.record,
+                                detail: detail(summary),
+                                selected: DocumentPresentation.isSelected(
+                                    session.root,
+                                    file: summary.record.folder
+                                )
+                            )
+                            {
+                                session.showReadingLibrary = false
+                                session.switchWorkspace(summary.record)
+                            }
+                            .contextMenu
+                            {
+                                Button("Copy Path")
+                                {
+                                    session.copy(summary.record.path)
+                                }
+                            }
                         }
-                    }.disabled(library.loading)
+                    }.padding(1)
+                    libraryFooter
                 }
-                if !library.loading && (section == "Files" ? library.files.isEmpty : library.workspaces.isEmpty)
-                {
-                    Text(library.query.isEmpty ? "No saved reading data yet." : "No matching saved reading data.")
-                        .foregroundStyle(.secondary)
-                }
-            }.listStyle(.plain)
+            }
         }
         .onDisappear
         {
@@ -138,6 +135,32 @@ struct ReadingLibraryView: View
                 return
             }
             await library.refresh()
+        }
+    }
+
+    private func detail(_ summary: WorkspaceReadingSummary) -> String
+    {
+        "\(summary.fileCount) \(summary.fileCount == 1 ? "file" : "files") · " +
+            "\(summary.annotationCount) \(summary.annotationCount == 1 ? "annotation" : "annotations") · " +
+            "\(summary.notesFileCount) with notes"
+    }
+
+    @ViewBuilder private var libraryFooter: some View
+    {
+        if section == "Files" ? library.moreFiles : library.moreWorkspaces
+        {
+            Button("Load More")
+            {
+                Task
+                {
+                    await library.refresh(append: true)
+                }
+            }.disabled(library.loading)
+        }
+        if !library.loading && (section == "Files" ? library.files.isEmpty : library.workspaces.isEmpty)
+        {
+            Text(library.query.isEmpty ? "No saved reading data yet." : "No matching saved reading data.")
+                .foregroundStyle(.secondary)
         }
     }
 }
