@@ -1594,3 +1594,5 @@ Twelve synthetic cases, all 178 Core and 166 renderer tests, four platform build
 No live personal data is moved. Source layout and category navigation remain in progress. Build 154 is superseded.
 
 Canonical source phase: moved the app to src/monoleaf and renamed its targets, module, renderer and commands. Preserved published store identity, legacy exports and owner scheme edits. Verified 181 Core and 169 renderer tests, four builds, repository, website and source style checks. Settings navigation remains in progress.
+
+Settings completion: nine native categories replace the long form. Mac/iPad use split panes. Compact mobile uses a category stack. Automatic saves and a horizontal Reset/Done footer remain. Verified 11 distinct phone cases, two tablet cases, a separate synthetic Mac visual check, all four builds, 181 Core tests and 169 renderer tests. Help shows Application Support/Monoleaf. The owner app remains installed unchanged. A fresh signed candidate follows.

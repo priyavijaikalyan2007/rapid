@@ -30,7 +30,7 @@ Interfaces: `sourceLineLabel(line, total)` uses one-based zero-padded source lin
 `DocumentLocationView(session:)` presents a persistent native popover with selectable path and Copy action.
 
 Files also affected: renderer tests, Core tests, Xcode source registration, `CONVERSATION.md`,
-`specs/monoleaf.issues.json`, `monomark.status.md`, `monomark.package.json`, and `agentknowledge/concepts.yaml`.
+`specs/monoleaf.issues.json`, `monoleaf.status.md`, `monoleaf.package.json`, and `agentknowledge/concepts.yaml`.
 Section numbering remains author-controlled. Track automatic numbering as a proposal.
 
 Verification harness files: `Mac/ReviewSmoke.swift`, `Mac/AppDelegate.swift`, and

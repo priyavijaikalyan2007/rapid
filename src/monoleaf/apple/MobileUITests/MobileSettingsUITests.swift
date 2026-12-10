@@ -1,0 +1,55 @@
+// SPDX-FileCopyrightText: 2026 Outcrop Inc
+// SPDX-License-Identifier: GPL-3.0-or-later
+// File GUID: 40ee0cf8-5a0b-4c9f-bc0b-3b0c8ca1c9d6
+// COMPONENT: Adaptive native Settings acceptance
+// PURPOSE: Reach focused categories and preserve automatic settings saves across real app launches.
+import XCTest
+
+@MainActor
+final class MobileSettingsUITests: XCTestCase
+{
+    func testCategoriesNavigateAndReaderSettingsPersist() throws
+    {
+        continueAfterFailure = false
+        let app = XCUIApplication()
+        app.launchArguments = ["--smoke-test", "--mobile-ui-test", "--mobile-test-session", UUID().uuidString]
+        app.launch()
+        openSettings(in: app)
+        select("Reading layout", in: app)
+        let gutter = app.switches["Show source line numbers"]
+        XCTAssertTrue(gutter.waitForExistence(timeout: 5))
+        gutter.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5)).tap()
+        XCTAssertEqual(gutter.value as? String, "1")
+        app.buttons["Done"].tap()
+        app.terminate()
+        app.launch()
+        openSettings(in: app)
+        select("Reading layout", in: app)
+        XCTAssertEqual(gutter.value as? String, "1")
+        select("Fonts", in: app)
+        XCTAssertTrue(app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Body font,'"))
+            .firstMatch.waitForExistence(timeout: 5))
+        select("Remote content", in: app)
+        XCTAssertTrue(app.switches["remote-content-enabled"].waitForExistence(timeout: 5))
+        select("Information", in: app)
+        XCTAssertTrue(app.buttons["Monoleaf Help"].waitForExistence(timeout: 5))
+        let capture = XCTAttachment(screenshot: app.screenshot())
+        capture.name = "Native Settings categories"
+        capture.lifetime = .keepAlways
+        add(capture)
+        XCTAssertTrue(app.buttons["Done"].isHittable)
+        app.buttons["Done"].tap()
+    }
+
+    private func openSettings(in app: XCUIApplication)
+    {
+        XCTAssertTrue(app.buttons["Document Actions"].waitForExistence(timeout: 15))
+        app.buttons["Document Actions"].tap()
+        app.buttons["Settings"].tap()
+    }
+
+    private func select(_ title: String, in app: XCUIApplication)
+    {
+        SettingsNavigation.select(title, in: app)
+    }
+}

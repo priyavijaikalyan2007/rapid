@@ -601,5 +601,14 @@
       "MonoleafAnnotations",
       "MonoleafWorkspaces"
     ]
+  },
+  {
+    "name": "MonoleafSettingsNavigation",
+    "definition": "Native category-based Settings uses a sidebar and focused detail Form on Mac and iPad. Compact mobile navigation starts with categories. Existing preference bindings, automatic saves and horizontal Reset/Done controls remain intact.",
+    "anchor_file": "src/monoleaf/apple/Shared/ReaderSettings.swift",
+    "related": [
+      "MonoleafReadingDataMigration",
+      "MonoleafRemoteContent"
+    ]
   }
 ]

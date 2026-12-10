@@ -11,6 +11,7 @@ final class MobileFontUITests: XCTestCase
     func testFontGroupsAndSelection() throws
     {
         let app = settingsApplication()
+        SettingsNavigation.select("Fonts", in: app)
         let bodyFont = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "Body font,")).firstMatch
         for _ in 0 ..< 6 where !bodyFont.exists || !bodyFont.isHittable
         {

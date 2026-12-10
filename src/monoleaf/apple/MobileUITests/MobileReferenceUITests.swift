@@ -77,8 +77,7 @@ final class MobileReferenceUITests: XCTestCase
         let app = example()
         if app.webViews.firstMatch.frame.minX < 100
         {
-            app.buttons["Document Actions"].tap()
-            app.buttons["Files and Contents"].tap()
+            app.buttons["reader-sidebar-toggle"].tap()
         }
         XCTAssertTrue(app.buttons["Guide.md"].waitForExistence(timeout: 5))
     }
@@ -121,6 +120,7 @@ final class MobileReferenceUITests: XCTestCase
     {
         app.buttons["Document Actions"].tap()
         app.buttons["Settings"].tap()
+        SettingsNavigation.select("Navigation", in: app)
         for title in ["Resolve Markdown file references", "Link numbered section references"]
         {
             let toggle = app.switches[title]

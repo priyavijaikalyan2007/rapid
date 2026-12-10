@@ -374,6 +374,7 @@
   "additional_implementation_files": [
     "src/monoleaf/apple/Tests/LegacyReadingDataTests.swift",
     "src/monoleaf/renderer/test/legacy-compatibility.test.mjs",
-    "src/monoleaf/renderer/src/reader-destinations.mjs"
+    "src/monoleaf/renderer/src/reader-destinations.mjs",
+    "src/monoleaf/apple/MobileUITests/SettingsNavigation.swift"
   ]
 }

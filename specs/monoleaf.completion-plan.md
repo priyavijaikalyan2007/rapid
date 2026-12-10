@@ -3,7 +3,7 @@
 <!-- File GUID: 5f39cb9e-bb82-4abf-bf4e-926190efff41 -->
 <!-- AGENT: Remaining Mac functionality and acceptance work before 1.0 submission. -->
 
-# MonoMark 1.0 completion plan
+# Monoleaf 1.0 completion plan
 
 The owner requested completion of remaining work before submission and selected version 1.0.0 plus build/revision metadata.
 Do not upload, submit, or call the app finished while known functionality or required acceptance remains incomplete.
@@ -17,8 +17,8 @@ Do not upload, submit, or call the app finished while known functionality or req
 5. Exercise the actual signed reader for lifecycle, source replacement, quote reattachment, appearance, obscured PNG, and resource bounds.
 6. Record physical display/provider/device cases separately when the required hardware or access is unavailable.
 
-Version files: apple/MonoMark.xcodeproj/project.pbxproj, apple/Mobile/Info.plist, build.sh, renderer/package.json,
-renderer/package-lock.json, AppStore/metadata.json, AppStore/README.md, test/test_monomark_release.py, and test/monomark.bats.
+Version files: apple/Monoleaf.xcodeproj/project.pbxproj, apple/Mobile/Info.plist, build.sh, renderer/package.json,
+renderer/package-lock.json, AppStore/metadata.json, AppStore/README.md, test/test_monoleaf_release.py, and test/monoleaf.bats.
 Existing About behavior already presents version, numeric build, and Git revision as separate fields.
 
 Selection work affects renderer/src/host.mjs, annotations.mjs, parser.mjs, worker.mjs, new selection helpers and tests,
@@ -62,7 +62,7 @@ The signed app must not depend on host reads of its protected container. Add Cor
 
 Add Mac/ReviewPerformanceSmoke.swift, renderer metrics, and the corresponding host regression. External Python tools create 1 MiB and 10 MiB mixed Markdown fixtures before launch. Native events measure mounted-content readiness, a captured first frame, rich rendering, complete search, and distant navigation. The external sampler reads ps and public proc_pid_rusage counters. Report main-process data and main plus all WebKit helpers as an explicit upper bound. This includes other applications' WebKit helpers and must not be presented as exact per-app attribution.
 
-Add scripts/monomark_native_profile.py, scripts/monomark_profile_metrics.py, scripts/monomark_profile_usage.py and test/test_monomark_profile.py. Update AppDelegate.swift, AppDelegate+ArtifactSmoke.swift, project membership, renderer/src/host.mjs and its tests. Keep generated fixtures, raw captures and stderr in ignored output or temporary storage. Do not record unrelated process arguments or memory contents. Idle CPU uses cumulative CPU deltas. Energy counters remain in opaque OS units. No pattern required. Small OS adapters and pure report parsers suffice.
+Add scripts/monoleaf_native_profile.py, scripts/monoleaf_profile_metrics.py, scripts/monoleaf_profile_usage.py and test/test_monoleaf_profile.py. Update AppDelegate.swift, AppDelegate+ArtifactSmoke.swift, project membership, renderer/src/host.mjs and its tests. Keep generated fixtures, raw captures and stderr in ignored output or temporary storage. Do not record unrelated process arguments or memory contents. Idle CPU uses cumulative CPU deltas. Energy counters remain in opaque OS units. No pattern required. Small OS adapters and pure report parsers suffice.
 
 ## Appearance and single-display acceptance
 
@@ -76,4 +76,4 @@ Add Mac/ReviewStoreScreenshots.swift and project membership. Route `--store-scre
 
 ## Final public support and privacy copy
 
-Update src/web/site/support/index.html with the prepared MonoMark reading-data, reload, export and public-support instructions. Update src/web/site/privacy/index.html to include MonoMark explicitly and describe its device-local reading data. Keep existing site URLs and product availability unchanged. This is a documentation-only copy change. Validate the existing website build, generated markup, links, and tests. No new GoF pattern or processing interface is required. Publish only after the explicit deployment request required by ADDITIONAL.md.
+Update src/web/site/support/index.html with the prepared Monoleaf reading-data, reload, export and public-support instructions. Update src/web/site/privacy/index.html to include Monoleaf explicitly and describe its device-local reading data. Keep existing site URLs and product availability unchanged. This is a documentation-only copy change. Validate the existing website build, generated markup, links, and tests. No new GoF pattern or processing interface is required. Publish only after the explicit deployment request required by ADDITIONAL.md.

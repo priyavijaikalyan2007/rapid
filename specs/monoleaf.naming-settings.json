@@ -1,6 +1,6 @@
 {
   "date": "2026-12-10",
-  "status": "Storage migration and canonical source layout verified. Settings navigation remains in progress.",
+  "status": "Canonical storage, source naming/layout and category Settings implemented and verified. Fresh signed release preparation remains separate.",
   "issues": {
     "naming": 108,
     "storage": 109,
@@ -185,9 +185,19 @@
       "/tmp/monoleaf-canonical-all.log",
       "/tmp/monoleaf-canonical-repository.log",
       "/tmp/monoleaf-canonical-web.log",
-      "/tmp/monoleaf-canonical-style.log"
+      "/tmp/monoleaf-canonical-style.log",
+      "/tmp/monoleaf-settings-red.log",
+      "/tmp/monoleaf-settings-green2.log",
+      "/tmp/monoleaf-settings-final-all.log",
+      "/tmp/monoleaf-settings-tablet-final.log",
+      "/tmp/monoleaf-settings-phone-final.log",
+      "/tmp/monoleaf-settings-last-repository.log",
+      "/tmp/monoleaf-settings-final-style.log",
+      "/tmp/monoleaf-settings-phone-sidebar.log",
+      "/tmp/monoleaf-settings-final-web.log"
     ],
-    "website": "52 tests and 7 pages passed"
+    "website": "52 tests and 7 pages passed",
+    "clean_source_contract": "All five naming cases pass with generated Renderer directory absent."
   },
   "owner_scheme_preserved": true,
   "release_actions": {
@@ -210,5 +220,48 @@
     "new_markers": "monoleaf",
     "legacy_generated_destinations_read": true,
     "published_identifier_unchanged": true
+  },
+  "settings": {
+    "categories": [
+      "Appearance",
+      "Reading layout",
+      "Fonts",
+      "Text size",
+      "Navigation",
+      "Tables",
+      "Remote content",
+      "History",
+      "Information"
+    ],
+    "native_navigation": "NavigationSplitView; compact mobile starts at category list",
+    "horizontal_reset_done_footer": true,
+    "existing_bindings_and_automatic_saves_preserved": true,
+    "mac_synthetic_ui": "Split view, font controls, reader toggle retention across categories, Help and canonical data path verified through the separate QA app",
+    "owner_installed_app_replaced": false,
+    "tablet_final": {
+      "passed": 2,
+      "failed": 0,
+      "device": "iPad mini Simulator"
+    },
+    "phone_final": {
+      "passed_distinct_cases": 11,
+      "failed_after_targeted_rerun": 0,
+      "main_run": {
+        "passed": 10,
+        "failed": 1
+      },
+      "targeted_rerun": {
+        "passed": 1,
+        "failed": 0
+      },
+      "rerun_reason": "Existing sidebar test opened a menu before using the direct toolbar action. Corrected test navigation; no production navigation change.",
+      "device": "iPhone 12 mini Simulator"
+    },
+    "mac_window_inventory": "Broad inventory rejected by automatic approval review because it could expose private active content. Separate synthetic QA app inspection succeeded.",
+    "visual_inspection": [
+      "Separate synthetic Mac QA app",
+      "iPhone category detail and horizontal footer",
+      "iPad sidebar and focused detail pane"
+    ]
   }
 }

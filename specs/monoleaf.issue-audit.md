@@ -73,5 +73,5 @@ The owner-edited Mac test scheme and historical signed/submitted receipts remain
 This audit performs no build upload, submission, notarization or website deployment.
 
 Evidence: [machine-readable audit](monoleaf.issue-audit.json), [remote-content verification](monoleaf.remote-content.json),
-[reading/opening verification](monoleaf.postrelease-feedback.json), [current candidate snapshot](monomark.release-candidate.json),
+[reading/opening verification](monoleaf.postrelease-feedback.json), [current candidate snapshot](monoleaf.release-candidate.json),
 and [public Apple listing](https://apps.apple.com/us/app/monoleaf/id6837811940).

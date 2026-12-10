@@ -14,6 +14,8 @@ Created: 2026
 
 ### Changed
 
+- Organize Settings into native categories with split panes on Mac/iPad and stacked navigation on compact mobile screens.
+
 - Move Monoleaf to src/monoleaf and standardize active project, module, renderer and command names.
 
 ### Fixed

@@ -33,7 +33,7 @@ UI controls dispatch session actions. Bounds and actual rendering remain in the 
 4. Exercise direct history navigation, both sidebars, layout, zoom presets/limits and phone landscape.
 5. Capture actual phone and smaller-width iPad screenshots before declaring the layout usable.
 6. Run renderer/core checks, appropriate native regressions, platform builds and source style. Serialize renderer checks after native resource generation.
-7. Update CONVERSATION.md, CHANGELOG.md, monomark.status.md, monomark.issues.json, verification receipts and agentknowledge.
+7. Update CONVERSATION.md, CHANGELOG.md, monoleaf.status.md, monoleaf.issues.json, verification receipts and agentknowledge.
 8. Commit/push verified changes and prepare a clean signed local test candidate. Preserve the owner-edited Mac scheme and submitted Mac111.
 
 Apple toolbar guidance recommends convenient access to frequent controls. Use native toolbar placements rather than a custom bar.

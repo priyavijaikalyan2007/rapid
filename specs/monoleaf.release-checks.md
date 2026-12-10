@@ -63,7 +63,7 @@ The local keychain contains Apple Distribution and Developer ID identities for O
 The isolated QA signature uses no secure timestamp and is not a distributable download.
 MonoMark still needs its team/provisioning setup, an App Store record, screenshots, listing metadata, and verified public
 support/privacy pages. No store record, agreement, credential, upload, notarization submission, or release was changed.
-The new Mac icon is documented in [the icon brief](monomark.icon.md).
+The new Mac icon is documented in [the icon brief](monoleaf.icon.md).
 
 Large-document native resource budgets, cross-viewport selection, large-table printing, provider grants, obscured PNG
 capture, multiple displays, and physical mobile acceptance remain open in the linked tracker.
@@ -76,15 +76,15 @@ They do not satisfy the native performance release gate.
 The refreshed unsigned trial ZIP uses committed source a37978c1e9f2 and includes the compiled Mac icon and privacy manifest.
 It supports macOS 15 or later on Apple silicon and Intel. The archive contains 5,957,866 bytes.
 ZIP integrity, exact renderer resources, license, launcher executable permission, architecture, and revision checks pass.
-The [package record](monomark.package.json) contains its SHA-256 checksum.
-The [final artifact test](monomark.final-artifact-smoke.json) verifies actual equation, image, and diagram PNG pixels
+The [package record](monoleaf.package.json) contains its SHA-256 checksum.
+The [final artifact test](monoleaf.final-artifact-smoke.json) verifies actual equation, image, and diagram PNG pixels
 through an isolated pasteboard. It also verifies cancellation after document replacement and unchanged fixture source.
 This package has no distribution signature or notarization and remains a local trial artifact.
 
 
 ## Bounded tables and native print acceptance
 
-The [current native evidence](monomark.table-print-smoke.json) verifies bounded viewing of 20,000 rows and exact whole-table clipboard text. A 240-row fixture prints to 12 PDF pages. PDF text contains every row. First, middle, and final pages were rendered and inspected. The source stays unchanged, and the reading view returns afterward. Physical printer and arbitrary paper acceptance remains separate.
+The [current native evidence](monoleaf.table-print-smoke.json) verifies bounded viewing of 20,000 rows and exact whole-table clipboard text. A 240-row fixture prints to 12 PDF pages. PDF text contains every row. First, middle, and final pages were rendered and inspected. The source stays unchanged, and the reading view returns afterward. Physical printer and arbitrary paper acceptance remains separate.
 
 A synchronous test without panels first produced an excessive temporary PDF. WebKit computes print page ranges asynchronously. The native test and application now retain the print DOM until AppKit's completion callback. This follows Apple's [print operation contract](https://developer.apple.com/documentation/appkit/nsprintoperation) and the asynchronous pagination behavior in [WebKit's printing view](https://github.com/WebKit/WebKit/blob/main/Source/WebKit/UIProcess/mac/WKPrintingView.mm). The failed temporary PDF was removed.
 
@@ -93,23 +93,23 @@ Print jobs reject more than 5,000 blocks, 16 MiB of rendered HTML, or 100,000 re
 
 ## External-edit and automation checkpoint
 
-The [native reattachment report](monomark.reattachment-smoke.json) verifies full-index quote recovery past 600 inserted paragraphs. Navigation and export use the current section and line. Duplicate and deleted quotes remain unattached. This closes #20, including ambiguity across unloaded blocks. The original saved anchor remains unchanged. Recovery reuses canonical worker text and caps its quote cache at 256 entries.
+The [native reattachment report](monoleaf.reattachment-smoke.json) verifies full-index quote recovery past 600 inserted paragraphs. Navigation and export use the current section and line. Duplicate and deleted quotes remain unattached. This closes #20, including ambiguity across unloaded blocks. The original saved anchor remains unchanged. Recovery reuses canonical worker text and caps its quote cache at 256 entries.
 
 The native/browser automation host was retried and remains unavailable. The native pipe failed to start, and the browser host returned unavailable. This prevents interactive acceptance and store screenshots through the supported automation surface. Provider grants, accessibility/focus, physical displays/devices, reference-machine resource budgets, and signed distribution remain separate open gates. Existing signed archive/export evidence still concerns the earlier 0.1.0 build. It does not establish a signed 1.0.0 release.
 
 
 ## Lifecycle checkpoint on 18 November
 
-The [native lifecycle report](monomark.lifecycle-smoke.json) passes tab restoration, renderer release/reactivation, Find focus, duplicate filenames, reload choices, rename/deletion recovery, and workspaces. Regression fixes preserve drafts after replacement/rename and prevent stale history writes after deletion. The new history migration preserves old records and rejects future schemas. Current Core coverage is 94.43%, with 136 Core and 137 renderer tests passing. Signed provider grants, physical displays, performance budgets, appearance/accessibility, and distribution checks remain separate.
+The [native lifecycle report](monoleaf.lifecycle-smoke.json) passes tab restoration, renderer release/reactivation, Find focus, duplicate filenames, reload choices, rename/deletion recovery, and workspaces. Regression fixes preserve drafts after replacement/rename and prevent stale history writes after deletion. The new history migration preserves old records and rejects future schemas. Current Core coverage is 94.43%, with 136 Core and 137 renderer tests passing. Signed provider grants, physical displays, performance budgets, appearance/accessibility, and distribution checks remain separate.
 
 
 ## Native diagnostics and performance checkpoint on 18 November
 
-The [native performance report](monomark.native-performance.json) records actual WebKit workloads on the 64 GiB M5 Pro. Both mixed 1 MiB and 10 MiB documents render math, Mermaid, syntax highlighting, and a local image. Full-index search and distant navigation pass. Source hashes remain unchanged. The sampler keeps the main process separate from an explicit main-plus-all-WebKit upper bound. Other applications contribute to that upper bound. These development-host results do not establish slower-machine or calibrated energy acceptance.
+The [native performance report](monoleaf.native-performance.json) records actual WebKit workloads on the 64 GiB M5 Pro. Both mixed 1 MiB and 10 MiB documents render math, Mermaid, syntax highlighting, and a local image. Full-index search and distant navigation pass. Source hashes remain unchanged. The sampler keeps the main process separate from an explicit main-plus-all-WebKit upper bound. Other applications contribute to that upper bound. These development-host results do not establish slower-machine or calibrated energy acceptance.
 
 The 1 MiB workload reached a captured frame in about 0.2 seconds. The 10 MiB workload took about 1.2 seconds. The main process peaked at about 92 MB and 130 MB, respectively. These app-only figures exclude WebKit. Idle main-process CPU measured 0–0.4% of one core across five-second samples. The report retains complete timings, combined upper bounds, and sampling limits. A process-exit counter regression and stream-phase regression were corrected before accepting the sampler result.
 
-The new `--smoke-test -` output keeps images in app-owned temporary storage and sends JSON through stdout. The [signed artifact report](monomark.signed-artifact-smoke.json) passes visible/hidden PNG pixels, clipboard round trips, copy ordering, and source preservation. It uses a separate sandboxed Developer ID QA copy without a secure timestamp. The combined signed review still needs investigation. It must not be counted as passing from artifact-only evidence.
+The new `--smoke-test -` output keeps images in app-owned temporary storage and sends JSON through stdout. The [signed artifact report](monoleaf.signed-artifact-smoke.json) passes visible/hidden PNG pixels, clipboard round trips, copy ordering, and source preservation. It uses a separate sandboxed Developer ID QA copy without a secure timestamp. The combined signed review still needs investigation. It must not be counted as passing from artifact-only evidence.
 
 The 1.0.0 build 84 archive from clean revision be10919 passes signature and matching-symbol checks. After the owner signed into Xcode, local export reached Apple's membership service. Apple now requires acceptance of the latest Program License Agreement before it can create the missing Mac App Store profile. No upload, notarization submission, or App Review submission occurred.
 
@@ -118,25 +118,25 @@ The development-signed UI app and runner now share Outcrop's Team ID. The former
 
 ## Signed distribution and presentation checkpoint
 
-The signed combined review and signed lifecycle checks now pass. The [review report](monomark.signed-review-smoke.json) covers annotations, exports, implicit links, long selections, large tables, and PDF output. The [lifecycle report](monomark.signed-lifecycle-smoke.json) covers tabs, reload, source replacement, rename/deletion recovery, workspaces, and Find focus. Real external file/provider grants remain separate.
+The signed combined review and signed lifecycle checks now pass. The [review report](monoleaf.signed-review-smoke.json) covers annotations, exports, implicit links, long selections, large tables, and PDF output. The [lifecycle report](monoleaf.signed-lifecycle-smoke.json) covers tabs, reload, source replacement, rename/deletion recovery, workspaces, and Find focus. Real external file/provider grants remain separate.
 
-Both local distribution routes succeed for the clean 1.0.0 build 84 preflight. The [distribution record](monomark.distribution-preflight.json) records its source revision, package checksum, architectures, and signing checks. The App Store installer uses Outcrop's installer certificate. The downloadable app uses Developer ID, hardened runtime, and a secure timestamp. It is not notarized. Neither route was uploaded or submitted. The final candidate must include the next verified diagnostics checkpoint.
+Both local distribution routes succeed for the clean 1.0.0 build 84 preflight. The [distribution record](monoleaf.distribution-preflight.json) records its source revision, package checksum, architectures, and signing checks. The App Store installer uses Outcrop's installer certificate. The downloadable app uses Developer ID, hardened runtime, and a secure timestamp. It is not notarized. Neither route was uploaded or submitted. The final candidate must include the next verified diagnostics checkpoint.
 
-The [presentation report](monomark.presentation-smoke.json) passes native Light/Dark chrome, rich Markdown colors, System-mode propagation through app-local AppKit appearance changes, mode retention after reload, enlarged type, document landmarks, named/focusable artifact actions, and reversible single-display presentation. Native captures are actual 2560 × 1600 RGB compositor images of the test app's own window. The earlier view-cache capture omitted compositor effects and falsely showed dark file labels. All proposed UI workarounds were removed. The supported currentProcess capture requires no general Screen Recording grant.
+The [presentation report](monoleaf.presentation-smoke.json) passes native Light/Dark chrome, rich Markdown colors, System-mode propagation through app-local AppKit appearance changes, mode retention after reload, enlarged type, document landmarks, named/focusable artifact actions, and reversible single-display presentation. Native captures are actual 2560 × 1600 RGB compositor images of the test app's own window. The earlier view-cache capture omitted compositor effects and falsely showed dark file labels. All proposed UI workarounds were removed. The supported currentProcess capture requires no general Screen Recording grant.
 
-Four actual-window screenshot drafts now show reading, rich content in Dark mode, comments, and Notes using synthetic documents. Source bytes remain unchanged. The runtime dependency audit reports zero known vulnerabilities. The unsupported in-process SwiftUI accessibility probe does not establish VoiceOver acceptance. The [manual release checks](monomark.manual-release-checks.md) retain real provider dialogs, VoiceOver, physical multi-display behavior, reference-machine resources, and final store-account review. Physical mobile checks remain outside the first Mac submission.
+Four actual-window screenshot drafts now show reading, rich content in Dark mode, comments, and Notes using synthetic documents. Source bytes remain unchanged. The runtime dependency audit reports zero known vulnerabilities. The unsupported in-process SwiftUI accessibility probe does not establish VoiceOver acceptance. The [manual release checks](monoleaf.manual-release-checks.md) retain real provider dialogs, VoiceOver, physical multi-display behavior, reference-machine resources, and final store-account review. Physical mobile checks remain outside the first Mac submission.
 
 
 ## Exact candidate 1.0.0 build 86
 
-The [candidate record](monomark.release-candidate.json) supersedes build 84 preflight for final local testing. Clean source 89853dba9ca7 exports successfully as a Mac Store installer and a Developer ID app. Both Mac architectures and matching debug symbols verify. The Developer ID signature includes hardened runtime and a secure timestamp. The local ZIP passes integrity verification. Package and ZIP checksums are recorded.
+The [candidate record](monoleaf.release-candidate.json) supersedes build 84 preflight for final local testing. Clean source 89853dba9ca7 exports successfully as a Mac Store installer and a Developer ID app. Both Mac architectures and matching debug symbols verify. The Developer ID signature includes hardened runtime and a secure timestamp. The local ZIP passes integrity verification. Package and ZIP checksums are recorded.
 
-The exact signed candidate passes [review](monomark.candidate-review-smoke.json), [lifecycle](monomark.candidate-lifecycle-smoke.json), [appearance/presentation](monomark.candidate-presentation-smoke.json), and [artifact clipboard](monomark.candidate-artifacts-smoke.json) acceptance. Execution used this ARM64 M5 Pro. Intel and minimum-macOS runtime acceptance remain unexecuted. The native/browser interaction host was retried and remains unavailable. Real provider grants, VoiceOver, physical displays, reference-machine resources, and final store-account review remain in the manual checklist. No notarization submission, upload, or App Review submission occurred.
+The exact signed candidate passes [review](monoleaf.candidate-review-smoke.json), [lifecycle](monoleaf.candidate-lifecycle-smoke.json), [appearance/presentation](monoleaf.candidate-presentation-smoke.json), and [artifact clipboard](monoleaf.candidate-artifacts-smoke.json) acceptance. Execution used this ARM64 M5 Pro. Intel and minimum-macOS runtime acceptance remain unexecuted. The native/browser interaction host was retried and remains unavailable. Real provider grants, VoiceOver, physical displays, reference-machine resources, and final store-account review remain in the manual checklist. No notarization submission, upload, or App Review submission occurred.
 
 
 ## Final public-page and questionnaire preparation
 
-Both live canonical URLs return HTTP 200. Their current content does not name MonoMark. Prepared support and privacy additions now pass website tests, generated markup/link checks, and Wrangler 4.152.0 deployment preview. The [public-page record](monomark.public-pages.json) keeps publication pending. The proposed store answers at AppStore/STORE-ANSWERS.md cover current age-rating definitions, native privacy, encryption metadata, and the selected listing fields. They are not entered in App Store Connect.
+Both live canonical URLs return HTTP 200. Their current content does not name MonoMark. Prepared support and privacy additions now pass website tests, generated markup/link checks, and Wrangler 4.152.0 deployment preview. The [public-page record](monoleaf.public-pages.json) keeps publication pending. The proposed store answers at AppStore/STORE-ANSWERS.md cover current age-rating definitions, native privacy, encryption metadata, and the selected listing fields. They are not entered in App Store Connect.
 
 The CUA host remains unavailable. The supported macOS accessibility fallback returns false for UI automation. The owner was asked to enable the needed access or perform manual checks. No notarization profile appeared in the default Keychain lookup, and no relevant credential variables are available. The owner was asked to create a secure Outcrop profile in Terminal. No secret was requested in chat. These are access requirements, not failing app functionality.
 

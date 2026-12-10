@@ -27,7 +27,7 @@ Use the upstream reproducer and normal regression/build checks to verify the upd
 4. Run the affected physical scenarios, platform tests/builds and repository checks before committing.
 5. Archive the new clean source with its numeric revision build. Preserve build 123 as historical evidence.
 6. Install the exact Release device copy and public example documents for owner testing.
-7. Record results in candidate/device receipts, monomark.status.md, monomark.issues.json, CONVERSATION.md and agentknowledge/history.jsonl.
+7. Record results in candidate/device receipts, monoleaf.status.md, monoleaf.issues.json, CONVERSATION.md and agentknowledge/history.jsonl.
 
 No pattern is required. The existing sanitizer interface and native test helpers suffice.
 No Markdown-rendering or persistence interface changes are planned. The Mac submission artifact remains unchanged.
@@ -44,7 +44,7 @@ Build 125 remains a historical candidate. These defects block mobile readiness.
 4. Stabilize range mounting in renderer/src/host.mjs and page-layout.mjs if required. Retain bounded rendering and fragment jumps.
 5. Verify bottom scrolling in real WebKit and the picker on phone/tablet. Run relevant renderer/core/platform checks.
 6. Update MobileUITests/MobileReaderUITests.swift, renderer/test/host.test.mjs and applicable layout tests.
-7. Record evidence in this plan, monomark.status.md, monomark.issues.json, CONVERSATION.md, CHANGELOG.md and history.jsonl.
+7. Record evidence in this plan, monoleaf.status.md, monoleaf.issues.json, CONVERSATION.md, CHANGELOG.md and history.jsonl.
 
 No pattern required: existing view state and small renderer functions suffice.
 The importer keeps the existing URL/session interfaces. Rendering retains worker range messages and bounded node counts.

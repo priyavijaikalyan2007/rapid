@@ -86,7 +86,7 @@
       "id": 6388330712,
       "url": "https://github.com/priyavijaikalyan2007/rapid/issues/11",
       "progress": "in progress",
-      "evidence": "specs/monomark.lifecycle-smoke.json",
+      "evidence": "specs/monoleaf.lifecycle-smoke.json",
       "remaining": "External file/folder access, QA notes and highlighted multiline comments survive restart. Downloaded Proton Drive export reopens after restart. Far reading-position and offline/evicted-provider recovery remain.",
       "currentEvidence": "specs/monoleaf.update11-completion.json"
     },
@@ -109,7 +109,7 @@
       "id": 6388331466,
       "url": "https://github.com/priyavijaikalyan2007/rapid/issues/14",
       "progress": "reference-hardware measurements pending",
-      "evidence": "specs/monomark.native-performance.json",
+      "evidence": "specs/monoleaf.native-performance.json",
       "remaining": "Slower-machine resource budgets and calibrated energy. Main process and conservative all-WebKit measurements are separate."
     },
     "large-print-selection": {
@@ -117,7 +117,7 @@
       "id": 6388331615,
       "url": "https://github.com/priyavijaikalyan2007/rapid/issues/15",
       "progress": "closed",
-      "evidence": "specs/monomark.table-print-smoke.json"
+      "evidence": "specs/monoleaf.table-print-smoke.json"
     },
     "copy-formats": {
       "number": 16,
@@ -132,14 +132,14 @@
       "url": "https://github.com/priyavijaikalyan2007/rapid/issues/17",
       "progress": "closed",
       "commit": "dc5e8bc",
-      "evidence": "specs/monomark.clipboard-smoke.json"
+      "evidence": "specs/monoleaf.clipboard-smoke.json"
     },
     "appearance": {
       "number": 18,
       "id": 6388332339,
       "url": "https://github.com/priyavijaikalyan2007/rapid/issues/18",
       "progress": "closed",
-      "evidence": "specs/monomark.presentation-smoke.json",
+      "evidence": "specs/monoleaf.presentation-smoke.json",
       "commit": "89853db"
     },
     "annotation-store": {
@@ -155,7 +155,7 @@
       "url": "https://github.com/priyavijaikalyan2007/rapid/issues/20",
       "progress": "closed",
       "commit": "639ab63",
-      "evidence": "specs/monomark.reattachment-smoke.json"
+      "evidence": "specs/monoleaf.reattachment-smoke.json"
     },
     "annotation-sidebar": {
       "number": 21,
@@ -321,7 +321,7 @@
       "url": "https://github.com/priyavijaikalyan2007/rapid/issues/65",
       "parent": 8,
       "progress": "direct-download notarization/distribution pending",
-      "evidence": "specs/monomark.release-candidate.json",
+      "evidence": "specs/monoleaf.release-candidate.json",
       "remaining": "Current candidate needs matching notarization and approved direct distribution. First App Store release is published. Next feature update is #107.",
       "currentEvidence": "specs/monoleaf.issue-audit.json"
     },
@@ -369,7 +369,7 @@
       "releaseBlocker": false,
       "commit": "f55ac82",
       "verifiedBuild": 93,
-      "evidence": "specs/monomark.release-candidate.json",
+      "evidence": "specs/monoleaf.release-candidate.json",
       "closedDate": "2026-11-21"
     },
     "metadata-only-reloads": {
@@ -381,7 +381,7 @@
       "releaseBlocker": false,
       "commit": "611b776",
       "verifiedBuild": 93,
-      "evidence": "specs/monomark.release-candidate.json",
+      "evidence": "specs/monoleaf.release-candidate.json",
       "closedDate": "2026-11-21"
     },
     "maximized-startup": {
@@ -393,7 +393,7 @@
       "releaseBlocker": false,
       "commit": "c1bab98",
       "verifiedBuild": 93,
-      "evidence": "specs/monomark.release-candidate.json",
+      "evidence": "specs/monoleaf.release-candidate.json",
       "closedDate": "2026-11-21"
     },
     "mobile-universal-purchase": {
@@ -755,33 +755,35 @@
       "url": "https://github.com/priyavijaikalyan2007/rapid/issues/107",
       "parent": 8,
       "category": "release",
-      "progress": "Signed1.1.0 build154 and selected native checks verified. Manual/provider decisions and release operations remain.",
+      "progress": "Build 154 superseded. Canonical naming, storage migration and category Settings need a fresh signed candidate.",
       "evidence": "specs/monoleaf.update11-candidate154.json",
-      "currentEvidence": "specs/monoleaf.update11-candidate154.json",
-      "remaining": "Manual sharing, selected device checks and approved release operations. Clean signed 1.1.0 build 154 is verified and installed locally."
+      "currentEvidence": "specs/monoleaf.naming-settings.json",
+      "remaining": "Prepare a clean signed candidate after source completion. Existing manual and external acceptance gaps remain tracked separately."
     },
     "canonical-naming": {
       "number": 108,
       "url": "https://github.com/priyavijaikalyan2007/rapid/issues/108",
       "parent": 8,
       "category": "task",
-      "progress": "in progress",
-      "evidence": "specs/monoleaf.naming-settings.json"
+      "progress": "closed",
+      "evidence": "specs/monoleaf.naming-settings.json",
+      "implementation": "de4d2c8"
     },
     "canonical-storage": {
       "number": 109,
       "url": "https://github.com/priyavijaikalyan2007/rapid/issues/109",
       "parent": 6,
       "category": "bug",
-      "progress": "in progress",
-      "evidence": "specs/monoleaf.naming-settings.json"
+      "progress": "closed",
+      "evidence": "specs/monoleaf.naming-settings.json",
+      "implementation": "9803a34"
     },
     "canonical-settings": {
       "number": 110,
       "url": "https://github.com/priyavijaikalyan2007/rapid/issues/110",
       "parent": 2,
       "category": "feature",
-      "progress": "in progress",
+      "progress": "implemented and verified; committed evidence pending final issue update",
       "evidence": "specs/monoleaf.naming-settings.json"
     }
   },

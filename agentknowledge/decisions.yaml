@@ -455,5 +455,17 @@
       "src/monoleaf/apple/Core/ReadingDataRelocator.swift",
       "specs/monoleaf.naming-settings.plan.md"
     ]
+  },
+  {
+    "id": "ADR-037",
+    "title": "Use adaptive native category navigation for reader Settings",
+    "date": "2026-12-10",
+    "status": "Accepted",
+    "context": "The owner requests a category sidebar and detail pane instead of a long Settings Form. NavigationSplitView gives Mac and regular iPad widths two panes and compact mobile sizes a native navigation stack. Fonts and text sizes have separate pages. Existing preference bindings and automatic persistence remain unchanged. Reset and Done share a persistent horizontal footer.",
+    "files": [
+      "src/monoleaf/apple/Shared/ReaderSettings.swift",
+      "src/monoleaf/apple/Shared/ReaderSettingsCategory.swift",
+      "src/monoleaf/apple/MobileUITests/MobileSettingsUITests.swift"
+    ]
   }
 ]

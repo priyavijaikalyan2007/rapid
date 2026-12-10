@@ -32,4 +32,4 @@ Current passing evidence includes 138 Core tests, 138 renderer tests, native cli
 The [release issue](https://github.com/priyavijaikalyan2007/rapid/issues/65) tracks distribution separately from feature acceptance.
 Mac App Store submission remains pending until its selected acceptance gates and account/material checks pass.
 
-Full-app compositor screenshots now have four synthetic drafts. The [manual release checks](monomark.manual-release-checks.md) list the remaining interactive and physical acceptance.
+Full-app compositor screenshots now have four synthetic drafts. The [manual release checks](monoleaf.manual-release-checks.md) list the remaining interactive and physical acceptance.

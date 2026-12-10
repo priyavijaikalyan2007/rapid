@@ -23,7 +23,9 @@ Opening a folder creates a workspace. The menu above Files switches among the 40
 Switching resumes the last available document or displays an empty Files tree. Existing tabs keep their own workspace.
 Forget This Workspace removes its menu record and keeps files, history, highlights, and notes.
 Workspace records and granted folder bookmarks live in a separate local SQLite database.
-Settings offers System, Light, and Dark modes. Mac presentation fills only the active window's display.
+Settings groups controls by category. Mac and iPad show a category sidebar and a focused detail pane.
+Compact mobile windows use native navigation between categories and controls. Reset and Done stay available.
+Settings > Appearance offers System, Light, and Dark modes. Mac presentation fills only the active window's display.
 The right inspector provides colored highlights, quote comments, and Markdown or plain-text reading notes.
 Annotation panels support expansion, collapse, quote jumps, and search. Notes provide separate search with standard Mac Find commands.
 Font selectors include installed system families. About shows version/build/revision details, and Help works offline.
@@ -150,7 +152,7 @@ Multi-display behavior and physical mobile devices need direct acceptance tests.
 Selections span unloaded blocks without mounting them. Clipboard text has a 128 MiB UTF-8 limit. Highlights retain at most 128 anchors and 16,000 UTF-16 units per quoted block.
 Reading notes support up to 1 MiB of UTF-8 text. Unattached quotations remain visible in the inspector.
 Quote reattachment across extensive external edits needs further acceptance work.
-Settings > Customize Colors edits separate light and dark palettes for headings, captions, equations, block quotes, and tables.
+Settings > Appearance > Customize Colors edits separate light and dark palettes for headings, captions, equations, block quotes, and tables.
 Eight named swatches and Default/Neutral/Ocean/Forest presets keep choices bounded and readable.
 Reset affects only the selected palette. Use as Defaults also retains palette choices for new documents.
 Reader text colors use at least 4.5:1 contrast against their selected surfaces. Diagram colors and syntax tokens remain separate.
@@ -171,7 +173,7 @@ The test does not replace the user's clipboard or read private documents.
 
 ## Reload and command-line opening
 
-Settings includes Automatically reload changed files. The default is on. Direct writes and atomic editor
+Settings > Reading layout includes Automatically reload changed files. The default is on. Direct writes and atomic editor
 replacements are coalesced. When the option is off, a notice marks external changes. Refresh reads the latest
 content without replacing local notes. Reading position remains attached to the current document.
 

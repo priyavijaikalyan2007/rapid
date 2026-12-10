@@ -15,6 +15,7 @@ final class MobileReaderUITests: XCTestCase
         app.launch()
         expectDocument("Mobile first document", in: app)
         openSettings(in: app)
+        SettingsNavigation.select("Remote content", in: app)
         let enabled = app.switches["remote-content-enabled"]
         revealRemoteControl(enabled, in: app)
         enabled.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5)).tap()
@@ -35,6 +36,7 @@ final class MobileReaderUITests: XCTestCase
         app.launch()
         expectDocument("Mobile first document", in: app)
         openSettings(in: app)
+        SettingsNavigation.select("Remote content", in: app)
         revealRemoteControl(enabled, in: app)
         XCTAssertEqual(enabled.value as? String, "0")
     }
@@ -46,6 +48,7 @@ final class MobileReaderUITests: XCTestCase
         app.launch()
         expectDocument("Remote cached document", in: app)
         openSettings(in: app)
+        SettingsNavigation.select("Remote content", in: app)
         let offline = app.switches["remote-content-offline"]
         revealRemoteControl(offline, in: app)
         offline.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5)).tap()
@@ -459,6 +462,7 @@ final class MobileReaderUITests: XCTestCase
         app.launch()
         expectDocument("Mobile first document", in: app)
         openSettings(in: app)
+        SettingsNavigation.select("Reading layout", in: app)
         let gutter = app.switches["Show source line numbers"]
         XCTAssertTrue(gutter.waitForExistence(timeout: 5))
         gutter.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5)).tap()
@@ -469,6 +473,7 @@ final class MobileReaderUITests: XCTestCase
         app.launch()
         expectDocument("Mobile first document", in: app)
         openSettings(in: app)
+        SettingsNavigation.select("Reading layout", in: app)
         XCTAssertEqual(app.switches["Show source line numbers"].value as? String, "1")
     }
 

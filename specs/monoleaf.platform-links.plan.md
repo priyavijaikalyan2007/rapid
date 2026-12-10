@@ -22,5 +22,5 @@ Preserve the existing single-link fallback for applications without platform sel
 Observe fail-first configuration and publication tests. Then implement the helper and shared rendering.
 Run website, lint, smoke and repository checks. Commit, push and deploy through the existing command.
 Verify all three labels and selected-platform links on both public domains and Apple's selected view.
-Record evidence in monoleaf.platform-links-deployment.json, monomark.issues.json, monomark.status.md,
+Record evidence in monoleaf.platform-links-deployment.json, monoleaf.issues.json, monoleaf.status.md,
 CONVERSATION.md and agentknowledge/history.jsonl. Preserve unrelated owner edits.

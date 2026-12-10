@@ -5,9 +5,9 @@ Repository: rapid
 File GUID: 1032d5e8-8419-42b3-b343-1e49a760ed6a
 Created: 2026
 -->
-<!-- AGENT: Implementation boundaries, interfaces, files, test sequence, and evidence for MonoMark. -->
+<!-- AGENT: Implementation boundaries, interfaces, files, test sequence, and evidence for Monoleaf. -->
 
-# MonoMark implementation plan
+# Monoleaf implementation plan
 
 ## Annotation stage
 
@@ -42,7 +42,7 @@ PreviewLoader reads a bounded prefix and never records a history visit.
 Native UI files under `apple/Shared/` define ReaderSession, ReaderView, ReaderWebView, ResourceHandler,
 ReaderSettings, and SidebarView. `apple/Mac/` owns the application delegate, window controller, and native menus.
 `apple/Mobile/` owns the SwiftUI entry point and native document picker.
-`apple/MonoMark.xcodeproj/`, application property lists, and entitlements define explicit platform targets.
+`apple/Monoleaf.xcodeproj/`, application property lists, and entitlements define explicit platform targets.
 `Package.swift` and `apple/Tests/` exercise the native core independently of views.
 
 Renderer files under `renderer/src/` define parser, parser worker, document host, virtual viewport,
@@ -72,7 +72,7 @@ Implement each tested contract and extend failure tests before adding new behavi
 Run native and JavaScript coverage and inspect packaged resources and offline loading.
 Compile Mac active and generic destinations and iOS simulator and device targets without signing.
 Run a real WebKit smoke check and synthetic large-document benchmarks before recording architecture acceptance.
-Run repository regression and source checks. Record existing failures separately from MonoMark failures.
+Run repository regression and source checks. Record existing failures separately from Monoleaf failures.
 Verify native interactions where the host permits. Multi-display and physical-device claims require direct evidence.
 
 The prototype must report source bytes, block count, parse duration, first visible content, resident memory,
@@ -143,7 +143,7 @@ No new pattern required. Small native test adapters and the existing snapshot bo
 
 ## Development package checks
 
-Bundle the complete project license in Renderer/MonoMark-LICENSE.txt and retain dependency notices.
+Bundle the complete project license in Renderer/Monoleaf-LICENSE.txt and retain dependency notices.
 Anchor generated renderer cleanup to build.mjs rather than the caller's working directory.
 Add actual output tests for the license and obsolete-file removal before changing build.mjs.
 Verify active/universal Mac and mobile builds, exact renderer resource membership, architectures, and ZIP integrity.

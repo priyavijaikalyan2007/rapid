@@ -22,7 +22,7 @@ Use clean133 production source and a Release Simulator build. Validate dimension
 Compare screenshots to verified signed resources and owner-confirmed behavior. Do not inspect personal documents or reading data.
 Check native Files selection and reopen using synthetic examples. Keep unexecuted cloud-provider checks explicit.
 
-Update MOBILE-LISTING.md, monomark.status.md, monomark.issues.json, CONVERSATION.md, agentknowledge/history.jsonl,
+Update MOBILE-LISTING.md, monoleaf.status.md, monoleaf.issues.json, CONVERSATION.md, agentknowledge/history.jsonl,
 mobile release/screenshot/submission receipts and this plan as actual results become available.
 Read the live iOS listing and review/privacy/compliance fields. Preserve Free, Outcrop Inc and manual release.
 Upload the verified existing archive, verify Apple processing, attach the correct build and submit for review when checks pass.

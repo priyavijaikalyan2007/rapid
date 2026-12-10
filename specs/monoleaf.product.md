@@ -7,17 +7,17 @@ File GUID: 8ab87515-8655-40ca-a106-56deed7a5a35
 Created: 2026
 -->
 
-<!-- AGENT: Captures MonoMark requirements and separates proposed design from verified implementation. -->
+<!-- AGENT: Captures Monoleaf requirements and separates proposed design from verified implementation. -->
 
-# MonoMark product brief
+# Monoleaf product brief
 
 Recorded on 13 November 2026. The owner approved the product baseline and supplied further refinements.
-Implementation started. See monomark.status.md for current evidence and remaining acceptance limits.
-The owner selected MonoMark after considering MacDownMono. Name availability remains unverified.
+Implementation started. See monoleaf.status.md for current evidence and remaining acceptance limits.
+The published app name is Monoleaf. The App Store listing is https://apps.apple.com/us/app/monoleaf/id6837811940.
 
 ## Product goal
 
-MonoMark is a fast, read-only Markdown viewer centered on clear monospace text and document navigation.
+Monoleaf is a fast, read-only Markdown viewer centered on clear monospace text and document navigation.
 macOS is the primary target. iOS and iPadOS are secondary targets, ideally using the same rendering features.
 The owner permits a smaller mobile feature set when platform limits require it.
 Speed, low memory use, low CPU use, and viewing clarity guide implementation choices.
@@ -36,7 +36,7 @@ The main area displays the active document tab. The app does not edit Markdown f
 | Files | Show a folder tree of Markdown files when a folder is opened. Selecting a file changes the document. |
 | Contents | Show nested headings and child entries for figures, tables, and other navigable objects. |
 | Links | List embedded links and sources so the reader can navigate or copy them. |
-| Link actions | Offer navigation and copying on hover. Open external links in the browser and local Markdown links in MonoMark. |
+| Link actions | Offer navigation and copying on hover. Open external links in the browser and local Markdown links in Monoleaf. |
 | Typography | Configure the monospace font and sizes for headings, body text, and other text elements. |
 | Rendering | Support LaTeX-style math, Mermaid diagrams, highlighted code, emoji, images, and complex Markdown. |
 | Platforms | Prioritize macOS. Preserve a path to comparable iPhone and iPad behavior. |
@@ -85,7 +85,7 @@ Use the same destination rules in the document, sidebar, and context menus.
 | Destination | Proposed action |
 | --- | --- |
 | Current-document fragment | Scroll to the target within the current document. |
-| Local Markdown file, optionally with a fragment | Open the file in MonoMark, then navigate to the fragment. |
+| Local Markdown file, optionally with a fragment | Open the file in Monoleaf, then navigate to the fragment. |
 | HTTP or HTTPS address | Open the system browser after the user selects navigation. |
 | Other local file or supported system scheme | Use an explicit platform action after validating the destination and access. |
 | Missing, denied, or unsafe destination | Explain the failure and retain the current document. |
@@ -99,7 +99,7 @@ On touch devices, use a long-press menu. Hover must not be the only way to reach
 
 Store reading positions, per-file preferences, and viewing history persistently within the user's local application data.
 Use OS-provided directories under the user's home or app container, rather than a hardcoded home path.
-On a nonsandboxed Mac, the proposed durable location is `~/Library/Application Support/MonoMark/`.
+On a nonsandboxed Mac, the proposed durable location is `~/Library/Application Support/Monoleaf/`.
 Use the sandbox-resolved Application Support directory on sandboxed Mac, iPhone, and iPad installations.
 Keep disposable rendering data in the corresponding Caches directory. Never rely on purgeable caches for reading history or settings.
 This distinction follows [Apple's file-system guidance](https://developer.apple.com/documentation/foundation/using-the-file-system-effectively).
@@ -173,9 +173,9 @@ External web links retain their destination and navigation actions. Fetching rem
 Both window mode and single-display full-screen mode are required. Full screen applies only to the active document window.
 Enter full screen on the display that currently contains that window, even when the pointer is on another display.
 If the window spans displays, use the display containing the largest part of the window.
-Do not span displays, blank other displays, create mirrored document windows, or change the modes of other MonoMark windows.
+Do not span displays, blank other displays, create mirrored document windows, or change the modes of other Monoleaf windows.
 In an extended desktop, other displays must remain available for unrelated applications and windows.
-System-mirrored displays share a desktop. MonoMark must not alter that system configuration.
+System-mirrored displays share a desktop. Monoleaf must not alter that system configuration.
 
 Provide visible Enter Full Screen and Exit Full Screen commands in the View menu.
 Keep an exit control discoverable when window chrome is hidden. Full-screen reading must retain access to the sidebar.
@@ -320,9 +320,9 @@ The [table-cell styling](https://github.com/zed-industries/zed/blob/4fd48c02acb4
 uses a title-bar background for headers, a panel background on alternating body rows, and themed horizontal and vertical borders.
 This inspected path does not alternate column backgrounds. The observation comes from source review, not a visual test of Zed.
 
-Use a distinct header, subtle alternating rows, clear cell boundaries, adequate padding, and Markdown column alignment in MonoMark.
+Use a distinct header, subtle alternating rows, clear cell boundaries, adequate padding, and Markdown column alignment in Monoleaf.
 Provide an optional alternating-column style for readers who need stronger column tracking.
-Treat column banding as a MonoMark feature rather than a verified Zed behavior.
+Treat column banding as a Monoleaf feature rather than a verified Zed behavior.
 Choose row or column banding without stacking both into a distracting checkerboard.
 Use semantic platform colors, sufficient text contrast, and borders so color is not the only way to distinguish cells.
 Support light, dark, increased-contrast, and monochrome print appearances.
@@ -436,7 +436,7 @@ Mobile remains part of the product direction. A reduced feature set must be expl
 - Confirmation of remote-image defaults and any additional embedded content types.
 - Distribution method and release scope for the secondary mobile targets.
 
-The first native implementation and renderer exist. Tests and acceptance limits are recorded in monomark.status.md.
+The first native implementation and renderer exist. Tests and acceptance limits are recorded in monoleaf.status.md.
 
 ## Artifact copying, appearance, and document comments
 

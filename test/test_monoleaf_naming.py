@@ -49,7 +49,8 @@ class MonoleafNamingTests(unittest.TestCase):
             if value.get("isa") != "PBXFileReference" or value.get("sourceTree") != "<group>":
                 continue
             path = value.get("path")
-            if path and not (COMPONENT / "apple" / path).exists():
+            # Generated resources are created by the build, so clean checkouts must not require them.
+            if path and not path.startswith("../build/") and not (COMPONENT / "apple" / path).exists():
                 missing.append(path)
         self.assertEqual(missing, [])
 
