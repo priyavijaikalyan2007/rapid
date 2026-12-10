@@ -58,15 +58,25 @@ final class AnnotationController: ObservableObject
     private var noteTimer: Task<Void, Never>?
     private var queuedText = ""
 
-    init(databaseURL: URL? = nil)
+    init(databaseURL: URL? = nil, initializationError: Error? = nil)
     {
-        let testing = ProcessInfo.processInfo.arguments.contains("--smoke-test") ||
-            ProcessInfo.processInfo.arguments.contains("--demo")
-        let base = testing ? FileManager.default.temporaryDirectory
-            .appendingPathComponent("monomark-notes-\(UUID().uuidString)") :
-            URL.applicationSupportDirectory.appendingPathComponent("MonoMark")
         do
         {
+            if let initializationError
+            {
+                throw initializationError
+            }
+            let testing = ProcessInfo.processInfo.arguments.contains("--smoke-test") ||
+                ProcessInfo.processInfo.arguments.contains("--demo")
+            let base: URL
+            if databaseURL != nil || testing
+            {
+                base = FileManager.default.temporaryDirectory.appendingPathComponent("monoleaf-notes-\(UUID())")
+            }
+            else
+            {
+                base = try ReadingDataDirectory.prepare(in: .applicationSupportDirectory)
+            }
             store = try AnnotationStore(url: databaseURL ?? base.appendingPathComponent("annotations.sqlite"))
         }
         catch

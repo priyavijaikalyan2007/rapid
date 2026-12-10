@@ -591,5 +591,15 @@
       "MonoleafRemoteContent",
       "MonoleafRemoteMarkdown"
     ]
+  },
+  {
+    "name": "MonoleafReadingDataMigration",
+    "definition": "Moves legacy app-owned storage to the canonical Monoleaf folder before opening SQLite stores. A durable marker supports retry. Bounded updates relocate only app-owned paths while preserving reading data and external grants.",
+    "anchor_file": "src/app/monomark/apple/Core/ReadingDataDirectory.swift",
+    "related": [
+      "MonoMarkHistory",
+      "MonoMarkAnnotations",
+      "MonoMarkWorkspaces"
+    ]
   }
 ]

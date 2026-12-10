@@ -762,3 +762,14 @@ Release phone/tablet counterparts each pass the two file-picker and exact Notes 
 Their reader and Notes screenshots pass visual inspection. These are Simulator checks, not execution of the signed device package.
 There are 16 open issues after closing #5, including five parent trackers and 11 concrete follow-ups.
 See monoleaf.update11-completion.json and monoleaf.update11-candidate154.json. No new notarization, upload, submission or deployment occurred.
+
+
+## Canonical naming and settings, 10 December 2026
+
+The owner requests src/monoleaf, canonical active names, a Monoleaf data folder and native category settings.
+The published bundle identifier stays unchanged for App Store updates and sandbox access. Build 154 is superseded.
+Storage migration passes 12 synthetic cases, all 178 Core tests, 166 renderer tests and four platform builds.
+It preserves three SQLite stores, cached files, external paths, bookmarks and neutral preference keys.
+A durable marker resumes interrupted metadata updates. Conflicting folders are never overwritten.
+Help uses the canonical folder. Live personal data and the owner scheme remain untouched.
+Continue source naming/layout under #108 and category navigation under #110. See monoleaf.naming-settings.json.

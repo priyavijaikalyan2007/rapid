@@ -10,6 +10,12 @@ Created: 2026
 
 # Changelog
 
+## 10 December 2026
+
+### Fixed
+
+- Migrate existing reading data to the Monoleaf folder and preserve imported-document paths and local notes.
+
 ## 9 December 2026
 
 ### Added

@@ -93,14 +93,57 @@ final class ReaderSession: ObservableObject
         let temporary = arguments.contains("--smoke-test") || arguments.contains("--demo")
         // Injected test stores survive relaunch without reading the normal application container.
         let base = storageDirectory ?? (temporary ? FileManager.default.temporaryDirectory
-            .appendingPathComponent("monomark-smoke-\(UUID().uuidString)") :
-            URL.applicationSupportDirectory.appendingPathComponent("MonoMark"))
-        annotations = AnnotationController(databaseURL: base.appendingPathComponent("annotations.sqlite"))
+            .appendingPathComponent("monoleaf-smoke-\(UUID().uuidString)") :
+            ReadingDataDirectory.canonical(in: .applicationSupportDirectory))
+        let failure = Self.prepareStorage(temporary: temporary, override: storageDirectory)
+        annotations = AnnotationController(
+            databaseURL: base.appendingPathComponent("annotations.sqlite"), initializationError: failure
+        )
         importDirectory = base.appendingPathComponent("Imported Documents")
         settingsDefaults = defaults ?? (temporary ? nil : UserDefaults.standard)
         remoteSettings = RemoteContentSettings(defaults: settingsDefaults)
+        configureStore(base: base, failure: failure)
+        observeRemoteSettings()
+        refreshHistory()
+        bindAnnotations()
+    }
+
+    private func bindAnnotations()
+    {
+        annotations.changed = { [weak self] in
+            self?.sendAnnotations()
+        }
+        annotations.commentChanged = { [weak self] annotation in
+            self?.command(["type": "annotationComment", "id": annotation.id, "comment": annotation.comment])
+        }
+    }
+
+    private static func prepareStorage(temporary: Bool, override: URL?) -> Error?
+    {
+        guard !temporary, override == nil
+        else
+        {
+            return nil
+        }
         do
         {
+            _ = try ReadingDataDirectory.prepare(in: .applicationSupportDirectory)
+            return nil
+        }
+        catch
+        {
+            return error
+        }
+    }
+
+    private func configureStore(base: URL, failure: Error?)
+    {
+        do
+        {
+            if let failure
+            {
+                throw failure
+            }
             store = try HistoryStore(url: base.appendingPathComponent("history.sqlite"))
             if let data = settingsDefaults?.data(forKey: "reader-defaults"),
                let saved = try? JSONDecoder().decode(ReaderPreferences.self, from: data)
@@ -111,8 +154,13 @@ final class ReaderSession: ObservableObject
         }
         catch
         {
-            message = ReaderFailure.invalidStore.localizedDescription
+            logger.error("Reading-data storage initialization failed")
+            message = failure?.localizedDescription ?? ReaderFailure.invalidStore.localizedDescription
         }
+    }
+
+    private func observeRemoteSettings()
+    {
         remoteChanges = remoteSettings.$policy.dropFirst().sink
         { [weak self] _ in
             guard let self
@@ -127,13 +175,6 @@ final class ReaderSession: ObservableObject
                 message = "Remote loading settings changed. Open the URL again to use the new settings."
             }
             command(["type": "resources"])
-        }
-        refreshHistory()
-        annotations.changed = { [weak self] in
-            self?.sendAnnotations()
-        }
-        annotations.commentChanged = { [weak self] annotation in
-            self?.command(["type": "annotationComment", "id": annotation.id, "comment": annotation.comment])
         }
     }
 

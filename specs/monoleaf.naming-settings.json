@@ -1,0 +1,194 @@
+{
+  "date": "2026-12-10",
+  "status": "Storage migration implemented and verified. Source rename and settings navigation remain in progress.",
+  "issues": {
+    "naming": 108,
+    "storage": 109,
+    "settings": 110
+  },
+  "superseded_release_build": 154,
+  "storage": {
+    "canonical_folder": "Monoleaf",
+    "legacy_folder_read_only_recognition": "MonoMark",
+    "whole_directory_move": true,
+    "durable_retry_marker": true,
+    "sqlite_batch_size": 128,
+    "only_app_owned_path_prefixes_rewritten": true,
+    "document_identity_and_bookmark_bytes_preserved": true,
+    "external_paths_unchanged": true,
+    "canonical_legacy_collision_overwrite": false,
+    "failure_creates_empty_annotation_store": false,
+    "neutral_defaults_keys_unchanged": true,
+    "help_path_updated": true,
+    "restored_tab_paths_relocated": true,
+    "synthetic_cases_passed": 12,
+    "coverage": {
+      "ReadingDataDirectory.swift": {
+        "branches": {
+          "count": 0,
+          "covered": 0,
+          "notcovered": 0,
+          "percent": 0
+        },
+        "functions": {
+          "count": 9,
+          "covered": 9,
+          "percent": 100
+        },
+        "instantiations": {
+          "count": 9,
+          "covered": 9,
+          "percent": 100
+        },
+        "lines": {
+          "count": 80,
+          "covered": 80,
+          "percent": 100
+        },
+        "mcdc": {
+          "count": 0,
+          "covered": 0,
+          "notcovered": 0,
+          "percent": 0
+        },
+        "regions": {
+          "count": 34,
+          "covered": 34,
+          "notcovered": 0,
+          "percent": 100
+        }
+      },
+      "ReadingDataFailure.swift": {
+        "branches": {
+          "count": 0,
+          "covered": 0,
+          "notcovered": 0,
+          "percent": 0
+        },
+        "functions": {
+          "count": 1,
+          "covered": 1,
+          "percent": 100
+        },
+        "instantiations": {
+          "count": 1,
+          "covered": 1,
+          "percent": 100
+        },
+        "lines": {
+          "count": 11,
+          "covered": 11,
+          "percent": 100
+        },
+        "mcdc": {
+          "count": 0,
+          "covered": 0,
+          "notcovered": 0,
+          "percent": 0
+        },
+        "regions": {
+          "count": 5,
+          "covered": 5,
+          "notcovered": 0,
+          "percent": 100
+        }
+      },
+      "ReadingDataRelocator.swift": {
+        "branches": {
+          "count": 0,
+          "covered": 0,
+          "notcovered": 0,
+          "percent": 0
+        },
+        "functions": {
+          "count": 15,
+          "covered": 14,
+          "percent": 93.33333333333333
+        },
+        "instantiations": {
+          "count": 15,
+          "covered": 14,
+          "percent": 93.33333333333333
+        },
+        "lines": {
+          "count": 189,
+          "covered": 187,
+          "percent": 98.94179894179894
+        },
+        "mcdc": {
+          "count": 0,
+          "covered": 0,
+          "notcovered": 0,
+          "percent": 0
+        },
+        "regions": {
+          "count": 65,
+          "covered": 63,
+          "notcovered": 2,
+          "percent": 96.92307692307692
+        }
+      },
+      "ReadingState+Relocation.swift": {
+        "branches": {
+          "count": 0,
+          "covered": 0,
+          "notcovered": 0,
+          "percent": 0
+        },
+        "functions": {
+          "count": 2,
+          "covered": 2,
+          "percent": 100
+        },
+        "instantiations": {
+          "count": 2,
+          "covered": 2,
+          "percent": 100
+        },
+        "lines": {
+          "count": 12,
+          "covered": 12,
+          "percent": 100
+        },
+        "mcdc": {
+          "count": 0,
+          "covered": 0,
+          "notcovered": 0,
+          "percent": 0
+        },
+        "regions": {
+          "count": 2,
+          "covered": 2,
+          "notcovered": 0,
+          "percent": 100
+        }
+      }
+    },
+    "live_personal_data_migrated": false
+  },
+  "baseline": {
+    "core": 166,
+    "renderer": 166,
+    "repository": "passed"
+  },
+  "verification": {
+    "core": 178,
+    "renderer": 166,
+    "platform_builds": 4,
+    "repository": "passed",
+    "source_style": "passed",
+    "logs": [
+      "/tmp/monoleaf-migration-red.log",
+      "/tmp/monoleaf-migration-final-all.log",
+      "/tmp/monoleaf-migration-final-repository.log",
+      "/tmp/monoleaf-migration-final-style.log"
+    ]
+  },
+  "owner_scheme_preserved": true,
+  "release_actions": {
+    "uploaded": false,
+    "submitted": false,
+    "notarized": false,
+    "website_deployed": false
+  }
+}

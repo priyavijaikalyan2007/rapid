@@ -759,6 +759,30 @@
       "evidence": "specs/monoleaf.update11-candidate154.json",
       "currentEvidence": "specs/monoleaf.update11-candidate154.json",
       "remaining": "Manual sharing, selected device checks and approved release operations. Clean signed 1.1.0 build 154 is verified and installed locally."
+    },
+    "canonical-naming": {
+      "number": 108,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/108",
+      "parent": 8,
+      "category": "task",
+      "progress": "in progress",
+      "evidence": "specs/monoleaf.naming-settings.json"
+    },
+    "canonical-storage": {
+      "number": 109,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/109",
+      "parent": 6,
+      "category": "bug",
+      "progress": "in progress",
+      "evidence": "specs/monoleaf.naming-settings.json"
+    },
+    "canonical-settings": {
+      "number": 110,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/110",
+      "parent": 2,
+      "category": "feature",
+      "progress": "in progress",
+      "evidence": "specs/monoleaf.naming-settings.json"
     }
   },
   "refinements": {

@@ -186,8 +186,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate
             return
         }
         var first: NSWindow?
-        for record in records.prefix(100)
+        for saved in records.prefix(100)
         {
+            let record = saved.relocated(
+                from: ReadingDataDirectory.legacy(in: .applicationSupportDirectory),
+                to: ReadingDataDirectory.canonical(in: .applicationSupportDirectory)
+            )
             let controller = ReaderWindowController(application: self)
             controller.pendingRecord = record
             controller.session.isSuspended = true

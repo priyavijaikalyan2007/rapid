@@ -57,7 +57,7 @@ struct ReaderInformation: Sendable
             detail:
             """
             Highlights, comments, notes, reading positions, and settings stay on this device. On Mac, the \
-            Application Support folder contains a MonoMark folder. Reading data is separate from Markdown files. \
+            Application Support folder contains a Monoleaf folder. Existing reading data moves there on upgrade. Reading data is separate from Markdown files. \
             Clearing viewing history does not delete notes or highlights. Quit the Mac app before copying that \
             folder for a backup. On iPhone and iPad, the data stays in the app container.
             """

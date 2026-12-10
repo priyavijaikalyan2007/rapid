@@ -1582,3 +1582,13 @@ The isolated website notice draft, commit 878f1b6, passes 52 website tests, seve
 Request the concrete Apple upload/notarization and website publication decisions. Neither action has started.
 A later app-state refresh finds that the owner resumed normal reading. Preserve that session and leave distant-position acceptance unexecuted.
 No private source is opened or changed by the task, and no owner-selected document content enters the evidence records.
+
+
+User: "What do you need from me now? What do I need to do? But before we do that, a few more issues: 1) I see that the local folder for the app is still called MonoMark. Make sure that everything refers to monoleaf strictly. Then, I see that this app alone is nested under src/app/ whereas the other apps we were trying to build are under src/<name> directly. Monoleaf should be set up the same way too. 3) I see that the help also refers to monomark for the reading data folder: \"/Users/vijaikalyan/Library/Application Support/MonoMark\". This should refer to Monoleaf instead. 4) The settings page is just realllllllly long. I think it is best to have a split pane experience where teh category is on the left sidebar and the setting is in the center pane similar to Apple macOS settings. WDYT?"
+
+Implement the requested canonical source/data naming and native category settings before any new release action.
+Keep the published bundle identifier for update compatibility. Preserve the owner's separate scheme change.
+File #108/#109/#110 and rename the GitHub label to monoleaf.
+The first phase adds a resumable app-data migration with bounded SQLite path relocation.
+Twelve synthetic cases, all 178 Core and 166 renderer tests, four platform builds, repository and style checks pass.
+No live personal data is moved. Source layout and category navigation remain in progress. Build 154 is superseded.

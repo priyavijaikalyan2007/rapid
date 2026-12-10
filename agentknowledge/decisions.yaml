@@ -443,5 +443,17 @@
       "src/app/monomark/apple/Shared/ResourceHandler.swift",
       "specs/monoleaf.remote-content.plan.md"
     ]
+  },
+  {
+    "id": "ADR-036",
+    "title": "Use canonical Monoleaf paths while preserving published application identity",
+    "date": "2026-12-10",
+    "status": "Accepted",
+    "context": "The owner requests src/monoleaf, canonical active names and a Monoleaf reading-data folder. Keep the published bundle identifier for App Store and sandbox continuity. Migrate the full legacy directory with a durable retry marker and bounded metadata updates before normal stores open. Existing preferences keys and external bookmark bytes stay unchanged. Synthetic SQLite, failure and path tests verify preservation.",
+    "files": [
+      "src/app/monomark/apple/Core/ReadingDataDirectory.swift",
+      "src/app/monomark/apple/Core/ReadingDataRelocator.swift",
+      "specs/monoleaf.naming-settings.plan.md"
+    ]
   }
 ]

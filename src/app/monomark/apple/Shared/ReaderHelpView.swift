@@ -25,7 +25,7 @@ struct ReaderHelpView: View
                 #if os(macOS)
                 Section("Reading-data folder")
                 {
-                    Text(URL.applicationSupportDirectory.appendingPathComponent("MonoMark").path)
+                    Text(ReadingDataDirectory.canonical(in: .applicationSupportDirectory).path)
                         .font(.system(.caption, design: .monospaced)).textSelection(.enabled)
                 }
                 #endif

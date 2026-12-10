@@ -17,11 +17,17 @@ import Combine
     {
         let testing = ProcessInfo.processInfo.arguments.contains("--demo") ||
             ProcessInfo.processInfo.arguments.contains("--smoke-test")
-        let base = testing ? FileManager.default.temporaryDirectory
-            .appendingPathComponent("monomark-workspaces-\(UUID())") :
-            URL.applicationSupportDirectory.appendingPathComponent("MonoMark")
         do
         {
+            let base: URL
+            if databaseURL != nil || testing
+            {
+                base = FileManager.default.temporaryDirectory.appendingPathComponent("monoleaf-workspaces-\(UUID())")
+            }
+            else
+            {
+                base = try ReadingDataDirectory.prepare(in: .applicationSupportDirectory)
+            }
             store = try WorkspaceStore(url: databaseURL ?? base.appendingPathComponent("workspaces.sqlite"))
         }
         catch
