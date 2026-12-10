@@ -1,4 +1,13 @@
+# SPDX-FileCopyrightText: 2026 Outcrop Inc
+# SPDX-License-Identifier: GPL-3.0-or-later
+# File GUID: 384e4f7b-a8fa-44bb-95cf-7159d4a7061a
+# COMPONENT: Existing native release workflow
+# PURPOSE: Retain explicit publication gates with least-privilege repository tokens.
+
 name: Signed release
+
+permissions:
+  contents: read
 
 on:
   push:
@@ -6,6 +15,9 @@ on:
 
 jobs:
   release:
+    # This job publishes the GitHub release. Other workflows retain read-only repository access.
+    permissions:
+      contents: write
     runs-on: macos-15
     defaults:
       run:

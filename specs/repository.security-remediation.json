@@ -27,7 +27,7 @@
         "number": 131,
         "url": "https://github.com/priyavijaikalyan2007/rapid/issues/131",
         "parent": 128,
-        "status": "open"
+        "status": "implemented and verified"
       },
       "url-validation": {
         "number": 132,
@@ -82,5 +82,12 @@
   },
   "code_scanning": "in progress",
   "default_branch_alerts_cleared": false,
-  "uploaded_or_deployed": false
+  "uploaded_or_deployed": false,
+  "workflow_permissions": {
+    "status": "implemented and verified",
+    "defaults": "contents: read",
+    "release_job": "contents: write for existing GitHub release publication only",
+    "policy_tests": 2,
+    "repository_tests": "passed"
+  }
 }

@@ -1661,3 +1661,7 @@ cleanly. Benchmark pins update filelock to 4.4.2 and transformers to non-withdra
 hashes. All 34 pins have no current PyPI advisories, the isolated hash-enforced install, dependency/import checks
 and 20 synthetic benchmark tests pass. No models were downloaded. Prior reference-machine performance
 results do not establish adoption of the changed environment. Code-scanning work and default-branch rescanning remain.
+
+Workflow token remediation now declares contents: read defaults for build, App Store and signed release workflows.
+Only the existing GitHub release publication job requests contents: write. Two policy tests reproduce the missing
+permissions before the fix and pass afterward. Repository checks pass. Release triggers and upload gates stay intact.
