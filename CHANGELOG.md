@@ -14,6 +14,8 @@ Created: 2026
 
 ### Fixed
 
+- Avoid formatter-version differences in the mobile device-family build assertion.
+
 - Restrict workflow tokens, validate complete website URL/CSP records, and parse diagram styles through DOMPurify.
 
 - Patch website tooling and hashed benchmark dependencies against the current dependency advisories.

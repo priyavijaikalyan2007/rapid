@@ -86,8 +86,10 @@ build_ios()
     fi
 
     local mobile_info="$build_root/MobileDeviceDerivedData/Build/Products/Release-iphoneos/CropPrint Mobile.app/Info.plist"
-    if [[ "$(plutil -extract UIDeviceFamily.0 raw "$mobile_info")" != "1" ||
-    "$(plutil -extract UIDeviceFamily.1 raw "$mobile_info")" != "2" ]]; then
+    local phone_family tablet_family
+    phone_family="$(plutil -extract UIDeviceFamily.0 raw "$mobile_info")"
+    tablet_family="$(plutil -extract UIDeviceFamily.1 raw "$mobile_info")"
+    if [[ "$phone_family" != "1" || "$tablet_family" != "2" ]]; then
         echo "The mobile application must support both iPhone and iPad." >&2
         return 1
     fi

@@ -1676,3 +1676,7 @@ Regex stripping/extraction of style tags is removed. A new failing test proved t
 was erased and could become stylesheet input. The fix preserves literal labels. Additional tests retain local SVG
 paint references while rejecting active and remote content. All 175 renderer and 206 Core tests, four native builds,
 114 repository tests and source checks pass. A fresh signed candidate is required because bundled renderer code changed.
+
+GitHub PR #135 exposed a shell formatter-version difference in CropPrint's existing device-family assertion.
+The assertion now names the two family values before one short condition. Validation behavior is unchanged.
+Source checks and repository tests pass locally. This isolated tooling repair does not change Monoleaf build 173.
