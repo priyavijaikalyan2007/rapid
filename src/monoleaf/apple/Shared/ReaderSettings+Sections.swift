@@ -115,19 +115,4 @@ extension ReaderSettings
                 .font(.caption).foregroundStyle(.secondary)
         }
     }
-
-    var informationSection: some View
-    {
-        Section("Information")
-        {
-            Button("Monoleaf Help")
-            {
-                help = true
-            }
-            Button("About Monoleaf")
-            {
-                about = true
-            }
-        }
-    }
 }

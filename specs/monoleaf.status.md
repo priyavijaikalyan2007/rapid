@@ -795,3 +795,14 @@ on the exported sandboxed app through synthetic fixtures. Reports use standard o
 cannot write directly to repository evidence paths. The installed owner app remains unchanged.
 No new notarization, upload, submission or website deployment occurred. See monoleaf.naming-settings-candidate159.json.
 Owner upgrade acceptance and the new signed mobile candidate remain release work.
+
+## Inline Settings Help and About, 10 December 2026
+
+The owner requests Help and About as separate categories with immediate content. Information and its two
+modal-opening buttons are removed. Shared Help and About sections serve both the Settings detail Form and
+existing standalone Mac windows. Content owns no nested navigation, scrolling, fixed size or Done action.
+The host provides those controls. Phone and tablet each pass two native cases, including direct content,
+version/publisher visibility, exactly one Done action and saved reader settings after relaunch.
+Separate synthetic Mac inspection verifies both inline pages, Help scrolling and both standalone menu windows.
+All 181 Core tests, 169 renderer tests, four platform builds, repository and style checks pass.
+See monoleaf.settings-information.json and issue #111. The installed owner app remains untouched.

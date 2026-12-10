@@ -1,0 +1,43 @@
+{
+  "date": "2026-12-10",
+  "issue": 111,
+  "status": "Implemented and verified. Fresh signed Mac test candidate preparation follows.",
+  "help_category_inline": true,
+  "about_category_inline": true,
+  "information_intermediate_page_removed": true,
+  "settings_help_about_sheets_removed": true,
+  "shared_standalone_mac_content": true,
+  "settings_done_actions_per_page": 1,
+  "native_acceptance": {
+    "phone": {
+      "passed": 2,
+      "failed": 0,
+      "device": "iPhone 12 mini Simulator"
+    },
+    "tablet": {
+      "passed": 2,
+      "failed": 0,
+      "device": "iPad mini Simulator"
+    },
+    "mac": "Separate synthetic app verifies both inline categories, Help scrolling to the reading-data path, and standalone About/Help menu windows."
+  },
+  "verification": {
+    "core": 181,
+    "renderer": 169,
+    "platform_builds": 4,
+    "repository": "passed",
+    "source_style": "passed",
+    "logs": [
+      "/tmp/monoleaf-information-red.log",
+      "/tmp/monoleaf-information-phone.log",
+      "/tmp/monoleaf-information-tablet.log",
+      "/tmp/monoleaf-information-all.log",
+      "/tmp/monoleaf-information-repository.log"
+    ]
+  },
+  "owner_scheme_preserved": true,
+  "installed_owner_app_replaced": false,
+  "uploaded": false,
+  "submitted": false,
+  "website_deployed": false
+}

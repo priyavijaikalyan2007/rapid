@@ -28,7 +28,8 @@ Compact mobile windows use native navigation between categories and controls. Re
 Settings > Appearance offers System, Light, and Dark modes. Mac presentation fills only the active window's display.
 The right inspector provides colored highlights, quote comments, and Markdown or plain-text reading notes.
 Annotation panels support expansion, collapse, quote jumps, and search. Notes provide separate search with standard Mac Find commands.
-Font selectors include installed system families. About shows version/build/revision details, and Help works offline.
+Font selectors include installed system families. Settings has separate Help and About categories with their content directly in the detail pane.
+About shows version/build/revision details, and Help works offline. The Mac menu windows share the same content.
 Reading Layout switches between Pages and Pageless. Settings offers System, A4, US Letter, and US Legal paper sizes.
 The status bar shows estimated current and total pages. Use as Defaults applies these settings to new documents.
 Pages keeps whole blocks inside separate paper boxes and expands sheets for oversized objects.

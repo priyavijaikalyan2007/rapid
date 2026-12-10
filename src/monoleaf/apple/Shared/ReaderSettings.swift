@@ -15,8 +15,6 @@ struct ReaderSettings: View
 {
     @ObservedObject var session: ReaderSession
     @AppStorage("appearance-mode") var appearance = "system"
-    @State var about = false
-    @State var help = false
     @State var palette = false
     #if os(macOS)
     @State private var category: ReaderSettingsCategory? = .appearance
@@ -58,17 +56,9 @@ struct ReaderSettings: View
                 }.padding(12)
             }.background(.regularMaterial)
         }
-        .sheet(isPresented: $about)
-        {
-            ReaderAboutView()
-        }
         .sheet(isPresented: $palette)
         {
             ReaderPaletteSettings(session: session)
-        }
-        .sheet(isPresented: $help)
-        {
-            ReaderHelpView()
         }
         #if os(macOS)
         .frame(minWidth: 760, idealWidth: 880, minHeight: 560, idealHeight: 640)
@@ -103,7 +93,8 @@ struct ReaderSettings: View
         case .tables: tablesSection
         case .remoteContent: RemoteContentOptions(settings: session.remoteSettings)
         case .history: historySection
-        case .information: informationSection
+        case .help: ReaderHelpContent()
+        case .about: ReaderAboutContent()
         }
     }
 

@@ -15,20 +15,7 @@ struct ReaderHelpView: View
         {
             Form
             {
-                ForEach(ReaderInformation.help)
-                { topic in
-                    Section(topic.title)
-                    {
-                        Text(topic.detail).textSelection(.enabled)
-                    }
-                }
-                #if os(macOS)
-                Section("Reading-data folder")
-                {
-                    Text(ReadingDataDirectory.canonical(in: .applicationSupportDirectory).path)
-                        .font(.system(.caption, design: .monospaced)).textSelection(.enabled)
-                }
-                #endif
+                ReaderHelpContent()
             }
             .formStyle(.grouped)
             .navigationTitle("Monoleaf Help")

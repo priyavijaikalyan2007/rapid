@@ -786,6 +786,14 @@
       "progress": "closed",
       "evidence": "specs/monoleaf.naming-settings.json",
       "implementation": "fcf15a7"
+    },
+    "inline-settings-information": {
+      "number": 111,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/111",
+      "parent": 2,
+      "category": "ux",
+      "progress": "implemented and verified; final commit pending",
+      "evidence": "specs/monoleaf.settings-information.json"
     }
   },
   "refinements": {
