@@ -10,15 +10,19 @@ The owner keeps Free pricing, Outcrop Inc publishing and manual release. The exi
 
 The new draft includes remote Markdown/raster images, independent remote-loading/offline controls, native reading fixes and annotation improvements.
 Use metadata.json for both platform descriptions and What’s New. Use REVIEW.md for the review workflow.
-The current local candidate is signed 1.1.0 build 181 from clean source 2278907.
+The current local candidate is signed 1.1.0 build 187 from clean source 9e910fe.
 Mac App Store, Developer ID and universal iOS App Store exports verify. One iOS package supports iPhone and iPad.
-All four exact signed Mac suites pass. Core 214 and renderer 178 tests pass, with both Settings fixes verified
-on phone and tablet simulators. Header styling, editable attribution labels, saved-reading library, restored Start
-and the inline iPad notes pane are included. Accessible reader/table palettes, durable settings and the table-help footer correction are included.
-Artifacts: local/release-artifacts/monoleaf/ReleaseCandidate/1.1.0-181. Exact receipt: specs/monoleaf.settings-candidate181.json.
-The local Mac test ZIP is Mac/Monoleaf-1.1.0-181-macOS-test.zip. It is not notarized. The iOS package is Mobile/AppStore/Monoleaf.ipa.
+All four exact signed Mac suites pass. All 223 Core and 178 renderer tests and four native builds pass.
+Existing Settings acceptance covers five phone and five tablet cases. New reading refinements add five small-phone
+and six tablet cases for cleanup policy persistence, text navigation, library recovery, tab restoration and dark folder pickers.
+The candidate includes accessible palettes, durable settings, complete table help, matching About artwork, direct
+appearance switching, reversible export cleanup, workspace folder cards and file rows, and readable narrow sidebar labels.
+Artifacts: local/release-artifacts/monoleaf/ReleaseCandidate/1.1.0-187.
+Exact receipt: specs/monoleaf.reading-polish-candidate187.json.
+The Mac test ZIP is Mac/Monoleaf-1.1.0-187-macOS-test.zip. It is not notarized.
+The iOS package is Mobile/AppStore/Monoleaf.ipa.
 Signed physical iPhone/iPad acceptance, refreshed store screenshots and remaining provider/hardware gates remain pending.
-The earlier build 154 screenshots and evidence remain historical. No build 181 upload, submission or publication occurred.
+Earlier candidate evidence remains historical. No build 187 upload, submission or publication occurred.
 No upload, submission, notarization or website publication is authorized by this preparation step.
 
 <details>

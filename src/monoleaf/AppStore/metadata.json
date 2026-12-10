@@ -1,5 +1,5 @@
 {
-  "status": "Draft 1.1.0 update. Verified signed Mac and universal iOS build 181: specs/monoleaf.settings-candidate181.json. Physical acceptance, store assets and upload remain pending.",
+  "status": "Draft 1.1.0 update. Verified signed Mac and universal iOS build 187: specs/monoleaf.reading-polish-candidate187.json. Physical acceptance, store assets and upload remain pending.",
   "name": "Monoleaf",
   "subtitle": "Markdown, diagrams, and notes",
   "bundleIdentifier": "us.outcrop.MonoMark",

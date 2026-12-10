@@ -1795,3 +1795,14 @@ fixes the actual hit area without relaxing the assertion. Six tablet/five small-
 The iPad-only comparison case skips on phone. Light comparison screens and dark picker screens on both sizes
 were inspected. All 223 Core/178 renderer tests, four native builds, style and repository checks pass.
 Receipts and local image IDs are in specs/monoleaf.library-layout.json and its review document.
+
+## 10 December 2026: Clean-source candidate 187
+
+Signed Mac App Store, Developer ID and universal iPhone/iPad exports verify from clean source 9e910fe.
+All four exact signed Mac suites pass, including the eight actual-write export cleanup contracts. The first
+signed run used a repository screenshot output path outside the app sandbox. Returning JSON through stdout
+and keeping PNGs in app-owned temporary storage corrects the harness without changing entitlements.
+Original/extracted signatures, installer signing, ZIP integrity, matching symbols and renderer source verify.
+The local Mac test ZIP and mobile IPA are recorded in specs/monoleaf.reading-polish-candidate187.json.
+No upload, submission, notarization or installed owner app replacement occurred. Physical acceptance and
+remaining provider/hardware/store-asset gates remain separate. Issues 141–144 are closed as verified work.
