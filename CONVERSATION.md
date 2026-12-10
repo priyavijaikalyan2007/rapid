@@ -1765,3 +1765,14 @@ JavaScript/TypeScript and Actions analyses with empty error/warning fields. The 
 repository test/package job pass. The earlier missing-Swift-category warning reflected a pending scan,
 not a checked-in configuration error. Historical failures remain intact. Default-branch security rescan
 after merge remains separate under issue 134. Receipt: specs/monoleaf.codeql-health.json.
+
+## 10 December 2026: Reversible post-export cleanup
+
+Settings > Annotations and current-file export options share Always, Ask every time and Never. Never preserves
+existing behavior. The session write service captures raw app data before resolving export locations. Only a
+successful current-source write can prompt or clear selected fields. One conditional SQLite transaction rejects
+concurrent edits before deletion. Copies and failed writes keep data. Ordered drafts and Undo remain available.
+Nine cleanup Core cases pass, including notes typed during cleanup and concurrent saved changes. The native
+Mac review suite passes eight actual-write cleanup contracts. Policy persistence passes on small iPhone and
+iPad. All 223 Core/178 renderer tests, four native builds, style and repository checks pass. The first new
+write-boundary regression fails before the service exists. Receipt: specs/monoleaf.export-cleanup.json.

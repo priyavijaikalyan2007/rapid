@@ -34,6 +34,8 @@ Created: 2026
 
 ### Changed
 
+- Add selective post-write cleanup choices, conflict protection and Undo for exported app reading data.
+
 - Add direct toolbar Light/Dark switching and native menu access to System appearance on every platform.
 
 - Add Blue / Amber, Grayscale and High Contrast reader/table palettes, 7:1 enhanced text contrast and live system contrast support.

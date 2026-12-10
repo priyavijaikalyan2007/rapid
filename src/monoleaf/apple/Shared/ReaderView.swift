@@ -82,6 +82,14 @@ struct ReaderView: View
                 {
                     ProgressView().controlSize(.small)
                 }
+                if annotations.canUndoExportCleanup
+                {
+                    Button("Undo Cleanup")
+                    {
+                        annotations.undoExportCleanup()
+                    }
+                    .accessibilityIdentifier("undo-export-cleanup")
+                }
                 Text(session.message).font(.caption).foregroundStyle(.secondary).lineLimit(2)
                 Spacer()
                 if session.url != nil
@@ -216,9 +224,38 @@ struct ReaderView: View
         {
             RemoteImportView(session: session)
         }
+        .alert("Clear exported reading data?", isPresented: Binding(get: {
+            session.pendingExportCleanup != nil
+        }, set: {
+            if !$0
+            {
+                session.pendingExportCleanup = nil
+            }
+        }), presenting: session.pendingExportCleanup)
+        { snapshot in
+            Button("Clear from Monoleaf", role: .destructive)
+            {
+                Task
+                {
+                    await session.clearExportedData(snapshot)
+                }
+            }
+            Button("Keep in Monoleaf", role: .cancel)
+            {
+                session.pendingExportCleanup = nil
+            }
+        }
+        message: { snapshot in
+            Text(
+                """
+                The selected notes and annotations were written to \(snapshot.filename). Clear those exported \
+                items from the app? Newer edits are kept.
+                """
+            )
+        }
         .sheet(isPresented: $session.showExportOptions, onDismiss: performPendingExport)
         {
-            ReadingExportView
+            ReadingExportView(cleanupPolicy: $session.preferences.exportCleanup)
             { options, destination in
                 pendingExport = options
                 exportDestination = destination

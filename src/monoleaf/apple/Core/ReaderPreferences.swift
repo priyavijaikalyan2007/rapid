@@ -13,6 +13,7 @@ import Foundation
 /// Bounded document appearance. Family names are data, never executable CSS.
 struct ReaderPreferences: Codable, Equatable, Sendable
 {
+    var exportCleanup = ExportCleanupPolicy.never
     var palette = ReaderPalette()
     var tableAppearance = TableAppearance()
     var inspectorAppearance = InspectorAppearance()
@@ -45,6 +46,7 @@ struct ReaderPreferences: Codable, Equatable, Sendable
     private enum CodingKeys: String, CodingKey
     {
         case fontFamily, headingFontFamily, codeFontFamily, tableFontFamily, captionFontFamily
+        case exportCleanup
         case paperSize, layoutMode, palette, tableAppearance, characterSpacing, inspectorAppearance
         case preserveLineBreaks, showLineNumbers, autoReload
         case implicitFileLinks, implicitSectionLinks
@@ -55,6 +57,8 @@ struct ReaderPreferences: Codable, Equatable, Sendable
     init(from decoder: Decoder) throws
     {
         let values = try decoder.container(keyedBy: CodingKeys.self)
+        exportCleanup = ExportCleanupPolicy(rawValue: try values
+            .decodeIfPresent(String.self, forKey: .exportCleanup) ?? "never") ?? .never
         fontFamily = try values.decodeIfPresent(String.self, forKey: .fontFamily) ?? "ui-monospace"
         headingFontFamily = try values.decodeIfPresent(String.self, forKey: .headingFontFamily) ?? ""
         codeFontFamily = try values.decodeIfPresent(String.self, forKey: .codeFontFamily) ?? ""

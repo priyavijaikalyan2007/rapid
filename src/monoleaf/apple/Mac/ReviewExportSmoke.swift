@@ -55,14 +55,88 @@ import WebKit
             !document.querySelector('[data-generated=true] mark')
             """
         ) as? Bool == true
+        let cleanup = try await cleanupChecks(session: session, source: copy)
         let unchanged = try Data(contentsOf: source) == original
-        return [
+        var result: [String: Any] = [
             "sourcePreserved": originalPreserved && unchanged,
             "repeatInlineExportStable": first == repeated,
             "onlyOriginalHighlighted": oneHighlight,
             "notesOnlySidecar": sidecarText.contains("A native export note.") && !sidecarText
                 .contains("### Annotation"),
-            "inlineComment": first.contains("**Comment:**\n\nA comment about the highlighted heading\\.")
+            "inlineComment": first.contains("**Comment:**\n\nA comment about the highlighted heading\\."),
+            "exportCleanup": cleanup.values.allSatisfy
+            {
+                $0
+            }
+        ]
+        for (key, value) in cleanup
+        {
+            result[key] = value
+        }
+        return result
+    }
+
+    private static func cleanupChecks(session: ReaderSession, source: URL) async throws -> [String: Bool]
+    {
+        session.preferences.autoReload = false
+        let original = session.annotations.currentNotes
+        let options = ReadingExportOptions(includeAnnotations: false)
+        session.preferences.exportCleanup = .always
+        let copy = source.deletingLastPathComponent().appendingPathComponent("Cleanup copy.md")
+        try await session.writeReadingData(source: source, destination: copy, options: options)
+        let copyKept = session.annotations.currentNotes == original
+        var rejected = false
+        do
+        {
+            try await session.writeReadingData(
+                source: source,
+                destination: source.appendingPathComponent("invalid.md"),
+                options: options
+            )
+        }
+        catch
+        {
+            rejected = true
+        }
+        let failedKept = rejected && session.annotations.currentNotes == original
+        session.preferences.exportCleanup = .never
+        try await session.writeReadingData(source: source, destination: source, options: options)
+        try await waitForDocument(source, session: session)
+        let neverKept = session.annotations.currentNotes == original
+        session.preferences.exportCleanup = .ask
+        try await session.writeReadingData(source: source, destination: source, options: options)
+        try await waitForDocument(source, session: session)
+        let asked = session.pendingExportCleanup != nil && session.annotations.currentNotes == original
+        // Dismissing Ask leaves both local fields intact.
+        session.pendingExportCleanup = nil
+        let canceledKept = session.annotations.currentNotes == original
+        session.preferences.exportCleanup = .always
+        try await session.writeReadingData(source: source, destination: source, options: options)
+        try await waitForDocument(source, session: session)
+        let cleared = session.annotations.text.isEmpty && session.annotations.records == original.annotations &&
+            session.annotations.canUndoExportCleanup
+        session.annotations.undoExportCleanup()
+        let restored = await session.annotations.drain() && session.annotations.currentNotes == original
+        session.preferences.exportCleanup = .ask
+        try await session.writeReadingData(source: source, destination: source, options: options)
+        try await waitForDocument(source, session: session)
+        guard let snapshot = session.pendingExportCleanup
+        else
+        {
+            throw ReaderFailure.unavailable
+        }
+        session.annotations.editNotes("A newer note after write-back")
+        await session.clearExportedData(snapshot)
+        let newerKept = session.annotations.text == "A newer note after write-back"
+        return [
+            "copyKeepsData": copyKept,
+            "failedWriteKeepsData": failedKept,
+            "neverKeepsData": neverKept,
+            "askKeepsUntilConfirmed": asked,
+            "dismissAskKeepsData": canceledKept,
+            "alwaysClearsOnlyExportedFields": cleared,
+            "undoRestoresData": restored,
+            "newerDraftSurvives": newerKept
         ]
     }
 

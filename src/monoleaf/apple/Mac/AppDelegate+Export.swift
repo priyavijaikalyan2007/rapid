@@ -156,28 +156,7 @@ extension AppDelegate
         options: ReadingExportOptions = ReadingExportOptions()
     ) async throws
     {
-        let needsSource = !options.dataOnly || (options.includeAnnotations && !session.annotations.records.isEmpty)
-        let notes = try await session.readingNotesForExport(
-            includeAnnotations: options.includeAnnotations,
-            requireSource: needsSource
-        )
-        let accessing = destination.startAccessingSecurityScopedResource()
-        defer
-        {
-            if accessing
-            {
-                destination.stopAccessingSecurityScopedResource()
-            }
-        }
-        try await Task.detached(priority: .userInitiated)
-        {
-            try AnnotationExportWriter.write(source: source, destination: destination, notes: notes, options: options)
-        }.value
-        session.message = "Exported reading data to \(destination.lastPathComponent)."
-        if source.standardizedFileURL == destination.standardizedFileURL, session.url == source
-        {
-            session.open(source, folder: session.root == source ? nil : session.root, resume: session.state)
-        }
+        try await session.writeReadingData(source: source, destination: destination, options: options)
     }
 
     private func requiresWriteGrant(_ error: Error) -> Bool

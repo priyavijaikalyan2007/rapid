@@ -89,7 +89,10 @@ struct ReaderInformation: Sendable
             Notes save automatically inside the app. On Mac, File > Export Notes and Annotations to This File \
             writes a marked, auto-generated Markdown section. Each export replaces that section and preserves the \
             surrounding source. Highlighted text appears as a labeled quotation. Comments appear separately. Export a Copy keeps the original unchanged and is also available on mobile. Save \
-            and Command-S do not write reading notes into the original file.
+            and Command-S do not write reading notes into the original file. Settings > Annotations controls \
+            cleanup after successful write-back: Always, Ask every time or Never. Never is the default. Only \
+            exported items are cleared. Copies and failed writes keep app data. Newer edits are kept. The \
+            status bar offers Undo Cleanup until another edit or document change.
             """
         ),
         ReaderHelpTopic(

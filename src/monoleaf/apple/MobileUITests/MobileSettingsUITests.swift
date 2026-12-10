@@ -8,6 +8,32 @@ import XCTest
 @MainActor
 final class MobileSettingsUITests: XCTestCase
 {
+    func testExportCleanupPolicyPersistsAcrossLaunches() throws
+    {
+        continueAfterFailure = false
+        let app = XCUIApplication()
+        app.launchArguments = ["--smoke-test", "--mobile-ui-test", "--mobile-test-session", UUID().uuidString]
+        app.launch()
+        openSettings(in: app)
+        select("Annotations", in: app)
+        let picker = app.buttons["export-cleanup-policy"]
+        XCTAssertTrue(picker.waitForExistence(timeout: 5))
+        picker.tap()
+        app.buttons["Always"].tap()
+        app.terminate()
+        app.launch()
+        openSettings(in: app)
+        select("Annotations", in: app)
+        XCTAssertTrue(picker.waitForExistence(timeout: 5))
+        XCTAssertTrue(picker.label.contains("Always") || picker.value as? String == "Always")
+        picker.tap()
+        app.buttons["Ask every time"].tap()
+        let capture = XCTAttachment(screenshot: app.screenshot())
+        capture.name = "Post-export cleanup policy in Settings"
+        capture.lifetime = .keepAlways
+        add(capture)
+    }
+
     func testCategoriesNavigateAndReaderSettingsPersist() throws
     {
         continueAfterFailure = false

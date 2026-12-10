@@ -8,7 +8,10 @@ import WebKit
 
 extension ReaderSession
 {
-    func readingNotesForExport(includeAnnotations: Bool = true, requireSource: Bool = true) async throws -> ReadingNotes
+    func readingNotesForExport(
+        includeAnnotations: Bool = true, requireSource: Bool = true,
+        capture: ((ReadingNotes) -> Void)? = nil
+    ) async throws -> ReadingNotes
     {
         guard url != nil, await annotations.drain()
         else
@@ -16,6 +19,7 @@ extension ReaderSession
             throw ReaderFailure.unavailable
         }
         let ticket = documentEpoch
+        capture?(annotations.currentNotes)
         var notes = ReadingNotes(
             annotations: includeAnnotations ? annotations.records : [],
             text: annotations.text,
@@ -46,5 +50,44 @@ extension ReaderSession
         )
         notes.sourceHash = hash
         return notes
+    }
+
+    func writeReadingData(source: URL, destination: URL, options: ReadingExportOptions) async throws
+    {
+        let needsSource = !options.dataOnly || (options.includeAnnotations && !annotations.records.isEmpty)
+        var cleanup: ReadingCleanupSnapshot?
+        let notes = try await readingNotesForExport(
+            includeAnnotations: options.includeAnnotations, requireSource: needsSource,
+            capture: { original in
+                cleanup = ReadingCleanupSnapshot(
+                    notes: original,
+                    includeAnnotations: options.includeAnnotations,
+                    includeNotes: options.includeNotes,
+                    documentToken: self.annotations.documentToken,
+                    filename: source.lastPathComponent
+                )
+            }
+        )
+        let accessing = destination.startAccessingSecurityScopedResource()
+        defer
+        {
+            if accessing
+            {
+                destination.stopAccessingSecurityScopedResource()
+            }
+        }
+        try await Task.detached(priority: .userInitiated)
+        {
+            try AnnotationExportWriter.write(source: source, destination: destination, notes: notes, options: options)
+        }.value
+        message = "Exported reading data to \(destination.lastPathComponent)."
+        if source.standardizedFileURL == destination.standardizedFileURL, url == source
+        {
+            if let cleanup
+            {
+                await readingDataWasWrittenBack(cleanup)
+            }
+            refresh(reindexReferences: false)
+        }
     }
 }

@@ -7,6 +7,7 @@ import SwiftUI
 
 struct ReadingExportView: View
 {
+    @Binding var cleanupPolicy: ExportCleanupPolicy
     var export: (ReadingExportOptions, ReadingExportDestination) -> Void
     var cancel: () -> Void
     @State private var options = ReadingExportOptions()
@@ -38,6 +39,26 @@ struct ReadingExportView: View
                         Text("Separate reading-data file").tag(ReadingExportDestination.readingDataFile)
                     }
                 }
+                if destination == .currentFile
+                {
+                    Section("After write-back")
+                    {
+                        Picker("Clear exported app data", selection: $cleanupPolicy)
+                        {
+                            ForEach(ExportCleanupPolicy.allCases)
+                            {
+                                Text($0.label).tag($0)
+                            }
+                        }
+                        Text(
+                            """
+                            Applies only after a successful write. Newer edits stay in Monoleaf. Undo Cleanup \
+                            restores cleared data.
+                            """
+                        )
+                        .font(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+                    }
+                }
                 Section("Placement")
                 {
                     Picker("Annotation placement", selection: $options.layout)
@@ -49,8 +70,13 @@ struct ReadingExportView: View
                         "Inline annotations follow complete blocks, including tables and code. Notes appear at the end."
                     )
                     .font(.caption).foregroundStyle(.secondary)
-                    Text("Exports replace marked Monoleaf sections. Reading data remains saved separately in the app.")
-                        .font(.caption).foregroundStyle(.secondary)
+                    Text(
+                        """
+                        Exports replace marked Monoleaf sections. Copies retain app data. Current-file cleanup \
+                        follows the selected policy.
+                        """
+                    )
+                    .font(.caption).foregroundStyle(.secondary)
                 }
             }.formStyle(.grouped)
             Divider()

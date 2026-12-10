@@ -57,6 +57,22 @@ final class AnnotationController: ObservableObject
     var identityProvider: (() -> AnnotationIdentity?)?
     @Published private(set) var bulkOperation = false
     private var undoAnnotations: [ReadingAnnotation]?
+    private var undoExportSnapshot: ReadingCleanupSnapshot?
+    var currentNotes: ReadingNotes
+    {
+        ReadingNotes(annotations: records, text: text, format: format)
+    }
+
+    var canUndoExportCleanup: Bool
+    {
+        guard let snapshot = undoExportSnapshot
+        else
+        {
+            return false
+        }
+        return pending == 0 && !notesDirty && !bulkOperation && snapshot.matches(currentNotes, cleared: true)
+    }
+
     var canUndoClear: Bool
     {
         undoAnnotations != nil && records.isEmpty && !bulkOperation && pending == 0
@@ -114,6 +130,7 @@ final class AnnotationController: ObservableObject
         commentFocusID = nil
         records = []
         undoAnnotations = nil
+        undoExportSnapshot = nil
         commentHeights = [:]
         text = ""
         collapsedIDs = []
@@ -152,6 +169,7 @@ final class AnnotationController: ObservableObject
         path = ""
         records = []
         undoAnnotations = nil
+        undoExportSnapshot = nil
         commentHeights = [:]
         text = ""
         queuedText = ""
@@ -239,6 +257,7 @@ final class AnnotationController: ObservableObject
             return
         }
         undoAnnotations = nil
+        undoExportSnapshot = nil
         var annotation = value
         annotation.updatedAt = Date().timeIntervalSince1970
         let previous = records.first
@@ -283,6 +302,7 @@ final class AnnotationController: ObservableObject
             return
         }
         undoAnnotations = nil
+        undoExportSnapshot = nil
         records.removeAll
         {
             $0.id == annotation.id
@@ -345,6 +365,7 @@ final class AnnotationController: ObservableObject
             }
             records = snapshot
             undoAnnotations = nil
+            undoExportSnapshot = nil
             changed?()
         }, onCompletion: { [weak self] in
             self?.bulkOperation = false
@@ -352,6 +373,100 @@ final class AnnotationController: ObservableObject
         {
             try await $0.restoreAll(snapshot, document: id, path: file)
         }
+    }
+
+    func clearExportedData(_ snapshot: ReadingCleanupSnapshot) -> Bool
+    {
+        guard ready, !bulkOperation, pending == 0, !notesDirty, !hasFailedEdits,
+              snapshot.documentToken == generation, snapshot.matches(currentNotes), snapshot.hasData
+        else
+        {
+            return false
+        }
+        replaceExportData(snapshot, undo: false)
+        return true
+    }
+
+    func undoExportCleanup()
+    {
+        guard canUndoExportCleanup, let snapshot = undoExportSnapshot
+        else
+        {
+            return
+        }
+        replaceExportData(snapshot, undo: true)
+    }
+
+    private func replaceExportData(_ snapshot: ReadingCleanupSnapshot, undo: Bool)
+    {
+        let expected = undo ? snapshot.cleared : snapshot.notes
+        let replacement = undo ? snapshot.notes : snapshot.cleared
+        let ticket = generation
+        let id = document
+        let file = path
+        bulkOperation = true
+        applyExportData(replacement, snapshot: snapshot)
+        enqueue(onSuccess: { [weak self] in
+            guard let self, generation == ticket
+            else
+            {
+                return
+            }
+            undoExportSnapshot = undo ? nil : snapshot
+        }, onCompletion: { [weak self] in
+            self?.bulkOperation = false
+        }, onFailure: { [weak self] in
+            guard let self, generation == ticket
+            else
+            {
+                return
+            }
+            let current = currentNotes
+            if !snapshot.includeAnnotations || current.annotations == replacement.annotations
+            {
+                if snapshot.includeAnnotations
+                {
+                    records = expected.annotations
+                }
+            }
+            if snapshot.includeNotes && current.text == replacement.text
+            {
+                text = expected.text
+                queuedText = expected.text
+            }
+            undoExportSnapshot = nil
+            changed?()
+        })
+        {
+            try await $0.replaceExportedData(
+                replacement,
+                expected: expected,
+                includeAnnotations: snapshot.includeAnnotations,
+                includeNotes: snapshot.includeNotes,
+                document: id,
+                path: file
+            )
+        }
+    }
+
+    private func applyExportData(_ value: ReadingNotes, snapshot: ReadingCleanupSnapshot)
+    {
+        if snapshot.includeAnnotations
+        {
+            records = value.annotations
+            collapsedIDs = []
+            selectedID = nil
+        }
+        if snapshot.includeNotes
+        {
+            noteTimer?.cancel()
+            text = value.text
+            format = value.format
+            queuedText = value.text
+            notesDirty = false
+            refreshNoteMatches(selectFirst: false)
+        }
+        changed?()
     }
 
     func editNotes(_ value: String, format: String? = nil)
@@ -444,7 +559,7 @@ final class AnnotationController: ObservableObject
 
     private func enqueue(
         recovering: Bool = false,
-        onSuccess: (() -> Void)? = nil, onCompletion: (() -> Void)? = nil,
+        onSuccess: (() -> Void)? = nil, onCompletion: (() -> Void)? = nil, onFailure: (() -> Void)? = nil,
         _ operation: @escaping @Sendable (AnnotationStore) async throws -> Void
     )
     {
@@ -471,6 +586,7 @@ final class AnnotationController: ObservableObject
             }
             catch
             {
+                onFailure?()
                 self.error = error.localizedDescription
                 hasFailedEdits = true
                 shown = true

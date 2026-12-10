@@ -57,6 +57,7 @@ final class ReaderSession: ObservableObject
     var remoteImportTask: Task<Void, Never>?
     var remoteImportGeneration = UUID()
     @Published var showExportOptions = false
+    @Published var pendingExportCleanup: ReadingCleanupSnapshot?
     @Published var showFind = false
     @Published var query = ""
     @Published var historyQuery = ""

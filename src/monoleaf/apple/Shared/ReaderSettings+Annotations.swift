@@ -22,6 +22,23 @@ extension ReaderSettings
             Text("Comments use plain text. Notes can be stored as Markdown or plain text.")
                 .font(.caption).foregroundStyle(.secondary)
         }
+        Section("After writing reading data to this file")
+        {
+            Picker("Clear exported app data", selection: $session.preferences.exportCleanup)
+            {
+                ForEach(ExportCleanupPolicy.allCases)
+                {
+                    Text($0.label).tag($0)
+                }
+            }.accessibilityIdentifier("export-cleanup-policy")
+            Text(
+                """
+                Clear only exported notes and annotations after a successful write-back. Copies keep app data. \
+                Never preserves existing behavior.
+                """
+            )
+            .font(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+        }
         AnnotationAttributionOptions(settings: session.attributionSettings)
     }
 }

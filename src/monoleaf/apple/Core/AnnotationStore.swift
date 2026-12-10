@@ -182,6 +182,85 @@ actor AnnotationStore
         notifyDataChanged()
     }
 
+    /// Replace only exported fields, conditioned on their unchanged snapshot.
+    func replaceExportedData(
+        _ replacement: ReadingNotes, expected: ReadingNotes,
+        includeAnnotations: Bool, includeNotes: Bool, document: String, path: String
+    ) throws
+    {
+        if includeNotes
+        {
+            guard replacement.text.utf8.count <= 1024 * 1024, ["plain", "markdown"].contains(replacement.format)
+            else
+            {
+                throw AnnotationFailure.invalidData
+            }
+        }
+        if includeAnnotations
+        {
+            guard Set(replacement.annotations.map(\.id)).count == replacement.annotations.count
+            else
+            {
+                throw AnnotationFailure.invalidData
+            }
+            try replacement.annotations.forEach
+            {
+                try $0.validate()
+            }
+        }
+        try database.transaction
+        {
+            try ensure(document, path)
+            try checkExportSnapshot(expected, annotations: includeAnnotations, notes: includeNotes, document: document)
+            if includeAnnotations
+            {
+                try database.execute("DELETE FROM annotations WHERE document_id=?", [document])
+                for value in replacement.annotations
+                {
+                    let payload = String(decoding: try JSONEncoder().encode(value), as: UTF8.self)
+                    try database.execute("INSERT INTO annotations VALUES(?,?,?)", [document, value.id, payload])
+                }
+            }
+            if includeNotes
+            {
+                try database.execute(
+                    "UPDATE documents SET notes=?,format=? WHERE id=?",
+                    [replacement.text, replacement.format, document]
+                )
+            }
+        }
+        notifyDataChanged()
+    }
+
+    private func checkExportSnapshot(_ expected: ReadingNotes, annotations: Bool, notes: Bool, document: String) throws
+    {
+        if annotations
+        {
+            let current = try database.execute(
+                "SELECT payload FROM annotations WHERE document_id=? ORDER BY rowid",
+                [document]
+            )
+            .map
+            {
+                try JSONDecoder().decode(ReadingAnnotation.self, from: Data($0[0].utf8))
+            }
+            guard current == expected.annotations
+            else
+            {
+                throw AnnotationFailure.notesConflict
+            }
+        }
+        if notes
+        {
+            let current = try database.execute("SELECT notes,format FROM documents WHERE id=?", [document]).first
+            guard current == [expected.text, expected.format]
+            else
+            {
+                throw AnnotationFailure.notesConflict
+            }
+        }
+    }
+
     private func ensure(_ id: String, _ path: String) throws
     {
         let match = try database.execute(
