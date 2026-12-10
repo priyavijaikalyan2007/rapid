@@ -1724,3 +1724,7 @@ Per-tab positions and grants remain authoritative. Candidate 178 is rejected and
 The corrected restore policy passes the full native lifecycle suite, including explicit-tab position precedence.
 All 214 Core and 178 renderer cases and all four builds pass. Source formatting and repository checks pass.
 A replacement clean-source candidate will supersede rejected build 178.
+
+A clean GitHub runner exposed a missing renderer dependency installation before the root application build.
+The Build workflow now runs the existing locked npm install command for src/monoleaf/renderer. A clean install
+and all 178 renderer tests pass. Repository checks pass. No dependency versions or workflow permissions change.

@@ -14,6 +14,8 @@ Created: 2026
 
 ### Fixed
 
+- Install locked Markdown renderer tools before clean GitHub application builds.
+
 - Match About branding to the actual Monoleaf icon and use a compatible slab-serif title.
 
 - Persist spacing, fonts, table and inspector edits without relying on Settings view lifetime.
