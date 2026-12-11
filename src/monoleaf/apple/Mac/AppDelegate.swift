@@ -59,6 +59,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate
         if let index = arguments.firstIndex(of: "--smoke-test"), arguments.indices.contains(index + 1)
         {
             let nativeChecks = [
+                "--settings-write-smoke",
+                "--settings-verify-smoke",
                 "--artifact-smoke",
                 "--presentation-smoke",
                 "--review-smoke",

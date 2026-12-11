@@ -10,6 +10,14 @@ Created: 2026
 
 # Changelog
 
+## 11 December 2026
+
+### Fixed
+
+- Refresh app defaults before opening Settings in an existing Start session.
+- Dismiss Settings without overwriting newer defaults with untouched values from an older session.
+- Load reader preferences even when reading-history storage is unavailable.
+
 ## 10 December 2026
 
 ### Fixed

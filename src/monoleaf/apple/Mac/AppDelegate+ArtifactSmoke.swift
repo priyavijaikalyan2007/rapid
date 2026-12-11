@@ -25,7 +25,14 @@ extension AppDelegate
                 let initialView = session.webView
                 do
                 {
-                    if ProcessInfo.processInfo.arguments.contains("--store-screenshots")
+                    if ProcessInfo.processInfo.arguments.contains("--settings-write-smoke") ||
+                        ProcessInfo.processInfo.arguments.contains("--settings-verify-smoke")
+                    {
+                        report = try await ReviewSettingsRelaunchSmoke.run(
+                            write: ProcessInfo.processInfo.arguments.contains("--settings-write-smoke")
+                        )
+                    }
+                    else if ProcessInfo.processInfo.arguments.contains("--store-screenshots")
                     {
                         report = try await ReviewStoreScreenshots.run(application: self, output: output)
                     }

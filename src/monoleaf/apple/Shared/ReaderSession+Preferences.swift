@@ -96,6 +96,25 @@ extension ReaderSession
         updatePreferences()
     }
 
+    /// Refresh empty readers without promoting an existing file's overrides to app defaults.
+    func refreshSettingsDefaults()
+    {
+        guard url == nil, !isLoading,
+              let data = settingsDefaults?.data(forKey: "reader-defaults"),
+              let saved = try? JSONDecoder().decode(ReaderPreferences.self, from: data)
+        else
+        {
+            return
+        }
+        restorePreferences(saved)
+    }
+
+    /// Edits already save at the model boundary. Dismissal is not a settings edit.
+    func finishSettings()
+    {
+        showSettings = false
+    }
+
     func saveDefaults()
     {
         guard let settingsDefaults

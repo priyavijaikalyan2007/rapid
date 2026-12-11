@@ -110,8 +110,7 @@ struct ReaderSettings: View
     {
         Button("Done")
         {
-            session.updatePreferences()
-            session.showSettings = false
+            session.finishSettings()
         }.keyboardShortcut(.defaultAction)
     }
 }

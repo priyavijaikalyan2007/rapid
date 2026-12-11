@@ -1,0 +1,116 @@
+// SPDX-FileCopyrightText: 2026 Outcrop Inc
+// SPDX-License-Identifier: GPL-3.0-or-later
+// File GUID: e5c4e2d0-d99b-4604-982b-9cb92805a5f2
+// COMPONENT: Cross-process settings acceptance
+// PURPOSE: Exercise real session startup, old settings dismissal and durable reload in an isolated app domain.
+import Foundation
+
+@MainActor enum ReviewSettingsRelaunchSmoke
+{
+    static func run(write: Bool) async throws -> [String: Any]
+    {
+        let arguments = ProcessInfo.processInfo.arguments
+        guard let index = arguments.firstIndex(of: "--settings-session"), arguments.indices.contains(index + 1),
+              let id = UUID(uuidString: arguments[index + 1]),
+              let defaults = UserDefaults(suiteName: "us.outcrop.Monoleaf.settings-relaunch.\(id.uuidString)")
+        else
+        {
+            throw ReaderFailure.unavailable
+        }
+        let directory = FileManager.default.temporaryDirectory
+            .appendingPathComponent("monoleaf-settings-relaunch-\(id.uuidString)")
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        let source = directory.appendingPathComponent("Settings.md")
+        if write
+        {
+            try "# Settings recovery\n\nSynthetic settings fixture.\n".write(
+                to: source, atomically: true, encoding: .utf8
+            )
+        }
+        let start = ReaderSession(defaults: defaults, storageDirectory: directory)
+        let document = ReaderSession(defaults: defaults, storageDirectory: directory)
+        defer
+        {
+            document.close()
+            start.close()
+        }
+        var checks: [String: Bool] = [:]
+        let expected = preferences()
+        if !write
+        {
+            checks["appDefaultsAcrossProcessRestart"] = start.preferences == expected
+        }
+        document.open(source)
+        try await waitForOpen(document)
+        if write
+        {
+            document.preferences = expected
+            document.state?.zoom = 1.4
+            document.state?.anchor = "settings-recovery"
+            document.checkpoint()
+            // Refresh an already-created Start session when Settings opens.
+            start.showSettings = true
+            checks["existingStartRefreshesDefaults"] = start.preferences == expected
+            start.finishSettings()
+            // Merely viewing an older file's settings must not change defaults for new files.
+            document.restorePreferences(ReaderPreferences())
+            document.showSettings = true
+            checks["documentOverrideRemainsExplicit"] = document.preferences == ReaderPreferences()
+            document.finishSettings()
+            checks["passiveDismissalKeepsNewDefaults"] = ReaderPreferences.forDocument(
+                saved: nil, defaultsData: defaults.data(forKey: "reader-defaults")
+            ) == expected
+            document.restorePreferences(expected)
+        }
+        else
+        {
+            checks["documentSettingsAcrossProcessRestart"] = document.preferences == expected
+            checks["readingPositionAcrossProcessRestart"] = document.state?.zoom == 1.4 &&
+                document.state?.anchor == "settings-recovery"
+        }
+        return [
+            "phase": write ? "write" : "verify",
+            "checks": checks,
+            "passed": checks.values.allSatisfy
+            {
+                $0
+            }
+        ]
+    }
+
+    private static func preferences() -> ReaderPreferences
+    {
+        var value = ReaderPreferences()
+        value.showLineNumbers = true
+        value.fontFamily = "JetBrains Mono"
+        value.headingFontFamily = "Courier"
+        value.tableFontFamily = "Menlo"
+        value.characterSpacing = 0.13
+        value.lineHeight = 2.1
+        value.pageWidth = 840
+        value.tableAppearance.headerRow = false
+        value.tableAppearance.footerRow = true
+        value.tableAppearance.lastColumn = true
+        value.inspectorAppearance.notesFontFamily = "Courier"
+        value.inspectorAppearance.annotationSize = 21
+        value.inspectorAppearance.notesSize = 23
+        value.palette.preset("blue-amber", dark: true)
+        value.palette.preset("high-contrast", dark: false)
+        value.exportCleanup = .ask
+        value.normalize()
+        return value
+    }
+
+    private static func waitForOpen(_ session: ReaderSession) async throws
+    {
+        for _ in 0 ..< 200
+        {
+            if session.url != nil, session.state != nil, session.annotations.ready
+            {
+                return
+            }
+            try await Task.sleep(for: .milliseconds(25))
+        }
+        throw ReaderFailure.unavailable
+    }
+}

@@ -12,6 +12,15 @@ Created: 2026
 
 Updated on 11 December 2026.
 
+## Settings acceptance reopened
+
+The owner reports that settings still reset in installed build 187. Issue 136 remains open.
+Specific native regressions now reproduce and correct stale Start defaults, passive Settings dismissal
+clobbering newer defaults, and skipped defaults when history cannot open. Full native review and a
+separate-process writer/reader pass. Three phone and three tablet relaunch cases pass. Exact owner
+reproduction context and replacement-build acceptance remain pending. Build 187 must not be uploaded.
+See [settings relaunch evidence](monoleaf.settings-relaunch.json).
+
 ## Current checkpoint
 
 PR [#135](https://github.com/priyavijaikalyan2007/rapid/pull/135) merged into main on 11 December 2026

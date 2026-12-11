@@ -1,5 +1,5 @@
 {
-  "status": "Draft 1.1.0 update. Verified signed Mac and universal iOS build 187: specs/monoleaf.reading-polish-candidate187.json. Physical acceptance, store assets and upload remain pending.",
+  "status": "Draft 1.1.0 update withheld: owner reports settings resets in installed build 187. Issue 136 reopened. Specific persistence corrections pass native regressions and separate-process checks. Replacement-build and owner acceptance pending.",
   "name": "Monoleaf",
   "subtitle": "Markdown, diagrams, and notes",
   "bundleIdentifier": "us.outcrop.MonoMark",

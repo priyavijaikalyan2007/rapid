@@ -1,0 +1,69 @@
+{
+  "date": "2026-12-11",
+  "issue": 136,
+  "status": "specific regressions corrected; original owner report remains open pending exact context and acceptance",
+  "reported_build": 187,
+  "fixes": [
+    "Refresh defaults before presenting Settings on an existing empty Start session",
+    "Dismiss Settings without saving untouched values over newer app defaults",
+    "Restore reader defaults even when history storage cannot initialize"
+  ],
+  "red_settings": {
+    "appDefaultsSurviveUnavailableHistory": false,
+    "emptyWindowEditsPersistWithoutSheet": false,
+    "existingStartUsesLatestAppDefaults": false,
+    "firstDocumentUsesSavedSettings": false,
+    "passiveRestoreKeepsAppDefaults": true,
+    "passiveSettingsDoNotOverwriteDefaults": false,
+    "restoredTabUsesLatestDurableSettings": true
+  },
+  "green_settings": {
+    "appDefaultsSurviveUnavailableHistory": true,
+    "emptyWindowEditsPersistWithoutSheet": true,
+    "existingStartUsesLatestAppDefaults": true,
+    "firstDocumentUsesSavedSettings": true,
+    "passiveRestoreKeepsAppDefaults": true,
+    "passiveSettingsDoNotOverwriteDefaults": true,
+    "restoredTabUsesLatestDurableSettings": true
+  },
+  "separate_native_processes": {
+    "write": {
+      "checks": {
+        "documentOverrideRemainsExplicit": true,
+        "existingStartRefreshesDefaults": true,
+        "passiveDismissalKeepsNewDefaults": true
+      },
+      "passed": true,
+      "phase": "write"
+    },
+    "verify": {
+      "checks": {
+        "appDefaultsAcrossProcessRestart": true,
+        "documentSettingsAcrossProcessRestart": true,
+        "readingPositionAcrossProcessRestart": true
+      },
+      "passed": true,
+      "phase": "verify"
+    }
+  },
+  "mobile_relaunch_cases": {
+    "phone": {
+      "passed": 3,
+      "failed": 0
+    },
+    "tablet": {
+      "passed": 3,
+      "failed": 0
+    }
+  },
+  "core_tests": 223,
+  "renderer_tests": 178,
+  "native_builds": 4,
+  "repository_checks": "passed",
+  "source_style": "passed",
+  "normal_installed_mac_observation": "Installed 187 without demo flags. Font choices on Start survive a verified new-process restart. This limited observation does not reproduce the full report.",
+  "mac_cua_limit": "Quit while Settings remained open was not confirmed as a new process and is not counted as acceptance. Original line-number and font choices restored.",
+  "open_question": "Does the reset occur in the same file, a different previously viewed file, or Start? Saved per-file overrides currently take precedence over defaults.",
+  "reset_or_deleted_owner_data": false,
+  "uploaded": false
+}

@@ -10,7 +10,9 @@ The owner keeps Free pricing, Outcrop Inc publishing and manual release. The exi
 
 The new draft includes remote Markdown/raster images, independent remote-loading/offline controls, native reading fixes and annotation improvements.
 Use metadata.json for both platform descriptions and What’s New. Use REVIEW.md for the review workflow.
-The current local candidate is signed 1.1.0 build 187 from clean source 9e910fe.
+Build 187 did not pass the owner's settings acceptance. Do not upload it.
+Issue 136 remains open while the persistence correction and owner report are verified.
+The previous local candidate is signed 1.1.0 build 187 from clean source 9e910fe.
 Mac App Store, Developer ID and universal iOS App Store exports verify. One iOS package supports iPhone and iPad.
 All four exact signed Mac suites pass. All 223 Core and 178 renderer tests and four native builds pass.
 Existing Settings acceptance covers five phone and five tablet cases. New reading refinements add five small-phone

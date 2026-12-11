@@ -1816,3 +1816,21 @@ The PR was marked ready and merged as 5a087c42e30fadd0a9c3db936a7b35018a702f4c.
 The local checkout now uses main. The existing owner Xcode UI-test scheme edit remains byte-for-byte unchanged.
 ADDITIONAL.md records the direct-main preference. This merge does not upload or publish build 187.
 Default-branch security rescans and remaining physical/provider/hardware acceptance remain separate gates.
+
+## 11 December 2026: Repeated settings reset in installed build 187
+
+The owner reports that settings still do not persist or reload. Reopened issue 136 and withheld release
+acceptance. The running app is installed build 187 without temporary flags. CUA confirms a new-process
+restart retains the observed font choices on Start. A separate attempt to quit with Settings open did not
+confirm a new process and is not counted as acceptance. Original line-number/font choices were restored.
+An automatic review blocked a stale control click identified as Reset. No reset occurred. Fresh controls
+provided a safe continuation. No personal document text or note data was needed for diagnosis.
+
+New failing native contracts reproduce stale Start settings, passive dismissal overwriting defaults, and
+defaults failing to load when history cannot open. Done now dismisses without re-saving untouched values.
+Start refreshes current defaults when Settings opens. App defaults load independently of history storage.
+The native review now passes all eight settings checks. Two separate native processes pass six checks
+for complete app/document settings and reading positions. Three real mobile relaunch cases pass on each
+phone/tablet size. All 223 Core/178 renderer tests, four builds and style/repository checks pass.
+Existing per-file settings semantics remain unchanged. The owner's precise reset context is still pending,
+so issue 136 remains open. No owner app replacement or upload occurred. Evidence: monoleaf.settings-relaunch.json.

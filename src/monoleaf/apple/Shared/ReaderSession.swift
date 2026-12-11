@@ -47,6 +47,16 @@ final class ReaderSession: ObservableObject
     @Published var showReadingLibrary = false
     var showStart: (() -> Void)?
     @Published var showSettings = false
+    {
+        didSet
+        {
+            if showSettings
+            {
+                refreshSettingsDefaults()
+            }
+        }
+    }
+
     #if os(macOS)
     @Published var settingsCategory: ReaderSettingsCategory? = .appearance
     #else
@@ -165,6 +175,8 @@ final class ReaderSession: ObservableObject
 
     private func configureStore(base: URL, failure: Error?)
     {
+        // App preferences remain available even if reading-history storage cannot open.
+        refreshSettingsDefaults()
         do
         {
             if let failure
@@ -172,11 +184,6 @@ final class ReaderSession: ObservableObject
                 throw failure
             }
             store = try HistoryStore(url: base.appendingPathComponent("history.sqlite"))
-            if let data = settingsDefaults?.data(forKey: "reader-defaults"),
-               let saved = try? JSONDecoder().decode(ReaderPreferences.self, from: data)
-            {
-                restorePreferences(saved)
-            }
         }
         catch
         {

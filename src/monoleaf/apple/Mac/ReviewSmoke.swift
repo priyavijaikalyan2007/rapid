@@ -20,6 +20,8 @@ import WebKit
         }
         defer { defaults.removePersistentDomain(forName: name) }
         let directory = source.deletingLastPathComponent().appendingPathComponent("Reading Data")
+        let start = ReaderSession(defaults: defaults, storageDirectory: directory)
+        defer { start.close() }
         let edited = ReaderSession(defaults: defaults, storageDirectory: directory)
         defer { edited.close() }
         edited.preferences.showLineNumbers = true
@@ -37,6 +39,20 @@ import WebKit
         edited.preferences.tableAppearance.lastColumn = true
         edited.preferences.inspectorAppearance.notesFontFamily = "Courier"
         edited.preferences.inspectorAppearance.annotationSize = 20
+        start.showSettings = true
+        let existingStartRefreshed = start.preferences == edited.preferences
+        start.showSettings = false
+        // An older document's Settings are an override, not an implicit edit to app defaults.
+        start.restorePreferences(ReaderPreferences())
+        start.finishSettings()
+        let passiveSettingsKeptDefaults = ReaderPreferences.forDocument(
+            saved: nil, defaultsData: defaults.data(forKey: "reader-defaults")
+        ) == edited.preferences
+        let blockedStore = directory.appendingPathComponent("not-a-directory")
+        try Data("synthetic storage failure".utf8).write(to: blockedStore)
+        let unavailable = ReaderSession(defaults: defaults, storageDirectory: blockedStore)
+        defer { unavailable.close() }
+        let defaultsIndependentOfHistory = unavailable.store == nil && unavailable.preferences == edited.preferences
         let reopened = ReaderSession(defaults: defaults, storageDirectory: directory)
         defer { reopened.close() }
         let retained = reopened.preferences == edited.preferences
@@ -58,6 +74,9 @@ import WebKit
         restored.reopen(snapshot)
         try await waitForOpen(restored)
         return [
+            "existingStartUsesLatestAppDefaults": existingStartRefreshed,
+            "passiveSettingsDoNotOverwriteDefaults": passiveSettingsKeptDefaults,
+            "appDefaultsSurviveUnavailableHistory": defaultsIndependentOfHistory,
             "emptyWindowEditsPersistWithoutSheet": retained,
             "firstDocumentUsesSavedSettings": inherited,
             "restoredTabUsesLatestDurableSettings": restored.preferences == reopened.preferences,

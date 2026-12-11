@@ -1180,8 +1180,8 @@
       "id": 6922373292,
       "url": "https://github.com/priyavijaikalyan2007/rapid/issues/136",
       "parent": 112,
-      "progress": "completed and verified; closed before publication",
-      "evidence": "specs/monoleaf.settings-accessibility.json"
+      "progress": "reopened after owner report on build 187; specific fixes verified; exact context and acceptance pending",
+      "evidence": "specs/monoleaf.settings-relaunch.json"
     },
     "palettes": {
       "number": 137,
