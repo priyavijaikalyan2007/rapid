@@ -1279,7 +1279,8 @@
     "number": 149,
     "parent": 2,
     "url": "https://github.com/priyavijaikalyan2007/rapid/issues/149",
-    "progress": "implemented and verified; signed packaging follows",
-    "evidence": "specs/monoleaf.sidebar-restoration.json"
+    "progress": "completed and verified; closed before publication",
+    "evidence": "specs/monoleaf.sidebar-restoration.json",
+    "signed_candidate": "specs/monoleaf.sidebar-candidate198.json"
   }
 }

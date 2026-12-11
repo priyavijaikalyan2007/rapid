@@ -12,26 +12,28 @@ The new draft includes remote Markdown/raster images, independent remote-loading
 Use metadata.json for both platform descriptions and What’s New. Use REVIEW.md for the review workflow.
 Build 187 did not pass the owner's settings acceptance. Do not upload it.
 The owner subsequently confirmed that the changed settings survive quit/relaunch. Issue 136 is closed.
-The current signed local Mac test build is 1.1.0 build 196 from clean source 5d79620.
+The current signed local test build is 1.1.0 build 198 from clean source 505acc8.
 
-Build 196 supersedes automatic window restoration from 194. Mac Settings > Reading layout > Window has
-Restore Last Window Position and Restore Last Window Size. Both default off, including users with an
-existing saved frame. Both off maximizes on the main display. Size only centers saved dimensions on the
-main display. Position only maximizes on the remembered display. Both on restores the saved regular frame.
-The controls apply across documents and stay separate from reader-setting resets. Issue 148 is closed.
-The thin-table-border correction remains included.
+Build 198 restores both sidebar visibility states and selected tabs for workspaces and standalone files.
+Remember Sidebar Layout defaults on under Reading layout and applies across documents. Optional local
+metadata remains compatible with old history, tab and workspace records. Source Markdown does not change.
+Compact sheets and inactive tabs preserve the durable layout. Stale native inspector callbacks cannot
+replace a new document's restored state. Issue 149 is closed.
 
-All four exact signed Mac suites pass: review, lifecycle, artifact/copy and presentation. Eight window
-cases and nine checks across separate signed app processes pass. Issue 145 stays open because the earlier
-filename screenshot failure is intermittent and its cause remains unresolved. The source passes 227 Core
-and 179 renderer tests, plus four native builds. Mobile compilation passes, but no new mobile archive or
-physical acceptance was performed for this Mac-specific control change.
+Independent Restore Last Window Position and Restore Last Window Size controls from build 196 remain off
+by default. The thin-table-border correction remains included.
 
-Artifacts: local/release-artifacts/monoleaf/ReleaseCandidate/1.1.0-196.
-Receipt: specs/monoleaf.window-options-candidate196.json.
-Mac ZIP: Mac/Monoleaf-1.1.0-196-macOS-test.zip. It is not notarized.
-The prior signed mobile IPA remains under ReleaseCandidate/1.1.0-194/Mobile/AppStore/Monoleaf.ipa.
-Original/extracted Mac signatures, installer signing, ZIP CRCs, symbols and renderer source verify.
+All four exact signed Mac suites pass: review, lifecycle, artifact/copy and presentation. Ten native sidebar
+cases and ten checks across separate signed app processes pass. Two current-source UI cases pass without
+skips on each phone and tablet simulator. The source passes 235 Core/179 renderer tests and four native
+builds. These checks do not establish physical execution of the exported iPhone/iPad IPA.
+Issue 145 stays open for the prior intermittent filename screenshot failure. Its cause remains unresolved.
+
+Artifacts: local/release-artifacts/monoleaf/ReleaseCandidate/1.1.0-198.
+Receipt: specs/monoleaf.sidebar-candidate198.json.
+Mac ZIP: Mac/Monoleaf-1.1.0-198-macOS-test.zip. It is not notarized.
+iPhone/iPad IPA: Mobile/AppStore/Monoleaf.ipa. Physical acceptance remains pending.
+Original/extracted signatures, installer signing, ZIP/IPA CRCs, symbols and renderer source verify.
 This is a local test build. Remaining release gates are listed below. No upload, submission, notarization
 or installed owner app replacement occurred. Earlier evidence remains historical.
 

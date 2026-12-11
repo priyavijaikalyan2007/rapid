@@ -1931,3 +1931,12 @@ menus and file rows share labels. Synthetic tests also needed shared reading sto
 Full verification passes 235 Core/179 renderer tests, four native builds, source style and repository checks.
 The owner's scheme edit remains unchanged. Issue 149 tracks completion separately from store publication.
 Clean signed packaging follows. No owner app replacement, upload, notarization or submission occurred.
+
+## 11 December 2026: Signed sidebar test build 198
+
+Clean source 505acc8 produces signed Mac Developer ID/App Store and iPhone/iPad exports. All four exact
+signed Mac suites pass, including all ten sidebar cases. Ten checks across separate processes also pass.
+Archive CRCs, original/extracted signatures, installer signature, matching symbols and renderer source
+verify on both platforms. The Mac test ZIP is under ReleaseCandidate/1.1.0-198. Issue 149 is closed.
+Receipt: specs/monoleaf.sidebar-candidate198.json. Physical mobile acceptance was not repeated. No owner
+app replacement, upload, notarization, submission or deployment occurred. Issue 145 remains separate.

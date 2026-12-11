@@ -20,7 +20,10 @@ Temporary compact navigation and inactive-tab dismissal preserve the saved layou
 callbacks from an old document cannot replace the restored state. Optional metadata remains compatible
 with old payloads and does not change source Markdown. Ten native sidebar cases, ten separate-process
 checks, two phone and two tablet UI cases, 235 Core/179 renderer tests, four builds, style and repository
-checks pass. Signed packaging follows under issue 149. See [the evidence](monoleaf.sidebar-restoration.json).
+checks pass. Clean-source signed build 198 passes all four exact Mac suites, with signatures, archive
+integrity, symbols and renderer source verified on both platforms. Issue 149 is closed. See
+[the evidence](monoleaf.sidebar-restoration.json) and [signed build 198](monoleaf.sidebar-candidate198.json).
+No physical mobile retest, owner app replacement, upload, notarization or submission occurred.
 
 ## Opt-in window restoration
 

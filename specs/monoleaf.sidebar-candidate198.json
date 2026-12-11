@@ -1,0 +1,119 @@
+{
+  "date": "2026-12-11",
+  "version": "1.1.0",
+  "build": 198,
+  "source": "505acc8a2b340779d6bde2a7e34a296eb904a660",
+  "source_worktree_clean": true,
+  "purpose": "Both sidebar visibility states and selected tabs restored per workspace or standalone file",
+  "option": "Remember Sidebar Layout, default on, app-wide under Reading layout",
+  "artifacts": {
+    "mac_test": {
+      "path": "local/release-artifacts/monoleaf/ReleaseCandidate/1.1.0-198/Mac/Monoleaf-1.1.0-198-macOS-test.zip",
+      "sha256": "0260eef7301566d829ecfea23f75ecd910690b708c4b8f9a97f0e51553970e6b"
+    },
+    "mac_store": {
+      "path": "local/release-artifacts/monoleaf/ReleaseCandidate/1.1.0-198/Mac/AppStore/Monoleaf.pkg",
+      "sha256": "f296366920613de06051417c6d048c9ef792231045c4a3436925561be07ddf3c"
+    },
+    "ios_store": {
+      "path": "local/release-artifacts/monoleaf/ReleaseCandidate/1.1.0-198/Mobile/AppStore/Monoleaf.ipa",
+      "sha256": "6b383900077aacd7973e850e14c4f75ab888ea62daae67928fe239ea49fe4ff7"
+    }
+  },
+  "mac_signed_suites": {
+    "review": {
+      "passed": true,
+      "report": "local/release-artifacts/monoleaf/ReleaseCandidate/1.1.0-198/Evidence/review-smoke.json"
+    },
+    "lifecycle": {
+      "passed": true,
+      "report": "local/release-artifacts/monoleaf/ReleaseCandidate/1.1.0-198/Evidence/lifecycle-smoke.json"
+    },
+    "artifacts": {
+      "passed": true,
+      "report": "local/release-artifacts/monoleaf/ReleaseCandidate/1.1.0-198/Evidence/artifact-smoke.json"
+    },
+    "presentation": {
+      "passed": true,
+      "report": "local/release-artifacts/monoleaf/ReleaseCandidate/1.1.0-198/Evidence/presentation-smoke.json"
+    }
+  },
+  "sidebar_native_checks": {
+    "standaloneOpenSidebarsAndTabsRestore": true,
+    "closedSidebarsRetainSelectedTabs": true,
+    "newWorkspaceHasIndependentLayout": true,
+    "workspaceLayoutFollowsFiles": true,
+    "standaloneLayoutRemainsIndependent": true,
+    "staleInspectorTransitionCannotOverwriteRestoredState": true,
+    "workspaceSwitchRestoresLayout": true,
+    "inactivePresentationDoesNotSaveClosedPanes": true,
+    "compactNavigationPreservesRememberedLayout": true,
+    "sidebarRestorationOptOutUsesDefaults": true
+  },
+  "signed_separate_process_settings": {
+    "write": {
+      "checks": {
+        "documentOverrideRemainsExplicit": true,
+        "existingStartRefreshesDefaults": true,
+        "passiveDismissalKeepsNewDefaults": true,
+        "regularFrameSavedBeforeExit": true
+      },
+      "passed": true,
+      "phase": "write"
+    },
+    "verify": {
+      "checks": {
+        "appDefaultsAcrossProcessRestart": true,
+        "documentSettingsAcrossProcessRestart": true,
+        "readingPositionAcrossProcessRestart": true,
+        "sidebarLayoutAcrossProcessRestart": true,
+        "windowPlacementAcrossProcessRestart": true,
+        "windowRestorationChoicesAcrossProcessRestart": true
+      },
+      "passed": true,
+      "phase": "verify"
+    }
+  },
+  "mobile_ui": {
+    "phone": {
+      "result": "Passed",
+      "passedTests": 2,
+      "failedTests": 0,
+      "skippedTests": 0
+    },
+    "tablet": {
+      "result": "Passed",
+      "passedTests": 2,
+      "failedTests": 0,
+      "skippedTests": 0
+    }
+  },
+  "core_tests": 235,
+  "renderer_tests": 179,
+  "native_builds": 4,
+  "original_and_extracted_signatures": "passed",
+  "archive_crc": "passed",
+  "mac_installer_signature": "passed",
+  "matching_debug_symbols": {
+    "Mac": [
+      "UUID: CEB0211E-D0A9-3C37-B6F9-C0E959739FD3",
+      "UUID: EE0F90FD-C514-3BE3-ACD8-DF8F329146EC"
+    ],
+    "Mobile": [
+      "UUID: 2C3BC4A6-583E-318A-9EE5-458A7C3372AB"
+    ]
+  },
+  "renderer_embedded_source": "passed on both platforms",
+  "mobile_device_families": [
+    "iPhone",
+    "iPad"
+  ],
+  "physical_mobile_acceptance": "not rerun on this candidate",
+  "presentation_note": "Current exact suite result retained above. Prior intermittent filename capture remains unresolved in issue 145.",
+  "notarized": false,
+  "uploaded": false,
+  "submitted": false,
+  "installed_owner_apps_replaced": false,
+  "replaces_mac_test_build": 196,
+  "replaces_mobile_archive": 194
+}
