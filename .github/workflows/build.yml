@@ -10,6 +10,9 @@
 
 name: Build
 
+permissions:
+  contents: read
+
 on:
   push:
     branches: [main]
@@ -47,6 +50,9 @@ jobs:
 
       - name: Install locked website tools
         run: npm ci --prefix src/web --ignore-scripts
+
+      - name: Install locked Markdown renderer tools
+        run: npm ci --prefix src/monoleaf/renderer --ignore-scripts
 
       - name: Check source conventions
         run: |

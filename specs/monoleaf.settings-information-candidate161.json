@@ -1,0 +1,52 @@
+{
+  "date": "2026-12-10",
+  "version": "1.1.0",
+  "build": 161,
+  "source": "914b3c9a4c60baa610a2b4fdcc9ff39b038e091a",
+  "source_worktree_clean": true,
+  "scope": "Signed local Mac test candidate with inline Settings Help and About. Mobile simulator acceptance is separate.",
+  "app": "local/release-artifacts/monoleaf/ReleaseCandidate/1.1.0-161/Mac/DeveloperID/Monoleaf.app",
+  "zip": "local/release-artifacts/monoleaf/ReleaseCandidate/1.1.0-161/Mac/Monoleaf-1.1.0-161-macOS-test.zip",
+  "zip_sha256": "30e6886d01c3761e4ebd392dbafc3e0e09114cbdc01a5213b6d38637dd6ee035",
+  "bundle_identifier": "us.outcrop.MonoMark",
+  "publisher": "Outcrop Inc",
+  "team": "4JD5A6Q2HL",
+  "signing": "Developer ID Application",
+  "architectures": [
+    "arm64",
+    "x86_64"
+  ],
+  "deep_strict_signature": "passed",
+  "debug_symbol_uuids_match": true,
+  "zip_crc": "passed",
+  "extracted_zip_deep_strict_signature": "passed",
+  "signed_mac_suites": {
+    "review": {
+      "passed": true,
+      "report": "local/release-artifacts/monoleaf/ReleaseCandidate/1.1.0-161/Evidence/review-smoke.json",
+      "sha256": "6ff2409e1a4bd3f81514a50ff5066ee8986ccbad3a66d70f79bf8d597dfae59e"
+    },
+    "lifecycle": {
+      "passed": true,
+      "report": "local/release-artifacts/monoleaf/ReleaseCandidate/1.1.0-161/Evidence/lifecycle-smoke.json",
+      "sha256": "d2911c9d05f1edc37df5b015dc4e6f86fc6a45838b284a3e0d9214a35754d9bd"
+    },
+    "artifacts": {
+      "passed": true,
+      "report": "local/release-artifacts/monoleaf/ReleaseCandidate/1.1.0-161/Evidence/artifacts-smoke.json",
+      "sha256": "5b5142bebae156999a883a57aad5c3a90f064d888423fbf4bfc04b91a8448520"
+    },
+    "presentation": {
+      "passed": true,
+      "report": "local/release-artifacts/monoleaf/ReleaseCandidate/1.1.0-161/Evidence/presentation-smoke.json",
+      "sha256": "1507ff27d16ca20f245e5bee7bbdbec6cb2a28b5c9fee97b56e04740acf93341"
+    }
+  },
+  "notarized": false,
+  "uploaded": false,
+  "submitted": false,
+  "installed_owner_app_replaced": false,
+  "live_personal_data_migrated_during_qa": false,
+  "supersedes_test_build": 159,
+  "mobile_signed_candidate_refreshed": false
+}

@@ -1,0 +1,56 @@
+{
+  "date": "2026-12-10",
+  "version": "1.1.0",
+  "build": 168,
+  "source": "08cdc0b0b5b0f9865b83462e953939848eba5d9d",
+  "source_worktree_clean": true,
+  "artifacts": {
+    "mac_test": {
+      "path": "local/release-artifacts/monoleaf/ReleaseCandidate/1.1.0-168/Mac/Monoleaf-1.1.0-168-macOS-test.zip",
+      "sha256": "43042e7d15a6f76835048a0c0a52916b62d687178d9ff822dff9c97ae9079d5d"
+    },
+    "mac_store": {
+      "path": "local/release-artifacts/monoleaf/ReleaseCandidate/1.1.0-168/Mac/AppStore/Monoleaf.pkg",
+      "sha256": "59b95a460f797dbfeae31d9d01173b1aa39245f54a2636fe29298cd1852f45af"
+    },
+    "ios_store": {
+      "path": "local/release-artifacts/monoleaf/ReleaseCandidate/1.1.0-168/Mobile/AppStore/Monoleaf.ipa",
+      "sha256": "e686fb68bbb4d8e91ce306d70878770de9a8c562130296447c1c00ff19210cd0"
+    }
+  },
+  "mac_signed_suites": {
+    "review": {
+      "passed": true,
+      "report": "local/release-artifacts/monoleaf/ReleaseCandidate/1.1.0-168/Evidence/review-smoke.json"
+    },
+    "lifecycle": {
+      "passed": true,
+      "report": "local/release-artifacts/monoleaf/ReleaseCandidate/1.1.0-168/Evidence/lifecycle-smoke.json"
+    },
+    "artifacts": {
+      "passed": true,
+      "report": "local/release-artifacts/monoleaf/ReleaseCandidate/1.1.0-168/Evidence/artifacts-smoke.json"
+    },
+    "presentation": {
+      "passed": true,
+      "report": "local/release-artifacts/monoleaf/ReleaseCandidate/1.1.0-168/Evidence/presentation-smoke.json"
+    }
+  },
+  "mobile_device_families": [
+    "iPhone",
+    "iPad"
+  ],
+  "archive_and_extracted_signatures": "passed",
+  "matching_debug_symbols": true,
+  "renderer_embedded_source": "verified on both platforms",
+  "mac_installer_signature": "passed",
+  "core_tests": 206,
+  "renderer_tests": 173,
+  "phone_distinct_cases": 2,
+  "tablet_cases": 2,
+  "notarized": false,
+  "uploaded": false,
+  "submitted": false,
+  "installed_owner_apps_replaced": false,
+  "physical_mobile_acceptance": "pending for this candidate"
+}

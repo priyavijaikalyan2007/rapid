@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-10",
+  "issue": 143,
+  "status": "implemented and verified",
+  "layout": [
+    "Bounded Start content and existing brand icon, with horizontal opening actions",
+    "Adaptive workspace folder cards with current-workspace checkmarks",
+    "File rows with document icons, clear filenames, short folder context and saved-data badges",
+    "Searchable native workspace picker; compact phone sheet and iPad/Mac popover",
+    "Full paths available through hover/context actions; existing search and 100-file paging retained"
+  ],
+  "baseline": "local/verification/monoleaf/reading-polish-before",
+  "after": "local/verification/monoleaf/reading-polish-after",
+  "dark_picker": [
+    "local/verification/monoleaf/workspace-browser-dark-ipad",
+    "local/verification/monoleaf/workspace-browser-dark-mini"
+  ],
+  "verification": {
+    "ipad_cases": 6,
+    "small_iphone_cases": 5,
+    "small_iphone_expected_skip": "iPad-only comparison screenshot case",
+    "tab_restore": "passed",
+    "saved_note_search_and_reopen": "passed",
+    "folder_card_navigation": "passed",
+    "dark_picker_card_hit_area": "passed on both sizes",
+    "mac_cua": "Bounded native Start and text sidebar inspected",
+    "first_native_grid_attempt": "Native List row AX hit area exceeded visible card. Move grids to ScrollView and repeat acceptance without relaxing assertions.",
+    "core_tests": 223,
+    "renderer_tests": 178,
+    "native_builds": 4,
+    "source_style": "passed",
+    "repository": "passed"
+  },
+  "accessibility_limit": "Native labels, selection traits, real tap reachability and theme screenshots verified. This does not claim a physical VoiceOver listening or external-keyboard check.",
+  "uploaded": false
+}

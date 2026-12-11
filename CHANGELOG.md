@@ -14,6 +14,54 @@ Created: 2026
 
 ### Fixed
 
+- Reflow narrow sidebar navigation into two text rows instead of hiding labels behind icons.
+
+- Reserve Settings footer space so table contrast guidance stays fully visible at the scroll limit.
+
+- Install locked Markdown renderer tools before clean GitHub application builds.
+
+- Match About branding to the actual Monoleaf icon and use a compatible slab-serif title.
+
+- Persist spacing, fonts, table and inspector edits without relying on Settings view lifetime.
+- Restore newer document checkpoints instead of stale tab settings and preserve app defaults during restoration.
+
+- Avoid formatter-version differences in the mobile device-family build assertion.
+
+- Restrict workflow tokens, validate complete website URL/CSP records, and parse diagram styles through DOMPurify.
+
+- Patch website tooling and hashed benchmark dependencies against the current dependency advisories.
+
+- Add an independent table header styling switch and clarify its color controls.
+- Keep author/device labels editable with recording off and preserve spaces during typing and relaunch.
+
+### Changed
+
+- Present workspaces as folder cards and history/library files as clear file rows in a bounded native layout.
+- Add a searchable folder-card workspace picker that adapts to phone, tablet and Mac.
+
+- Add selective post-write cleanup choices, conflict protection and Undo for exported app reading data.
+
+- Add direct toolbar Light/Dark switching and native menu access to System appearance on every platform.
+
+- Add Blue / Amber, Grayscale and High Contrast reader/table palettes, 7:1 enhanced text contrast and live system contrast support.
+
+- Restore previous document tabs behind a selected Start page on normal launch.
+- Add a paged saved-reading library and separate note/annotation file badges.
+
+- Structure annotation cards with exact quotations, resizable comments, independent inspector fonts and visible bulk actions.
+- Add confirmed annotation clearing with Undo and optional entered author/device labels and export metadata.
+
+- Add table region colors, footer/edge-column emphasis, independent borders and character spacing controls.
+- Route the Mac Help menu directly to the Settings Help category.
+
+- Show Help and About directly in separate Settings categories and share their content with Mac menu windows.
+
+- Organize Settings into native categories with split panes on Mac/iPad and stacked navigation on compact mobile screens.
+
+- Move Monoleaf to src/monoleaf and standardize active project, module, renderer and command names.
+
+### Fixed
+
 - Migrate existing reading data to the Monoleaf folder and preserve imported-document paths and local notes.
 
 ## 9 December 2026

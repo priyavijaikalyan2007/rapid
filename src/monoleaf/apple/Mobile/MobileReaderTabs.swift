@@ -1,0 +1,184 @@
+// SPDX-FileCopyrightText: 2026 Outcrop Inc
+// SPDX-License-Identifier: GPL-3.0-or-later
+// File GUID: d0ff5eca-edb3-4425-b6f8-a3109457aa6c
+// COMPONENT: Mobile document session coordinator
+// PURPOSE: Configure every document tab and retain stable selection while pending notes finish saving.
+// FLOW: Native tab action -> stable identity -> reader session -> existing persistence services.
+import SwiftUI
+
+@MainActor
+final class MobileReaderTabs: ObservableObject
+{
+    @Published private(set) var selection: DocumentTabSelection
+    @Published private(set) var current: ReaderSession
+    private var sessions: [UUID: ReaderSession]
+    private var pendingRecords: [UUID: ReadingState] = [:]
+    private let tabStore: DocumentTabsStore
+
+    init()
+    {
+        let id = UUID()
+        let session = Self.makeSession()
+        current = session
+        sessions = [id: session]
+        selection = DocumentTabSelection(first: id)
+        let arguments = ProcessInfo.processInfo.arguments
+        let fixture = arguments.contains("--smoke-test") || arguments.contains("--demo")
+        let restoreFixture = arguments.contains("--restore-tabs-test")
+        tabStore = DocumentTabsStore(defaults: !fixture || restoreFixture ? session.settingsDefaults : nil)
+        configure(session, id: id)
+        for record in tabStore.load()
+        {
+            let restoredID = UUID()
+            let restored = Self.makeSession()
+            restored.isSuspended = true
+            sessions[restoredID] = restored
+            pendingRecords[restoredID] = record
+            configure(restored, id: restoredID)
+            selection.append(restoredID)
+        }
+        selection.select(id)
+    }
+
+    func session(_ id: UUID) -> ReaderSession?
+    {
+        sessions[id]
+    }
+
+    func select(_ id: UUID)
+    {
+        guard id != selection.selectedID, let session = sessions[id]
+        else
+        {
+            return
+        }
+        checkpointCurrent()
+        selection.select(id)
+        session.rendererReady = false
+        session.isSuspended = false
+        current = session
+        if let saved = pendingRecords[id], session.url == nil, !session.isLoading
+        {
+            session.reopen(saved)
+        }
+        persistTabs()
+    }
+
+    func newTab(file: URL? = nil, folder: URL? = nil, fragment: String? = nil)
+    {
+        checkpointCurrent()
+        let id = UUID()
+        let session = Self.makeSession()
+        configure(session, id: id)
+        session.showSidebar = false
+        sessions[id] = session
+        selection.append(id)
+        current = session
+        if let file
+        {
+            session.open(file, folder: folder, fragment: fragment)
+        }
+        persistTabs()
+    }
+
+    func closeCurrent() async
+    {
+        let id = selection.selectedID
+        let closing = current
+        guard await closing.annotations.drain()
+        else
+        {
+            closing.message = closing.annotations.error ?? "The reading notes could not be saved."
+            return
+        }
+        var remaining = selection
+        guard remaining.remove(id), let next = sessions[remaining.selectedID]
+        else
+        {
+            return
+        }
+        closing.close()
+        sessions.removeValue(forKey: id)
+        pendingRecords.removeValue(forKey: id)
+        selection = remaining
+        next.rendererReady = false
+        next.isSuspended = false
+        current = next
+        if let saved = pendingRecords[selection.selectedID], next.url == nil
+        {
+            next.reopen(saved)
+        }
+        persistTabs()
+    }
+
+    func checkpointAll() async
+    {
+        let opened = Array(sessions.values)
+        for session in opened
+        {
+            session.checkpoint()
+            _ = await session.annotations.drain()
+        }
+        persistTabs()
+    }
+
+    func title(_ id: UUID) -> String
+    {
+        sessions[id]?.url?.lastPathComponent ?? pendingRecords[id]?.title ?? sessions[id]?.root?.lastPathComponent ?? "Start"
+    }
+
+    func showStart()
+    {
+        if let id = selection.ids
+            .first(where: {
+                sessions[$0]?.url == nil && sessions[$0]?.root == nil && pendingRecords[$0] == nil
+            })
+        {
+            select(id)
+        }
+        else
+        {
+            newTab()
+        }
+    }
+
+    private func persistTabs()
+    {
+        tabStore.save(selection.ids.compactMap
+        {
+            sessions[$0]?.state ?? pendingRecords[$0]
+        })
+    }
+
+    private func checkpointCurrent()
+    {
+        current.checkpoint()
+        current.rendererReady = false
+        current.showSidebar = false
+        current.annotations.shown = false
+    }
+
+    private static func makeSession() -> ReaderSession
+    {
+        #if DEBUG
+        ReaderSession(defaults: MobileReviewFixture.defaults, storageDirectory: MobileReviewFixture.storageDirectory)
+        #else
+        ReaderSession()
+        #endif
+    }
+
+    private func configure(_ session: ReaderSession, id: UUID)
+    {
+        session.openNewTab = { [weak self] file, folder, fragment in
+            self?.newTab(file: file, folder: folder, fragment: fragment)
+        }
+        session.showStart = { [weak self] in
+            self?.showStart()
+        }
+        session.titleChanged = { [weak self] _ in
+            self?.pendingRecords.removeValue(forKey: id)
+            self?.persistTabs()
+            self?.objectWillChange.send()
+        }
+    }
+}

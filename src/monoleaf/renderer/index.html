@@ -1,0 +1,15 @@
+<!-- SPDX-FileCopyrightText: 2026 Outcrop Inc -->
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<!-- File GUID: 37cd2f3d-a4c9-445e-92f5-5b7455cfc633 -->
+<!-- COMPONENT: Monoleaf document surface. PURPOSE: Offline, read-only accessible document shell. -->
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src monoleaf:; worker-src blob:; connect-src monoleaf:; img-src monoleaf: data:; style-src monoleaf: 'unsafe-inline'; font-src monoleaf:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Monoleaf document</title><link rel="stylesheet" href="reader.css"><link rel="stylesheet" href="katex.css"><link id="monoleaf-syntax" rel="stylesheet" href="highlight-light.css"></head>
+<body><div id="monoleaf-status" role="status"></div><div id="monoleaf-stage"><main id="monoleaf-document" tabindex="0" aria-label="Rendered Markdown"></main></div>
+<aside id="monoleaf-selection-actions" hidden role="toolbar" aria-label="Annotate selected text">
+<button id="monoleaf-highlight-selection" title="Highlight selection (Command-Shift-H)">Highlight</button>
+<button id="monoleaf-comment-selection" title="Comment on selection (Command-Shift-K)">Comment</button></aside>
+<aside id="monoleaf-preview" hidden role="dialog" aria-label="Link preview"><div id="monoleaf-preview-address"></div><p id="monoleaf-preview-text"></p>
+<button id="monoleaf-open">Open</button> <button id="monoleaf-open-tab">Open in New Tab</button> <button id="monoleaf-copy">Copy Link</button></aside>
+<script type="module" src="host.js"></script></body></html>

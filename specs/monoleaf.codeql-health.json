@@ -1,0 +1,56 @@
+{
+  "date": "2026-12-10",
+  "issue": 141,
+  "head": "4adfb6b33f948e7c638345e0d4e8b16cdcd7ee6a",
+  "status": "verified",
+  "configuration": "GitHub managed default setup, unchanged",
+  "explanation": "The aggregate warning reported a pending Swift category on the PR head. The completed Swift scan clears it. Historical failed analyses remain as evidence.",
+  "analyses": [
+    {
+      "id": 2367301104,
+      "category": "/language:swift",
+      "error": "",
+      "warning": ""
+    },
+    {
+      "id": 2367204846,
+      "category": "/language:javascript-typescript",
+      "error": "",
+      "warning": ""
+    },
+    {
+      "id": 2367203530,
+      "category": "/language:actions",
+      "error": "",
+      "warning": ""
+    }
+  ],
+  "checks": [
+    {
+      "link": "https://github.com/priyavijaikalyan2007/rapid/actions/runs/48596690294/job/149331172017",
+      "name": "test-and-package",
+      "state": "SUCCESS"
+    },
+    {
+      "link": "https://github.com/priyavijaikalyan2007/rapid/actions/runs/48596667930/job/149331112524",
+      "name": "Analyze (swift)",
+      "state": "SUCCESS"
+    },
+    {
+      "link": "https://github.com/priyavijaikalyan2007/rapid/runs/149331527404",
+      "name": "CodeQL",
+      "state": "SUCCESS"
+    },
+    {
+      "link": "https://github.com/priyavijaikalyan2007/rapid/actions/runs/48596667930/job/149331113237",
+      "name": "Analyze (actions)",
+      "state": "SUCCESS"
+    },
+    {
+      "link": "https://github.com/priyavijaikalyan2007/rapid/actions/runs/48596667930/job/149331113129",
+      "name": "Analyze (javascript-typescript)",
+      "state": "SUCCESS"
+    }
+  ],
+  "remaining": "Security fixes still require merge and a default-branch rescan under issue 134. This receipt does not claim zero repository alerts."
+}

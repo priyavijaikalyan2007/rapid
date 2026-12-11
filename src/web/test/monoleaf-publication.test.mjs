@@ -11,10 +11,13 @@
 import assert from "node:assert/strict";
 import { execFile } from "node:child_process";
 import { createHash } from "node:crypto";
-import { readFile } from "node:fs/promises";
+import { cp, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import os from "node:os";
+import path from "node:path";
 import test from "node:test";
 import { promisify } from "node:util";
 import { fileURLToPath } from "node:url";
+import { hasExactURL } from "../scripts/artifact-urls.mjs";
 
 const runFile = promisify(execFile);
 const webRoot = new URL("../", import.meta.url);
@@ -58,7 +61,7 @@ test("the product page offers the published download without obsolete review not
     assert.match(product, /itemprop="downloadUrl"/);
     assert.doesNotMatch(product, /review pending|submitted for review|after release|\.dmg["?]|\.pkg["?]/i);
     const discovery = await readOutput("llms.txt");
-    assert.ok(discovery.includes(appStoreUrl));
+    assert.ok(hasExactURL(discovery, appStoreUrl));
     assert.doesNotMatch(discovery, /review pending|submitted for App Store review|not yet available/i);
 });
 
@@ -111,5 +114,45 @@ test("all four public example screenshots reach the product page as real PNG ass
         assert.ok(product.includes(`src="/${imagePath}"`), "Screenshots must appear in the guide");
         const image = await readFile(new URL(`dist/${imagePath}`, webRoot));
         assert.equal(image.subarray(0, 8).toString("hex"), "89504e470d0a1a0a");
+    }
+});
+
+
+test("delivery validation rejects lookalike analytics hosts in generated CSP", async () =>
+{
+    const directory = await mkdtemp(path.join(os.tmpdir(), "outcrop-csp-test-"));
+    try
+    {
+        await cp(new URL("dist/", webRoot), directory, { recursive: true });
+        const headers = await readFile(path.join(directory, "_headers"), "utf8");
+        await writeFile(path.join(directory, "_headers"), headers.replaceAll(
+            "https://www.googletagmanager.com", "https://www.googletagmanager.com.attacker.invalid"));
+        await assert.rejects(runFile(process.execPath,
+            [fileURLToPath(new URL("scripts/check-site.mjs", webRoot)), directory]),
+        /does not permit the approved analytics script/);
+    }
+    finally
+    {
+        await rm(directory, { recursive: true, force: true });
+    }
+});
+
+test("discovery validation rejects canonical URLs embedded in attacker destinations", async () =>
+{
+    const directory = await mkdtemp(path.join(os.tmpdir(), "outcrop-discovery-test-"));
+    try
+    {
+        await cp(new URL("dist/", webRoot), directory, { recursive: true });
+        const file = path.join(directory, "llms.txt");
+        const source = await readFile(file, "utf8");
+        await writeFile(file, source.replaceAll("https://outcrop.us/apps/cropprint/",
+            "https://attacker.invalid/?next=https://outcrop.us/apps/cropprint/"));
+        await assert.rejects(runFile(process.execPath,
+            [fileURLToPath(new URL("scripts/check-site.mjs", webRoot)), directory]),
+        /does not describe the CropPrint page/);
+    }
+    finally
+    {
+        await rm(directory, { recursive: true, force: true });
     }
 });

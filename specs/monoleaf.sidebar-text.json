@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-10",
+  "issue": 144,
+  "status": "implemented and verified",
+  "layout": "Full text segmented control when it fits. Two rows of native text buttons when narrow. Selection uses a checkmark and accessibility selected trait.",
+  "verification": {
+    "mac_cua": "Narrow native sidebar shows Files, Contents, Links and History as text in two rows.",
+    "small_iphone": "All four named navigation controls visible, hittable and clickable.",
+    "ipad": "All four named navigation controls visible, hittable and clickable.",
+    "native_builds": 4,
+    "source_style": "passed",
+    "repository": "passed"
+  },
+  "uploaded": false
+}

@@ -36,7 +36,7 @@ Existing native adapters remain thin. Migration and path changes belong in the t
 6. Rebase the owner's scheme rename mechanically against its HEAD version. Stage only the baseline rename.
    Preserve the owner configuration delta at the new path as unstaged work.
 7. Add native settings tests before replacing the long Form. Use a category list and focused detail pages.
-   Categories cover Appearance, Reading layout, Typography, Navigation, Tables, Remote content, History and Information.
+   Categories cover Appearance, Reading layout, Fonts, Text size, Navigation, Tables, Remote content, History and Information.
    Keep automatic saves, palette controls, reset behavior, keyboard navigation and Done available.
    Use NavigationSplitView on Mac/iPad. Compact mobile sizes use the platform's collapsed navigation stack.
 8. Run renderer/Core tests, all four platform builds, repository checks, source style and focused phone/tablet UI checks.

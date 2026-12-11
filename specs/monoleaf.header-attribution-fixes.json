@@ -1,0 +1,38 @@
+{
+  "date": "2026-12-10",
+  "status": "implemented, verified and closed",
+  "issues": {
+    "header-row": {
+      "number": 126,
+      "id": 6918928305,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/126",
+      "parent": 112,
+      "progress": "closed"
+    },
+    "attribution-fields": {
+      "number": 127,
+      "id": 6918928828,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/127",
+      "parent": 113,
+      "progress": "closed"
+    }
+  },
+  "table_header": "Independent switch defaults on for legacy records. Existing header text/background palette is labeled Header row. Styling off uses table body colors and keeps semantic header cells.",
+  "attribution": "Fields remain editable while capture is off. Draft spaces persist. Captured identities trim padding and remain opt-in. Existing creation labels stay unchanged.",
+  "verification": {
+    "core_tests": 206,
+    "renderer_tests": 173,
+    "native_builds": 4,
+    "phone_distinct_cases": 2,
+    "tablet_cases": 2,
+    "repository": "passed",
+    "source_style": "passed",
+    "red": "Missing header contract, renderer switch, disabled native fields and draft-space loss reproduced.",
+    "native_test_adjustment": "Phone fields scroll above the fixed footer before typing. Native isHittable alone reported a field behind the footer as available."
+  },
+  "owner_scheme_preserved": true,
+  "installed_app_replaced": false,
+  "uploaded": false,
+  "submitted": false,
+  "candidate_receipt": "specs/monoleaf.settings-fixes-candidate168.json"
+}

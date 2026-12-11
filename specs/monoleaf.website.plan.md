@@ -24,8 +24,8 @@ Update src/web/site/support/index.html for current and historical support anchor
 Update src/web/site.config.json, src/web/site/css/site.css, src/web/site/sitemap.xml and src/web/site/llms.txt.
 Add src/web/site/apps/monoleaf/index.html and src/web/site/assets/apps/monoleaf/*.png.
 Add src/web/test/monoleaf-publication.test.mjs. Update src/web/README.md.
-Record evidence in specs/monoleaf.website-deployment.json, specs/website.status.md and specs/monomark.status.md.
-Update CHANGELOG.md, CONVERSATION.md, agentknowledge/history.jsonl and specs/monomark.issues.json.
+Record evidence in specs/monoleaf.website-deployment.json, specs/website.status.md and specs/monoleaf.status.md.
+Update CHANGELOG.md, CONVERSATION.md, agentknowledge/history.jsonl and specs/monoleaf.issues.json.
 
 No pattern required. Existing validated catalog data, escaped templates and static HTML/CSS suffice.
 No public interface or build architecture changes are needed. The catalog owns app status.

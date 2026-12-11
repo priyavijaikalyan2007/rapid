@@ -16,6 +16,6 @@ First update src/web/test/monoleaf-publication.test.mjs and observe failures aga
 Then update the static content and run website tests, lint, markup, smoke and repository checks.
 Commit and push the source. Deploy through the existing explicit Cloudflare command.
 Verify both live domains and the product download anchor.
-Record results in specs/monoleaf.app-store-website-deployment.json, specs/monomark.issues.json,
-specs/monomark.status.md, PROJECT.md, CONVERSATION.md and agentknowledge/history.jsonl.
+Record results in specs/monoleaf.app-store-website-deployment.json, specs/monoleaf.issues.json,
+specs/monoleaf.status.md, PROJECT.md, CONVERSATION.md and agentknowledge/history.jsonl.
 Keep historical submission receipts and unrelated native owner edits unchanged.

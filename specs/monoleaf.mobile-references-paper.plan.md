@@ -23,7 +23,7 @@ Keep reference matching in the parser and scope selection in native file/session
 4. Add apple/Tests/DocumentScopeTests.swift before introducing a core helper in DocumentAccess.swift. Route mobile single-file roots through that helper in ReaderSession.swift. Improve ungranted-sibling guidance in ReaderSession+Navigation.swift when required.
 5. Separate canonical paper dimensions and fit scale in renderer/src/page-layout.mjs. Apply presentation scale consistently in renderer/src/host.mjs and reader.css, including measurements, range requests, anchor jumps, pages and zoom. Retain bounded mounted blocks and the fixed scroll regressions.
 6. Run relevant fail-first tests, all renderer/core checks, native phone/tablet flows, actual WebKit page-size/line-wrap checks, source style, repository checks and unsigned platform builds.
-7. Update CHANGELOG.md, CONVERSATION.md, monomark.status.md, monomark.issues.json, the verification receipt and agentknowledge. Commit/push verified fixes separately from the closed prior defects.
+7. Update CHANGELOG.md, CONVERSATION.md, monoleaf.status.md, monoleaf.issues.json, the verification receipt and agentknowledge. Commit/push verified fixes separately from the closed prior defects.
 8. Prepare a clean local signed candidate for owner retest. Do not upload or submit mobile builds. Preserve the owner-edited Mac test scheme and the submitted Mac111 artifact.
 
 ## Accepted viewing behavior

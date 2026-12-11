@@ -1,0 +1,71 @@
+{
+  "date": "2026-12-10",
+  "version": "1.1.0",
+  "build": 187,
+  "source": "9e910fe530d0d7e21bc0aead25668891fa3f335c",
+  "source_worktree_clean": true,
+  "artifacts": {
+    "mac_test": {
+      "path": "local/release-artifacts/monoleaf/ReleaseCandidate/1.1.0-187/Mac/Monoleaf-1.1.0-187-macOS-test.zip",
+      "sha256": "984eedb7c0a2ecdd35d10af4b0e216e1597ebdb6ee5abac273eb98f73a02290d"
+    },
+    "mac_store": {
+      "path": "local/release-artifacts/monoleaf/ReleaseCandidate/1.1.0-187/Mac/AppStore/Monoleaf.pkg",
+      "sha256": "acf5b1356a440f89848ecb83eab82d327e4877fdb6e36ccac13420aac49268ce"
+    },
+    "ios_store": {
+      "path": "local/release-artifacts/monoleaf/ReleaseCandidate/1.1.0-187/Mobile/AppStore/Monoleaf.ipa",
+      "sha256": "e1d2fdf113684e077658fc5df51c03bbfaeac7050aa714af99c4b8bcd115a25a"
+    }
+  },
+  "mac_signed_suites": {
+    "review": {
+      "passed": true,
+      "report": "local/release-artifacts/monoleaf/ReleaseCandidate/1.1.0-187/Evidence/review-smoke.json"
+    },
+    "lifecycle": {
+      "passed": true,
+      "report": "local/release-artifacts/monoleaf/ReleaseCandidate/1.1.0-187/Evidence/lifecycle-smoke.json"
+    },
+    "artifacts": {
+      "passed": true,
+      "report": "local/release-artifacts/monoleaf/ReleaseCandidate/1.1.0-187/Evidence/artifact-smoke.json"
+    },
+    "presentation": {
+      "passed": true,
+      "report": "local/release-artifacts/monoleaf/ReleaseCandidate/1.1.0-187/Evidence/presentation-smoke.json"
+    }
+  },
+  "mobile_device_families": [
+    "iPhone",
+    "iPad"
+  ],
+  "archive_and_extracted_signatures": "passed",
+  "matching_debug_symbols": {
+    "Mac": [
+      "UUID: 67F755CE-4D10-3189-8586-8FB8F36AA563",
+      "UUID: A3D2C1CC-6C08-3E5A-8CA9-FDB659CC601E"
+    ],
+    "Mobile": [
+      "UUID: AFE4A383-806A-389A-8FF6-725C9BC32F29"
+    ]
+  },
+  "renderer_embedded_source": "verified on both platforms",
+  "mac_installer_signature": "passed",
+  "core_tests": 223,
+  "renderer_tests": 178,
+  "phone_settings_cases": 5,
+  "tablet_settings_cases": 5,
+  "phone_reading_polish_cases": 5,
+  "tablet_reading_polish_cases": 6,
+  "cleanup_core_cases": 9,
+  "native_write_cleanup_contracts": 8,
+  "native_settings_test_source": "0d64a60 base settings; 2278907 footer; ae3e37b restore; 9e910fe source includes new library/sidebar/policy tests",
+  "physical_mobile_acceptance": "pending for this candidate",
+  "notarized": false,
+  "uploaded": false,
+  "submitted": false,
+  "installed_owner_apps_replaced": false,
+  "replaces_candidate": 181,
+  "candidate178_rejected": "explicit tab-position lifecycle check failed; ae3e37b fixes the restore merge"
+}

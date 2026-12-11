@@ -1,0 +1,67 @@
+{
+  "date": "2026-12-10",
+  "version": "1.1.0",
+  "build": 179,
+  "source": "ae3e37bdda6868dee151a51cf3dead88ce281dc3",
+  "source_worktree_clean": true,
+  "artifacts": {
+    "mac_test": {
+      "path": "local/release-artifacts/monoleaf/ReleaseCandidate/1.1.0-179/Mac/Monoleaf-1.1.0-179-macOS-test.zip",
+      "sha256": "8afcf1d514f9ff601c7ba22aff70426c2e6e712aa8c35ba0973de0c0bedaf033"
+    },
+    "mac_store": {
+      "path": "local/release-artifacts/monoleaf/ReleaseCandidate/1.1.0-179/Mac/AppStore/Monoleaf.pkg",
+      "sha256": "a052bc3565567cf33b8306828fceb34aa8cb5fa45d2f118cccfe274d7aa341bf"
+    },
+    "ios_store": {
+      "path": "local/release-artifacts/monoleaf/ReleaseCandidate/1.1.0-179/Mobile/AppStore/Monoleaf.ipa",
+      "sha256": "5e570982e8bf485027632452fdd1cfd361c9c203a51ae60960020497eef2fa7a"
+    }
+  },
+  "mac_signed_suites": {
+    "review": {
+      "passed": true,
+      "report": "local/release-artifacts/monoleaf/ReleaseCandidate/1.1.0-179/Evidence/review-smoke.json"
+    },
+    "lifecycle": {
+      "passed": true,
+      "report": "local/release-artifacts/monoleaf/ReleaseCandidate/1.1.0-179/Evidence/lifecycle-smoke.json"
+    },
+    "artifacts": {
+      "passed": true,
+      "report": "local/release-artifacts/monoleaf/ReleaseCandidate/1.1.0-179/Evidence/artifact-smoke.json"
+    },
+    "presentation": {
+      "passed": true,
+      "report": "local/release-artifacts/monoleaf/ReleaseCandidate/1.1.0-179/Evidence/presentation-smoke-retry.json"
+    }
+  },
+  "mobile_device_families": [
+    "iPhone",
+    "iPad"
+  ],
+  "archive_and_extracted_signatures": "passed",
+  "matching_debug_symbols": {
+    "Mac": [
+      "UUID: 252126EB-7B11-3B8F-B930-D57EBE444CFC",
+      "UUID: 4D57887D-31B9-34E3-A11B-219CEB2A4BF3"
+    ],
+    "Mobile": [
+      "UUID: D5E8FD13-5B82-3D5C-8B2A-FA04E9BE9122"
+    ]
+  },
+  "renderer_embedded_source": "verified on both platforms",
+  "mac_installer_signature": "passed",
+  "core_tests": 214,
+  "renderer_tests": 178,
+  "phone_settings_cases": 4,
+  "tablet_settings_cases": 4,
+  "native_settings_test_source": "0d64a60; subsequent ae3e37b preserves tab positions and has separate Core/lifecycle checks",
+  "physical_mobile_acceptance": "pending for this candidate",
+  "notarized": false,
+  "uploaded": false,
+  "submitted": false,
+  "installed_owner_apps_replaced": false,
+  "replaces_candidate": 178,
+  "candidate178_rejected": "explicit tab-position lifecycle check failed; ae3e37b fixes the restore merge"
+}

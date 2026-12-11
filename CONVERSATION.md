@@ -1592,3 +1592,217 @@ File #108/#109/#110 and rename the GitHub label to monoleaf.
 The first phase adds a resumable app-data migration with bounded SQLite path relocation.
 Twelve synthetic cases, all 178 Core and 166 renderer tests, four platform builds, repository and style checks pass.
 No live personal data is moved. Source layout and category navigation remain in progress. Build 154 is superseded.
+
+Canonical source phase: moved the app to src/monoleaf and renamed its targets, module, renderer and commands. Preserved published store identity, legacy exports and owner scheme edits. Verified 181 Core and 169 renderer tests, four builds, repository, website and source style checks. Settings navigation remains in progress.
+
+Settings completion: nine native categories replace the long form. Mac/iPad use split panes. Compact mobile uses a category stack. Automatic saves and a horizontal Reset/Done footer remain. Verified 11 distinct phone cases, two tablet cases, a separate synthetic Mac visual check, all four builds, 181 Core tests and 169 renderer tests. Help shows Application Support/Monoleaf. The owner app remains installed unchanged. A fresh signed candidate follows.
+
+Prepared clean-source signed Mac test build 1.1.0 (159), source fcf15a7, without replacing the installed app. Outcrop Developer ID, both architectures, dSYM matching and four synthetic signed-app suites pass. All three requested implementation issues are closed. Next owner action: quit installed Monoleaf, install the new test app and verify existing reading data plus category Settings. Notarization, uploads, submission and mobile archive refresh remain separate release work.
+
+User: "ok - that works. why can't you split the information tab in settings into Help & About separately instead of having buttons and include the information directly? Seems like an odd choice?"
+User: "continue"
+Result: Removed the intermediate Information category and nested sheet buttons. Help and About now show shared native sections directly in Settings. Standalone Mac windows reuse those sections. Two phone and two tablet native tests pass. Separate synthetic Mac inspection checks inline content, Help scrolling and both menu windows. Core, renderer, four platform builds, repository and style checks pass. Owner app and scheme edits remain untouched. A fresh signed Mac test build follows.
+
+Inline Help/About handoff: clean source 914b3c9 produces Outcrop-signed universal Mac build 161. Four synthetic signed suites, signatures, dSYMs and ZIP extraction pass. Issue #111 is closed. A new local test ZIP is ready. The installed app remains untouched. No notarization, upload, submission or website deployment occurred.
+
+User: "ok. what about the remaiing issues in the repo?"
+User: "Let's close issues that are done even if not published to the app store yet."
+Result: Audited all 16 live open repository issues. All concern Monoleaf. Closed completed feature trackers #2, #3 and #6 with implementation/test evidence, while retaining independent open quality checks. Refreshed epic, acceptance and release descriptions. Thirteen remain: two umbrella trackers, two release issues, six acceptance follow-ups, two investigations and optional deferred numbering. No unexecuted check is recorded as passed. Added the implementation-versus-publication closure rule to local instructions.
+
+User: Found bugs/features: table header/footer/edge-column colors and borders, character spacing, structured/resizable annotation cards, annotation/notes typography, bulk expansion and deletion, configurable provenance, and routing Mac Help to Settings. Also requested workspace reading-data badges, a start page, and a complete reading-data library.
+User selected a start page and clarified: "But remember and open all previous tabs with the start page the starting point."
+Result: Filed #112–#125. First phase implements verified table/spacing controls and Help routing. Expand/collapse-all and timestamps already exist and will become more discoverable/configurable. Comments currently store plain text. Notes support Markdown/plain-text storage. Attribution defaults to entered labels with capture off; optional preference remains pending. Annotation and library phases continue.
+
+## 10 December 2026: Startup tab clarification and annotation refinements
+
+The user requested that Monoleaf remember every previous document tab and select Start on launch.
+Implementation will retain suspended document tabs behind Start, including saved reading positions and grants.
+The annotation phase adds structured cards, bounded resizing, inspector typography, visible bulk controls,
+confirmed clearing with Undo and optional entered identity labels. Comments remain plain text. Notes support
+Markdown/plain-text storage. Identity capture defaults off. Export metadata requires explicit selection.
+
+## 10 December 2026: Complete reading library and restored Start
+
+The user asked to continue. All eleven refinements are implemented and verified. Normal launch selects Start
+and retains previous document tabs. Paged saved-reading files, known workspace summaries and live file badges
+are available. Native tests caught and resolved a main-run-loop notification error and an iPad modal-inspector
+keyboard dismissal. An inline iPad right pane preserves editing focus. Explicit tab state now overrides stale
+history. Final verification includes 203 Core and 172 renderer tests, four native builds, four phone cases,
+four tablet cases and real Mac tab/renderer lifecycle checks. Local signed test packaging follows. No upload,
+submission, installed-app replacement or personal reading-data migration is part of this work.
+
+## 10 December 2026: Header and attribution bugs, mobile update and security follow-up
+
+The user reported: "in tables, there is an option to style last row, but not first / header row" and
+"Author & device labels are not editable in annotations. Everything else looks good!"
+The user then asked what repository issues remain, asked about updating the iPhone/iPad apps, and requested
+that GitHub code-scanning, security and dependency vulnerabilities be addressed next.
+
+The two Settings fixes add an independent header-row switch and enable attribution fields before recording
+opt-in. Regression tests also caught draft-space removal. Spaces now survive typing and relaunch. Capture
+stays opt-in. Core 206 and renderer 173 tests, four builds, phone/tablet controls and repository/source checks pass.
+Source changes are shared across Mac, iPhone and iPad. Updated mobile release preparation follows this commit.
+A live metadata-only audit found 37 dependency alerts, eight code-scanning alerts and no open secret-scanning
+alerts. No secret values were retrieved. The 13 remaining Monoleaf issues after these bug closures concern
+release/acceptance gates, investigations and optional numbering. Security findings will be checked against the
+current branch and addressed in separate commits. Upload, submission and publication remain separate operations.
+
+The updated 1.1.0 build 168 packages now include both Settings fixes on Mac, iPhone and iPad. The Mac App Store,
+Developer ID and universal iOS App Store exports verify from clean source 08cdc0b. One iOS binary serves both
+mobile device families. Four exact signed Mac suites pass. Physical mobile acceptance and store assets remain
+separate gates. No upload or submission occurred. GitHub bugs #126 and #127 are closed with evidence.
+
+## 10 December 2026: Security dependency fixes
+
+The live GitHub dependency baseline maps 37 alerts to website tooling and optional benchmark packages. The
+website now pins ESLint 10.16.0 and locks compatible updated tooling, including Wrangler 4.172.1. npm audit
+reports zero known findings after a clean install, lint and website tests. Monoleaf's current renderer also audits
+cleanly. Benchmark pins update filelock to 4.4.2 and transformers to non-withdrawn 5.10.1 with verified wheel
+hashes. All 34 pins have no current PyPI advisories, the isolated hash-enforced install, dependency/import checks
+and 20 synthetic benchmark tests pass. No models were downloaded. Prior reference-machine performance
+results do not establish adoption of the changed environment. Code-scanning work and default-branch rescanning remain.
+
+Workflow token remediation now declares contents: read defaults for build, App Store and signed release workflows.
+Only the existing GitHub release publication job requests contents: write. Two policy tests reproduce the missing
+permissions before the fix and pass afterward. Repository checks pass. Release triggers and upload gates stay intact.
+
+Website URL/CSP validation now compares complete discovery URLs and effective root policy source tokens.
+Failing generated-artifact tests reproduced acceptance of lookalike analytics hosts and canonical URLs nested
+inside attacker destinations. Tests now reject those inputs, wrong directives, comment-only entries and permissive
+second duplicate directives. Ten pure/artifact cases, website lint and the full local website checks pass. No site deployment occurred.
+
+The diagram sanitizer now uses DOMPurify element hooks to collect actual styles while removing forbidden markup.
+Regex stripping/extraction of style tags is removed. A new failing test proved that literal style markup in CDATA
+was erased and could become stylesheet input. The fix preserves literal labels. Additional tests retain local SVG
+paint references while rejecting active and remote content. All 175 renderer and 206 Core tests, four native builds,
+114 repository tests and source checks pass. A fresh signed candidate is required because bundled renderer code changed.
+
+GitHub PR #135 exposed a shell formatter-version difference in CropPrint's existing device-family assertion.
+The assertion now names the two family values before one short condition. Validation behavior is unchanged.
+Source checks and repository tests pass locally. This isolated tooling repair does not change Monoleaf build 173.
+
+## 10 December 2026: Final security candidate and remaining gates
+
+Signed Monoleaf 1.1.0 build 173 includes the sanitizer correction on Mac, iPhone and iPad. All four exact signed
+Mac suites pass. The presentation capture service failed initially, then passed after the owner confirmed an
+awake, unlocked desktop. Original and extracted signatures, archive CRCs, installer signing, matching symbols,
+version/device-family metadata and bundled renderer source all verify. The clean-source receipt records hashes
+in specs/monoleaf.security-candidate173.json. Owner applications remain untouched. No upload or submission occurred.
+
+Security source tasks #129–133 are closed with implementation and test evidence. Draft PR #135 contains the fixes.
+The default-branch rescan remains #134 under epic #128. The 13 existing Monoleaf issues remain release/quality gates,
+two native investigations and optional numbering. Physical mobile acceptance and refreshed screenshots remain
+pending for this candidate. One universal iOS binary serves iPhone and iPad.
+
+## 10 December 2026: Settings persistence follow-up
+
+The owner reports lost spacing, table, inspector and font settings. Isolated native regressions reproduce two
+failures: preference edits depend on the Settings sheet to write defaults, and restored tab snapshots can win
+over newer durable document settings. The session now saves edits at the model boundary, suppresses writes
+when loading saved choices, and selects the newest same-document checkpoint. New-field serialization tests
+cover the complete value. Both Mac regression paths fail before and pass after the correction. The remaining
+202 Core tests outside the separate in-progress palette cases pass. Mac Release and both mobile destinations
+compile. The owner scheme edit stays untouched. Accessible palettes and About branding follow separately.
+
+Accessible reader colors now include Blue / Amber, Grayscale and High Contrast choices for each appearance.
+The enhanced target is 7:1, with a 4.5:1 standard floor, explicit document/link colors, named swatches and
+non-color link/header/highlight cues. System Increase Contrast selects a separate enhanced palette without
+replacing normal choices. Tests preserve legacy custom palettes. Native WebKit computed-color checks pass
+for all three presets in light and dark. Phone and tablet each pass four affected cases, including font,
+spacing/table and palette persistence without Done. All 213 Core and 178 renderer tests, four native builds,
+repository and source checks pass. Standards and limits are in specs/monoleaf.accessible-appearance.md.
+
+About now uses the actual Monoleaf icon on Mac, iPhone and iPad. The title uses American Typewriter Bold,
+a slab-serif family that matches the icon's style. Version and revision details use primary native text.
+The phone screenshot confirms the title, artwork and metadata fit. Both mobile About tests and all builds pass.
+
+The exact signed build 178 lifecycle gate caught a restoration conflict before packaging completion. Choosing
+a complete newer history record also replaced an explicit tab's zoom and offset. The restore policy now merges
+only newer preferences into the tab snapshot. A focused regression reproduces the conflict before the repair.
+Per-tab positions and grants remain authoritative. Candidate 178 is rejected and was not uploaded or installed.
+
+The corrected restore policy passes the full native lifecycle suite, including explicit-tab position precedence.
+All 214 Core and 178 renderer cases and all four builds pass. Source formatting and repository checks pass.
+A replacement clean-source candidate will supersede rejected build 178.
+
+A clean GitHub runner exposed a missing renderer dependency installation before the root application build.
+The Build workflow now runs the existing locked npm install command for src/monoleaf/renderer. A clean install
+and all 178 renderer tests pass. Repository checks pass. No dependency versions or workflow permissions change.
+
+## 10 December 2026: Table guidance clipping
+
+The owner reports clipped contrast help at the bottom of Settings > Tables. Native CUA inspection reproduces
+the full paragraph beneath the action bar at the Mac scroll limit. Settings now lays out NavigationSplitView
+and its footer as separate VStack children. Table help rows use their complete wrapped height. A synthetic
+Mac instance shows the entire paragraph above the footer. The owner's app and preferences stay untouched.
+The fresh phone test run passes the visibility regression and About navigation. The initial cached test run
+executed zero cases and is not treated as acceptance. The matching tablet run is in progress. All component
+tests/builds and source/repository checks pass. Build 179 passed its signed suites before this new layout report.
+A fresh candidate will include the clipping correction.
+
+The tablet footer visibility check passes. About navigation also passes after the test helper scrolls the split
+sidebar instead of assuming that an offscreen category means compact navigation. The native acceptance set
+now covers five distinct phone and five tablet cases. Final clean-source build 181 includes all fixes. All four
+exact signed Mac suites, original/extracted signatures, ZIP integrity, installer signing, symbols and renderer
+source checks pass. The receipt records hashes in specs/monoleaf.settings-candidate181.json. Signed universal
+iOS export also verifies. No upload, submission, notarization or replacement of installed owner apps occurred.
+
+## 10 December 2026: Direct toolbar appearance
+
+A shared native sun/moon control now toggles Light/Dark with one primary action. Its secondary menu retains
+System, Light and Dark. Mac and expanded iPad use top toolbars. Compact phones use the bottom toolbar.
+The existing appearance-mode setting stays shared with Settings. A failing native absent-control case precedes
+the change. Two small iPhone and two tablet cases pass, including persistence and existing quick-action fit.
+Native Mac CUA verifies direct toggles and the System menu, then restores the original System choice. All
+214 Core/178 renderer tests and four native builds pass. An unrelated busy large-phone simulator launch is
+not counted as product acceptance. Post-export cleanup, library layout, sidebar text labels and CodeQL health
+are separately requested follow-on work. Existing owner scheme edits remain untouched.
+
+## 10 December 2026: CodeQL configuration health
+
+GitHub managed default setup remains unchanged. The latest pushed head 4adfb6b passes Swift,
+JavaScript/TypeScript and Actions analyses with empty error/warning fields. The aggregate CodeQL check and
+repository test/package job pass. The earlier missing-Swift-category warning reflected a pending scan,
+not a checked-in configuration error. Historical failures remain intact. Default-branch security rescan
+after merge remains separate under issue 134. Receipt: specs/monoleaf.codeql-health.json.
+
+## 10 December 2026: Reversible post-export cleanup
+
+Settings > Annotations and current-file export options share Always, Ask every time and Never. Never preserves
+existing behavior. The session write service captures raw app data before resolving export locations. Only a
+successful current-source write can prompt or clear selected fields. One conditional SQLite transaction rejects
+concurrent edits before deletion. Copies and failed writes keep data. Ordered drafts and Undo remain available.
+Nine cleanup Core cases pass, including notes typed during cleanup and concurrent saved changes. The native
+Mac review suite passes eight actual-write cleanup contracts. Policy persistence passes on small iPhone and
+iPad. All 223 Core/178 renderer tests, four native builds, style and repository checks pass. The first new
+write-boundary regression fails before the service exists. Receipt: specs/monoleaf.export-cleanup.json.
+
+## 10 December 2026: Keep sidebar labels readable
+
+Files, Contents, Links and History remain text. The full native segmented control is used when it fits.
+Narrow sidebars use two rows of native text buttons with a checkmark and selected accessibility trait.
+Native Mac CUA confirms the two-row presentation. Phone and tablet tests select every named control.
+All native builds and source/repository checks pass. Receipt: specs/monoleaf.sidebar-text.json.
+
+## 10 December 2026: Native Start and library layout
+
+Captured the current synthetic Start, Files and Workspaces screens before editing. Bounded Start content,
+existing icon artwork, horizontal opening actions, workspace folder cards and clear file rows replace the
+path-heavy presentation. A searchable native folder-card popover/sheet replaces the workspace menu. Saved
+data badges, full-path hover/copy actions, bounded paging, tab restoration and search remain available.
+The first native card tap fails because List exposes a full-row hit area. Moving grids into a scroll container
+fixes the actual hit area without relaxing the assertion. Six tablet/five small-phone cases pass in total.
+The iPad-only comparison case skips on phone. Light comparison screens and dark picker screens on both sizes
+were inspected. All 223 Core/178 renderer tests, four native builds, style and repository checks pass.
+Receipts and local image IDs are in specs/monoleaf.library-layout.json and its review document.
+
+## 10 December 2026: Clean-source candidate 187
+
+Signed Mac App Store, Developer ID and universal iPhone/iPad exports verify from clean source 9e910fe.
+All four exact signed Mac suites pass, including the eight actual-write export cleanup contracts. The first
+signed run used a repository screenshot output path outside the app sandbox. Returning JSON through stdout
+and keeping PNGs in app-owned temporary storage corrects the harness without changing entitlements.
+Original/extracted signatures, installer signing, ZIP integrity, matching symbols and renderer source verify.
+The local Mac test ZIP and mobile IPA are recorded in specs/monoleaf.reading-polish-candidate187.json.
+No upload, submission, notarization or installed owner app replacement occurred. Physical acceptance and
+remaining provider/hardware/store-asset gates remain separate. Issues 141–144 are closed as verified work.

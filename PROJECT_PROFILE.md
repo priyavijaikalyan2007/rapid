@@ -107,7 +107,7 @@ Keep Source state: planned explicit for absent paths. Do not enable future compo
 ### documentation
 
 - [x] Enabled
-- Source paths: docs, specs, agentknowledge, src/composure, src/app/monomark/AppStore
+- Source paths: docs, specs, agentknowledge, src/composure, src/monoleaf/AppStore
 - Targets: documentation
 - Languages: none
 - Platforms: none
@@ -162,10 +162,10 @@ Keep Source state: planned explicit for absent paths. Do not enable future compo
 - SDK component: none
 - Deployment: native application
 
-### monomark-native
+### monoleaf-native
 
 - [x] Enabled
-- Source paths: src/app/monomark/apple, src/app/monomark/Package.swift
+- Source paths: src/monoleaf/apple, src/monoleaf/Package.swift
 - Source state: existing
 - Targets: apps
 - Languages: Swift
@@ -174,10 +174,10 @@ Keep Source state: planned explicit for absent paths. Do not enable future compo
 - SDK component: none
 - Deployment: native application
 
-### monomark-renderer
+### monoleaf-renderer
 
 - [x] Enabled
-- Source paths: src/app/monomark/renderer
+- Source paths: src/monoleaf/renderer
 - Source state: existing
 - Targets: static-assets
 - Languages: JavaScript, HTML, CSS
@@ -186,10 +186,10 @@ Keep Source state: planned explicit for absent paths. Do not enable future compo
 - SDK component: none
 - Deployment: bundled offline document renderer
 
-### monomark-tools
+### monoleaf-tools
 
 - [x] Enabled
-- Source paths: src/app/monomark/build.sh, src/app/monomark/clean.sh, src/app/monomark/tools, src/app/monomark/AppStore/ExportOptions.plist
+- Source paths: src/monoleaf/build.sh, src/monoleaf/clean.sh, src/monoleaf/tools, src/monoleaf/AppStore/ExportOptions.plist
 - Source state: existing
 - Targets: tools
 - Languages: Shell

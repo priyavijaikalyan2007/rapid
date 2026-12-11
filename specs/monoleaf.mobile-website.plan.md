@@ -23,6 +23,6 @@ First run publication tests against the old site to verify the missing mobile co
 Then update the content and verify the full website, markup, links, lint and repository checks.
 Commit and push the source. Publish through the existing explicit deploy command.
 Verify live pages, review status and image hashes through HTTPS.
-Record the result in monoleaf.mobile-website-deployment.json, monomark.issues.json,
-monomark.status.md, CONVERSATION.md and agentknowledge/history.jsonl.
+Record the result in monoleaf.mobile-website-deployment.json, monoleaf.issues.json,
+monoleaf.status.md, CONVERSATION.md and agentknowledge/history.jsonl.
 Keep the owner-edited native Mac test scheme unchanged.

@@ -1,0 +1,34 @@
+{
+  "date": "2026-12-10",
+  "issue": 142,
+  "status": "implemented and verified",
+  "policy": "Always / Ask every time / Never; Never is the legacy default",
+  "scope": "Only selected exported fields after successful current-file write-back. Copies, failed writes and newer drafts keep app data. Atomic snapshot comparison prevents partial cleanup. Undo restores cleared fields until further editing or document change.",
+  "core_tests": 223,
+  "cleanup_core_cases": 9,
+  "native_write_boundary": {
+    "alwaysClearsOnlyExportedFields": true,
+    "askKeepsUntilConfirmed": true,
+    "copyKeepsData": true,
+    "dismissAskKeepsData": true,
+    "exportCleanup": true,
+    "failedWriteKeepsData": true,
+    "inlineComment": true,
+    "neverKeepsData": true,
+    "newerDraftSurvives": true,
+    "notesOnlySidecar": true,
+    "onlyOriginalHighlighted": true,
+    "repeatInlineExportStable": true,
+    "sourcePreserved": true,
+    "undoRestoresData": true
+  },
+  "native_policy_persistence": {
+    "small_iphone": "passed",
+    "ipad": "passed"
+  },
+  "renderer_tests": 178,
+  "native_builds": 4,
+  "source_style": "passed",
+  "repository_checks": "passed",
+  "uploaded": false
+}

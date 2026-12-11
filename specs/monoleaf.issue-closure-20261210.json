@@ -1,0 +1,130 @@
+{
+  "date": "2026-12-10",
+  "source": "Live GitHub issue API after changes",
+  "closed_implementation": [
+    {
+      "number": 2,
+      "scope": "Reader/navigation"
+    },
+    {
+      "number": 3,
+      "scope": "Complex Markdown and large-document rendering"
+    },
+    {
+      "number": 6,
+      "scope": "Reading notes and explicit export"
+    }
+  ],
+  "open_count": 13,
+  "open_categories": {
+    "umbrella": [
+      1,
+      8
+    ],
+    "release": [
+      65,
+      107
+    ],
+    "remaining_acceptance": [
+      11,
+      14,
+      24,
+      27,
+      28,
+      94
+    ],
+    "investigation": [
+      89,
+      90
+    ],
+    "deferred_proposal": [
+      53
+    ]
+  },
+  "open_issues": [
+    {
+      "number": 107,
+      "title": "Release: prepare the next Monoleaf update",
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/107"
+    },
+    {
+      "number": 94,
+      "title": "Verification: Monoleaf share-sheet and external URL handoff",
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/94"
+    },
+    {
+      "number": 90,
+      "title": "Investigate Monoleaf WebKit accessibility hit-region finding",
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/90"
+    },
+    {
+      "number": 89,
+      "title": "Investigate Monoleaf synthesized keyboard command failures",
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/89"
+    },
+    {
+      "number": 65,
+      "title": "Release: finish Monoleaf direct-download distribution",
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/65"
+    },
+    {
+      "number": 53,
+      "title": "Deferred: Monoleaf optional subsection numbering",
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/53"
+    },
+    {
+      "number": 28,
+      "title": "Task: complete Monoleaf hardware, accessibility and runtime coverage",
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/28"
+    },
+    {
+      "number": 27,
+      "title": "Task: restore Monoleaf Mac UI test execution",
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/27"
+    },
+    {
+      "number": 24,
+      "title": "Task: verify Monoleaf provider exports and Mac write grants",
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/24"
+    },
+    {
+      "number": 14,
+      "title": "Task: Monoleaf set and validate large-document resource budgets",
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/14"
+    },
+    {
+      "number": 11,
+      "title": "Task: Monoleaf verify scoped reopening, native tabs, and window lifecycle",
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/11"
+    },
+    {
+      "number": 8,
+      "title": "Feature: Monoleaf native acceptance and packaging",
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/8"
+    },
+    {
+      "number": 1,
+      "title": "Epic: Monoleaf Markdown reader and reading workspace",
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/1"
+    }
+  ],
+  "remaining_checks_marked_passed": false,
+  "publication_required_to_close_implementation": false,
+  "current_mac_candidate": {
+    "version": "1.1.0",
+    "build": 161,
+    "source": "914b3c9",
+    "receipt": "specs/monoleaf.settings-information-candidate161.json"
+  },
+  "github_descriptions_refreshed": [
+    1,
+    2,
+    3,
+    6,
+    8,
+    107
+  ],
+  "uploaded": false,
+  "submitted": false,
+  "website_deployed": false
+}

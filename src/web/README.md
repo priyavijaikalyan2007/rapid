@@ -229,4 +229,4 @@ Public screenshots under site/assets/apps/monoleaf/ include four unchanged Mac s
 and four unchanged Release133 mobile JPEG captures. The mobile captures are explicitly labeled as Simulator images.
 See specs/monoleaf.mobile-store-assets133.json for original capture hashes. No screenshot contains private reading data.
 The product page uses the existing application icon through the standard icon-copy step.
-The support page accepts both the current #monoleaf and historical #monomark anchors.
+The support page accepts both the current #monoleaf and historical #monoleaf anchors.

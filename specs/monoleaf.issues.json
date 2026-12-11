@@ -1,0 +1,1245 @@
+{
+  "epic": {
+    "number": 1,
+    "id": 6388308358,
+    "url": "https://github.com/priyavijaikalyan2007/rapid/issues/1"
+  },
+  "features": {
+    "reader": {
+      "number": 2,
+      "id": 6388328527,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/2",
+      "progress": "closed",
+      "closure": "Implementation complete and tested. Publication is separate. Remaining quality checks retain independent open issues.",
+      "evidence": "specs/monoleaf.settings-information-candidate161.json"
+    },
+    "rendering": {
+      "number": 3,
+      "id": 6388328755,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/3",
+      "progress": "closed",
+      "closure": "Implementation complete and tested. Publication is separate. Remaining quality checks retain independent open issues.",
+      "evidence": "specs/monoleaf.settings-information-candidate161.json"
+    },
+    "copy": {
+      "number": 4,
+      "id": 6388328916,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/4",
+      "progress": "closed",
+      "commit": "89853db"
+    },
+    "annotations": {
+      "number": 5,
+      "id": 6388329169,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/5",
+      "progress": "closed",
+      "evidence": "specs/monoleaf.update11-completion.json"
+    },
+    "notes": {
+      "number": 6,
+      "id": 6388329546,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/6",
+      "progress": "closed",
+      "closure": "Implementation complete and tested. Publication is separate. Remaining quality checks retain independent open issues.",
+      "evidence": "specs/monoleaf.settings-information-candidate161.json"
+    },
+    "palette": {
+      "number": 7,
+      "id": 6388329737,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/7",
+      "progress": "closed",
+      "commit": "d55c6d3"
+    },
+    "validation": {
+      "number": 8,
+      "id": 6388329980,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/8",
+      "progress": "in progress"
+    },
+    "pages": {
+      "number": 29,
+      "id": 6393998026,
+      "html_url": "https://github.com/priyavijaikalyan2007/rapid/issues/29",
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/29",
+      "progress": "closed",
+      "commit": "e40c5c6"
+    },
+    "workspaces": {
+      "number": 42,
+      "id": 6406686171,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/42",
+      "progress": "closed",
+      "commit": "da78951"
+    },
+    "reading-refinement-preferences": {
+      "number": 112,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/112",
+      "parent": 1,
+      "title": "Feature: extend Monoleaf reading and table preferences",
+      "progress": "completed and verified; closed before publication",
+      "evidence": "specs/monoleaf.reading-refinements.json"
+    },
+    "reading-refinement-annotations": {
+      "number": 113,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/113",
+      "parent": 1,
+      "title": "Feature: improve Monoleaf annotation reading and editing",
+      "progress": "completed and verified; closed before publication",
+      "evidence": "specs/monoleaf.reading-refinements.json"
+    },
+    "reading-refinement-library": {
+      "number": 114,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/114",
+      "parent": 1,
+      "title": "Feature: add Monoleaf reading library and start page",
+      "progress": "completed and verified; closed before publication",
+      "evidence": "specs/monoleaf.reading-refinements.json"
+    }
+  },
+  "tasks": {
+    "core": {
+      "number": 9,
+      "id": 6388330210,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/9",
+      "progress": "closed",
+      "commit": "b9677e7"
+    },
+    "switch-race": {
+      "number": 10,
+      "id": 6388330406,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/10",
+      "progress": "closed",
+      "commit": "b9677e7"
+    },
+    "lifecycle": {
+      "number": 11,
+      "id": 6388330712,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/11",
+      "progress": "in progress",
+      "evidence": "specs/monoleaf.lifecycle-smoke.json",
+      "remaining": "External file/folder access, QA notes and highlighted multiline comments survive restart. Downloaded Proton Drive export reopens after restart. Far reading-position and offline/evicted-provider recovery remain.",
+      "currentEvidence": "specs/monoleaf.update11-completion.json"
+    },
+    "formats": {
+      "number": 12,
+      "id": 6388330977,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/12",
+      "progress": "closed",
+      "commit": "b9677e7"
+    },
+    "comments-hidden": {
+      "number": 13,
+      "id": 6388331205,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/13",
+      "progress": "closed",
+      "commit": "b9677e7"
+    },
+    "large-documents": {
+      "number": 14,
+      "id": 6388331466,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/14",
+      "progress": "reference-hardware measurements pending",
+      "evidence": "specs/monoleaf.native-performance.json",
+      "remaining": "Slower-machine resource budgets and calibrated energy. Main process and conservative all-WebKit measurements are separate."
+    },
+    "large-print-selection": {
+      "number": 15,
+      "id": 6388331615,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/15",
+      "progress": "closed",
+      "evidence": "specs/monoleaf.table-print-smoke.json"
+    },
+    "copy-formats": {
+      "number": 16,
+      "id": 6388331825,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/16",
+      "progress": "closed",
+      "commit": "b9677e7"
+    },
+    "png-copy": {
+      "number": 17,
+      "id": 6388332092,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/17",
+      "progress": "closed",
+      "commit": "dc5e8bc",
+      "evidence": "specs/monoleaf.clipboard-smoke.json"
+    },
+    "appearance": {
+      "number": 18,
+      "id": 6388332339,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/18",
+      "progress": "closed",
+      "evidence": "specs/monoleaf.presentation-smoke.json",
+      "commit": "89853db"
+    },
+    "annotation-store": {
+      "number": 19,
+      "id": 6388332577,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/19",
+      "progress": "closed",
+      "commit": "639ab63"
+    },
+    "annotation-selection": {
+      "number": 20,
+      "id": 6388332883,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/20",
+      "progress": "closed",
+      "commit": "639ab63",
+      "evidence": "specs/monoleaf.reattachment-smoke.json"
+    },
+    "annotation-sidebar": {
+      "number": 21,
+      "id": 6388333171,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/21",
+      "progress": "closed",
+      "commit": "639ab63"
+    },
+    "notes-local": {
+      "number": 22,
+      "id": 6388333375,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/22",
+      "progress": "closed",
+      "commit": "639ab63"
+    },
+    "export-section": {
+      "number": 23,
+      "id": 6388333638,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/23",
+      "progress": "closed",
+      "commit": "639ab63"
+    },
+    "export-file": {
+      "number": 24,
+      "id": 6388333873,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/24",
+      "progress": "needs provider/write-grant verification",
+      "commit": "639ab63",
+      "remaining": "Physical mobile third-party provider export/recovery. Mac read-only bookmark write grants, cancellation and Proton Drive downloaded-file export/recovery pass.",
+      "currentEvidence": "specs/monoleaf.update11-completion.json"
+    },
+    "palette-controls": {
+      "number": 25,
+      "id": 6388334197,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/25",
+      "progress": "closed",
+      "commit": "d55c6d3"
+    },
+    "platform-builds": {
+      "number": 26,
+      "id": 6388334401,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/26",
+      "progress": "closed",
+      "commit": "b9677e7"
+    },
+    "native-ui-host": {
+      "number": 27,
+      "id": 6388334675,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/27",
+      "progress": "blocked: macOS UI-runner initialization",
+      "remaining": "Mobile UI execution works. Mac runner initialization fails before tests execute. See postrelease-feedback and remote-content receipts."
+    },
+    "device-display": {
+      "number": 28,
+      "id": 6388334866,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/28",
+      "progress": "needs hardware/runtime/accessibility verification",
+      "remaining": "Physical touch/layout cases pass. Extra-display, minimum/Intel runtime, physical keyboard, VoiceOver and memory-pressure coverage remain unexecuted."
+    },
+    "workspace-store": {
+      "number": 43,
+      "id": 6406686514,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/43",
+      "progress": "closed",
+      "commit": "da78951"
+    },
+    "workspace-switcher": {
+      "number": 44,
+      "id": 6406686770,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/44",
+      "progress": "closed",
+      "commit": "da78951"
+    },
+    "tabs-acceptance": {
+      "number": 45,
+      "id": 6406687099,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/45",
+      "progress": "closed",
+      "commit": "da78951"
+    },
+    "offline-package": {
+      "number": 46,
+      "id": 6414261870,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/46",
+      "progress": "closed",
+      "commit": "32d0b47"
+    },
+    "reload-controls": {
+      "number": 56,
+      "id": 6423902514,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/56",
+      "parent": 2,
+      "progress": "closed",
+      "commit": "e551229"
+    },
+    "export-locations": {
+      "number": 57,
+      "id": 6423903022,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/57",
+      "parent": 6,
+      "progress": "closed",
+      "commit": "e551229"
+    },
+    "command-line": {
+      "number": 58,
+      "id": 6423903494,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/58",
+      "parent": 2,
+      "progress": "closed",
+      "commit": "e551229"
+    },
+    "inline-export": {
+      "number": 59,
+      "id": 6423903974,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/59",
+      "parent": 6,
+      "progress": "closed",
+      "commit": "f1127c6"
+    },
+    "selective-export": {
+      "number": 60,
+      "id": 6423904516,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/60",
+      "parent": 6,
+      "progress": "closed",
+      "commit": "f1127c6"
+    },
+    "implicit-files": {
+      "number": 61,
+      "id": 6425805080,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/61",
+      "parent": 2,
+      "progress": "closed",
+      "commit": "7b0232c"
+    },
+    "implicit-sections": {
+      "number": 62,
+      "id": 6425805636,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/62",
+      "parent": 2,
+      "progress": "closed",
+      "commit": "7b0232c"
+    },
+    "replacement-state": {
+      "number": 63,
+      "id": 6458831101,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/63",
+      "parent": 2,
+      "progress": "closed",
+      "commit": "5f4a400"
+    },
+    "privacy-manifest": {
+      "number": 64,
+      "id": 6458831260,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/64",
+      "parent": 8,
+      "progress": "closed",
+      "commit": "2d9e12b"
+    },
+    "dual-distribution": {
+      "number": 65,
+      "id": 6458831458,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/65",
+      "parent": 8,
+      "progress": "direct-download notarization/distribution pending",
+      "evidence": "specs/monoleaf.release-candidate.json",
+      "remaining": "Current candidate needs matching notarization and approved direct distribution. First App Store release is published. Next feature update is #107.",
+      "currentEvidence": "specs/monoleaf.issue-audit.json"
+    },
+    "mac-icon": {
+      "number": 66,
+      "id": 6459026824,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/66",
+      "parent": 8,
+      "progress": "closed",
+      "commit": "a37978c"
+    },
+    "sandbox-startup": {
+      "number": 67,
+      "id": 6459224517,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/67",
+      "parent": 8,
+      "progress": "closed",
+      "commit": "a37978c"
+    },
+    "app-store-preparation": {
+      "number": 68,
+      "id": 6459611916,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/68",
+      "parent": 65,
+      "progress": "closed",
+      "commit": "9fbcc90",
+      "remaining": "None for the original completed submission/signing task. Follow-up checks remain in the listed active issues.",
+      "historicalRemaining": "Apple review outcome. Remaining unexecuted acceptance checks are tracked separately and were not marked passed by submission.",
+      "closedDate": "2026-12-09",
+      "publicationEvidence": "specs/monoleaf.issue-audit.json",
+      "followUps": [
+        11,
+        24,
+        27,
+        28,
+        65,
+        107
+      ]
+    },
+    "settings-persistence": {
+      "number": 69,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/69",
+      "progress": "closed",
+      "parent": 2,
+      "releaseBlocker": false,
+      "commit": "f55ac82",
+      "verifiedBuild": 93,
+      "evidence": "specs/monoleaf.release-candidate.json",
+      "closedDate": "2026-11-21"
+    },
+    "metadata-only-reloads": {
+      "number": 70,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/70",
+      "parent": 2,
+      "category": "bug",
+      "progress": "closed",
+      "releaseBlocker": false,
+      "commit": "611b776",
+      "verifiedBuild": 93,
+      "evidence": "specs/monoleaf.release-candidate.json",
+      "closedDate": "2026-11-21"
+    },
+    "maximized-startup": {
+      "number": 71,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/71",
+      "parent": 2,
+      "category": "bug",
+      "progress": "closed",
+      "releaseBlocker": false,
+      "commit": "c1bab98",
+      "verifiedBuild": 93,
+      "evidence": "specs/monoleaf.release-candidate.json",
+      "closedDate": "2026-11-21"
+    },
+    "mobile-universal-purchase": {
+      "number": 72,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/72",
+      "parent": 8,
+      "category": "task",
+      "progress": "closed",
+      "blocksPlatforms": [],
+      "blocksMacRelease": false,
+      "remaining": "None for the original completed submission/signing task. Follow-up checks remain in the listed active issues.",
+      "commit": "e3b42db",
+      "evidence": "specs/monoleaf.mobile-submission133.json",
+      "historicalRemaining": "Public listing verified on8December2026. Physical keyboard, VoiceOver listening, iOS18 runtime and third-party provider checks remain open. Investigations #89/#90 remain unresolved.",
+      "closedDate": "2026-12-09",
+      "publicationEvidence": "specs/monoleaf.issue-audit.json",
+      "followUps": [
+        24,
+        28,
+        89,
+        90
+      ]
+    },
+    "rename-monoleaf": {
+      "number": 73,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/73",
+      "parent": 68,
+      "progress": "closed",
+      "evidence": "specs/monoleaf.rename-checks.json",
+      "commit": "4cedc42"
+    },
+    "screenshot-upload-rejection": {
+      "number": 74,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/74",
+      "parent": 68,
+      "progress": "closed; owner confirmed successful Mac screenshot upload"
+    },
+    "clean-rebuild-install": {
+      "number": 75,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/75",
+      "parent": 65,
+      "progress": "closed",
+      "evidence": "specs/monoleaf.local-install111.json",
+      "commit": "daed206",
+      "evidenceCommit": "0b45add"
+    },
+    "monoleaf-website": {
+      "number": 76,
+      "id": 6550652360,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/76",
+      "parent": 65,
+      "progress": "closed",
+      "plan": "specs/monoleaf.website.plan.md",
+      "evidence": "specs/monoleaf.website-deployment.json",
+      "commit": "3b223d0",
+      "cloudflareVersionID": "5713db86-4332-4d28-bd14-0cfe1e5f7e37"
+    },
+    "mobile-tabs": {
+      "number": 77,
+      "parent": 8,
+      "category": "bug",
+      "progress": "closed",
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/77",
+      "commit": "1709af9",
+      "evidence": "specs/monoleaf.mobile-interactions.json"
+    },
+    "mobile-ipad-inspector": {
+      "number": 78,
+      "parent": 8,
+      "category": "bug",
+      "progress": "closed",
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/78",
+      "title": "iPad inspector",
+      "commit": "1709af9",
+      "evidence": "specs/monoleaf.mobile-interactions.json"
+    },
+    "mobile-touch-copy": {
+      "number": 79,
+      "parent": 8,
+      "category": "bug",
+      "progress": "closed",
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/79",
+      "title": "Touch artifact controls",
+      "commit": "1709af9",
+      "evidence": "specs/monoleaf.mobile-interactions.json"
+    },
+    "mobile-landscape": {
+      "number": 80,
+      "parent": 8,
+      "category": "bug",
+      "progress": "closed",
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/80",
+      "title": "Compact landscape dialogs and notes",
+      "commit": "1709af9",
+      "evidence": "specs/monoleaf.mobile-interactions.json"
+    },
+    "mobile-new-tab-fragment": {
+      "number": 81,
+      "parent": 8,
+      "category": "bug",
+      "progress": "closed",
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/81",
+      "commit": "e3b42db",
+      "evidence": "specs/monoleaf.mobile-fragment-navigation.json"
+    },
+    "dompurify-routine-update": {
+      "number": 82,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/82",
+      "parent": 3,
+      "category": "maintenance",
+      "progress": "closed",
+      "evidence": "specs/monoleaf.dompurify-update.json"
+    },
+    "mobile-physical-query-corrections": {
+      "number": 83,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/83",
+      "parent": 8,
+      "category": "task",
+      "progress": "closed",
+      "evidence": "specs/monoleaf.dec04-release-checks.plan.md"
+    },
+    "mobile-open-file-picker": {
+      "number": 84,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/84",
+      "parent": 8,
+      "category": "bug",
+      "progress": "closed",
+      "id": 6797853993,
+      "evidence": "specs/monoleaf.mobile-picker-scroll-fixes.json",
+      "commit": "d5b0cb8",
+      "testBuild": 126,
+      "ownerConfirmed": "2026-12-05 iPhone and iPad"
+    },
+    "renderer-scroll-flicker": {
+      "number": 85,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/85",
+      "parent": 3,
+      "category": "bug",
+      "progress": "closed",
+      "id": 6797854927,
+      "evidence": "specs/monoleaf.mobile-picker-scroll-fixes.json",
+      "commit": "d5b0cb8",
+      "testBuild": 126,
+      "ownerConfirmed": "2026-12-05 iPhone and iPad"
+    },
+    "mobile-single-file-references": {
+      "number": 86,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/86",
+      "parent": 8,
+      "category": "bug",
+      "progress": "closed",
+      "evidence": "specs/monoleaf.mobile-references-paper.json",
+      "commit": "c1d79b9",
+      "testBuild": 129,
+      "ownerConfirmed": "2026-12-05"
+    },
+    "canonical-paper-fit": {
+      "number": 87,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/87",
+      "parent": 29,
+      "category": "bug",
+      "progress": "closed",
+      "evidence": "specs/monoleaf.mobile-references-paper.json",
+      "commit": "c1d79b9",
+      "testBuild": 129,
+      "ownerConfirmed": "2026-12-05"
+    },
+    "mobile-toolbar": {
+      "number": 88,
+      "parent": 2,
+      "category": "enhancement",
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/88",
+      "progress": "closed; owner confirmed build133 toolbar",
+      "plan": "specs/monoleaf.mobile-toolbar.plan.md",
+      "evidence": "specs/monoleaf.mobile-toolbar.json",
+      "commit": "f234eb5",
+      "candidate": "specs/monoleaf.mobile-release-candidate133.json"
+    },
+    "mobile-keyboard-investigation": {
+      "number": 89,
+      "parent": 2,
+      "category": "bug investigation",
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/89",
+      "progress": "open; synthesized keyboard failures need physical confirmation",
+      "evidence": "specs/monoleaf.mobile-submission133.json"
+    },
+    "mobile-accessibility-hit-region": {
+      "number": 90,
+      "parent": 3,
+      "category": "bug investigation",
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/90",
+      "progress": "open; anonymous WebKit hit-region audit finding",
+      "evidence": "specs/monoleaf.mobile-submission133.json"
+    },
+    "monoleaf-mobile-website": {
+      "number": 91,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/91",
+      "parent": 65,
+      "category": "task",
+      "progress": "closed",
+      "plan": "specs/monoleaf.mobile-website.plan.md",
+      "evidence": "specs/monoleaf.mobile-website-deployment.json",
+      "commit": "f70adb7",
+      "cloudflareVersionID": "41ab27a9-66b3-4c7f-aa0f-40e503cc2fa1"
+    },
+    "monoleaf-app-store-website": {
+      "number": 92,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/92",
+      "parent": 65,
+      "category": "task",
+      "progress": "closed",
+      "plan": "specs/monoleaf.app-store-website.plan.md",
+      "evidence": "specs/monoleaf.app-store-website-deployment.json",
+      "commit": "20fed1f",
+      "cloudflareVersionID": "ab893d26-ba6a-4e94-bcd0-6499183cd5cc"
+    },
+    "monoleaf-platform-links": {
+      "number": 93,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/93",
+      "parent": 65,
+      "category": "task",
+      "progress": "closed",
+      "plan": "specs/monoleaf.platform-links.plan.md",
+      "evidence": "specs/monoleaf.platform-links-deployment.json",
+      "commit": "f2c95d3",
+      "cloudflareVersionID": "2170e622-0ec7-4126-9079-99145086fd89"
+    },
+    "postrelease-remote-open": {
+      "parent": 8,
+      "category": "feature",
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/94",
+      "number": 94,
+      "progress": "implemented; needs verification",
+      "evidence": "specs/monoleaf.postrelease-feedback.json",
+      "commit": "82c361e",
+      "currentEvidence": "specs/monoleaf.issue-audit.json",
+      "remaining": "Shortcuts share-sheet execution. Mac external URL handoff and mobile live URL-form import pass."
+    },
+    "postrelease-default-markdown": {
+      "parent": 8,
+      "category": "feature",
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/95",
+      "number": 95,
+      "progress": "closed",
+      "evidence": "specs/monoleaf.postrelease-feedback.json",
+      "commit": "82c361e",
+      "currentEvidence": "specs/monoleaf.update11-completion.json"
+    },
+    "postrelease-finder-open-with": {
+      "parent": 8,
+      "category": "feature",
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/96",
+      "number": 96,
+      "progress": "closed",
+      "evidence": "specs/monoleaf.postrelease-feedback.json",
+      "commit": "82c361e",
+      "currentEvidence": "specs/monoleaf.update11-completion.json"
+    },
+    "postrelease-sidebar-sizing": {
+      "parent": 2,
+      "category": "bug",
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/97",
+      "number": 97,
+      "progress": "closed",
+      "evidence": "specs/monoleaf.postrelease-feedback.json",
+      "commit": "82c361e",
+      "currentEvidence": "specs/monoleaf.update11-candidate.json",
+      "verification": "Native Mac System Events acceptance passed. Physical mobile keyboard remains #28/#89."
+    },
+    "postrelease-preview-dismissal": {
+      "parent": 2,
+      "category": "bug",
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/98",
+      "number": 98,
+      "progress": "closed",
+      "evidence": "specs/monoleaf.postrelease-feedback.json",
+      "commit": "82c361e"
+    },
+    "postrelease-monospace-fonts": {
+      "parent": 2,
+      "category": "feature",
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/99",
+      "number": 99,
+      "progress": "closed",
+      "evidence": "specs/monoleaf.postrelease-feedback.json",
+      "commit": "82c361e",
+      "currentEvidence": "specs/monoleaf.update11-completion.json",
+      "remaining": "None. Native Mac, phone and tablet font groups and selection pass."
+    },
+    "postrelease-annotation-newlines": {
+      "parent": 5,
+      "category": "bug",
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/100",
+      "number": 100,
+      "progress": "closed",
+      "evidence": "specs/monoleaf.postrelease-feedback.json",
+      "commit": "82c361e",
+      "currentEvidence": "specs/monoleaf.update11-candidate.json",
+      "verification": "Native Mac System Events acceptance passed. Physical mobile keyboard remains #28/#89."
+    },
+    "postrelease-annotation-centering": {
+      "parent": 5,
+      "category": "bug",
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/101",
+      "number": 101,
+      "progress": "closed",
+      "evidence": "specs/monoleaf.postrelease-feedback.json",
+      "commit": "82c361e"
+    },
+    "postrelease-annotation-organization": {
+      "parent": 5,
+      "category": "feature",
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/102",
+      "number": 102,
+      "progress": "closed",
+      "evidence": "specs/monoleaf.postrelease-feedback.json",
+      "commit": "82c361e"
+    },
+    "postrelease-quick-annotation": {
+      "parent": 5,
+      "category": "feature",
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/103",
+      "number": 103,
+      "progress": "closed",
+      "evidence": "specs/monoleaf.postrelease-feedback.json",
+      "commit": "82c361e",
+      "currentEvidence": "specs/monoleaf.update11-candidate.json",
+      "verification": "Native Mac System Events acceptance passed. Physical mobile keyboard remains #28/#89."
+    },
+    "remote-loading-controls": {
+      "number": 104,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/104",
+      "parent": 94,
+      "category": "feature",
+      "progress": "closed",
+      "commit": "3fbd6b9",
+      "evidence": "specs/monoleaf.remote-content.json"
+    },
+    "remote-image-cache": {
+      "number": 105,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/105",
+      "parent": 94,
+      "category": "feature",
+      "progress": "closed",
+      "commit": "3fbd6b9",
+      "evidence": "specs/monoleaf.remote-content.json"
+    },
+    "remote-document-navigation": {
+      "number": 106,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/106",
+      "parent": 94,
+      "category": "feature",
+      "progress": "closed",
+      "commit": "3fbd6b9",
+      "evidence": "specs/monoleaf.remote-content.json"
+    },
+    "next-monoleaf-update": {
+      "number": 107,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/107",
+      "parent": 8,
+      "category": "release",
+      "progress": "Signed local Mac test build 161 verified with inline Help/About. Owner acceptance, fresh mobile candidate and release operations remain.",
+      "evidence": "specs/monoleaf.update11-candidate154.json",
+      "currentEvidence": "specs/monoleaf.settings-information-candidate161.json",
+      "remaining": "Owner upgrade check of reading data and category Settings. Prepare the new signed mobile candidate, then complete release decisions. Existing external acceptance gaps remain separate."
+    },
+    "canonical-naming": {
+      "number": 108,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/108",
+      "parent": 8,
+      "category": "task",
+      "progress": "closed",
+      "evidence": "specs/monoleaf.naming-settings.json",
+      "implementation": "de4d2c8"
+    },
+    "canonical-storage": {
+      "number": 109,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/109",
+      "parent": 6,
+      "category": "bug",
+      "progress": "closed",
+      "evidence": "specs/monoleaf.naming-settings.json",
+      "implementation": "9803a34"
+    },
+    "canonical-settings": {
+      "number": 110,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/110",
+      "parent": 2,
+      "category": "feature",
+      "progress": "closed",
+      "evidence": "specs/monoleaf.naming-settings.json",
+      "implementation": "fcf15a7"
+    },
+    "inline-settings-information": {
+      "number": 111,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/111",
+      "parent": 2,
+      "category": "ux",
+      "progress": "closed",
+      "evidence": "specs/monoleaf.settings-information.json",
+      "implementation": "914b3c9"
+    },
+    "reading-refinement-table": {
+      "number": 115,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/115",
+      "parent": 112,
+      "title": "Feature: configure Monoleaf table regions and borders",
+      "progress": "completed and verified; closed before publication",
+      "evidence": "specs/monoleaf.reading-refinements.json"
+    },
+    "reading-refinement-spacing": {
+      "number": 116,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/116",
+      "parent": 112,
+      "title": "Feature: configure Monoleaf character spacing",
+      "progress": "completed and verified; closed before publication",
+      "evidence": "specs/monoleaf.reading-refinements.json"
+    },
+    "reading-refinement-annotation-layout": {
+      "number": 117,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/117",
+      "parent": 113,
+      "title": "UX: structure annotation cards and resize comments",
+      "progress": "completed and verified; closed before publication",
+      "evidence": "specs/monoleaf.reading-refinements.json"
+    },
+    "reading-refinement-inspector-fonts": {
+      "number": 118,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/118",
+      "parent": 113,
+      "title": "Feature: configure annotation and note typography",
+      "progress": "completed and verified; closed before publication",
+      "evidence": "specs/monoleaf.reading-refinements.json"
+    },
+    "reading-refinement-bulk-expansion": {
+      "number": 119,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/119",
+      "parent": 113,
+      "title": "UX: make bulk annotation expansion controls visible",
+      "progress": "completed and verified; closed before publication",
+      "evidence": "specs/monoleaf.reading-refinements.json"
+    },
+    "reading-refinement-bulk-delete": {
+      "number": 120,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/120",
+      "parent": 113,
+      "title": "Feature: clear document annotations with confirmation and undo",
+      "progress": "completed and verified; closed before publication",
+      "evidence": "specs/monoleaf.reading-refinements.json"
+    },
+    "reading-refinement-attribution": {
+      "number": 121,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/121",
+      "parent": 113,
+      "title": "Feature: configure annotation timestamps and attribution",
+      "progress": "completed and verified; closed before publication",
+      "evidence": "specs/monoleaf.reading-refinements.json"
+    },
+    "reading-refinement-help-routing": {
+      "number": 122,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/122",
+      "parent": 112,
+      "title": "Bug: route the Mac Help menu to Settings Help",
+      "progress": "completed and verified; closed before publication",
+      "evidence": "specs/monoleaf.reading-refinements.json"
+    },
+    "reading-refinement-badges": {
+      "number": 123,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/123",
+      "parent": 114,
+      "title": "Feature: mark workspace files with saved reading data",
+      "progress": "completed and verified; closed before publication",
+      "evidence": "specs/monoleaf.reading-refinements.json"
+    },
+    "reading-refinement-start-page": {
+      "number": 124,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/124",
+      "parent": 114,
+      "title": "Feature: show recent files and workspaces on Monoleaf start",
+      "progress": "completed and verified; closed before publication",
+      "evidence": "specs/monoleaf.reading-refinements.json"
+    },
+    "reading-refinement-reading-library": {
+      "number": 125,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/125",
+      "parent": 114,
+      "title": "Feature: browse files and workspaces with notes or annotations",
+      "progress": "completed and verified; closed before publication",
+      "evidence": "specs/monoleaf.reading-refinements.json"
+    }
+  },
+  "refinements": {
+    "1": {
+      "number": 30,
+      "id": 6393998230,
+      "html_url": "https://github.com/priyavijaikalyan2007/rapid/issues/30",
+      "category": "bug",
+      "parent": 5,
+      "progress": "closed",
+      "commits": [
+        "08ebf87",
+        "2713f6a"
+      ]
+    },
+    "2": {
+      "number": 31,
+      "id": 6393998498,
+      "html_url": "https://github.com/priyavijaikalyan2007/rapid/issues/31",
+      "category": "bug",
+      "parent": 2,
+      "progress": "closed",
+      "commits": [
+        "08ebf87"
+      ]
+    },
+    "3": {
+      "number": 32,
+      "id": 6393998717,
+      "html_url": "https://github.com/priyavijaikalyan2007/rapid/issues/32",
+      "category": "enhancement",
+      "parent": 2,
+      "progress": "closed",
+      "commits": [
+        "08ebf87"
+      ]
+    },
+    "4": {
+      "number": 33,
+      "id": 6393999126,
+      "html_url": "https://github.com/priyavijaikalyan2007/rapid/issues/33",
+      "category": "bug",
+      "parent": 4,
+      "progress": "closed",
+      "commits": [
+        "08ebf87"
+      ]
+    },
+    "5": {
+      "number": 34,
+      "id": 6393999404,
+      "html_url": "https://github.com/priyavijaikalyan2007/rapid/issues/34",
+      "category": "bug",
+      "parent": 3,
+      "progress": "closed",
+      "commits": [
+        "08ebf87"
+      ]
+    },
+    "6": {
+      "number": 35,
+      "id": 6393999612,
+      "html_url": "https://github.com/priyavijaikalyan2007/rapid/issues/35",
+      "category": "enhancement",
+      "parent": 5,
+      "progress": "closed",
+      "commits": [
+        "2713f6a"
+      ]
+    },
+    "7": {
+      "number": 36,
+      "id": 6393999901,
+      "html_url": "https://github.com/priyavijaikalyan2007/rapid/issues/36",
+      "category": "enhancement",
+      "parent": 6,
+      "progress": "closed",
+      "commits": [
+        "2713f6a"
+      ]
+    },
+    "8": {
+      "number": 37,
+      "id": 6394000171,
+      "html_url": "https://github.com/priyavijaikalyan2007/rapid/issues/37",
+      "category": "enhancement",
+      "parent": 4,
+      "progress": "closed",
+      "commits": [
+        "2713f6a"
+      ]
+    },
+    "9": {
+      "number": 38,
+      "id": 6394000421,
+      "html_url": "https://github.com/priyavijaikalyan2007/rapid/issues/38",
+      "category": "bug",
+      "parent": 2,
+      "progress": "closed",
+      "commits": [
+        "2713f6a"
+      ]
+    },
+    "10": {
+      "number": 39,
+      "id": 6394000715,
+      "html_url": "https://github.com/priyavijaikalyan2007/rapid/issues/39",
+      "category": "enhancement",
+      "parent": 2,
+      "progress": "closed",
+      "commits": [
+        "2713f6a"
+      ]
+    },
+    "11": {
+      "number": 40,
+      "id": 6394000980,
+      "html_url": "https://github.com/priyavijaikalyan2007/rapid/issues/40",
+      "category": "enhancement",
+      "parent": 29,
+      "progress": "closed",
+      "commits": [
+        "e40c5c6"
+      ]
+    },
+    "12": {
+      "number": 41,
+      "id": 6394001267,
+      "html_url": "https://github.com/priyavijaikalyan2007/rapid/issues/41",
+      "category": "enhancement",
+      "parent": 29,
+      "progress": "closed",
+      "commits": [
+        "e40c5c6"
+      ]
+    }
+  },
+  "review": {
+    "inline-code-font": {
+      "number": 47,
+      "id": 6422600719,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/47",
+      "parent": 3,
+      "category": "bug",
+      "progress": "closed",
+      "commit": "7d0d53e"
+    },
+    "stable-path-copy": {
+      "number": 48,
+      "id": 6422601225,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/48",
+      "parent": 2,
+      "category": "bug",
+      "progress": "closed",
+      "commit": "7d0d53e"
+    },
+    "files-new-tab": {
+      "number": 49,
+      "id": 6422601681,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/49",
+      "parent": 2,
+      "category": "enhancement",
+      "progress": "closed",
+      "commit": "7d0d53e"
+    },
+    "source-soft-breaks": {
+      "number": 50,
+      "id": 6422602158,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/50",
+      "parent": 3,
+      "category": "enhancement",
+      "progress": "closed",
+      "commit": "7d0d53e"
+    },
+    "heading-highlight": {
+      "number": 51,
+      "id": 6422602624,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/51",
+      "parent": 5,
+      "category": "bug",
+      "progress": "closed",
+      "commit": "7d0d53e"
+    },
+    "table-after-jump": {
+      "number": 52,
+      "id": 6422603173,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/52",
+      "parent": 3,
+      "category": "bug",
+      "progress": "closed",
+      "commit": "7d0d53e"
+    },
+    "section-numbering": {
+      "number": 53,
+      "id": 6422603640,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/53",
+      "parent": 2,
+      "category": "enhancement",
+      "progress": "deferred optional proposal"
+    },
+    "source-line-gutter": {
+      "number": 54,
+      "id": 6422604205,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/54",
+      "parent": 2,
+      "category": "enhancement",
+      "progress": "closed",
+      "commit": "7d0d53e"
+    },
+    "export-quote-comment": {
+      "number": 55,
+      "id": 6422604689,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/55",
+      "parent": 6,
+      "category": "bug",
+      "progress": "closed",
+      "commit": "7d0d53e"
+    }
+  },
+  "closure_audit": {
+    "date": "2026-12-10",
+    "policy": "Close completed/tested implementation independently of publication. Keep unexecuted checks and release operations open.",
+    "open_count": 13,
+    "open_issues": [
+      107,
+      94,
+      90,
+      89,
+      65,
+      53,
+      28,
+      27,
+      24,
+      14,
+      11,
+      8,
+      1
+    ],
+    "closed_this_review": [
+      2,
+      3,
+      6
+    ],
+    "evidence": "specs/monoleaf.issue-closure-20261210.json"
+  },
+  "settings_bug_fixes": {
+    "header-row": {
+      "number": 126,
+      "id": 6918928305,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/126",
+      "parent": 112,
+      "progress": "closed"
+    },
+    "attribution-fields": {
+      "number": 127,
+      "id": 6918928828,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/127",
+      "parent": 113,
+      "progress": "closed"
+    }
+  },
+  "settings_accessibility": {
+    "persistence": {
+      "number": 136,
+      "id": 6922373292,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/136",
+      "parent": 112,
+      "progress": "completed and verified; closed before publication",
+      "evidence": "specs/monoleaf.settings-accessibility.json"
+    },
+    "palettes": {
+      "number": 137,
+      "id": 6922373640,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/137",
+      "parent": 7,
+      "progress": "completed and verified; closed before publication",
+      "evidence": "specs/monoleaf.settings-accessibility.json"
+    },
+    "about": {
+      "number": 138,
+      "id": 6922373965,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/138",
+      "parent": 2,
+      "progress": "completed and verified; closed before publication",
+      "evidence": "specs/monoleaf.settings-accessibility.json"
+    },
+    "table-help-clipping": {
+      "number": 139,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/139",
+      "parent": 112,
+      "progress": "closed; implemented and verified",
+      "evidence": "specs/monoleaf.settings-accessibility.json"
+    }
+  },
+  "toolbar_appearance": {
+    "number": 140,
+    "url": "https://github.com/priyavijaikalyan2007/rapid/issues/140",
+    "parent": 2,
+    "progress": "implemented and verified",
+    "evidence": "specs/monoleaf.toolbar-appearance.json"
+  },
+  "reading_polish": {
+    "export-cleanup": {
+      "number": 142,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/142",
+      "parent": 5,
+      "progress": "completed and verified; closed before publication",
+      "evidence": "specs/monoleaf.export-cleanup.json"
+    },
+    "library-layout": {
+      "number": 143,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/143",
+      "parent": 114,
+      "progress": "completed and verified; closed before publication",
+      "evidence": "specs/monoleaf.library-layout.json"
+    },
+    "sidebar-text": {
+      "number": 144,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/144",
+      "parent": 2,
+      "progress": "completed and verified; closed before publication",
+      "evidence": "specs/monoleaf.sidebar-text.json"
+    }
+  },
+  "codeql_health": {
+    "number": 141,
+    "progress": "completed and verified",
+    "evidence": "specs/monoleaf.codeql-health.json"
+  }
+}

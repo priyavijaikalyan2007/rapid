@@ -1,0 +1,125 @@
+{
+  "date": "2026-12-10",
+  "baseline": {
+    "dependabot": 37,
+    "code_scanning": 8,
+    "secret_scanning": 0
+  },
+  "issues": {
+    "epic": {
+      "number": 128,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/128"
+    },
+    "tasks": {
+      "website-dependencies": {
+        "number": 129,
+        "url": "https://github.com/priyavijaikalyan2007/rapid/issues/129",
+        "parent": 128,
+        "status": "closed; implementation and tests complete"
+      },
+      "benchmark-dependencies": {
+        "number": 130,
+        "url": "https://github.com/priyavijaikalyan2007/rapid/issues/130",
+        "parent": 128,
+        "status": "closed; implementation and tests complete"
+      },
+      "workflow-permissions": {
+        "number": 131,
+        "url": "https://github.com/priyavijaikalyan2007/rapid/issues/131",
+        "parent": 128,
+        "status": "closed; implementation and tests complete"
+      },
+      "url-validation": {
+        "number": 132,
+        "url": "https://github.com/priyavijaikalyan2007/rapid/issues/132",
+        "parent": 128,
+        "status": "closed; implementation and tests complete"
+      },
+      "diagram-sanitizer": {
+        "number": 133,
+        "url": "https://github.com/priyavijaikalyan2007/rapid/issues/133",
+        "parent": 128,
+        "status": "closed; implementation and tests complete"
+      },
+      "default-rescan": {
+        "number": 134,
+        "url": "https://github.com/priyavijaikalyan2007/rapid/issues/134",
+        "parent": 128,
+        "status": "open"
+      }
+    }
+  },
+  "dependency_fixes": {
+    "website": {
+      "eslint": "10.16.0",
+      "wrangler_locked": "4.172.1",
+      "npm_audit_before": {
+        "critical": 1,
+        "high": 3,
+        "moderate": 3
+      },
+      "npm_audit_after": 0,
+      "locked_install": "passed",
+      "lint": "passed",
+      "website_tests": "passed"
+    },
+    "benchmark": {
+      "filelock": "4.4.2",
+      "transformers": "5.10.1",
+      "hash_enforced_install": "passed",
+      "pip_check": "passed",
+      "imports": "passed",
+      "synthetic_tests": 20,
+      "pypi_pins_audited": 34,
+      "current_advisories": 0,
+      "yanked_versions_rejected": true,
+      "models_downloaded": false,
+      "target_machine_performance_revalidated": false
+    },
+    "monoleaf_renderer": {
+      "npm_audit": 0
+    }
+  },
+  "code_scanning": "All eight reported finding locations have tested source remediation. Fresh GitHub analysis remains pending.",
+  "default_branch_alerts_cleared": false,
+  "uploaded_or_deployed": false,
+  "workflow_permissions": {
+    "status": "implemented and verified",
+    "defaults": "contents: read",
+    "release_job": "contents: write for existing GitHub release publication only",
+    "policy_tests": 2,
+    "repository_tests": "passed"
+  },
+  "url_validation": {
+    "status": "implemented and verified",
+    "behavior": "Complete discovery URLs and effective root CSP source records replace substring assertions. Lookalike hosts, nested attacker URLs, wrong directives, comments and duplicate policies are rejected.",
+    "pure_and_artifact_tests": 10,
+    "website_lint": "passed",
+    "website_tests": "passed",
+    "published_content_changed": false
+  },
+  "diagram_sanitizer": {
+    "status": "implemented and verified",
+    "behavior": "DOMPurify observes actual style elements and removes them before insertion. Regex HTML stripping and regex stylesheet extraction are removed. Literal CDATA markup stays text. Local SVG paint references survive; active/remote content is rejected.",
+    "regression": "A failing literal style-label case reproduced data loss and accidental stylesheet interpretation.",
+    "renderer_tests": 175,
+    "core_tests": 206,
+    "native_builds": 4,
+    "repository_tests": 114,
+    "source_style": "passed"
+  },
+  "advisory_sources": [
+    "https://github.com/advisories/GHSA-w3gc-668g-rf8f",
+    "https://github.com/advisories/GHSA-c859-jr93-m5j4",
+    "https://github.com/advisories/GHSA-5qxg-3g64-7g62",
+    "https://github.com/advisories/GHSA-xrqw-3rrv-vx5w"
+  ],
+  "review": {
+    "pull_request": 135,
+    "url": "https://github.com/priyavijaikalyan2007/rapid/pull/135",
+    "draft": true,
+    "merged": false,
+    "ci_formatter_repair": "0cbc21b",
+    "ci_status": "rerunning"
+  }
+}

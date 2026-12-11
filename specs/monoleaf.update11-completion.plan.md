@@ -45,7 +45,7 @@ Use existing AppStore/Fixtures/Welcome.md and Guide.md. Do not copy private docu
 Update AppStore/README.md, AppStore/MAC-LISTING.md, AppStore/MOBILE-LISTING.md, AppStore/STORE-ANSWERS.md,
 AppStore/REVIEW.md and AppStore/metadata.json for the existing 1.1 update record and selected candidate.
 Update README.md, CHANGELOG.md, CONVERSATION.md,
-agentknowledge/history.jsonl, specs/monomark.status.md, specs/monomark.issues.json and current audit summaries.
+agentknowledge/history.jsonl, specs/monoleaf.status.md, specs/monoleaf.issues.json and current audit summaries.
 Add specs/monoleaf.update11-completion.json for new evidence and remaining gates.
 Preserve specs/monoleaf.update11-candidate.json as the build 151 snapshot. Add a new candidate receipt for
 any replacement signed build after source changes. Keep private identities/Keychain credentials out of receipts.

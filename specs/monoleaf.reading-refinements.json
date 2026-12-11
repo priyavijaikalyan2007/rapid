@@ -1,0 +1,166 @@
+{
+  "date": "2026-12-10",
+  "issues": {
+    "preferences": {
+      "number": 112,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/112",
+      "parent": 1,
+      "title": "Feature: extend Monoleaf reading and table preferences"
+    },
+    "annotations": {
+      "number": 113,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/113",
+      "parent": 1,
+      "title": "Feature: improve Monoleaf annotation reading and editing"
+    },
+    "library": {
+      "number": 114,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/114",
+      "parent": 1,
+      "title": "Feature: add Monoleaf reading library and start page"
+    },
+    "table": {
+      "number": 115,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/115",
+      "parent": 112,
+      "title": "Feature: configure Monoleaf table regions and borders"
+    },
+    "spacing": {
+      "number": 116,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/116",
+      "parent": 112,
+      "title": "Feature: configure Monoleaf character spacing"
+    },
+    "annotation-layout": {
+      "number": 117,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/117",
+      "parent": 113,
+      "title": "UX: structure annotation cards and resize comments"
+    },
+    "inspector-fonts": {
+      "number": 118,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/118",
+      "parent": 113,
+      "title": "Feature: configure annotation and note typography"
+    },
+    "bulk-expansion": {
+      "number": 119,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/119",
+      "parent": 113,
+      "title": "UX: make bulk annotation expansion controls visible"
+    },
+    "bulk-delete": {
+      "number": 120,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/120",
+      "parent": 113,
+      "title": "Feature: clear document annotations with confirmation and undo"
+    },
+    "attribution": {
+      "number": 121,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/121",
+      "parent": 113,
+      "title": "Feature: configure annotation timestamps and attribution"
+    },
+    "help-routing": {
+      "number": 122,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/122",
+      "parent": 112,
+      "title": "Bug: route the Mac Help menu to Settings Help"
+    },
+    "badges": {
+      "number": 123,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/123",
+      "parent": 114,
+      "title": "Feature: mark workspace files with saved reading data"
+    },
+    "start-page": {
+      "number": 124,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/124",
+      "parent": 114,
+      "title": "Feature: show recent files and workspaces on Monoleaf start"
+    },
+    "reading-library": {
+      "number": 125,
+      "url": "https://github.com/priyavijaikalyan2007/rapid/issues/125",
+      "parent": 114,
+      "title": "Feature: browse files and workspaces with notes or annotations"
+    }
+  },
+  "status": "All eleven requested refinements verified and closed. Signed local Mac test candidate 1.1.0 build 166 is ready.",
+  "owner_decisions": {
+    "startup": "Restore previous document tabs behind a selected Start tab. Explicit file opens select that file.",
+    "identity": "Entered labels assumed, identity capture off by default; optional question remains pending."
+  },
+  "existing_behavior": {
+    "bulk_expand_collapse": "Already present as icons; improve labels.",
+    "timestamps": "createdAt and updatedAt already stored.",
+    "comments": "Plain text.",
+    "notes": "Markdown/plain-text storage."
+  },
+  "baseline": {
+    "core": 181,
+    "renderer": 169
+  },
+  "preferences": {
+    "core_tests": 184,
+    "renderer_tests": 172,
+    "platform_builds": 4,
+    "native_acceptance": {
+      "phone_distinct_cases": 3,
+      "tablet_cases": 3,
+      "mac": "Synthetic Help menu selects Settings Help. Table controls and live final-row styling inspected."
+    },
+    "test_correction": "Phone stepper container reports non-hittable. Visible increment-button pointer input changes the value as expected."
+  },
+  "annotations": {
+    "status": "verified",
+    "core_tests": 197,
+    "renderer_tests": 172,
+    "platform_builds": 4,
+    "comments": "Plain text, native multiline editing and bounded per-card resizing.",
+    "metadata": "Entered labels, capture off by default. Export timestamps and labels require explicit selection.",
+    "bulk": "Confirmed document-only clear and conflict-safe durable undo. Notes and source unchanged.",
+    "native_acceptance": {
+      "phone_cases": 2,
+      "tablet_cases": 2,
+      "checks": [
+        "native multiline drafts",
+        "resizing",
+        "collapse and expand",
+        "cancel clear",
+        "confirmed durable clear",
+        "undo restores comment"
+      ],
+      "test_adjustments": "Match accessible header buttons and first native alert action. Dismiss the keyboard through Done before resizing. Native alert preserves an explicit Cancel action."
+    }
+  },
+  "reading_library": {
+    "status": "verified",
+    "core_tests": 203,
+    "renderer_tests": 172,
+    "platform_builds": 4,
+    "native_acceptance": {
+      "phone_cases": 4,
+      "tablet_cases": 4,
+      "mac": "Real native lifecycle smoke passes, including selected Start, retained tab order, suspended renderers, loading on selection, explicit positions over stale history and return to Start."
+    },
+    "startup": "Restore every previous document descriptor behind a selected transient Start tab. Keep bookmarks, preferences, positions and zoom. Explicit file opens select their file.",
+    "metadata": "Page all saved-reading files and known workspaces. Batch visible file badges. Retain records after viewing-history deletion.",
+    "regressions_fixed": [
+      "Deliver saved-store notifications on the main run loop before UI observers.",
+      "Use an inline iPad right pane so keyboard focus does not dismiss Notes.",
+      "Keep independent file and workspace page cursors.",
+      "Use explicit restored tab state before cached history.",
+      "Handle document-level annotation keyboard events without requiring an Element target."
+    ],
+    "limits": [
+      "Simulator checks do not replace physical-device or VoiceOver acceptance.",
+      "Signed local test packaging is separate from notarization, upload and submission."
+    ]
+  },
+  "owner_scheme_preserved": true,
+  "installed_owner_app_replaced": false,
+  "uploaded": false,
+  "submitted": false,
+  "candidate_receipt": "specs/monoleaf.reading-refinements-candidate166.json"
+}

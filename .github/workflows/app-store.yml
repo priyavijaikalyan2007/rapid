@@ -1,4 +1,13 @@
+# SPDX-FileCopyrightText: 2026 Outcrop Inc
+# SPDX-License-Identifier: GPL-3.0-or-later
+# File GUID: 97d22c11-4a3c-44d4-a2c8-42ebe17f53bf
+# COMPONENT: Existing native release workflow
+# PURPOSE: Retain explicit publication gates with least-privilege repository tokens.
+
 name: Publish CropPrint to App Store Connect
+
+permissions:
+  contents: read
 
 on:
   push:

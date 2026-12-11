@@ -1,0 +1,136 @@
+// SPDX-FileCopyrightText: 2026 Outcrop Inc
+// SPDX-License-Identifier: GPL-3.0-or-later
+// File GUID: c68fe841-14e9-4536-94fd-2c9c08402d55
+// COMPONENT: Reader settings persistence tests
+// PURPOSE: Preserve complete reader settings in an isolated application preferences domain.
+import Foundation
+import Testing
+@testable import MonoleafCore
+
+struct ReaderPreferencesPersistenceTests
+{
+    @Test func sourceLineNumbersSurviveReopeningDefaults() throws
+    {
+        let name = "monoleaf-settings-test-\(UUID())"
+        let defaults = try #require(UserDefaults(suiteName: name))
+        defer { defaults.removePersistentDomain(forName: name) }
+        var preferences = ReaderPreferences()
+        preferences.showLineNumbers = true
+
+        try preferences.store(in: defaults)
+        let reopened = try #require(UserDefaults(suiteName: name))
+
+        #expect(ReaderPreferences.forDocument(
+            saved: nil, defaultsData: reopened.data(forKey: "reader-defaults")
+        ).showLineNumbers)
+    }
+
+    @Test func completeSettingsSurviveReopeningDefaults() throws
+    {
+        let name = "monoleaf-settings-test-\(UUID())"
+        let defaults = try #require(UserDefaults(suiteName: name))
+        defer { defaults.removePersistentDomain(forName: name) }
+        let preferences = completeSettings()
+
+        try preferences.store(in: defaults)
+        let reopened = try #require(UserDefaults(suiteName: name))
+
+        #expect(ReaderPreferences.forDocument(
+            saved: nil, defaultsData: reopened.data(forKey: "reader-defaults")
+        ) == preferences)
+    }
+
+    private func completeSettings() -> ReaderPreferences
+    {
+        var preferences = ReaderPreferences()
+        preferences.fontFamily = "JetBrains Mono"
+        preferences.headingFontFamily = "Atkinson Hyperlegible"
+        preferences.codeFontFamily = "Menlo"
+        preferences.tableFontFamily = "Monaco"
+        preferences.captionFontFamily = "Courier"
+        preferences.bodySize = 19
+        preferences.headingSizes = [36, 31, 27, 23, 19, 17]
+        preferences.codeSize = 16
+        preferences.tableSize = 17
+        preferences.captionSize = 15
+        preferences.characterSpacing = 0.12
+        preferences.tableAppearance.headerRow = false
+        preferences.tableAppearance.footerRow = true
+        preferences.tableAppearance.firstColumn = true
+        preferences.tableAppearance.borderWidth = 3
+        preferences.inspectorAppearance.annotationFontFamily = "Menlo"
+        preferences.inspectorAppearance.notesFontFamily = "Courier"
+        preferences.inspectorAppearance.annotationSize = 22
+        preferences.inspectorAppearance.notesSize = 20
+        preferences.inspectorAppearance.commentHeight = 260
+        preferences.lineHeight = 1.8
+        preferences.pageWidth = 800
+        preferences.autoReload = false
+        preferences.showLineNumbers = true
+        preferences.preserveLineBreaks = true
+        preferences.implicitFileLinks = true
+        preferences.implicitSectionLinks = true
+        preferences.layoutMode = "pages"
+        preferences.paperSize = "a4"
+        preferences.columnBanding = true
+        preferences.palette.preset("forest", dark: true)
+        preferences.palette.preset("ocean", dark: false)
+        return preferences
+    }
+
+    @Test func persistedSettingsNormalizeBeforeEncoding() throws
+    {
+        let name = "monoleaf-settings-test-\(UUID())"
+        let defaults = try #require(UserDefaults(suiteName: name))
+        defer { defaults.removePersistentDomain(forName: name) }
+        var preferences = ReaderPreferences()
+        preferences.bodySize = .nan
+        preferences.layoutMode = "invalid"
+
+        try preferences.store(in: defaults)
+
+        #expect(ReaderPreferences.forDocument(
+            saved: nil, defaultsData: defaults.data(forKey: "reader-defaults")
+        ) == ReaderPreferences())
+    }
+
+    @Test func restoredTabsUseFreshSameDocumentPreferences()
+    {
+        var snapshot = ReadingState(id: "same", path: "/tmp/Example.md", accessedAt: 10)
+        snapshot.preferences = ReaderPreferences()
+        var checkpoint = snapshot
+        checkpoint.updatedAt = 20
+        checkpoint.preferences?.characterSpacing = 0.12
+        #expect(ReadingState.latestForRestore(snapshot: snapshot, stored: checkpoint) == checkpoint)
+        #expect(ReadingState.latestForRestore(snapshot: checkpoint, stored: snapshot) == checkpoint)
+        #expect(ReadingState.latestForRestore(snapshot: nil, stored: checkpoint) == checkpoint)
+        #expect(ReadingState.latestForRestore(snapshot: snapshot, stored: nil) == snapshot)
+    }
+
+    @Test func restorationDoesNotReplaceAnUnrelatedSnapshot()
+    {
+        let snapshot = ReadingState(id: "first", path: "/tmp/First.md", accessedAt: 10)
+        let unrelated = ReadingState(id: "second", path: "/tmp/Second.md", accessedAt: 20)
+        #expect(ReadingState.latestForRestore(snapshot: snapshot, stored: unrelated) == snapshot)
+    }
+
+    @Test func freshSettingsKeepAnExplicitTabsReadingPosition()
+    {
+        var tab = ReadingState(id: "same", path: "/tmp/Example.md", accessedAt: 10)
+        tab.zoom = 1.4
+        tab.anchor = "chapter"
+        tab.offset = 80
+        tab.preferences = ReaderPreferences()
+        var checkpoint = tab
+        checkpoint.updatedAt = 20
+        checkpoint.zoom = 1
+        checkpoint.anchor = ""
+        checkpoint.offset = 0
+        checkpoint.preferences?.characterSpacing = 0.12
+        let restored = ReadingState.latestForRestore(snapshot: tab, stored: checkpoint)
+        #expect(restored?.zoom == tab.zoom)
+        #expect(restored?.anchor == tab.anchor)
+        #expect(restored?.offset == tab.offset)
+        #expect(restored?.preferences == checkpoint.preferences)
+    }
+}

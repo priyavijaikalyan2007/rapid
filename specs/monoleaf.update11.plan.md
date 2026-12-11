@@ -33,7 +33,7 @@ Update test/test_monomark_release.py for the selected 1.1 version and both platf
 Run those expectations red, then align renderer/package.json and renderer/package-lock.json with the app version.
 Update AppStore/README.md, AppStore/metadata.json, AppStore/REVIEW.md and AppStore/STORE-ANSWERS.md where current drafts need
 1.1 wording or remote-content behavior. Preserve historical artifact/submission evidence.
-Update README.md, specs/monomark.status.md, specs/monomark.issues.json, specs/monoleaf.issue-audit.md/json, CONVERSATION.md,
+Update README.md, specs/monoleaf.status.md, specs/monoleaf.issues.json, specs/monoleaf.issue-audit.md/json, CONVERSATION.md,
 agentknowledge/history.jsonl and CHANGELOG.md with actual actions and results.
 Add specs/monoleaf.update11-native.json for the scoped native checks.
 Add specs/monoleaf.update11-candidate.json for artifact identity and remaining acceptance.

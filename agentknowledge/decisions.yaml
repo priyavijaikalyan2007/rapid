@@ -381,13 +381,13 @@
     "title": "Use a native reader shell with a bundled worker-based renderer",
     "date": "2026-11-14",
     "status": "Accepted",
-    "context": "The owner approved the MonoMark specification and authorized implementation. Use native Mac tabs and adaptive mobile controls, a narrow WebKit bridge, background Markdown tokenization, and bounded mounted blocks. SQLite persists complete local history. All renderer libraries are bundled with original notices. Native smoke checks verify tables, math, and Mermaid. Performance on reference hardware, physical mobile behavior, and broad multi-display acceptance remain open. Mutable file access uses coordinated bounded reads rather than unsafe long-lived mappings.",
+    "context": "The owner approved the Monoleaf specification and authorized implementation. Use native Mac tabs and adaptive mobile controls, a narrow WebKit bridge, background Markdown tokenization, and bounded mounted blocks. SQLite persists complete local history. All renderer libraries are bundled with original notices. Native smoke checks verify tables, math, and Mermaid. Performance on reference hardware, physical mobile behavior, and broad multi-display acceptance remain open. Mutable file access uses coordinated bounded reads rather than unsafe long-lived mappings.",
     "files": [
-      "specs/monomark.product.md",
-      "specs/monomark.implementation.md",
-      "src/app/monomark/Package.swift",
-      "src/app/monomark/renderer/package-lock.json",
-      "src/app/monomark/apple/Core/HistoryStore.swift"
+      "specs/monoleaf.product.md",
+      "specs/monoleaf.implementation.md",
+      "src/monoleaf/Package.swift",
+      "src/monoleaf/renderer/package-lock.json",
+      "src/monoleaf/apple/Core/HistoryStore.swift"
     ]
   },
   {
@@ -397,11 +397,11 @@
     "status": "Accepted",
     "context": "The owner requested app-local highlights, comments, notes, and explicit Markdown export. Keep a separate versioned SQLite database so history deletion does not remove reading data. An actor serializes persistence and a directly tested observable controller coalesces note edits and drains all pending edits during normal closure. Conditional updates protect visible drafts from stale windows. Only explicit native export actions coordinate and atomically replace source. The renderer bridge has no source-write command. A normalized path recovers annotations after atomic source replacement. Quote context permits conservative attachment in mounted blocks, with visible notices for unmatched text. Signed write grants, physical mobile export, and extensive source-edit acceptance remain open.",
     "files": [
-      "src/app/monomark/apple/Core/AnnotationStore.swift",
-      "src/app/monomark/apple/Core/AnnotationController.swift",
-      "src/app/monomark/apple/Core/AnnotationExporter.swift",
-      "src/app/monomark/apple/Mac/AppDelegate+Export.swift",
-      "src/app/monomark/renderer/src/annotations.mjs"
+      "src/monoleaf/apple/Core/AnnotationStore.swift",
+      "src/monoleaf/apple/Core/AnnotationController.swift",
+      "src/monoleaf/apple/Core/AnnotationExporter.swift",
+      "src/monoleaf/apple/Mac/AppDelegate+Export.swift",
+      "src/monoleaf/renderer/src/annotations.mjs"
     ]
   },
   {
@@ -411,10 +411,10 @@
     "status": "Accepted",
     "context": "The owner chose a complete paper page fitted to screen width. Shrinking only the paper changed pagination. CSS zoom also let WebKit clamp text size at narrow scales. Canonical paper dimensions now control wrapping and page assignment. A compositor transform scales the complete page, and a bounded stage reserves its displayed scroll bounds. Print media removes the viewing transform. Actual WebKit and native phone/tablet tests verify the same first-page content.",
     "files": [
-      "src/app/monomark/renderer/src/page-layout.mjs",
-      "src/app/monomark/renderer/src/host.mjs",
-      "src/app/monomark/renderer/index.html",
-      "src/app/monomark/renderer/reader.css",
+      "src/monoleaf/renderer/src/page-layout.mjs",
+      "src/monoleaf/renderer/src/host.mjs",
+      "src/monoleaf/renderer/index.html",
+      "src/monoleaf/renderer/reader.css",
       "specs/monoleaf.mobile-references-paper.plan.md"
     ]
   },
@@ -425,9 +425,9 @@
     "status": "Accepted",
     "context": "The owner requested share-sheet opening and direct URL import. Public share-extension APIs do not provide reliable launch of the containing app. A native foreground AppIntent accepts a URL and invokes the app URL scheme. Users enable the action through a share-sheet shortcut. A bounded import service creates a local copy for the existing offline renderer. No universal claim over GitHub web URLs is registered. Shortcuts UI execution remains a manual acceptance check.",
     "files": [
-      "src/app/monomark/apple/Shared/OpenMarkdownIntent.swift",
-      "src/app/monomark/apple/Core/RemoteMarkdownLocation.swift",
-      "src/app/monomark/apple/Core/RemoteMarkdownLoader.swift",
+      "src/monoleaf/apple/Shared/OpenMarkdownIntent.swift",
+      "src/monoleaf/apple/Core/RemoteMarkdownLocation.swift",
+      "src/monoleaf/apple/Core/RemoteMarkdownLoader.swift",
       "specs/monoleaf.postrelease-feedback.plan.md"
     ]
   },
@@ -438,9 +438,9 @@
     "status": "Accepted",
     "context": "The owner accepts cached remote images, clicked Markdown links and source-relative URLs, and asks for an independent remote-loading setting. App-wide permission and offline mode persist separately from document appearance. Existing custom-scheme resource handling enforces the policy without granting the renderer direct HTTPS access. Imported copies retain source provenance. Native cache-only acceptance passes on phone/tablet Simulators. Remote SVG and uncached offline content remain unsupported.",
     "files": [
-      "src/app/monomark/apple/Core/RemoteContentSettings.swift",
-      "src/app/monomark/apple/Core/RemoteImageLoader.swift",
-      "src/app/monomark/apple/Shared/ResourceHandler.swift",
+      "src/monoleaf/apple/Core/RemoteContentSettings.swift",
+      "src/monoleaf/apple/Core/RemoteImageLoader.swift",
+      "src/monoleaf/apple/Shared/ResourceHandler.swift",
       "specs/monoleaf.remote-content.plan.md"
     ]
   },
@@ -451,9 +451,23 @@
     "status": "Accepted",
     "context": "The owner requests src/monoleaf, canonical active names and a Monoleaf reading-data folder. Keep the published bundle identifier for App Store and sandbox continuity. Migrate the full legacy directory with a durable retry marker and bounded metadata updates before normal stores open. Existing preferences keys and external bookmark bytes stay unchanged. Synthetic SQLite, failure and path tests verify preservation.",
     "files": [
-      "src/app/monomark/apple/Core/ReadingDataDirectory.swift",
-      "src/app/monomark/apple/Core/ReadingDataRelocator.swift",
+      "src/monoleaf/apple/Core/ReadingDataDirectory.swift",
+      "src/monoleaf/apple/Core/ReadingDataRelocator.swift",
       "specs/monoleaf.naming-settings.plan.md"
+    ]
+  },
+  {
+    "id": "ADR-037",
+    "title": "Use adaptive native category navigation for reader Settings",
+    "date": "2026-12-10",
+    "status": "Accepted",
+    "context": "The owner requests a category sidebar and detail pane instead of a long Settings Form. NavigationSplitView gives Mac and regular iPad widths two panes and compact mobile sizes a native navigation stack. Fonts and text sizes have separate pages. Existing preference bindings and automatic persistence remain unchanged. Reset and Done share a persistent horizontal footer. The owner subsequently requests separate inline Help and About categories. Shared content sections preserve the standalone Mac entry points without nested Settings sheets.",
+    "files": [
+      "src/monoleaf/apple/Shared/ReaderSettings.swift",
+      "src/monoleaf/apple/Shared/ReaderSettingsCategory.swift",
+      "src/monoleaf/apple/MobileUITests/MobileSettingsUITests.swift",
+      "src/monoleaf/apple/Shared/ReaderHelpContent.swift",
+      "src/monoleaf/apple/Shared/ReaderAboutContent.swift"
     ]
   }
 ]

@@ -1,0 +1,57 @@
+{
+  "date": "2026-12-10",
+  "version": "1.1.0",
+  "build": 166,
+  "source": "53f5810b6924c6c8b1f6a37a4ccb56f98c2b3bbb",
+  "renderer_embedded_source": "53f5810b6924",
+  "source_worktree_clean": true,
+  "scope": "Signed local Mac test candidate for all eleven reading refinements, selected Start and restored document tabs.",
+  "app": "local/release-artifacts/monoleaf/ReleaseCandidate/1.1.0-166/Mac/DeveloperID/Monoleaf.app",
+  "zip": "local/release-artifacts/monoleaf/ReleaseCandidate/1.1.0-166/Mac/Monoleaf-1.1.0-166-macOS-test.zip",
+  "zip_sha256": "376871d8fc49f54b0f2a65e177b1a9f3e50dfec7fb0b3d3cdf38a0d62c12dad4",
+  "bundle_identifier": "us.outcrop.MonoMark",
+  "publisher": "Outcrop Inc",
+  "team": "4JD5A6Q2HL",
+  "signing": "Developer ID Application",
+  "architectures": [
+    "arm64",
+    "x86_64"
+  ],
+  "deep_strict_signature": "passed",
+  "debug_symbol_uuids_match": true,
+  "zip_crc": "passed",
+  "extracted_zip_deep_strict_signature": "passed",
+  "signed_mac_suites": {
+    "review": {
+      "passed": true,
+      "report": "local/release-artifacts/monoleaf/ReleaseCandidate/1.1.0-166/Evidence/review-smoke.json",
+      "sha256": "bd27f8a9113709c0dac8e7e32f4ffb822464443f24171a4f248d83c909795366"
+    },
+    "lifecycle": {
+      "passed": true,
+      "report": "local/release-artifacts/monoleaf/ReleaseCandidate/1.1.0-166/Evidence/lifecycle-smoke.json",
+      "sha256": "bb9cde52d6219449bf3d3952174c1c74e4777c35ff9a2ed3181810fb7f3a772b"
+    },
+    "artifacts": {
+      "passed": true,
+      "report": "local/release-artifacts/monoleaf/ReleaseCandidate/1.1.0-166/Evidence/artifacts-smoke.json",
+      "sha256": "5b5142bebae156999a883a57aad5c3a90f064d888423fbf4bfc04b91a8448520"
+    },
+    "presentation": {
+      "passed": true,
+      "report": "local/release-artifacts/monoleaf/ReleaseCandidate/1.1.0-166/Evidence/presentation-smoke.json",
+      "sha256": "1507ff27d16ca20f245e5bee7bbdbec6cb2a28b5c9fee97b56e04740acf93341"
+    }
+  },
+  "core_tests": 203,
+  "renderer_tests": 172,
+  "native_phone_cases": 4,
+  "native_tablet_cases": 4,
+  "notarized": false,
+  "uploaded": false,
+  "submitted": false,
+  "installed_owner_app_replaced": false,
+  "live_personal_data_migrated_during_qa": false,
+  "supersedes_test_build": 161,
+  "mobile_signed_candidate_refreshed": false
+}
