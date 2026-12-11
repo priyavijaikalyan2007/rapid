@@ -18,7 +18,7 @@ Created: 2026
 
 ### Fixed
 
-- Remember regular Mac window size and position after the first maximized launch.
+- Remember regular Mac window size and position when the corresponding restoration settings are enabled.
 
 - Honor explicit table border widths, including hairlines and zero, when enhanced contrast is active.
 

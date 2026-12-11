@@ -1270,8 +1270,9 @@
     "number": 148,
     "parent": 2,
     "url": "https://github.com/priyavijaikalyan2007/rapid/issues/148",
-    "progress": "implemented and verified; signed packaging follows",
+    "progress": "completed and verified; closed before publication",
     "evidence": "specs/monoleaf.window-options.json",
-    "supersedes": 147
+    "supersedes": 147,
+    "signed_candidate": "specs/monoleaf.window-options-candidate196.json"
   }
 }

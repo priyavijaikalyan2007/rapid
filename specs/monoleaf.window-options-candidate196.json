@@ -1,0 +1,91 @@
+{
+  "date": "2026-12-11",
+  "version": "1.1.0",
+  "build": 196,
+  "source": "5d79620d29b964fdb0f5c000cbc06e10431d27d3",
+  "source_worktree_clean": true,
+  "purpose": "Mac independent window-restoration settings test build",
+  "window_defaults": {
+    "restorePosition": false,
+    "restoreSize": false
+  },
+  "window_native_checks": {
+    "firstWindowMaximizesWithoutPlacement": true,
+    "restorationDefaultsIgnoreSavedFrame": true,
+    "restoresSizeOnlyCentered": true,
+    "restoresPositionOnlyMaximized": true,
+    "regularWindowRestoresPlacement": true,
+    "presentationDoesNotOverwritePlacement": true,
+    "presentationReturnsToRegularPlacement": true,
+    "unavailableDisplayPlacementRecovers": true
+  },
+  "artifacts": {
+    "mac_test": {
+      "path": "local/release-artifacts/monoleaf/ReleaseCandidate/1.1.0-196/Mac/Monoleaf-1.1.0-196-macOS-test.zip",
+      "sha256": "02e1bfe5392f6c25f3266485bba6b9d98ab2f51b5813e6bbe83412a85c5768b5"
+    },
+    "mac_store": {
+      "path": "local/release-artifacts/monoleaf/ReleaseCandidate/1.1.0-196/Mac/AppStore/Monoleaf.pkg",
+      "sha256": "f5edc1098ee7b99404b8eab7d964ca4ed17c43c7ab66695e21030a45f4fe922e"
+    }
+  },
+  "original_and_extracted_signatures": "passed",
+  "zip_integrity": "passed",
+  "installer_signature": "passed",
+  "matching_debug_symbols": [
+    "UUID: 899809D7-1493-3946-9062-E7E6606647D5",
+    "UUID: CE8EE37F-55D6-3F46-B4DA-C636C8E4A1FF"
+  ],
+  "embedded_renderer_source": "passed",
+  "mac_signed_suites": {
+    "review": {
+      "passed": true,
+      "report": "local/release-artifacts/monoleaf/ReleaseCandidate/1.1.0-196/Evidence/review-smoke.json"
+    },
+    "lifecycle": {
+      "passed": true,
+      "report": "local/release-artifacts/monoleaf/ReleaseCandidate/1.1.0-196/Evidence/lifecycle-smoke.json"
+    },
+    "artifact": {
+      "passed": true,
+      "report": "local/release-artifacts/monoleaf/ReleaseCandidate/1.1.0-196/Evidence/artifact-smoke.json"
+    },
+    "presentation": {
+      "passed": true,
+      "report": "local/release-artifacts/monoleaf/ReleaseCandidate/1.1.0-196/Evidence/presentation-smoke.json"
+    }
+  },
+  "signed_separate_process_settings": {
+    "write": {
+      "checks": {
+        "documentOverrideRemainsExplicit": true,
+        "existingStartRefreshesDefaults": true,
+        "passiveDismissalKeepsNewDefaults": true,
+        "regularFrameSavedBeforeExit": true
+      },
+      "passed": true,
+      "phase": "write"
+    },
+    "verify": {
+      "checks": {
+        "appDefaultsAcrossProcessRestart": true,
+        "documentSettingsAcrossProcessRestart": true,
+        "readingPositionAcrossProcessRestart": true,
+        "windowPlacementAcrossProcessRestart": true,
+        "windowRestorationChoicesAcrossProcessRestart": true
+      },
+      "passed": true,
+      "phase": "verify"
+    }
+  },
+  "core_tests": 227,
+  "renderer_tests": 179,
+  "native_builds": 4,
+  "mobile_note": "iOS Simulator and device compilation pass; no new mobile archive or physical acceptance in this task. Controls appear only on Mac.",
+  "presentation_note": "Current suite result retained above. Prior intermittent filename capture failure remains unresolved under issue 145.",
+  "notarized": false,
+  "uploaded": false,
+  "submitted": false,
+  "installed_owner_app_replaced": false,
+  "replaces_mac_test_build": 194
+}

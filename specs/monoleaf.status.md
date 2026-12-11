@@ -19,8 +19,10 @@ Restore Last Window Position and Restore Last Window Size. Both default off, eve
 frame. Size only centers saved dimensions on the main display. Position only maximizes on the remembered
 display. Both on restore the saved frame within a current display. Preferences apply across documents.
 Eight native window checks, nine checks across two processes, 227 Core/179 renderer tests, four builds,
-source style and repository checks pass. Signed local packaging follows. Evidence:
-[window options](monoleaf.window-options.json). Issue 148 tracks this refinement.
+source style and repository checks pass. Signed Mac build 196 passes all four exact native suites and the
+separate-process checks. Its ZIP, signatures, symbols and embedded source verify. Evidence:
+[window options](monoleaf.window-options.json) and [signed build 196](monoleaf.window-options-candidate196.json).
+Issue 148 is closed. Nothing was uploaded, notarized or installed over the owner's app.
 
 ## Signed test build 194
 

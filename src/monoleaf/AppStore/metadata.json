@@ -1,5 +1,5 @@
 {
-  "status": "Draft 1.1.0 withheld. Signed test build 194 verifies thin table borders and regular Mac window restoration across separate processes. Owner accepted settings persistence under closed issue 136. All four signed Mac suites pass on 194. Prior intermittent filename capture remains open under issue 145. Physical and release acceptance remain pending. Nothing uploaded or submitted.",
+  "status": "Draft 1.1.0 withheld. Signed Mac test build 196 verifies independent opt-in window size and position restoration. Both default off. All four exact signed Mac suites and separate-process persistence checks pass. Issue 148 is closed. Prior intermittent filename capture remains unresolved under issue 145. Physical and other release acceptance remain pending. Nothing uploaded or submitted.",
   "name": "Monoleaf",
   "subtitle": "Markdown, diagrams, and notes",
   "bundleIdentifier": "us.outcrop.MonoMark",

@@ -1906,3 +1906,9 @@ and allows at most half a point of centering error. This preserves the intended 
 All eight native window cases and nine separate-process checks pass. Full validation passes 227 Core and
 179 renderer tests, four native builds, source style and repository checks. The owner scheme edit remains
 unchanged. Prepare a clean signed Mac test build after the source commit. Store release gates stay separate.
+
+Clean source 5d79620 produces signed Mac test build 196. All four exact signed suites pass, along with all
+eight window cases and nine separate-process checks. ZIP integrity, original/extracted signatures, installer
+signing, symbols and renderer source verify. Issue 148 is closed. No new mobile archive or physical testing
+was performed for the Mac-only controls. No upload, notarization, submission or owner app replacement occurred.
+Receipt: specs/monoleaf.window-options-candidate196.json. The previous intermittent capture issue 145 stays open.

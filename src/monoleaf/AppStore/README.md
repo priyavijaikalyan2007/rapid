@@ -12,23 +12,26 @@ The new draft includes remote Markdown/raster images, independent remote-loading
 Use metadata.json for both platform descriptions and What’s New. Use REVIEW.md for the review workflow.
 Build 187 did not pass the owner's settings acceptance. Do not upload it.
 The owner subsequently confirmed that the changed settings survive quit/relaunch. Issue 136 is closed.
-The current signed local test build is 1.1.0 build 194 from clean source a5783b1.
+The current signed local Mac test build is 1.1.0 build 196 from clean source 5d79620.
 
-Build 194 honors explicit table border widths during enhanced contrast. Native WebKit renders 0.5, 0 and
-3 px exactly at 2x. Regular Mac windows maximize on their first launch, then remember size and position.
-Saved positions recover onto a current display. Presentation and native full-screen states remain separate.
-Five native placement cases and eight checks across two signed app processes pass.
+Build 196 supersedes automatic window restoration from 194. Mac Settings > Reading layout > Window has
+Restore Last Window Position and Restore Last Window Size. Both default off, including users with an
+existing saved frame. Both off maximizes on the main display. Size only centers saved dimensions on the
+main display. Position only maximizes on the remembered display. Both on restores the saved regular frame.
+The controls apply across documents and stay separate from reader-setting resets. Issue 148 is closed.
+The thin-table-border correction remains included.
 
-All four exact signed Mac suites pass: review, lifecycle, artifact/copy and presentation. Issue 145 stays
-open because the earlier filename screenshot failure is intermittent and its cause remains unresolved.
-The source passes 223 Core/179 renderer tests and four native builds. Three phone and three tablet
-settings relaunch cases passed on prior build 191. Those mobile UI cases were not repeated on 194.
+All four exact signed Mac suites pass: review, lifecycle, artifact/copy and presentation. Eight window
+cases and nine checks across separate signed app processes pass. Issue 145 stays open because the earlier
+filename screenshot failure is intermittent and its cause remains unresolved. The source passes 227 Core
+and 179 renderer tests, plus four native builds. Mobile compilation passes, but no new mobile archive or
+physical acceptance was performed for this Mac-specific control change.
 
-Artifacts: local/release-artifacts/monoleaf/ReleaseCandidate/1.1.0-194.
-Receipt: specs/monoleaf.border-window-candidate194.json.
-Mac ZIP: Mac/Monoleaf-1.1.0-194-macOS-test.zip. It is not notarized.
-iPhone/iPad IPA: Mobile/AppStore/Monoleaf.ipa. Physical acceptance remains pending.
-Original/extracted signatures, installer signing, archive CRCs, symbols and renderer source verify.
+Artifacts: local/release-artifacts/monoleaf/ReleaseCandidate/1.1.0-196.
+Receipt: specs/monoleaf.window-options-candidate196.json.
+Mac ZIP: Mac/Monoleaf-1.1.0-196-macOS-test.zip. It is not notarized.
+The prior signed mobile IPA remains under ReleaseCandidate/1.1.0-194/Mobile/AppStore/Monoleaf.ipa.
+Original/extracted Mac signatures, installer signing, ZIP CRCs, symbols and renderer source verify.
 This is a local test build. Remaining release gates are listed below. No upload, submission, notarization
 or installed owner app replacement occurred. Earlier evidence remains historical.
 
