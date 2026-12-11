@@ -1993,3 +1993,14 @@ keeps the renderer. Capture immediate departure positions and suppress history d
 opens keep the old epoch/history. Red Core/bridge/initial-fragment cases precede fixes. Nine native
 navigation cases, two UI cases per phone/iPad, 248Core/181renderer/fourbuilds/style/repository pass.
 No owner app replacement or publication. Issue151 evidence: specs/monoleaf.navigation-history.json.
+
+## 11 December 2026: Direct current-file export
+
+The owner reports repeated Save/overwrite steps for current-file export. Persisted reader bookmarks were
+read-only, and denied writes used NSSavePanel. Keep reading grants read-only. Retain optional per-file
+writeBookmark only after successful explicit write-back. Merge newer grants into stale tab snapshots and
+limit resolved grants to the same canonical source. Denied Mac writes now authorize the existing file
+through NSOpenPanel. Copies/sidecars keep Save. Legacy/roundtrip/restoration contracts fail before the
+implementation. 253Core/181renderer/fourbuilds/native-review/style/repository pass. Synthetic app-owned
+files prove export/persistence behavior, not external Powerbox/provider authorization. Preserve that
+acceptance distinction under24. No owner replacement or publication. Evidence: specs/monoleaf.current-file-export.json.

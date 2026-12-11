@@ -68,21 +68,31 @@ extension ReaderSession
                 )
             }
         )
-        let accessing = destination.startAccessingSecurityScopedResource()
+        let sameFile = source.resolvingSymlinksInPath().standardizedFileURL ==
+            destination.resolvingSymlinksInPath().standardizedFileURL
+        let output = exportURL(source: source, destination: destination)
+        let input = sameFile ? output : source
+        let accessing = output.startAccessingSecurityScopedResource()
         defer
         {
             if accessing
             {
-                destination.stopAccessingSecurityScopedResource()
+                output.stopAccessingSecurityScopedResource()
             }
         }
         try await Task.detached(priority: .userInitiated)
         {
-            try AnnotationExportWriter.write(source: source, destination: destination, notes: notes, options: options)
+            try AnnotationExportWriter.write(source: input, destination: output, notes: notes, options: options)
         }.value
         message = "Exported reading data to \(destination.lastPathComponent)."
-        if source.standardizedFileURL == destination.standardizedFileURL, url == source
+        if sameFile, url?.resolvingSymlinksInPath() == source.resolvingSymlinksInPath()
         {
+            // Create the grant after atomic replacement so it refers to the new file identity.
+            if let grant = writableBookmark(output)
+            {
+                state?.writeBookmark = grant
+                checkpoint()
+            }
             if let cleanup
             {
                 await readingDataWasWrittenBack(cleanup)

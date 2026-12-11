@@ -18,6 +18,9 @@ Created: 2026
 
 ### Fixed
 
+- Export reading data directly to the current file and retain explicit write permission for later exports.
+- Use existing-file authorization when macOS needs access, without Save/overwrite confirmation.
+
 - Restore reading locations through one Back/Forward history for section jumps and document changes.
 
 - Remember preferred sidebar widths and restore them after temporary narrowing or collapse.

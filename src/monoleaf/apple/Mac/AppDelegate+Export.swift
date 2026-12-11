@@ -33,7 +33,7 @@ extension AppDelegate
         }
         if destination != .currentFile
         {
-            chooseExport(session, source: source, sameFile: false, options: options)
+            chooseExport(session, source: source, options: options)
             return
         }
         Task
@@ -46,7 +46,7 @@ extension AppDelegate
             {
                 if requiresWriteGrant(error)
                 {
-                    chooseExport(session, source: source, sameFile: true, options: options)
+                    authorizeCurrentExport(session, source: source, options: options)
                 }
                 else
                 {
@@ -78,7 +78,7 @@ extension AppDelegate
             {
                 if requiresWriteGrant(error)
                 {
-                    chooseExport(session, source: source, sameFile: true)
+                    authorizeCurrentExport(session, source: source)
                 }
                 else
                 {
@@ -102,33 +102,56 @@ extension AppDelegate
             {
                 return
             }
-            chooseExport(session, source: source, sameFile: false)
+            chooseExport(session, source: source)
         }
     }
 
-    private func chooseExport(
+    /// Existing-file authorization grants access without a Save/replace confirmation.
+    private func authorizeCurrentExport(
         _ session: ReaderSession,
         source: URL,
-        sameFile: Bool,
         options: ReadingExportOptions = ReadingExportOptions()
     )
     {
-        let panel = NSSavePanel()
-        panel.title = sameFile ? "Allow Export to This Markdown File" : options.dataOnly ? "Export Reading Data" : "Export a Copy"
-        panel.prompt = "Export"
-        panel.allowedContentTypes = [UTType(filenameExtension: "md") ?? .plainText]
+        let panel = NSOpenPanel()
+        panel.title = "Allow Export to This Markdown File"
+        panel.prompt = "Allow Export"
+        panel.message = "Select \(source.lastPathComponent) to allow export. Monoleaf remembers this permission."
+        panel.canChooseFiles = true
+        panel.canChooseDirectories = false
+        panel.allowsMultipleSelection = false
         panel.directoryURL = source.deletingLastPathComponent()
-        panel.nameFieldStringValue = sameFile ? source.lastPathComponent :
-            source.deletingPathExtension()
-            .lastPathComponent + (options.dataOnly ? "-reading-data.md" : "-reading-notes.md")
         guard panel.runModal() == .OK, let destination = panel.url
         else
         {
             return
         }
-        if sameFile && destination.standardizedFileURL != source.standardizedFileURL
+        guard destination.resolvingSymlinksInPath().standardizedFileURL ==
+            source.resolvingSymlinksInPath().standardizedFileURL
+        else
         {
             session.message = "Choose the current file for this action, or use Export a Copy."
+            return
+        }
+        finishExport(session, source: source, destination: destination, options: options)
+    }
+
+    private func chooseExport(
+        _ session: ReaderSession,
+        source: URL,
+        options: ReadingExportOptions = ReadingExportOptions()
+    )
+    {
+        let panel = NSSavePanel()
+        panel.title = options.dataOnly ? "Export Reading Data" : "Export a Copy"
+        panel.prompt = "Export"
+        panel.allowedContentTypes = [UTType(filenameExtension: "md") ?? .plainText]
+        panel.directoryURL = source.deletingLastPathComponent()
+        panel.nameFieldStringValue = source.deletingPathExtension()
+            .lastPathComponent + (options.dataOnly ? "-reading-data.md" : "-reading-notes.md")
+        guard panel.runModal() == .OK, let destination = panel.url
+        else
+        {
             return
         }
         if options.dataOnly, destination.resolvingSymlinksInPath() == source.resolvingSymlinksInPath()
@@ -136,6 +159,13 @@ extension AppDelegate
             session.message = "Choose a separate filename for reading data. The source document is unchanged."
             return
         }
+        finishExport(session, source: source, destination: destination, options: options)
+    }
+
+    private func finishExport(
+        _ session: ReaderSession, source: URL, destination: URL, options: ReadingExportOptions
+    )
+    {
         Task
         {
             do

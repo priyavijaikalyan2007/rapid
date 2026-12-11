@@ -12,6 +12,16 @@ Created: 2026
 
 Updated on 11 December 2026.
 
+## Current-file export
+
+Explicit current-file export writes directly when permitted. A denied Mac write now selects the existing
+source through Allow Export, without Save/overwrite confirmation. Successful write-back retains an
+optional per-file write bookmark for later exports. Ordinary reader/workspace grants remain read-only.
+Copy and sidecar destination pickers remain unchanged. Source-hash/atomic-write and cleanup guards pass.
+253 Core/181 renderer tests, four Apple builds, the full native review/export suite, source style and
+repository checks pass. External sandbox Powerbox and third-party provider checks remain distinct under
+issue 24. See [the evidence](monoleaf.current-file-export.json). No owner app replacement or publication.
+
 ## Unified reading navigation
 
 Back and Forward now follow explicit section jumps and file changes in one bounded trail per tab.
@@ -19,7 +29,7 @@ Scrolling updates the current stop. In-file traversal preserves the renderer, an
 Linked tabs inherit an independent trail. Failed opens preserve the existing history and renderer epoch.
 Nine native navigation cases, two phone and two iPad UI cases, 248 Core/181 renderer tests and four builds
 pass. Source style and repository checks pass. Issue 151 is complete independently of publication.
-See [the evidence](monoleaf.navigation-history.json). Same-file export 152 is the next task.
+See [the evidence](monoleaf.navigation-history.json). Same-file export 152 is recorded above.
 
 ## Preferred sidebar widths
 

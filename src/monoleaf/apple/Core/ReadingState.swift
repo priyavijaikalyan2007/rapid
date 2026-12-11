@@ -25,13 +25,14 @@ struct ReadingState: Codable, Equatable, Identifiable, Sendable
     var rootPath: String?
     var bookmark: Data?
     var rootBookmark: Data?
+    var writeBookmark: Data?
     var sidebarLayout: SidebarLayout?
     var title: String
     {
         URL(fileURLWithPath: path).lastPathComponent
     }
 
-    /// Tab snapshots own position and grants. Newer durable preferences can replace stale appearance choices.
+    /// Tab snapshots own positions. Newer durable preferences and explicit write grants survive stale tabs.
     static func latestForRestore(snapshot: ReadingState?, stored: ReadingState?) -> ReadingState?
     {
         guard let snapshot, let stored
@@ -48,6 +49,14 @@ struct ReadingState: Codable, Equatable, Identifiable, Sendable
         let snapshotTime = snapshot.updatedAt ?? snapshot.accessedAt
         var restored = snapshot
         restored.sidebarLayout = SidebarLayout.latest(file: snapshot.sidebarLayout, workspace: stored.sidebarLayout)
+        if savedTime >= snapshotTime
+        {
+            restored.writeBookmark = stored.writeBookmark ?? snapshot.writeBookmark
+        }
+        else
+        {
+            restored.writeBookmark = snapshot.writeBookmark ?? stored.writeBookmark
+        }
         if savedTime >= snapshotTime, let preferences = stored.preferences
         {
             restored.preferences = preferences

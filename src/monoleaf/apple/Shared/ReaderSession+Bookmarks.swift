@@ -20,6 +20,30 @@ extension ReaderSession
         #endif
     }
 
+    /// Retain write access only after an explicit current-file export succeeds.
+    func writableBookmark(_ url: URL) -> Data?
+    {
+        #if os(macOS)
+        try? url.bookmarkData(options: .withSecurityScope, includingResourceValuesForKeys: nil, relativeTo: nil)
+        #else
+        try? url.bookmarkData(options: .minimalBookmark, includingResourceValuesForKeys: nil, relativeTo: nil)
+        #endif
+    }
+
+    func exportURL(source: URL, destination: URL) -> URL
+    {
+        let canonical = source.resolvingSymlinksInPath().standardizedFileURL
+        guard destination.resolvingSymlinksInPath().standardizedFileURL == canonical,
+              url?.resolvingSymlinksInPath().standardizedFileURL == canonical,
+              let granted = resolve(state?.writeBookmark),
+              granted.resolvingSymlinksInPath().standardizedFileURL == canonical
+        else
+        {
+            return destination
+        }
+        return granted
+    }
+
     func resolve(_ data: Data?) -> URL?
     {
         guard let data

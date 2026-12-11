@@ -671,5 +671,14 @@
       "MonoleafWorkspaces",
       "MonoleafRenderer"
     ]
+  },
+  {
+    "name": "MonoleafExportWriteAccess",
+    "definition": "Explicit successful current-file exports retain a separate optional file-scoped write bookmark. Ordinary reading stays read-only. Resolve retained write access only for the matching canonical source and balance it during export. Older denied grants use existing-file authorization rather than Save/overwrite. Copies keep destination selection.",
+    "anchor_file": "src/monoleaf/apple/Shared/ReaderSession+Bookmarks.swift",
+    "related": [
+      "MonoleafExportLocations",
+      "MonoleafInlineExports"
+    ]
   }
 ]

@@ -85,6 +85,7 @@ import WebKit
         let copy = source.deletingLastPathComponent().appendingPathComponent("Cleanup copy.md")
         try await session.writeReadingData(source: source, destination: copy, options: options)
         let copyKept = session.annotations.currentNotes == original
+        let copyDidNotGrant = session.state?.writeBookmark == nil
         var rejected = false
         do
         {
@@ -103,6 +104,13 @@ import WebKit
         try await session.writeReadingData(source: source, destination: source, options: options)
         try await waitForDocument(source, session: session)
         let neverKept = session.annotations.currentNotes == original
+        let writeGrant = session.state?.writeBookmark
+        let retainedGrant = writeGrant != nil && session.resolve(writeGrant)?.resolvingSymlinksInPath() ==
+            source.resolvingSymlinksInPath()
+        let persistedGrant = await persistedWriteGrant(session: session, source: source, expected: writeGrant)
+        let other = source.deletingLastPathComponent().appendingPathComponent("Unapproved.md")
+        let unrelated = session.exportURL(source: other, destination: other) == other
+        let copyUnchanged = session.exportURL(source: source, destination: copy) == copy
         session.preferences.exportCleanup = .ask
         try await session.writeReadingData(source: source, destination: source, options: options)
         try await waitForDocument(source, session: session)
@@ -130,6 +138,11 @@ import WebKit
         let newerKept = session.annotations.text == "A newer note after write-back"
         return [
             "copyKeepsData": copyKept,
+            "copyDoesNotRetainWriteGrant": copyDidNotGrant,
+            "explicitWriteBackRetainsGrant": retainedGrant,
+            "durableWriteGrantRestores": persistedGrant,
+            "unrelatedPathCannotUseWriteGrant": unrelated,
+            "copyKeepsItsDestination": copyUnchanged,
             "failedWriteKeepsData": failedKept,
             "neverKeepsData": neverKept,
             "askKeepsUntilConfirmed": asked,
@@ -138,6 +151,31 @@ import WebKit
             "undoRestoresData": restored,
             "newerDraftSurvives": newerKept
         ]
+    }
+
+    private static func persistedWriteGrant(
+        session: ReaderSession, source: URL, expected: Data?
+    ) async -> Bool
+    {
+        guard let expected, let store = session.store
+        else
+        {
+            return false
+        }
+        for _ in 0 ..< 100
+        {
+            if let saved = try? store.state(id: session.state?.id ?? "", path: source.path),
+               saved.writeBookmark == expected
+            {
+                // A stale tab position must not discard the newer explicit write grant.
+                var stale = saved
+                stale.writeBookmark = nil
+                stale.updatedAt = 0
+                return ReadingState.latestForRestore(snapshot: stale, stored: saved)?.writeBookmark == expected
+            }
+            try? await Task.sleep(for: .milliseconds(25))
+        }
+        return false
     }
 
     private static func waitForDocument(_ file: URL, session: ReaderSession) async throws
