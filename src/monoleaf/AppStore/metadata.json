@@ -1,5 +1,5 @@
 {
-  "status": "Draft 1.1.0 withheld. Signed settings verification build 191 passes separate-process settings checks. Owner acceptance remains open under issue 136. Failed native filename appearance checks remain a release blocker under issue 145. Do not upload or submit.",
+  "status": "Draft 1.1.0 withheld. Signed test build 194 verifies thin table borders and regular Mac window restoration across separate processes. Owner accepted settings persistence under closed issue 136. All four signed Mac suites pass on 194. Prior intermittent filename capture remains open under issue 145. Physical and release acceptance remain pending. Nothing uploaded or submitted.",
   "name": "Monoleaf",
   "subtitle": "Markdown, diagrams, and notes",
   "bundleIdentifier": "us.outcrop.MonoMark",

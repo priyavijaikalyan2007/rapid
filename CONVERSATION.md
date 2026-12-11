@@ -1875,3 +1875,16 @@ window's frame exactly while retaining app/file preferences and reading position
 crash came from a raw NSWindow release-on-close ownership conflict. The fixture now uses Swift ownership,
 and fresh runs pass. All 223 Core/179 renderer tests, four builds and source/repository checks pass.
 Evidence: specs/monoleaf.window-placement.json. Issue 145 remains an independent release blocker.
+
+## 11 December 2026: Signed border/window test build 194
+
+Clean source a5783b1 produces signed Mac Developer ID/App Store exports and the iPhone/iPad IPA.
+All four exact signed Mac suites pass on this run, including presentation. Thin-border samples render
+0.5, 0 and 3 px exactly at 2x. Eight checks across two separate signed processes pass, including shown
+window size/position, app defaults, file settings and reading position. CRCs, original/extracted signatures,
+installer signature, symbols and embedded renderer source verify. Issues 136, 146 and 147 are closed.
+
+The earlier filename screenshot failure is intermittent. Its cause remains unresolved under open issue 145.
+This passing run does not close that issue or waive the remaining release gates. Mobile settings UI evidence
+comes from build 191, not a new physical 194 run. The signed test ZIP is under ReleaseCandidate/1.1.0-194.
+No owner app replacement, upload, submission, notarization or deployment occurred.

@@ -1,0 +1,130 @@
+{
+  "date": "2026-12-11",
+  "version": "1.1.0",
+  "build": 194,
+  "source": "a5783b1a965eaf4ae821df21fcbcc41a01b60ffa",
+  "source_worktree_clean": true,
+  "candidate_purpose": "border and window verification; not release-ready",
+  "presentation_acceptance": "Current signed presentation suite passed. Prior intermittent filename-capture failure remains tracked under issue 145.",
+  "artifacts": {
+    "mac_test": {
+      "path": "local/release-artifacts/monoleaf/ReleaseCandidate/1.1.0-194/Mac/Monoleaf-1.1.0-194-macOS-test.zip",
+      "sha256": "df49c2703a0dcc08ed56d5326d0ea5cc4418d9f58b0523ed94f83d64fbb18b2e"
+    },
+    "mac_store": {
+      "path": "local/release-artifacts/monoleaf/ReleaseCandidate/1.1.0-194/Mac/AppStore/Monoleaf.pkg",
+      "sha256": "bfdea669aca4937d7b992afa8f5c44a4fc6f10bbfab604a562072c3a2ba13699"
+    },
+    "ios_store": {
+      "path": "local/release-artifacts/monoleaf/ReleaseCandidate/1.1.0-194/Mobile/AppStore/Monoleaf.ipa",
+      "sha256": "277ab65f00a50332cc6d8f265bd207325a65189c33d2c8adfb610da6df836894"
+    }
+  },
+  "mac_signed_suites": {
+    "review": {
+      "passed": true,
+      "report": "local/release-artifacts/monoleaf/ReleaseCandidate/1.1.0-194/Evidence/review-smoke.json"
+    },
+    "lifecycle": {
+      "passed": true,
+      "report": "local/release-artifacts/monoleaf/ReleaseCandidate/1.1.0-194/Evidence/lifecycle-smoke.json"
+    },
+    "artifacts": {
+      "passed": true,
+      "report": "local/release-artifacts/monoleaf/ReleaseCandidate/1.1.0-194/Evidence/artifact-smoke.json"
+    },
+    "presentation": {
+      "passed": true,
+      "report": "local/release-artifacts/monoleaf/ReleaseCandidate/1.1.0-194/Evidence/presentation-smoke.json"
+    }
+  },
+  "mobile_device_families": [
+    "iPhone",
+    "iPad"
+  ],
+  "archive_and_extracted_signatures": "passed",
+  "matching_debug_symbols": {
+    "Mac": [
+      "UUID: 0C2F1DBE-995B-3D1F-8B6F-B911B4CA26AD",
+      "UUID: 984B8BF2-AE91-3933-B888-8F21739BF609"
+    ],
+    "Mobile": [
+      "UUID: AE95F15A-B08C-3B23-A7E6-5933777FED05"
+    ]
+  },
+  "renderer_embedded_source": "verified on both platforms",
+  "mac_installer_signature": "passed",
+  "explicit_borders": {
+    "passed": true,
+    "sameDocumentEpoch": true,
+    "samples": [
+      {
+        "dpr": 2,
+        "enhanced": true,
+        "inner": 0.5,
+        "outer": 0.5,
+        "requested": 0.5,
+        "tealApplied": true
+      },
+      {
+        "dpr": 2,
+        "enhanced": true,
+        "inner": 0,
+        "outer": 0,
+        "requested": 0,
+        "tealApplied": true
+      },
+      {
+        "dpr": 2,
+        "enhanced": true,
+        "inner": 3,
+        "outer": 3,
+        "requested": 3,
+        "tealApplied": true
+      }
+    ]
+  },
+  "core_tests": 223,
+  "renderer_tests": 179,
+  "previous_build191_mobile_settings_cases": {
+    "phone": 3,
+    "tablet": 3
+  },
+  "previous_build187_reading_polish_cases": {
+    "phone": 5,
+    "tablet": 6
+  },
+  "cleanup_core_cases": 9,
+  "native_write_cleanup_contracts": 8,
+  "native_settings_test_source": "a5783b1 adds visible native window restoration and separate-process frame checks; earlier e9f6313 settings persistence checks retained",
+  "physical_mobile_acceptance": "pending for this candidate",
+  "signed_separate_process_settings": {
+    "write": {
+      "checks": {
+        "documentOverrideRemainsExplicit": true,
+        "existingStartRefreshesDefaults": true,
+        "passiveDismissalKeepsNewDefaults": true,
+        "regularFrameSavedBeforeExit": true
+      },
+      "passed": true,
+      "phase": "write"
+    },
+    "verify": {
+      "checks": {
+        "appDefaultsAcrossProcessRestart": true,
+        "documentSettingsAcrossProcessRestart": true,
+        "readingPositionAcrossProcessRestart": true,
+        "windowPlacementAcrossProcessRestart": true
+      },
+      "passed": true,
+      "phase": "verify"
+    }
+  },
+  "owner_settings_acceptance": "owner confirmed persistence; issue 136 closed",
+  "notarized": false,
+  "uploaded": false,
+  "submitted": false,
+  "installed_owner_apps_replaced": false,
+  "replaces_candidate": 191,
+  "candidate178_rejected": "explicit tab-position lifecycle check failed; ae3e37b fixes the restore merge"
+}

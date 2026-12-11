@@ -12,12 +12,21 @@ Created: 2026
 
 Updated on 11 December 2026.
 
+## Signed test build 194
+
+Clean-source a5783b1 exports for Mac and iPhone/iPad verify. All four exact signed Mac suites pass,
+including presentation on this run. Native table checks confirm 0.5/0/3 px widths, and eight checks across
+two signed processes confirm settings, reading position and shown-window frame restoration.
+Issue 145 remains open for the earlier intermittent filename screenshot failure. Its cause is unresolved.
+Physical mobile acceptance and the other release gates remain pending. Nothing was uploaded, submitted,
+notarized or installed over the owner's app. See [the build receipt](monoleaf.border-window-candidate194.json).
+
 ## Window placement complete
 
 Regular Mac windows maximize only without a saved placement. Native frame persistence now restores the last
 regular size and position, and recovers from unavailable displays. Presentation/full-screen/minimized states
 are excluded. Five native checks and a shown-window round trip across separate processes pass. Evidence:
-[window placement](monoleaf.window-placement.json). Source/component checks pass. Local test packaging follows.
+[window placement](monoleaf.window-placement.json). Source/component checks and signed build 194 pass. Issue 147 is closed.
 
 ## Owner settings acceptance and border correction
 
@@ -25,7 +34,7 @@ The owner confirms that the changed font, table-color, spacing and export-cleanu
 Issue 136 is closed. The separate 0.5 px border problem was reproduced as an enhanced-contrast override.
 Its correction passes actual WebKit, cascade and virtual-boundary checks under issue 146. Counts now stand
 at 223 Core and 179 renderer tests, with four native builds and full native review passing. Window placement
-is in progress under issue 147. The filename screenshot release gate in issue 145 remains open.
+is complete under closed issue 147. The intermittent filename screenshot gate in issue 145 remains open.
 
 Earlier dated sections below retain the evidence and limits from each previous checkpoint.
 

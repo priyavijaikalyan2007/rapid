@@ -11,24 +11,26 @@ The owner keeps Free pricing, Outcrop Inc publishing and manual release. The exi
 The new draft includes remote Markdown/raster images, independent remote-loading/offline controls, native reading fixes and annotation improvements.
 Use metadata.json for both platform descriptions and What’s New. Use REVIEW.md for the review workflow.
 Build 187 did not pass the owner's settings acceptance. Do not upload it.
-The current local settings verification build is signed 1.1.0 build 191 from clean source e9f6313.
-Issue 136 remains open until the exact owner workflow is reproduced and accepted.
+The owner subsequently confirmed that the changed settings survive quit/relaunch. Issue 136 is closed.
+The current signed local test build is 1.1.0 build 194 from clean source a5783b1.
 
-The correction refreshes defaults in existing Start sessions, prevents passive Settings dismissal from
-clobbering newer defaults, and loads preferences even when history storage is unavailable. The signed app
-passes seven native settings contracts and six checks across two separate app processes. Three phone and
-three tablet relaunch cases pass. All 223 Core/178 renderer tests and four native builds pass.
+Build 194 honors explicit table border widths during enhanced contrast. Native WebKit renders 0.5, 0 and
+3 px exactly at 2x. Regular Mac windows maximize on their first launch, then remember size and position.
+Saved positions recover onto a current display. Presentation and native full-screen states remain separate.
+Five native placement cases and eight checks across two signed app processes pass.
 
-Review, lifecycle and artifact/copy suites pass on the exact signed Mac app. The presentation suite remains
-failed for light/dark filename screenshot checks. Issue 145 tracks that independent blocker. The failed
-check is not waived. Build 191 is a settings test build, not a release-ready candidate.
+All four exact signed Mac suites pass: review, lifecycle, artifact/copy and presentation. Issue 145 stays
+open because the earlier filename screenshot failure is intermittent and its cause remains unresolved.
+The source passes 223 Core/179 renderer tests and four native builds. Three phone and three tablet
+settings relaunch cases passed on prior build 191. Those mobile UI cases were not repeated on 194.
 
-Artifacts: local/release-artifacts/monoleaf/ReleaseCandidate/1.1.0-191.
-Receipt: specs/monoleaf.settings-relaunch-candidate191.json.
-Mac ZIP: Mac/Monoleaf-1.1.0-191-macOS-test.zip. It is not notarized.
+Artifacts: local/release-artifacts/monoleaf/ReleaseCandidate/1.1.0-194.
+Receipt: specs/monoleaf.border-window-candidate194.json.
+Mac ZIP: Mac/Monoleaf-1.1.0-194-macOS-test.zip. It is not notarized.
 iPhone/iPad IPA: Mobile/AppStore/Monoleaf.ipa. Physical acceptance remains pending.
 Original/extracted signatures, installer signing, archive CRCs, symbols and renderer source verify.
-Earlier evidence remains historical. No upload, submission, notarization or installed owner app replacement occurred.
+This is a local test build. Remaining release gates are listed below. No upload, submission, notarization
+or installed owner app replacement occurred. Earlier evidence remains historical.
 
 <details>
 <summary>Historical 1.0.0 preparation and artifact observations</summary>

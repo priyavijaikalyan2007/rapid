@@ -1246,21 +1246,24 @@
     "number": 145,
     "url": "https://github.com/priyavijaikalyan2007/rapid/issues/145",
     "parent": 2,
-    "progress": "open; failed native presentation checks are a release blocker",
-    "evidence": "specs/monoleaf.settings-relaunch-candidate191.json"
+    "progress": "open; build 194 passes, but prior intermittent capture failure remains unresolved",
+    "evidence": "specs/monoleaf.settings-relaunch-candidate191.json",
+    "latest_evidence": "specs/monoleaf.border-window-candidate194.json"
   },
   "thin_table_borders": {
     "number": 146,
     "parent": 112,
     "url": "https://github.com/priyavijaikalyan2007/rapid/issues/146",
-    "progress": "implemented and verified",
-    "evidence": "specs/monoleaf.thin-borders.json"
+    "progress": "completed and verified; closed before publication",
+    "evidence": "specs/monoleaf.thin-borders.json",
+    "signed_candidate": "specs/monoleaf.border-window-candidate194.json"
   },
   "window_placement": {
     "number": 147,
     "parent": 2,
     "url": "https://github.com/priyavijaikalyan2007/rapid/issues/147",
-    "progress": "implemented and verified",
-    "evidence": "specs/monoleaf.window-placement.json"
+    "progress": "completed and verified; closed before publication",
+    "evidence": "specs/monoleaf.window-placement.json",
+    "signed_candidate": "specs/monoleaf.border-window-candidate194.json"
   }
 }
