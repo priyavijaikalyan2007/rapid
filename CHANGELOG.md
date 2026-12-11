@@ -18,6 +18,7 @@ Created: 2026
 
 ### Fixed
 
+- Preserve explicit export permission when another tab saves a newer reading checkpoint.
 - Export reading data directly to the current file and retain explicit write permission for later exports.
 - Use existing-file authorization when macOS needs access, without Save/overwrite confirmation.
 

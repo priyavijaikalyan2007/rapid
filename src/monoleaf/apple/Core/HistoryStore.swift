@@ -137,6 +137,14 @@ final class HistoryStore: @unchecked Sendable
         {
             return
         }
+        var payload = payload
+        if state.writeBookmark == nil, let grant = latest?.writeBookmark
+        {
+            // A reader-only checkpoint from another tab cannot revoke explicit export permission.
+            var approved = state
+            approved.writeBookmark = grant
+            payload = String(decoding: try JSONEncoder().encode(approved), as: UTF8.self)
+        }
         try execute("DELETE FROM history WHERE path=? AND id<>?", arguments: [state.path, state.id])
         let sql = """
             INSERT INTO history VALUES(?,?,?,?) ON CONFLICT(id) DO UPDATE SET path=excluded.path, \

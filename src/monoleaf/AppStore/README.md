@@ -12,30 +12,32 @@ The new draft includes remote Markdown/raster images, independent remote-loading
 Use metadata.json for both platform descriptions and What’s New. Use REVIEW.md for the review workflow.
 Build 187 did not pass the owner's settings acceptance. Do not upload it.
 The owner subsequently confirmed that the changed settings survive quit/relaunch. Issue 136 is closed.
-The current signed local test build is 1.1.0 build 200 from clean source afe922f.
+The latest signed local test build is 1.1.0 build 203 from clean source 28f6007.
+Build203 is superseded by the active-tab grant-preservation fix. A replacement is being prepared.
 
-Remember Sidebar Layout now includes preferred left/right widths. Smaller windows temporarily use regular
-widths or collapse without replacing preferred sizes or visibility. Wider windows restore the preferred layout.
-Only native user-resize notifications replace widths. Persistence is debounced and flushed before switching
-contexts or closing. Existing optional payloads remain compatible and Markdown stays unchanged.
+Back and Forward now share a bounded per-tab history for section jumps and file changes. In-file
+traversal restores the viewport without reopening. Linked tabs inherit independent origin trails.
+Current-file export writes directly when permitted and retains explicit per-file write access after
+success. If macOS needs new authorization, Allow Export selects the existing source without Save/overwrite.
+Copies and sidecars keep destination selection. Remember Sidebar Layout includes preferred widths and
+preserves them through temporary regular-width fallback or collapse.
 
-Source verification passes nine actual native width cases, workspace switching, 242 Core/179 renderer tests,
-four native builds and two focused UI cases on each phone/tablet simulator. The exact signed Mac app passes
-review, artifact/copy and all eleven separate-process checks, including saved widths and window placement.
-Resumed signed lifecycle and width checks pass. Presentation now reaches its normal checks and fails only
-light/dark filename contrast under issue 145. Earlier locked-desktop timeout reports remain preserved in
-Evidence/Attempts. No failure is waived. Other release acceptance under #28/#65 remains pending.
+253 Core/181 renderer tests, all four builds, source style and repository checks pass. Source navigation
+acceptance includes nine native cases and two UI cases per phone/iPad simulator. The exact signed Mac app
+passes review/export, artifact/copy and eleven separate-process settings/layout checks. Signed lifecycle
+and presentation are pending because the desktop locked. Failures and read-only lock evidence remain in
+Evidence/Attempts. No failure is waived. Prior intermittent filename capture145 remains open. External
+Powerbox/provider authorization is distinct from app-owned export fixtures and remains acceptance under24.
 
-Issue 150's implementation is complete and tested. Its closure does not establish release acceptance.
-Physical mobile acceptance was not repeated. Independent window position/size restoration remains opt-in.
-
-Artifacts: local/release-artifacts/monoleaf/ReleaseCandidate/1.1.0-200.
-Receipt: specs/monoleaf.sidebar-widths-candidate200.json.
-Mac ZIP: Mac/Monoleaf-1.1.0-200-macOS-test.zip. It is not notarized.
+Implementation issues150/151/152 are closed independently of publication. Physical mobile acceptance was
+not repeated. Both window position/size restoration controls remain opt-in.
+Artifacts: local/release-artifacts/monoleaf/ReleaseCandidate/1.1.0-203.
+Receipt: specs/monoleaf.navigation-export-candidate203.json.
+Mac ZIP: Mac/Monoleaf-1.1.0-203-macOS-test.zip. It is not notarized.
 iPhone/iPad IPA: Mobile/AppStore/Monoleaf.ipa.
-Original/extracted signatures, installer signing, ZIP/IPA CRCs, symbols and renderer source verify.
-This is a local test build. No upload, submission, notarization, security-setting change or installed owner app
-replacement occurred. Earlier evidence remains historical.
+Original/extracted signatures, installer signing, archive CRCs, symbols and embedded renderer source verify.
+No upload, submission, notarization, installed owner app replacement or security-setting change occurred.
+Earlier evidence remains historical.
 
 <details>
 <summary>Historical 1.0.0 preparation and artifact observations</summary>

@@ -59,4 +59,19 @@ struct ReadingWriteGrantTests
         stored.writeBookmark = Data([9])
         #expect(ReadingState.latestForRestore(snapshot: tab, stored: stored)?.writeBookmark == nil)
     }
+
+    @Test func anotherTabsNewerCheckpointKeepsApprovedWriteAccess() throws
+    {
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: root) }
+        let store = try HistoryStore(url: root.appendingPathComponent("history.sqlite"))
+        var approved = ReadingState(id: "one", path: "/tmp/A.md", accessedAt: 1)
+        approved.writeBookmark = Data([7])
+        try store.record(approved)
+        var otherTab = ReadingState(id: "one", path: "/tmp/A.md", accessedAt: 2)
+        otherTab.anchor = "later"
+        try store.record(otherTab)
+        let restored = try store.state(id: "one")
+        #expect(restored?.writeBookmark == approved.writeBookmark && restored?.anchor == "later")
+    }
 }

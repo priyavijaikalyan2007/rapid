@@ -26,7 +26,7 @@
     "undoRestoresData": true,
     "unrelatedPathCannotUseWriteGrant": true
   },
-  "core_tests": 253,
+  "core_tests": 254,
   "renderer_tests": 181,
   "native_builds": 4,
   "red_evidence": "/tmp/monoleaf-export-contract-red.log",
@@ -40,5 +40,9 @@
   "uploaded": false,
   "submitted": false,
   "source_style": "passed",
-  "repository": "passed"
+  "repository": "passed",
+  "additional_regression": {
+    "red": "/tmp/monoleaf-export-multitab-red.log",
+    "behavior": "Atomic history replacement retains approved write access when another tab saves newer reader-only metadata."
+  }
 }

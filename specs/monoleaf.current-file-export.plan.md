@@ -20,10 +20,13 @@ write grant. writableBookmark(_:) creates native scoped write access. The existi
 signature stays unchanged. AppDelegate.authorizeCurrentExport presents NSOpenPanel only after a denied
 write. Current-file export never routes through NSSavePanel. No new background writes or workspace grants.
 
-Files: Core/ReadingState.swift, Tests/ReadingWriteGrantTests.swift, Shared/ReaderSession+Bookmarks.swift,
+Files: Core/ReadingState.swift, Core/HistoryStore.swift, Tests/ReadingWriteGrantTests.swift, Shared/ReaderSession+Bookmarks.swift,
 Shared/ReaderSession+Export.swift, Mac/AppDelegate+Export.swift, Mac/ReviewExportSmoke.swift,
 Core/ReaderInformation.swift and task/evidence records. Tests cover legacy decoding, round trips,
 newer-grant restoration, unrelated identity rejection, copies, explicit write-back and a fresh session.
 Run Core/renderer/four Apple builds, native export, source-style and repository checks. Signed sandbox
 external-file grant checks remain distinct from app-owned fixture tests. Do not claim provider acceptance
 from temp-file tests. Commit separately from navigation. No publication or owner app replacement.
+
+A later reader-only checkpoint must not erase an approved grant. Merge optional write access inside the existing
+SQLite write transaction after freshness/deletion guards. Fresh explicit grants replace older grants.

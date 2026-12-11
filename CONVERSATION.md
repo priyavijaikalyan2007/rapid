@@ -2004,3 +2004,22 @@ through NSOpenPanel. Copies/sidecars keep Save. Legacy/roundtrip/restoration con
 implementation. 253Core/181renderer/fourbuilds/native-review/style/repository pass. Synthetic app-owned
 files prove export/persistence behavior, not external Powerbox/provider authorization. Preserve that
 acceptance distinction under24. No owner replacement or publication. Evidence: specs/monoleaf.current-file-export.json.
+
+## 11 December 2026: Combined signed navigation/export build 203
+
+Clean source28f6007 exports Mac DeveloperID/store and mobile store artifacts. Original/extracted signing,
+CRCs, installer, symbols and embedded source verify. Exact signed review/export, artifact and eleven
+process checks pass. Lifecycle/presentation fail after the desktop locks. A read-only CoreGraphics query
+confirms lock. Preserve all failures and request an unlocked desktop. No waiver or release-readiness claim.
+Implementation151/152 are closed independently. A temporary artifact-path substitution typo was corrected
+by moving the new archive into the repo's local artifacts folder and removing only the empty typo folders.
+No owner app replacement, upload, notarization, submission, deployment or security change occurred.
+Receipt: specs/monoleaf.navigation-export-candidate203.json.
+
+## 11 December 2026: Preserve explicit export access across active tabs
+
+Final review finds a different active tab can overwrite retained writeBookmark with nil when it checkpoints
+newer reader-only metadata. A real SQLite regression fails. Merge the existing approved grant inside the
+existing atomic history replacement after freshness/deletion checks. A new explicit grant wins. This
+keeps normal reading access unchanged. 254Core/181renderer/fourbuilds/style/repository pass. Signed build203
+remains historical and must be superseded for this correction. Desktop lock still prevents signed UI checks.

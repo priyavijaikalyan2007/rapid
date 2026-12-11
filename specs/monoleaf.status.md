@@ -12,13 +12,24 @@ Created: 2026
 
 Updated on 11 December 2026.
 
+## Combined local test build 203
+
+Build203 is superseded by the later active-tab grant-preservation correction. Replacement packaging follows.
+
+Clean source28f6007 exports signed Mac/iPhone/iPad artifacts. Original/extracted signing, archive CRCs,
+installer, symbols and embedded renderer source verify. Exact signed review/export, artifact and eleven
+separate-process checks pass. Exact lifecycle/presentation could not complete after the desktop locked.
+Failures remain in Evidence/Attempts. Source navigation passed before lock. Signed UI acceptance remains
+pending under28/65, alongside filename capture145 and external/provider authorization24. No owner app
+replacement or publication occurred. See [the receipt](monoleaf.navigation-export-candidate203.json).
+
 ## Current-file export
 
 Explicit current-file export writes directly when permitted. A denied Mac write now selects the existing
 source through Allow Export, without Save/overwrite confirmation. Successful write-back retains an
 optional per-file write bookmark for later exports. Ordinary reader/workspace grants remain read-only.
 Copy and sidecar destination pickers remain unchanged. Source-hash/atomic-write and cleanup guards pass.
-253 Core/181 renderer tests, four Apple builds, the full native review/export suite, source style and
+254 Core/181 renderer tests, four Apple builds, the full native review/export suite, source style and
 repository checks pass. External sandbox Powerbox and third-party provider checks remain distinct under
 issue 24. See [the evidence](monoleaf.current-file-export.json). No owner app replacement or publication.
 
