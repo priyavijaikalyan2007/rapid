@@ -26,6 +26,10 @@ final class ReaderSession: ObservableObject
     let remoteSettings: RemoteContentSettings
     let attributionSettings: AnnotationAttributionSettings
     let windowPlacementSettings: WindowPlacementSettings
+    let sidebarSettings: SidebarLayoutSettings
+    var restoringSidebarLayout = false
+    var rememberedSidebarLayout: SidebarLayout?
+    var compactNavigation = false
     private var remoteChanges: AnyCancellable?
     var remoteSource: URL?
     var remoteImageDirectory: URL
@@ -35,7 +39,7 @@ final class ReaderSession: ObservableObject
 
     let library: ReadingLibrary
     let annotations: AnnotationController
-    let workspaces = WorkspaceLibrary.shared
+    let workspaces: WorkspaceLibrary
     @Published var url: URL?
     @Published var root: URL?
     @Published var outline: [NavigationEntry] = []
@@ -43,6 +47,16 @@ final class ReaderSession: ObservableObject
     @Published var history: [ReadingState] = []
     @Published var entries: [FolderEntry] = []
     @Published var section = "Files"
+    {
+        didSet
+        {
+            if section != oldValue
+            {
+                sidebarLayoutDidChange()
+            }
+        }
+    }
+
     @Published var message = "Open a Markdown file or folder to begin."
     @Published var isLoading = false
     @Published var showReadingLibrary = false
@@ -87,6 +101,16 @@ final class ReaderSession: ObservableObject
     }
 
     @Published var showSidebar = true
+    {
+        didSet
+        {
+            if showSidebar != oldValue
+            {
+                sidebarLayoutDidChange()
+            }
+        }
+    }
+
     @Published var rendererReady = false
     @Published var readerZoom = 1.0
     @Published var isSuspended = false
@@ -119,7 +143,7 @@ final class ReaderSession: ObservableObject
         generation.uuidString
     }
 
-    init(defaults: UserDefaults? = nil, storageDirectory: URL? = nil)
+    init(defaults: UserDefaults? = nil, storageDirectory: URL? = nil, workspaceLibrary: WorkspaceLibrary? = nil)
     {
         let arguments = ProcessInfo.processInfo.arguments
         let temporary = arguments.contains("--smoke-test") || arguments.contains("--demo")
@@ -131,12 +155,14 @@ final class ReaderSession: ObservableObject
         annotations = AnnotationController(
             databaseURL: base.appendingPathComponent("annotations.sqlite"), initializationError: failure
         )
+        workspaces = workspaceLibrary ?? WorkspaceLibrary.shared
         library = ReadingLibrary(store: annotations.store, workspaces: workspaces)
         importDirectory = base.appendingPathComponent("Imported Documents")
         settingsDefaults = defaults ?? (temporary ? nil : UserDefaults.standard)
         remoteSettings = RemoteContentSettings(defaults: settingsDefaults)
         attributionSettings = AnnotationAttributionSettings(defaults: settingsDefaults)
         windowPlacementSettings = WindowPlacementSettings(defaults: settingsDefaults)
+        sidebarSettings = SidebarLayoutSettings(defaults: settingsDefaults)
         configureStore(base: base, failure: failure)
         observeRemoteSettings()
         refreshHistory()
@@ -145,6 +171,9 @@ final class ReaderSession: ObservableObject
 
     private func bindAnnotations()
     {
+        annotations.sidebarLayoutChanged = { [weak self] in
+            self?.sidebarLayoutDidChange()
+        }
         let attribution = attributionSettings
         annotations.identityProvider = { [weak attribution] in
             attribution?.policy.identity
@@ -285,6 +314,13 @@ final class ReaderSession: ObservableObject
                     saved: state?.preferences,
                     defaultsData: settingsDefaults?.data(forKey: "reader-defaults")
                 ))
+                let workspace = root != file ? try? await workspaces.find(folder: root ?? file) : nil
+                guard ticket == generation
+                else
+                {
+                    return
+                }
+                restoreSidebarLayout(file: state?.sidebarLayout, workspace: workspace?.sidebarLayout)
                 if addHistory
                 {
                     locations = Array(locations.prefix(locationIndex + 1)) + [(file, fragment)]
@@ -466,6 +502,7 @@ final class ReaderSession: ObservableObject
         if var saved = state, !forgotten
         {
             saved.preferences = preferences
+            saved.sidebarLayout = rememberedSidebarLayout
             saved.updatedAt = Date().timeIntervalSince1970
             do
             {

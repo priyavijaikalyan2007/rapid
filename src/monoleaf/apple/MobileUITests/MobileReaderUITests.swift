@@ -197,7 +197,8 @@ final class MobileReaderUITests: XCTestCase
         expectDocument("Mobile second document", in: app)
         writeNote("Second document note.", in: app)
         app.buttons["Documents"].tap()
-        app.buttons["First.md"].tap()
+        app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'document-tab-' AND label == %@", "First.md"))
+            .firstMatch.tap()
         expectDocument("Mobile first document", in: app)
         XCTAssertEqual(openNotes(in: app).value as? String, "First document note.")
         app.buttons["Done"].tap()
@@ -510,11 +511,18 @@ final class MobileReaderUITests: XCTestCase
 
     private func openNotes(in app: XCUIApplication) -> XCUIElement
     {
-        app.buttons["Notes and Annotations"].tap()
+        let editor = app.descendants(matching: .any).matching(identifier: "reading-notes").firstMatch
+        if editor.exists && editor.isHittable
+        {
+            return editor
+        }
         let notes = app.buttons["Notes"]
+        if !notes.exists
+        {
+            app.buttons["Notes and Annotations"].tap()
+        }
         XCTAssertTrue(notes.waitForExistence(timeout: 5))
         notes.tap()
-        let editor = app.descendants(matching: .any).matching(identifier: "reading-notes").firstMatch
         XCTAssertTrue(editor.waitForExistence(timeout: 5))
         return editor
     }
@@ -544,12 +552,14 @@ final class MobileReaderUITests: XCTestCase
 
     private func openNewTab(_ name: String, in app: XCUIApplication)
     {
-        let row = app.buttons[name]
-        if !row.exists || !row.isHittable
+        if !app.buttons["Files"].exists || !app.buttons["Files"].isHittable
         {
-            app.buttons["Document Actions"].tap()
-            app.buttons["Files and Contents"].tap()
+            app.buttons["reader-sidebar-toggle"].tap()
         }
+        app.buttons["Files"].tap()
+        let row = app.buttons.matching(NSPredicate(
+            format: "label == %@ AND NOT identifier BEGINSWITH 'document-tab-'", name
+        )).firstMatch
         XCTAssertTrue(row.waitForExistence(timeout: 5))
         row.press(forDuration: 1)
         app.buttons["Open in New Tab"].tap()

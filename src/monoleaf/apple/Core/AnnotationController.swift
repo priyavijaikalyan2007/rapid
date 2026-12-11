@@ -25,6 +25,10 @@ final class AnnotationController: ObservableObject
     {
         didSet
         {
+            if shown != oldValue
+            {
+                sidebarLayoutChanged?()
+            }
             if !shown
             {
                 commentFocusID = nil
@@ -37,6 +41,17 @@ final class AnnotationController: ObservableObject
     @Published var color = "yellow"
     @Published var visibleIDs: Set<String> = []
     @Published var inspectorTab = "Annotations"
+    {
+        didSet
+        {
+            if inspectorTab != oldValue
+            {
+                sidebarLayoutChanged?()
+            }
+        }
+    }
+
+    var sidebarLayoutChanged: (() -> Void)?
     @Published var annotationQuery = ""
     @Published var collapsedIDs: Set<String> = []
     @Published var commentHeights: [String: Double] = [:]

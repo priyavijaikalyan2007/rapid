@@ -18,6 +18,9 @@ Created: 2026
 
 ### Fixed
 
+- Restore both sidebar visibility states and selected tabs per workspace or standalone file.
+- Preserve sidebar layout through mobile tab changes and reject stale native inspector transitions.
+
 - Remember regular Mac window size and position when the corresponding restoration settings are enabled.
 
 - Honor explicit table border widths, including hairlines and zero, when enhanced contrast is active.

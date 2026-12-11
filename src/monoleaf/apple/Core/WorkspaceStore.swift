@@ -45,6 +45,10 @@ actor WorkspaceStore
                 }
                 record.lastDocument = value.lastDocument ?? previous.lastDocument
                 record.bookmark = value.bookmark ?? previous.bookmark
+                record.sidebarLayout = SidebarLayout.latest(
+                    file: value.sidebarLayout,
+                    workspace: previous.sidebarLayout
+                )
             }
             let payload = try JSONEncoder().encode(record)
             guard payload.count <= 4 * 1024 * 1024

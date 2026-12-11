@@ -50,6 +50,7 @@ extension ReaderSettings
         #if os(macOS)
         WindowPlacementOptions(settings: session.windowPlacementSettings)
         #endif
+        SidebarRestorationOptions(settings: session.sidebarSettings)
         Section("Reading layout")
         {
             Toggle("Automatically reload changed files", isOn: $session.preferences.autoReload)

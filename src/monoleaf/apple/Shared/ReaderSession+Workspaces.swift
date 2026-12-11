@@ -86,8 +86,6 @@ extension ReaderSession
             {
                 return
             }
-            section = "Files"
-            showSidebar = true
             let saved = previous ?? workspaces.records.first
             {
                 $0.id == WorkspaceRecord(folder: folder).id
@@ -105,6 +103,7 @@ extension ReaderSession
             else
             {
                 completed = true
+                restoreSidebarLayout(file: nil, workspace: saved?.sidebarLayout)
                 clearForWorkspace(folder)
             }
         }
@@ -128,12 +127,16 @@ extension ReaderSession
 
     func rememberWorkspace()
     {
-        guard let root, let url, root != url, DocumentAccess.contains(url, in: root)
+        guard let root, root != url,
+              url.map({
+                  DocumentAccess.contains($0, in: root)
+              }) ?? true
         else
         {
             return
         }
-        let record = WorkspaceRecord(folder: root, bookmark: bookmark(root), document: state)
+        var record = WorkspaceRecord(folder: root, bookmark: bookmark(root), document: state)
+        record.sidebarLayout = rememberedSidebarLayout
         Task
         {
             await workspaces.remember(record)
@@ -161,7 +164,8 @@ extension ReaderSession
         titleChanged?(folder.lastPathComponent)
         command(["type": "clear", "epoch": documentEpoch])
         message = "Choose a Markdown file in this workspace."
-        let record = WorkspaceRecord(folder: folder, bookmark: bookmark(folder))
+        var record = WorkspaceRecord(folder: folder, bookmark: bookmark(folder))
+        record.sidebarLayout = rememberedSidebarLayout
         Task
         {
             await workspaces.remember(record)

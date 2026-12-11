@@ -12,6 +12,16 @@ Created: 2026
 
 Updated on 11 December 2026.
 
+## Sidebar restoration
+
+Both panes now restore open/closed state and selected tabs. Folder documents share a workspace layout.
+Standalone files retain separate layouts. The app-wide Remember Sidebar Layout option defaults on.
+Temporary compact navigation and inactive-tab dismissal preserve the saved layout. Native inspector
+callbacks from an old document cannot replace the restored state. Optional metadata remains compatible
+with old payloads and does not change source Markdown. Ten native sidebar cases, ten separate-process
+checks, two phone and two tablet UI cases, 235 Core/179 renderer tests, four builds, style and repository
+checks pass. Signed packaging follows under issue 149. See [the evidence](monoleaf.sidebar-restoration.json).
+
 ## Opt-in window restoration
 
 The owner supersedes build 194's automatic restoration. Settings > Reading layout on Mac now offers

@@ -25,6 +25,7 @@ struct ReadingState: Codable, Equatable, Identifiable, Sendable
     var rootPath: String?
     var bookmark: Data?
     var rootBookmark: Data?
+    var sidebarLayout: SidebarLayout?
     var title: String
     {
         URL(fileURLWithPath: path).lastPathComponent
@@ -45,14 +46,13 @@ struct ReadingState: Codable, Equatable, Identifiable, Sendable
         }
         let savedTime = stored.updatedAt ?? stored.accessedAt
         let snapshotTime = snapshot.updatedAt ?? snapshot.accessedAt
-        guard savedTime >= snapshotTime, let preferences = stored.preferences
-        else
-        {
-            return snapshot
-        }
         var restored = snapshot
-        restored.preferences = preferences
-        restored.updatedAt = stored.updatedAt
+        restored.sidebarLayout = SidebarLayout.latest(file: snapshot.sidebarLayout, workspace: stored.sidebarLayout)
+        if savedTime >= snapshotTime, let preferences = stored.preferences
+        {
+            restored.preferences = preferences
+            restored.updatedAt = stored.updatedAt
+        }
         return restored
     }
 }

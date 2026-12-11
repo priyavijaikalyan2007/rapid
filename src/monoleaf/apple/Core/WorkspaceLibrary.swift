@@ -56,6 +56,11 @@ import Combine
         try await store?.containing(path: path)
     }
 
+    func find(folder: URL) async throws -> WorkspaceRecord?
+    {
+        try await store?.find(folder: folder)
+    }
+
     func refresh() async
     {
         guard let store

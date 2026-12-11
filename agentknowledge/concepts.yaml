@@ -501,7 +501,7 @@
   },
   {
     "name": "MonoleafLifecycle",
-    "definition": "Native tab selection drives renderer release/reactivation. Coordinated source identity preserves drafts. Transactional history cutoffs and timestamps protect deletion and checkpoint order. Regular Mac windows maximize by default. Independent app-wide Restore Last Window Position/Size controls opt into native saved frames. Size only centers on the main display, position only maximizes on the remembered display. Presentation/full-screen/minimized frames and smoke/demo windows do not replace owner placement.",
+    "definition": "Native tab selection drives renderer release/reactivation. Coordinated source identity preserves drafts. Transactional history cutoffs and timestamps protect deletion and checkpoint order. Regular Mac windows maximize by default. Independent app-wide Restore Last Window Position/Size controls opt into native saved frames. Size only centers on the main display, position only maximizes on the remembered display. Presentation/full-screen/minimized frames and smoke/demo windows do not replace owner placement. Optional timestamped sidebar layouts restore pane visibility/tabs per workspace or standalone file. Compact/inactive presentation preserves durable state; epoch/request guards reject stale inspector callbacks.",
     "anchor_file": "src/monoleaf/apple/Mac/ReaderWindowController.swift",
     "related": [
       "MonoleafHistory",

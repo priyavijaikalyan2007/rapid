@@ -85,7 +85,7 @@ struct MobileReaderView: View
         }
         .onChange(of: horizontalSizeClass)
         { _, size in
-            tabs.current.showSidebar = size == .regular
+            tabs.current.setCompactNavigation(size == .compact)
         }
         .onAppear(perform: prepareScene)
     }
@@ -162,7 +162,7 @@ struct MobileReaderView: View
 
     private func prepareScene()
     {
-        tabs.current.showSidebar = horizontalSizeClass == .regular
+        tabs.current.setCompactNavigation(horizontalSizeClass == .compact)
         do
         {
             try FileManager.default.createDirectory(at: .documentsDirectory, withIntermediateDirectories: true)

@@ -10,6 +10,7 @@ struct WorkspaceRecord: Codable, Equatable, Identifiable, Sendable
     var path: String
     var bookmark: Data?
     var lastDocument: ReadingState?
+    var sidebarLayout: SidebarLayout?
     var accessedAt: Double
     var folder: URL
     {

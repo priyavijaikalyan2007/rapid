@@ -15,6 +15,7 @@ extension ReaderSession
             return
         }
         saved.preferences = preferences
+        saved.sidebarLayout = rememberedSidebarLayout
         saved.updatedAt = Date().timeIntervalSince1970
         state = saved
         Task

@@ -1,0 +1,123 @@
+{
+  "date": "2026-12-11",
+  "issue": 149,
+  "status": "implemented and verified",
+  "scope": "workspace-wide layout in folders; independent standalone file layout",
+  "option": "Remember Sidebar Layout, enabled by default, app-wide under Reading layout",
+  "metadata": [
+    "left open/closed",
+    "left selected tab",
+    "right open/closed",
+    "right selected tab",
+    "layout timestamp"
+  ],
+  "storage": "Existing history, workspace and document-tab JSON payloads. Optional fields preserve backward compatibility. Source Markdown unchanged.",
+  "red_separate_process": {
+    "checks": {
+      "appDefaultsAcrossProcessRestart": true,
+      "documentSettingsAcrossProcessRestart": true,
+      "readingPositionAcrossProcessRestart": true,
+      "sidebarLayoutAcrossProcessRestart": false,
+      "windowPlacementAcrossProcessRestart": true,
+      "windowRestorationChoicesAcrossProcessRestart": true
+    },
+    "passed": false,
+    "phase": "verify"
+  },
+  "green_lifecycle": {
+    "automaticReload": true,
+    "closedSidebarsRetainSelectedTabs": true,
+    "compactNavigationPreservesRememberedLayout": true,
+    "deletedFileRecovers": true,
+    "displayCount": 2,
+    "duplicateFilenamesIndependent": true,
+    "emptyWorkspaceClearsDocument": true,
+    "explicitTabPositionOverridesCachedHistory": true,
+    "findGetsKeyboardFocus": true,
+    "firstWindowMaximizesWithoutPlacement": true,
+    "inactivePresentationDoesNotSaveClosedPanes": true,
+    "inactiveRendererReleased": true,
+    "manualRefresh": true,
+    "manualReloadPreservesOldView": true,
+    "nativeTabsGrouped": true,
+    "newWorkspaceHasIndependentLayout": true,
+    "notesSurviveReplacementAndRename": true,
+    "passed": true,
+    "presentationDoesNotOverwritePlacement": true,
+    "presentationReturnsToRegularPlacement": true,
+    "reactivatedRenderer": true,
+    "regularWindowRestoresPlacement": true,
+    "renameRetainsIdentity": true,
+    "restorationDefaultsIgnoreSavedFrame": true,
+    "restoredTabLoadsOnSelection": true,
+    "restoredTabsInitiallySuspended": true,
+    "restoredTabsKeepOrder": true,
+    "restoresPositionOnlyMaximized": true,
+    "restoresSizeOnlyCentered": true,
+    "sidebarRestorationOptOutUsesDefaults": true,
+    "staleInspectorTransitionCannotOverwriteRestoredState": true,
+    "standaloneLayoutRemainsIndependent": true,
+    "standaloneOpenSidebarsAndTabsRestore": true,
+    "startCanBeSelectedAgain": true,
+    "startSelectedAfterRestore": true,
+    "tabSnapshotRestored": true,
+    "unavailableDisplayPlacementRecovers": true,
+    "workspaceLayoutFollowsFiles": true,
+    "workspaceReopens": true,
+    "workspaceSwitch": true,
+    "workspaceSwitchRestoresLayout": true
+  },
+  "green_separate_process": {
+    "write": {
+      "checks": {
+        "documentOverrideRemainsExplicit": true,
+        "existingStartRefreshesDefaults": true,
+        "passiveDismissalKeepsNewDefaults": true,
+        "regularFrameSavedBeforeExit": true
+      },
+      "passed": true,
+      "phase": "write"
+    },
+    "verify": {
+      "checks": {
+        "appDefaultsAcrossProcessRestart": true,
+        "documentSettingsAcrossProcessRestart": true,
+        "readingPositionAcrossProcessRestart": true,
+        "sidebarLayoutAcrossProcessRestart": true,
+        "windowPlacementAcrossProcessRestart": true,
+        "windowRestorationChoicesAcrossProcessRestart": true
+      },
+      "passed": true,
+      "phase": "verify"
+    }
+  },
+  "mobile_ui": {
+    "phone": {
+      "result": "Passed",
+      "passedTests": 2,
+      "failedTests": 0,
+      "skippedTests": 0
+    },
+    "tablet": {
+      "result": "Passed",
+      "passedTests": 2,
+      "failedTests": 0,
+      "skippedTests": 0
+    }
+  },
+  "core_tests": 235,
+  "renderer_tests": 179,
+  "native_builds": 4,
+  "source_style": "passed",
+  "repository": "passed",
+  "fixture_corrections": [
+    "Canonical /var and /private/var test URLs identify the same synthetic file.",
+    "Normal app sessions share reading storage. Acceptance windows inject one synthetic directory instead of per-session ephemeral smoke stores.",
+    "Older UI selectors matched menu entries and file rows. Use existing stable identifiers."
+  ],
+  "native_callback_regression": "Reject inspector completion from a previous document epoch or requested visibility. Native failure preceded correction; closed standalone layout now remains independent.",
+  "physical_mobile_acceptance": "not rerun",
+  "uploaded": false,
+  "submitted": false,
+  "owner_app_replaced": false
+}

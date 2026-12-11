@@ -32,10 +32,11 @@ final class ReaderWindowController: NSWindowController, NSWindowDelegate
     private var suspensionTask: Task<Void, Never>?
 
     init(
-        application: AppDelegate, windowPlacementName: String? = nil, windowPlacementDefaults: UserDefaults? = nil
+        application: AppDelegate, windowPlacementName: String? = nil, windowPlacementDefaults: UserDefaults? = nil,
+        storageDirectory: URL? = nil
     )
     {
-        session = ReaderSession(defaults: windowPlacementDefaults)
+        session = ReaderSession(defaults: windowPlacementDefaults, storageDirectory: storageDirectory)
         self.application = application
         let window = ReaderWindow(
             contentRect: NSRect(x: 100, y: 100, width: 1120, height: 780),

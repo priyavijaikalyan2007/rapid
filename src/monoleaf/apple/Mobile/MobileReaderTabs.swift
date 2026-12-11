@@ -52,6 +52,7 @@ final class MobileReaderTabs: ObservableObject
         {
             return
         }
+        session.setCompactNavigation(current.compactNavigation)
         checkpointCurrent()
         selection.select(id)
         session.rendererReady = false
@@ -70,7 +71,7 @@ final class MobileReaderTabs: ObservableObject
         let id = UUID()
         let session = Self.makeSession()
         configure(session, id: id)
-        session.showSidebar = false
+        session.setCompactNavigation(current.compactNavigation)
         sessions[id] = session
         selection.append(id)
         current = session
@@ -101,6 +102,7 @@ final class MobileReaderTabs: ObservableObject
         sessions.removeValue(forKey: id)
         pendingRecords.removeValue(forKey: id)
         selection = remaining
+        next.setCompactNavigation(current.compactNavigation)
         next.rendererReady = false
         next.isSuspended = false
         current = next
@@ -154,8 +156,7 @@ final class MobileReaderTabs: ObservableObject
     {
         current.checkpoint()
         current.rendererReady = false
-        current.showSidebar = false
-        current.annotations.shown = false
+        current.hideSidebarPresentation()
     }
 
     private static func makeSession() -> ReaderSession

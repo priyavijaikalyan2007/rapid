@@ -195,7 +195,7 @@ struct ReaderView: View
         }
         .preferredColorScheme(appearance == "dark" ? .dark : appearance == "light" ? .light : nil)
         #if os(macOS)
-        .inspector(isPresented: $annotations.shown)
+        .inspector(isPresented: session.inspectorPresentation)
         {
             AnnotationInspector(session: session, controller: annotations)
                 .inspectorColumnWidth(min: 260, ideal: 320, max: 480)
@@ -327,7 +327,7 @@ struct ReaderView: View
                 }
                 .onChange(of: session.url)
                 { _, _ in
-                    session.showSidebar = false
+                    session.hideSidebarPresentation(leftOnly: true)
                 }
         }
         else
@@ -384,7 +384,7 @@ struct ReaderView: View
         }
         else
         {
-            document.inspector(isPresented: $annotations.shown)
+            document.inspector(isPresented: session.inspectorPresentation)
             {
                 AnnotationInspector(session: session, controller: annotations)
             }

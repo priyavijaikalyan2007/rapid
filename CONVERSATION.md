@@ -1912,3 +1912,22 @@ eight window cases and nine separate-process checks. ZIP integrity, original/ext
 signing, symbols and renderer source verify. Issue 148 is closed. No new mobile archive or physical testing
 was performed for the Mac-only controls. No upload, notarization, submission or owner app replacement occurred.
 Receipt: specs/monoleaf.window-options-candidate196.json. The previous intermittent capture issue 145 stays open.
+
+## 11 December 2026: Restore file/workspace sidebars
+
+The owner accepts build 196, then reports that both sidebars must be reopened after quit. Save each pane's
+open/closed state and selected tab. Folder documents share the workspace layout. Standalone files retain
+independent layouts. Remember Sidebar Layout is an app-wide option under Reading layout, enabled by default.
+
+A new separate-process regression fails on the old implementation. Optional timestamped layout values now
+travel through existing history, tab and workspace payloads without changing Markdown or schema versions.
+Newer layout checkpoints replace stale snapshots independently of reading position and appearance. Mobile
+temporary sheet dismissal and inactive-tab hiding keep the durable layout. A stale native inspector callback
+also reproduced a cross-file leak. The binding now rejects old document/requested-state completions.
+
+All ten native sidebar cases and ten checks across two processes pass. Two focused UI cases pass without
+skips on each small iPhone and iPad simulator. The older tab test needed stable selector identifiers because
+menus and file rows share labels. Synthetic tests also needed shared reading storage and canonical temp paths.
+Full verification passes 235 Core/179 renderer tests, four native builds, source style and repository checks.
+The owner's scheme edit remains unchanged. Issue 149 tracks completion separately from store publication.
+Clean signed packaging follows. No owner app replacement, upload, notarization or submission occurred.

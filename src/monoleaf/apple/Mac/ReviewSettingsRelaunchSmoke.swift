@@ -50,6 +50,10 @@ import Foundation
         try await waitForOpen(document)
         if write
         {
+            document.section = "Links"
+            document.showSidebar = true
+            document.annotations.inspectorTab = "Notes"
+            document.annotations.shown = true
             document.preferences = expected
             document.state?.zoom = 1.4
             document.state?.anchor = "settings-recovery"
@@ -70,6 +74,8 @@ import Foundation
         }
         else
         {
+            checks["sidebarLayoutAcrossProcessRestart"] = document.showSidebar && document.section == "Links" &&
+                document.annotations.shown && document.annotations.inspectorTab == "Notes"
             checks["documentSettingsAcrossProcessRestart"] = document.preferences == expected
             checks["readingPositionAcrossProcessRestart"] = document.state?.zoom == 1.4 &&
                 document.state?.anchor == "settings-recovery"

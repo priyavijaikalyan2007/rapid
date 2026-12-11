@@ -138,6 +138,40 @@ final class ReadingLibraryUITests: XCTestCase
         attach(app, "Saved notes reopened from reading library")
     }
 
+    func testSidebarTabsAndNotesPaneRestoreAfterRelaunch() throws
+    {
+        let app = application()
+        app.launchArguments.append("--restore-tabs-test")
+        app.launch()
+        expect("Mobile first document", in: app)
+        showFiles(in: app)
+        app.buttons["Links"].tap()
+        let inlineNavigation = !app.buttons["Done"].exists
+        if !inlineNavigation
+        {
+            app.buttons["Done"].tap()
+        }
+        _ = openNotes(in: app)
+        app.terminate()
+        app.launch()
+        XCTAssertTrue(app.staticTexts["reader-start-page"].waitForExistence(timeout: 10))
+        app.buttons["Documents"].tap()
+        documentTab("First.md", in: app).tap()
+        let editor = app.descendants(matching: .any).matching(identifier: "reading-notes").firstMatch
+        XCTAssertTrue(editor.waitForExistence(timeout: 10))
+        if inlineNavigation
+        {
+            XCTAssertTrue(app.buttons["Links"].isHittable)
+        }
+        else
+        {
+            app.buttons["Done"].tap()
+            app.buttons["reader-sidebar-toggle"].tap()
+        }
+        XCTAssertTrue(app.buttons["Links"].isSelected)
+        attach(app, "Restored sidebar tabs and Notes pane")
+    }
+
     private func documentTab(_ title: String, in app: XCUIApplication) -> XCUIElement
     {
         app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'document-tab-' AND label == %@", title))
@@ -178,11 +212,18 @@ final class ReadingLibraryUITests: XCTestCase
 
     private func openNotes(in app: XCUIApplication) -> XCUIElement
     {
-        app.buttons["Notes and Annotations"].tap()
+        let editor = app.descendants(matching: .any).matching(identifier: "reading-notes").firstMatch
+        if editor.exists && editor.isHittable
+        {
+            return editor
+        }
         let notes = app.buttons["Notes"]
+        if !notes.exists
+        {
+            app.buttons["Notes and Annotations"].tap()
+        }
         XCTAssertTrue(notes.waitForExistence(timeout: 5))
         notes.tap()
-        let editor = app.descendants(matching: .any).matching(identifier: "reading-notes").firstMatch
         XCTAssertTrue(editor.waitForExistence(timeout: 5))
         return editor
     }
