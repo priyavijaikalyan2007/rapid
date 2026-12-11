@@ -1,0 +1,170 @@
+{
+  "source_navigation_native_checks": {
+    "sectionBackRestoresDeparture": true,
+    "sectionForwardRestoresTarget": true,
+    "sectionTraversalKeepsRenderer": true,
+    "fileBackRestoresExactDeparture": true,
+    "fileAndSectionStopsShareOneHistory": true,
+    "newJumpDiscardsForwardFileBranch": true,
+    "failedOpenPreservesHistoryAndRendererEpoch": true,
+    "navigationStillWorksAfterFailedOpen": true,
+    "linkedTabInheritsIndependentOriginTrail": true
+  },
+  "export_native_checks": {
+    "alwaysClearsOnlyExportedFields": true,
+    "askKeepsUntilConfirmed": true,
+    "copyDoesNotRetainWriteGrant": true,
+    "copyKeepsData": true,
+    "copyKeepsItsDestination": true,
+    "dismissAskKeepsData": true,
+    "durableWriteGrantRestores": true,
+    "explicitWriteBackRetainsGrant": true,
+    "exportCleanup": true,
+    "failedWriteKeepsData": true,
+    "inlineComment": true,
+    "neverKeepsData": true,
+    "newerDraftSurvives": true,
+    "notesOnlySidecar": true,
+    "onlyOriginalHighlighted": true,
+    "repeatInlineExportStable": true,
+    "sourcePreserved": true,
+    "undoRestoresData": true,
+    "unrelatedPathCannotUseWriteGrant": true
+  },
+  "external_write_authorization": "Not exercised by app-owned fixtures. Keep external Powerbox/provider acceptance separate under issue 24.",
+  "date": "2026-12-11",
+  "version": "1.1.0",
+  "build": 204,
+  "source": "d1cef3bd643f7f0578e36aa0f3053892cc96473f",
+  "source_worktree_clean": true,
+  "purpose": "Unified section/file navigation, direct current-file export, and retained sidebar widths",
+  "option": "Remember Sidebar Layout includes preferred widths, default on, app-wide under Reading layout",
+  "artifacts": {
+    "mac_test": {
+      "path": "local/release-artifacts/monoleaf/ReleaseCandidate/1.1.0-204/Mac/Monoleaf-1.1.0-204-macOS-test.zip",
+      "sha256": "f80c3b6822d38a426f7db25b21126e02070d190bfb419ffb6eadd87e95599710"
+    },
+    "mac_store": {
+      "path": "local/release-artifacts/monoleaf/ReleaseCandidate/1.1.0-204/Mac/AppStore/Monoleaf.pkg",
+      "sha256": "095e06e364bb8a368c2a33f05366882b897740d2741e4cdf1e7aa33be08abf02"
+    },
+    "ios_store": {
+      "path": "local/release-artifacts/monoleaf/ReleaseCandidate/1.1.0-204/Mobile/AppStore/Monoleaf.ipa",
+      "sha256": "fc4d6c0214c82b02f457a8c3b1925cfc871c22c5b5b943ccec2575c1691ad64b"
+    }
+  },
+  "mac_signed_suites": {
+    "review": {
+      "passed": true,
+      "report": "local/release-artifacts/monoleaf/ReleaseCandidate/1.1.0-204/Evidence/review-smoke.json"
+    },
+    "lifecycle": {
+      "passed": null,
+      "report": "local/release-artifacts/monoleaf/ReleaseCandidate/1.1.0-204/Evidence/lifecycle-smoke.json"
+    },
+    "artifacts": {
+      "passed": true,
+      "report": "local/release-artifacts/monoleaf/ReleaseCandidate/1.1.0-204/Evidence/artifact-smoke.json"
+    },
+    "presentation": {
+      "passed": null,
+      "report": "local/release-artifacts/monoleaf/ReleaseCandidate/1.1.0-204/Evidence/presentation-smoke.json"
+    }
+  },
+  "source_sidebar_native_checks": {
+    "standaloneOpenSidebarsAndTabsRestore": true,
+    "closedSidebarsRetainSelectedTabs": true,
+    "newWorkspaceHasIndependentLayout": true,
+    "workspaceLayoutFollowsFiles": true,
+    "standaloneLayoutRemainsIndependent": true,
+    "staleInspectorTransitionCannotOverwriteRestoredState": true,
+    "workspaceSwitchRestoresLayout": true,
+    "inactivePresentationDoesNotSaveClosedPanes": true,
+    "compactNavigationPreservesRememberedLayout": true,
+    "sidebarRestorationOptOutUsesDefaults": true
+  },
+  "source_width_native_checks": {
+    "nativeUserDividerWidthsCaptured": true,
+    "automaticNativeResizeDoesNotReplacePreferences": true,
+    "helperSubviewsDoNotChangeDividerIndexes": true,
+    "tabChangesPreservePreferredWidths": true,
+    "regularWidthFallbackPreservesPreferences": true,
+    "narrowWindowCollapsePreservesPreferences": true,
+    "otherTabEditsDoNotRememberTemporaryCollapse": true,
+    "largerWindowRestoresPreferredWidths": true,
+    "reopenedWindowRestoresActualDividerWidths": true
+  },
+  "tested_widths": {
+    "left": 390,
+    "right": 450,
+    "regular_left": 280,
+    "regular_right": 320
+  },
+  "signed_separate_process_settings": {
+    "write": {
+      "checks": {
+        "documentOverrideRemainsExplicit": true,
+        "existingStartRefreshesDefaults": true,
+        "passiveDismissalKeepsNewDefaults": true,
+        "regularFrameSavedBeforeExit": true
+      },
+      "passed": true,
+      "phase": "write"
+    },
+    "verify": {
+      "checks": {
+        "appDefaultsAcrossProcessRestart": true,
+        "documentSettingsAcrossProcessRestart": true,
+        "readingPositionAcrossProcessRestart": true,
+        "sidebarLayoutAcrossProcessRestart": true,
+        "sidebarWidthsAcrossProcessRestart": true,
+        "windowPlacementAcrossProcessRestart": true,
+        "windowRestorationChoicesAcrossProcessRestart": true
+      },
+      "passed": true,
+      "phase": "verify"
+    }
+  },
+  "mobile_ui": {
+    "phone": {
+      "result": "Passed",
+      "passedTests": 2,
+      "failedTests": 0,
+      "skippedTests": 0
+    },
+    "ipad": {
+      "result": "Passed",
+      "passedTests": 2,
+      "failedTests": 0,
+      "skippedTests": 0
+    }
+  },
+  "core_tests": 254,
+  "renderer_tests": 181,
+  "native_builds": 4,
+  "original_and_extracted_signatures": "passed",
+  "archive_crc": "passed",
+  "mac_installer_signature": "passed",
+  "matching_debug_symbols": {
+    "Mac": [
+      "UUID: 86B9CDEB-F110-3279-BCC8-21E4F7FDFD76",
+      "UUID: FFAE0F56-F5D7-39BF-AB63-B5100E53F6F8"
+    ],
+    "Mobile": [
+      "UUID: 127FC3BB-9F09-3C7A-8CF8-CD15A0420C9C"
+    ]
+  },
+  "renderer_embedded_source": "passed on both platforms",
+  "mobile_device_families": [
+    "iPhone",
+    "iPad"
+  ],
+  "physical_mobile_acceptance": "not rerun on this candidate",
+  "presentation_note": "Exact lifecycle/presentation not run while desktop is locked. Build203 locked-desktop failures retained in its Evidence/Attempts. Source navigation passes; signed UI acceptance remains pending under28/65, and filename capture145 remains open.",
+  "notarized": false,
+  "uploaded": false,
+  "submitted": false,
+  "installed_owner_apps_replaced": false,
+  "replaces_mac_test_build": 203,
+  "replaces_mobile_archive": 203
+}

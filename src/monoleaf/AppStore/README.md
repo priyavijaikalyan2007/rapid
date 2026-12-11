@@ -12,8 +12,8 @@ The new draft includes remote Markdown/raster images, independent remote-loading
 Use metadata.json for both platform descriptions and What’s New. Use REVIEW.md for the review workflow.
 Build 187 did not pass the owner's settings acceptance. Do not upload it.
 The owner subsequently confirmed that the changed settings survive quit/relaunch. Issue 136 is closed.
-The latest signed local test build is 1.1.0 build 203 from clean source 28f6007.
-Build203 is superseded by the active-tab grant-preservation fix. A replacement is being prepared.
+The current signed local test build is 1.1.0 build 204 from clean source d1cef3b.
+It also preserves approved export access when another tab writes a newer reading checkpoint.
 
 Back and Forward now share a bounded per-tab history for section jumps and file changes. In-file
 traversal restores the viewport without reopening. Linked tabs inherit independent origin trails.
@@ -22,18 +22,19 @@ success. If macOS needs new authorization, Allow Export selects the existing sou
 Copies and sidecars keep destination selection. Remember Sidebar Layout includes preferred widths and
 preserves them through temporary regular-width fallback or collapse.
 
-253 Core/181 renderer tests, all four builds, source style and repository checks pass. Source navigation
+254 Core/181 renderer tests, all four builds, source style and repository checks pass. Source navigation
 acceptance includes nine native cases and two UI cases per phone/iPad simulator. The exact signed Mac app
 passes review/export, artifact/copy and eleven separate-process settings/layout checks. Signed lifecycle
-and presentation are pending because the desktop locked. Failures and read-only lock evidence remain in
-Evidence/Attempts. No failure is waived. Prior intermittent filename capture145 remains open. External
-Powerbox/provider authorization is distinct from app-owned export fixtures and remains acceptance under24.
+and presentation were not repeated while the desktop stayed locked. Build203 failures remain in its
+Evidence/Attempts. Build204 records the read-only lock state and pending checks without a waiver.
+Prior intermittent filename capture145 remains open. External Powerbox/provider authorization is distinct
+from app-owned export fixtures and remains acceptance under24.
 
 Implementation issues150/151/152 are closed independently of publication. Physical mobile acceptance was
 not repeated. Both window position/size restoration controls remain opt-in.
-Artifacts: local/release-artifacts/monoleaf/ReleaseCandidate/1.1.0-203.
-Receipt: specs/monoleaf.navigation-export-candidate203.json.
-Mac ZIP: Mac/Monoleaf-1.1.0-203-macOS-test.zip. It is not notarized.
+Artifacts: local/release-artifacts/monoleaf/ReleaseCandidate/1.1.0-204.
+Receipt: specs/monoleaf.navigation-export-candidate204.json.
+Mac ZIP: Mac/Monoleaf-1.1.0-204-macOS-test.zip. It is not notarized.
 iPhone/iPad IPA: Mobile/AppStore/Monoleaf.ipa.
 Original/extracted signatures, installer signing, archive CRCs, symbols and embedded renderer source verify.
 No upload, submission, notarization, installed owner app replacement or security-setting change occurred.

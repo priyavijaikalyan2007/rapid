@@ -2023,3 +2023,12 @@ newer reader-only metadata. A real SQLite regression fails. Merge the existing a
 existing atomic history replacement after freshness/deletion checks. A new explicit grant wins. This
 keeps normal reading access unchanged. 254Core/181renderer/fourbuilds/style/repository pass. Signed build203
 remains historical and must be superseded for this correction. Desktop lock still prevents signed UI checks.
+
+## 11 December 2026: Signed combined test build 204
+
+Clean sourced1cef3b includes cross-tab preservation. Mac and iPhone/iPad exports verify original/extracted
+signing, CRCs, installer, symbols and embedded source. Exact signed review/export, artifact and eleven
+process checks pass. Source verification is254Core/181renderer/fourbuilds plus focused navigation UI on
+phone/iPad. The desktop still reports locked, so lifecycle/presentation are not repeated or counted as
+passed. Keep203's earlier failures preserved and request unlock once. No installed owner app replacement,
+upload, notarization, submission, deployment or security change. Receipt: specs/monoleaf.navigation-export-candidate204.json.

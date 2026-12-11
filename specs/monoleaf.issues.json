@@ -1301,7 +1301,7 @@
     "url": "https://github.com/priyavijaikalyan2007/rapid/issues/151",
     "progress": "completed and verified; closed independently of publication",
     "evidence": "specs/monoleaf.navigation-history.json",
-    "signed_candidate": "specs/monoleaf.navigation-export-candidate203.json"
+    "signed_candidate": "specs/monoleaf.navigation-export-candidate204.json"
   },
   "current_file_export": {
     "number": 152,
@@ -1312,6 +1312,6 @@
     "url": "https://github.com/priyavijaikalyan2007/rapid/issues/152",
     "progress": "completed and verified; closed independently of publication",
     "evidence": "specs/monoleaf.current-file-export.json",
-    "signed_candidate": "specs/monoleaf.navigation-export-candidate203.json"
+    "signed_candidate": "specs/monoleaf.navigation-export-candidate204.json"
   }
 }

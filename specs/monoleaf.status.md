@@ -12,6 +12,15 @@ Created: 2026
 
 Updated on 11 December 2026.
 
+## Combined local test build 204
+
+Clean sourced1cef3b includes the active-tab permission fix and signed Mac/iPhone/iPad artifacts. Original
+and extracted signing, archive CRCs, installer, symbols and embedded source verify. Exact signed
+review/export, artifact and eleven process checks pass. The desktop remains locked, so signed lifecycle
+and presentation are not repeated. Their receipt entries remain pending, not passed. Build203's earlier
+locked-desktop failures remain preserved. No owner app replacement or publication occurred.
+See [the current receipt](monoleaf.navigation-export-candidate204.json).
+
 ## Combined local test build 203
 
 Build203 is superseded by the later active-tab grant-preservation correction. Replacement packaging follows.
