@@ -10,7 +10,20 @@ Created: 2026
 
 # Monoleaf status
 
-Updated on 10 December 2026.
+Updated on 11 December 2026.
+
+## Current checkpoint
+
+PR [#135](https://github.com/priyavijaikalyan2007/rapid/pull/135) merged into main on 11 December 2026
+as 5a087c42e30fadd0a9c3db936a7b35018a702f4c. All exact-head PR build and CodeQL checks passed.
+The owner authorized direct commits and pushes to main for now.
+
+The current signed local candidate remains 1.1.0 build 187 from source 9e910fe. Its receipt is
+[monoleaf.reading-polish-candidate187.json](monoleaf.reading-polish-candidate187.json). The verified
+checkpoint includes 223 Core tests, 178 renderer tests, four native builds and all four signed Mac suites.
+No application code changed during this merge. Physical mobile acceptance, remaining provider/hardware
+checks, refreshed store assets and upload remain pending. Default-branch security rescans must complete
+before remaining alert verification closes. Earlier dated sections below retain historical evidence.
 
 Monoleaf now has native Mac and iPhone/iPad projects under src/monoleaf.
 The first implementation includes document tabs, Files/Contents/Links/History navigation, SQLite reading state,

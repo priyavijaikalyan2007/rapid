@@ -46,6 +46,8 @@ Keep remaining quality checks in their own issues. Track upload, submission and 
 Commit and push verified changes in small logical steps as work proceeds.
 The owner authorized ongoing pushes for this repository on 24 October 2026.
 This instruction replaces the shared workflow's default to commit without pushing.
+For now, commit and push verified work directly to main, as authorized by the owner on 11 December 2026.
+Do not create a pull request unless the owner requests one or a repository rule requires one.
 
 Use ./test.sh for repository checks, CropPrint tests, Composure core tests, and website validation.
 Use ./src/composure/build.sh all after shared Composure changes to test Core and compile active and generic ARM64 Mac destinations.

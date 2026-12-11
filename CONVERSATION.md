@@ -1806,3 +1806,13 @@ Original/extracted signatures, installer signing, ZIP integrity, matching symbol
 The local Mac test ZIP and mobile IPA are recorded in specs/monoleaf.reading-polish-candidate187.json.
 No upload, submission, notarization or installed owner app replacement occurred. Physical acceptance and
 remaining provider/hardware/store-asset gates remain separate. Issues 141–144 are closed as verified work.
+
+## 11 December 2026: Merge the verified PR and use main directly
+
+The owner asked whether the open PR should merge and authorized direct commits to main for now.
+PR #135 was the only open PR. Its exact head 5cd7fdf passed test-and-package, CodeQL Swift,
+JavaScript/TypeScript, Actions and the aggregate CodeQL check. It had no conflicts or review comments.
+The PR was marked ready and merged as 5a087c42e30fadd0a9c3db936a7b35018a702f4c.
+The local checkout now uses main. The existing owner Xcode UI-test scheme edit remains byte-for-byte unchanged.
+ADDITIONAL.md records the direct-main preference. This merge does not upload or publish build 187.
+Default-branch security rescans and remaining physical/provider/hardware acceptance remain separate gates.
