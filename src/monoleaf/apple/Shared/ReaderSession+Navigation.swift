@@ -21,12 +21,12 @@ extension ReaderSession
 {
     var canGoBack: Bool
     {
-        locationIndex > 0
+        !isLoading && !navigationInFlight && navigation.canGoBack
     }
 
     var canGoForward: Bool
     {
-        locations.indices.contains(locationIndex + 1)
+        !isLoading && !navigationInFlight && navigation.canGoForward
     }
 
     /// A preset replaces reader magnification instead of accumulating relative steps.

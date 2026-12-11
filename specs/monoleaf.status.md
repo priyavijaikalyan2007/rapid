@@ -12,6 +12,15 @@ Created: 2026
 
 Updated on 11 December 2026.
 
+## Unified reading navigation
+
+Back and Forward now follow explicit section jumps and file changes in one bounded trail per tab.
+Scrolling updates the current stop. In-file traversal preserves the renderer, anchor, offset and zoom.
+Linked tabs inherit an independent trail. Failed opens preserve the existing history and renderer epoch.
+Nine native navigation cases, two phone and two iPad UI cases, 248 Core/181 renderer tests and four builds
+pass. Source style and repository checks pass. Issue 151 is complete independently of publication.
+See [the evidence](monoleaf.navigation-history.json). Same-file export 152 is the next task.
+
 ## Preferred sidebar widths
 
 Remember Sidebar Layout now includes preferred left/right widths. Constrained windows temporarily use

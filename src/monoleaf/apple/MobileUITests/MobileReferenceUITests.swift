@@ -114,6 +114,27 @@ final class MobileReferenceUITests: XCTestCase
             evaluatedWith: nil
         )
         wait(for: [visible], timeout: 10)
+        let back = app.buttons["reader-back"]
+        let forward = app.buttons["reader-forward"]
+        XCTAssertTrue(back.isEnabled)
+        back.tap()
+        let returned = expectation(
+            for: NSPredicate
+            { _, _ in
+                link.exists && app.webViews.firstMatch.frame.contains(link.frame)
+            },
+            evaluatedWith: nil
+        )
+        wait(for: [returned], timeout: 10)
+        XCTAssertTrue(forward.isEnabled)
+        forward.tap()
+        wait(for: [expectation(
+            for: NSPredicate
+            { _, _ in
+                target.exists && app.webViews.firstMatch.frame.contains(target.frame)
+            },
+            evaluatedWith: nil
+        )], timeout: 10)
     }
 
     private func enableReferences(in app: XCUIApplication)

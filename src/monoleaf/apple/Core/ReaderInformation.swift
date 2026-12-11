@@ -27,7 +27,10 @@ struct ReaderInformation: Sendable
             Open a Markdown file to read it. Open its folder to browse related documents and grant access to local \
             images and links. Files marks the current document. The title bar shows its path. Document Location opens a selectable path and Copy Path action. Each folder is a workspace. The menu above Files switches recent workspaces and \
             resumes the last available document. Click a file to reuse the current tab. On Mac, Command-click opens \
-            a new tab. The context menu also offers Open in New Tab. Other tabs stay open. Forget This Workspace keeps files and notes.
+            a new tab. The context menu also offers Open in New Tab. Other tabs stay open.
+            Back and Forward follow section jumps and file changes in one trail per tab. Scrolling updates the
+            current stop. Following a new location after Back replaces the forward trail. Linked tabs inherit
+            their starting trail. Forget This Workspace keeps files and notes.
             """
         ),
         ReaderHelpTopic(

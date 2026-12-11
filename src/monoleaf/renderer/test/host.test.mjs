@@ -104,6 +104,7 @@ test('an initial fragment requests its destination before the page can scroll', 
     worker.onmessage({ data: { type: 'index', outline: [], links: [], blocks } });
     const range = worker.sent.findLast(message => message.type === 'range');
     assert.ok(range.start <= 90 && range.end > 90, 'The bounded range must include the linked destination.');
+    assert.equal(messages.filter(value => value.type === 'navigationJump' && value.epoch === 'initial-fragment').length, 0);
 });
 
 test('a retained reading block needs no scroll correction at its current offset', async () => {
@@ -811,4 +812,42 @@ test('live system contrast changes apply enhanced colors and preserve the docume
     systemIncreasedContrast = false;
     for (const listener of contrastListeners) { listener(); }
     assert.equal(document.documentElement.style.getPropertyValue('--palette-heading1'),'#123456');
+});
+
+test('explicit jumps capture the departure position and restoration adds no navigation stop', async () => {
+    window.Monoleaf.command({ type: 'load', epoch: 'unified-navigation' });
+    await new Promise(resolve => setTimeout(resolve, 20));
+    const worker = workers.at(-1);
+    const blocks = [
+        { id: 'origin', blockID: 'origin', estimate: 80, html: '<p>Origin.</p>' },
+        { id: 'destination', blockID: 'destination', estimate: 80, html: '<h2 id="target">Destination</h2>' }
+    ];
+    worker.onmessage({ data: { type: 'index', outline: [{ id: 'target', blockID: 'destination' }], links: [], blocks } });
+    worker.onmessage({ data: { type: 'range', request: worker.sent.findLast(value => value.type === 'range').request, start: 0, blocks } });
+    document.getElementById('origin').getBoundingClientRect = () => ({ top: -37, bottom: 43, height: 80 });
+    const before = messages.length;
+    window.Monoleaf.command({ type: 'jump', id: 'target' });
+    const visit = messages.slice(before).find(value => value.type === 'navigationJump');
+    assert.equal(visit?.from.anchor, 'origin');
+    assert.equal(visit?.from.offset, 37);
+    assert.equal(visit?.target.anchor, 'target');
+    const count = messages.filter(value => value.type === 'navigationJump').length;
+    window.Monoleaf.command({ type: 'restorePosition', value: { anchor: 'origin', offset: 37, zoom: 1, progress: 0 } });
+    assert.equal(window.Monoleaf.readingPosition().anchor, 'origin');
+    assert.equal(messages.filter(value => value.type === 'navigationJump').length, count);
+});
+
+test('document link clicks include an immediate departure snapshot', async () => {
+    window.Monoleaf.command({ type: 'load', epoch: 'link-departure' });
+    await new Promise(resolve => setTimeout(resolve, 20));
+    const worker = workers.at(-1);
+    const blocks = [{ id: 'link-origin', blockID: 'link-origin', estimate: 80,
+        html: '<p><a href="next.md#chapter">Next</a></p>' }];
+    worker.onmessage({ data: { type: 'index', outline: [], links: [], blocks } });
+    worker.onmessage({ data: { type: 'range', request: worker.sent.findLast(value => value.type === 'range').request, start: 0, blocks } });
+    document.getElementById('link-origin').getBoundingClientRect = () => ({ top: -29, bottom: 51, height: 80 });
+    document.querySelector('#link-origin a').dispatchEvent(new window.MouseEvent('click', { bubbles: true, cancelable: true }));
+    const visit = messages.findLast(value => value.type === 'navigate');
+    assert.equal(visit?.position?.anchor, 'link-origin');
+    assert.equal(visit?.position?.offset, 29);
 });

@@ -131,8 +131,8 @@ final class ReaderSession: ObservableObject
     let settingsDefaults: UserDefaults?
     var generation = UUID()
     var scopes: [URL] = []
-    private(set) var locations: [(URL, String?)] = []
-    @Published private(set) var locationIndex = -1
+    var navigation = ReadingNavigationHistory()
+    @Published var navigationInFlight = false
     var forgotten = false
     private let logger = Logger(subsystem: "us.outcrop.Monoleaf", category: "Reader")
     var watcher: DocumentWatcher?
@@ -253,12 +253,16 @@ final class ReaderSession: ObservableObject
         folder: URL? = nil,
         fragment: String? = nil,
         addHistory: Bool = true,
-        resume: ReadingState? = nil
+        resume: ReadingState? = nil,
+        restoringNavigation: ReadingNavigationHistory? = nil
     )
     {
         cancelRemoteImport()
         flushSidebarWidthChanges()
         checkpoint()
+        let origin = state
+        let originView = webView
+        let previousGeneration = generation
         generation = UUID()
         let ticket = generation
         isLoading = true
@@ -273,12 +277,28 @@ final class ReaderSession: ObservableObject
             guard await annotations.drain()
             else
             {
+                guard ticket == generation
+                else
+                {
+                    return
+                }
+                generation = previousGeneration
                 message = annotations.error ?? "The reading notes could not be saved."
                 isLoading = false
                 return
             }
             do
             {
+                let departure = await captureNavigationState(
+                    base: origin,
+                    view: originView,
+                    epoch: previousGeneration.uuidString
+                )
+                guard ticket == generation
+                else
+                {
+                    return
+                }
                 let store = self.store
                 let imports = importDirectory
                 let result = try await Task.detached(priority: .userInitiated)
@@ -327,16 +347,24 @@ final class ReaderSession: ObservableObject
                     return
                 }
                 restoreSidebarLayout(file: state?.sidebarLayout, workspace: workspace?.sidebarLayout)
-                if addHistory
-                {
-                    locations = Array(locations.prefix(locationIndex + 1)) + [(file, fragment)]
-                    locationIndex = locations.count - 1
-                }
                 if let fragment
                 {
                     state?.anchor = fragment
                     state?.offset = 0
                 }
+                if var restoringNavigation
+                {
+                    if let state
+                    {
+                        restoringNavigation.updateCurrent(state)
+                    }
+                    navigation = restoringNavigation
+                }
+                else if addHistory, let state
+                {
+                    navigation.record(state, from: departure)
+                }
+                objectWillChange.send()
                 titleChanged?(file.lastPathComponent)
                 outline = []
                 links = []
@@ -367,6 +395,15 @@ final class ReaderSession: ObservableObject
             }
             catch
             {
+                guard ticket == generation
+                else
+                {
+                    return
+                }
+                if url?.path == origin?.path
+                {
+                    generation = previousGeneration
+                }
                 fail(error)
             }
         }
@@ -431,7 +468,13 @@ final class ReaderSession: ObservableObject
             totalPages = max(1, min(10000000, message["total"] as? Int ?? 1))
             currentPage = max(1, min(totalPages, message["current"] as? Int ?? 1))
         case "position": updatePosition(message)
-        case "navigate": navigate(message["href"] as? String ?? "", newTab: message["newTab"] as? Bool ?? false)
+        case "navigate":
+            if let position = message["position"] as? [String: Any], let state
+            {
+                self.state = navigationState(position, base: state)
+            }
+            navigate(message["href"] as? String ?? "", newTab: message["newTab"] as? Bool ?? false)
+        case "navigationJump": recordNavigationJump(message)
         case "preview": preview(message["href"] as? String ?? "")
         case "copy": copy(message["href"] as? String ?? "")
         case "copyText":
@@ -487,19 +530,11 @@ final class ReaderSession: ObservableObject
         state?.progress = ReaderPreferences.bound(data["progress"] as? Double ?? 0, 0 ... 1, fallback: 0)
         readerZoom = ReaderPreferences.bound(data["zoom"] as? Double ?? 1, 0.5 ... 3, fallback: 1)
         state?.zoom = readerZoom
-        checkpoint()
-    }
-
-    func go(_ direction: Int)
-    {
-        let next = locationIndex + direction
-        guard locations.indices.contains(next)
-        else
+        if let state
         {
-            return
+            navigation.updateCurrent(state)
         }
-        locationIndex = next
-        open(locations[next].0, folder: root, fragment: locations[next].1, addHistory: false)
+        checkpoint()
     }
 
     func close()

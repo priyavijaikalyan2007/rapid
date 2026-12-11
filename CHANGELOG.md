@@ -18,6 +18,8 @@ Created: 2026
 
 ### Fixed
 
+- Restore reading locations through one Back/Forward history for section jumps and document changes.
+
 - Remember preferred sidebar widths and restore them after temporary narrowing or collapse.
 - Keep resize persistence separate from automatic layout changes and preserve widths through sidebar tab changes.
 

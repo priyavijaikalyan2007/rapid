@@ -1984,3 +1984,12 @@ Resumed exact signed lifecycle succeeds, including all actual width cases. Prese
 checks and fails only the known light/dark filename-contrast samples under issue 145. Earlier timeout reports
 remain preserved. Strict package verification and all eleven signed process checks pass. No uploads, owner
 app replacement or security-setting changes occurred. Finish this sidebar handoff before the new tasks.
+
+## 11 December 2026: Unified reading-location navigation
+
+The owner requests one Back/Forward trail for sections and files. Implement a bounded256-stop history per
+tab. Scrolling changes the current stop, linked tabs inherit independent trails, and in-file traversal
+keeps the renderer. Capture immediate departure positions and suppress history during restoration. Failed
+opens keep the old epoch/history. Red Core/bridge/initial-fragment cases precede fixes. Nine native
+navigation cases, two UI cases per phone/iPad, 248Core/181renderer/fourbuilds/style/repository pass.
+No owner app replacement or publication. Issue151 evidence: specs/monoleaf.navigation-history.json.

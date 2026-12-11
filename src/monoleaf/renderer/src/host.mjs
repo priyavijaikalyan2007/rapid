@@ -330,11 +330,24 @@ function measure(element)
     });
 }
 
-function jump(id, offset = 0)
+function readingPosition()
+{
+    const anchor = pendingAnchor || visibleAnchor() || readingAnchor;
+    return { epoch, anchor: anchor?.id || '', offset: anchor?.offset || 0, zoom,
+        progress: window.scrollY / Math.max(1, document.documentElement.scrollHeight - window.innerHeight) };
+}
+
+function jump(id, offset = 0, record = true)
 {
     id = compatibleDestination(id, metadata, outline);
     const resolved = destinationIndex(id);
     if (resolved < 0) { emit('status', { message: 'This document has no matching destination.' }); return; }
+    if (record)
+    {
+        const from = readingPosition();
+        emit('navigationJump', { from, target: { anchor: id, offset, zoom } });
+    }
+    clearTimeout(positionTimer);
     pendingAnchor = { id, offset };
     window.scrollTo(0, offsets[resolved] * displayScale);
     requestRange(true);
@@ -376,7 +389,7 @@ function savePosition()
     clearTimeout(positionTimer);
     positionTimer = setTimeout(() =>
     {
-        if (renderedEpoch !== epoch) { return; }
+        if (renderedEpoch !== epoch || pendingAnchor) { return; }
         const element = [...viewport.querySelectorAll('.monoleaf-block')].find(item => item.getBoundingClientRect().bottom > 0);
         if (!element) { emit('pages', { current: 1, total: plan.totalPages }); return; }
         emit('pages', { current: pageAt(plan, window.scrollY / displayScale), total: plan.totalPages });
@@ -458,7 +471,7 @@ function onWorker(data, initial)
         emit('index', { outline, links: data.links, duration: data.duration, sourceBytes: data.sourceBytes, blocks: metadata.length });
         status.textContent = '';
         if (!metadata.length) { viewport.replaceChildren(); renderedEpoch = epoch; emit('visible', { mounted: 0 }); savePosition(); }
-        if (initial.anchor) { jump(initial.anchor, initial.offset || 0); }
+        if (initial.anchor) { jump(initial.anchor, initial.offset || 0, false); }
         else
         {
             window.scrollTo(0, (initial.progress || 0) * rebuildOffsets());
@@ -675,7 +688,7 @@ function clearDocument(command)
 }
 
 window.Monoleaf = {
-    exportLocations,
+    exportLocations, readingPosition,
     command(command)
     {
         if (command.type === 'clear') { clearDocument(command); }
@@ -694,7 +707,26 @@ window.Monoleaf = {
         if (command.type === 'copyComplete' && (!command.epoch || command.epoch === epoch) &&
             (command.copyID === undefined || command.copyID === pngCopySequence))
         { copyOverlay?.remove(); copyOverlay = null; }
-        if (command.type === 'jump') { jump(command.id); }
+        if (command.type === 'jump') { jump(command.id, command.offset || 0, command.record !== false); }
+        if (command.type === 'restorePosition')
+        {
+            const value = command.value || {};
+            const scale = Number(value.zoom);
+            if (Number.isFinite(scale))
+            {
+                zoom = Math.max(0.5, Math.min(3, scale));
+                configureLayout();
+            }
+            if (destinationIndex(compatibleDestination(value.anchor, metadata, outline)) >= 0)
+            { jump(value.anchor, Number.isFinite(value.offset) ? value.offset : 0, false); }
+            else
+            {
+                cancelPendingAnchor();
+                const progress = Math.max(0, Math.min(1, Number(value.progress) || 0));
+                window.scrollTo(0, progress * Math.max(0, document.documentElement.scrollHeight - window.innerHeight));
+                requestRange(true); savePosition();
+            }
+        }
         if (command.type === 'annotation') { navigateAnnotation(command.id); }
         if (command.type === 'annotationComment')
         {
@@ -779,7 +811,7 @@ document.addEventListener('click', event =>
     if (!anchor) { if (!popover.contains(event.target)) { hideLink(); } return; }
     event.preventDefault();
     hideLink();
-    emit('navigate', { href: anchor.getAttribute('href'), newTab: event.metaKey || anchor.dataset.newTab === 'true' });
+    emit('navigate', { href: anchor.getAttribute('href'), newTab: event.metaKey || anchor.dataset.newTab === 'true', position: readingPosition() });
 });
 document.addEventListener('selectionchange', () =>
 {
@@ -830,7 +862,7 @@ for (const [id, type] of [['monoleaf-open', 'navigate'], ['monoleaf-open-tab', '
 {
     document.getElementById(id).onclick = () =>
     {
-        emit(type, { href: currentLink, newTab: id === 'monoleaf-open-tab' || (type === 'navigate' && currentLinkNewTab) });
+        emit(type, { href: currentLink, newTab: id === 'monoleaf-open-tab' || (type === 'navigate' && currentLinkNewTab), position: readingPosition() });
         hideLink();
     };
 }

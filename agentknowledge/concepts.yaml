@@ -661,5 +661,15 @@
     "related": [
       "MonoleafRenderer"
     ]
+  },
+  {
+    "name": "MonoleafNavigationHistory",
+    "definition": "A bounded per-tab location trail unifies explicit section jumps and file changes. Immediate renderer positions preserve departures. In-file restoration keeps the renderer; cross-file candidate history commits only on successful open. Linked tabs inherit a value copy.",
+    "anchor_file": "src/monoleaf/apple/Shared/ReaderSession+NavigationHistory.swift",
+    "related": [
+      "Monoleaf",
+      "MonoleafWorkspaces",
+      "MonoleafRenderer"
+    ]
   }
 ]

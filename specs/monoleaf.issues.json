@@ -1294,5 +1294,12 @@
     "evidence": "specs/monoleaf.sidebar-widths.json",
     "signed_candidate": "specs/monoleaf.sidebar-widths-candidate200.json",
     "signed_window_acceptance": "Resumed exact lifecycle and all width checks pass. Filename-contrast presentation failure remains open in issue 145."
+  },
+  "unified_navigation": {
+    "number": 151,
+    "parent": 2,
+    "url": "https://github.com/priyavijaikalyan2007/rapid/issues/151",
+    "progress": "completed and verified; closure independent of publication",
+    "evidence": "specs/monoleaf.navigation-history.json"
   }
 }

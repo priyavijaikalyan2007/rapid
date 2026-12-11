@@ -65,13 +65,17 @@ final class MobileReaderTabs: ObservableObject
         persistTabs()
     }
 
-    func newTab(file: URL? = nil, folder: URL? = nil, fragment: String? = nil)
+    func newTab(file: URL? = nil, folder: URL? = nil, fragment: String? = nil, history: ReadingNavigationHistory? = nil)
     {
         checkpointCurrent()
         let id = UUID()
         let session = Self.makeSession()
         configure(session, id: id)
         session.setCompactNavigation(current.compactNavigation)
+        if let history
+        {
+            session.navigation = history
+        }
         sessions[id] = session
         selection.append(id)
         current = session
@@ -170,8 +174,8 @@ final class MobileReaderTabs: ObservableObject
 
     private func configure(_ session: ReaderSession, id: UUID)
     {
-        session.openNewTab = { [weak self] file, folder, fragment in
-            self?.newTab(file: file, folder: folder, fragment: fragment)
+        session.openNewTab = { [weak self, weak session] file, folder, fragment in
+            self?.newTab(file: file, folder: folder, fragment: fragment, history: session?.navigationForNewTab())
         }
         session.showStart = { [weak self] in
             self?.showStart()
