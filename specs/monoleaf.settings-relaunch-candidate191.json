@@ -1,0 +1,97 @@
+{
+  "date": "2026-12-11",
+  "version": "1.1.0",
+  "build": 191,
+  "source": "e9f6313a771034f54d89377e14f965d8ef784ac8",
+  "source_worktree_clean": true,
+  "candidate_purpose": "settings verification; not release-ready",
+  "presentation_acceptance": "failed filename screenshot checks; retained as a release blocker, not waived",
+  "artifacts": {
+    "mac_test": {
+      "path": "local/release-artifacts/monoleaf/ReleaseCandidate/1.1.0-191/Mac/Monoleaf-1.1.0-191-macOS-test.zip",
+      "sha256": "2710da7a70a76ada5a1efb2bdf885a1a9f58269f16d390dad8fc522dc0d88ba7"
+    },
+    "mac_store": {
+      "path": "local/release-artifacts/monoleaf/ReleaseCandidate/1.1.0-191/Mac/AppStore/Monoleaf.pkg",
+      "sha256": "9fb01126e90092a2c625429bd1f251dcb4c8fa4b4068dbdd906305fa08797ec1"
+    },
+    "ios_store": {
+      "path": "local/release-artifacts/monoleaf/ReleaseCandidate/1.1.0-191/Mobile/AppStore/Monoleaf.ipa",
+      "sha256": "6e00f7beaec6836c63fc4844a4d341703f6290bf85058effcc5f5ad8d554628f"
+    }
+  },
+  "mac_signed_suites": {
+    "review": {
+      "passed": true,
+      "report": "local/release-artifacts/monoleaf/ReleaseCandidate/1.1.0-191/Evidence/review-smoke.json"
+    },
+    "lifecycle": {
+      "passed": true,
+      "report": "local/release-artifacts/monoleaf/ReleaseCandidate/1.1.0-191/Evidence/lifecycle-smoke.json"
+    },
+    "artifacts": {
+      "passed": true,
+      "report": "local/release-artifacts/monoleaf/ReleaseCandidate/1.1.0-191/Evidence/artifact-smoke.json"
+    },
+    "presentation": {
+      "passed": false,
+      "report": "local/release-artifacts/monoleaf/ReleaseCandidate/1.1.0-191/Evidence/presentation-smoke.json"
+    }
+  },
+  "mobile_device_families": [
+    "iPhone",
+    "iPad"
+  ],
+  "archive_and_extracted_signatures": "passed",
+  "matching_debug_symbols": {
+    "Mac": [
+      "UUID: 518F753B-C3EF-3D54-8DCF-2B8C6F244036",
+      "UUID: 698C7F3D-CFC8-33CB-9393-ADBF1A833EF1"
+    ],
+    "Mobile": [
+      "UUID: F66133BB-D705-344A-8F72-E3A0FCE13AC7"
+    ]
+  },
+  "renderer_embedded_source": "verified on both platforms",
+  "mac_installer_signature": "passed",
+  "core_tests": 223,
+  "renderer_tests": 178,
+  "phone_settings_cases": 3,
+  "tablet_settings_cases": 3,
+  "previous_build187_reading_polish_cases": {
+    "phone": 5,
+    "tablet": 6
+  },
+  "cleanup_core_cases": 9,
+  "native_write_cleanup_contracts": 8,
+  "native_settings_test_source": "e9f6313: stale session, passive dismissal and unavailable-history regressions; separate-process persistence; three phone and three tablet relaunch cases",
+  "physical_mobile_acceptance": "pending for this candidate",
+  "settings_relaunch_cases_per_mobile_size": 3,
+  "signed_separate_process_settings": {
+    "write": {
+      "checks": {
+        "documentOverrideRemainsExplicit": true,
+        "existingStartRefreshesDefaults": true,
+        "passiveDismissalKeepsNewDefaults": true
+      },
+      "passed": true,
+      "phase": "write"
+    },
+    "verify": {
+      "checks": {
+        "appDefaultsAcrossProcessRestart": true,
+        "documentSettingsAcrossProcessRestart": true,
+        "readingPositionAcrossProcessRestart": true
+      },
+      "passed": true,
+      "phase": "verify"
+    }
+  },
+  "owner_settings_acceptance": "pending; issue 136 remains open",
+  "notarized": false,
+  "uploaded": false,
+  "submitted": false,
+  "installed_owner_apps_replaced": false,
+  "replaces_candidate": 187,
+  "candidate178_rejected": "explicit tab-position lifecycle check failed; ae3e37b fixes the restore merge"
+}

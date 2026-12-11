@@ -11,21 +11,24 @@ The owner keeps Free pricing, Outcrop Inc publishing and manual release. The exi
 The new draft includes remote Markdown/raster images, independent remote-loading/offline controls, native reading fixes and annotation improvements.
 Use metadata.json for both platform descriptions and What’s New. Use REVIEW.md for the review workflow.
 Build 187 did not pass the owner's settings acceptance. Do not upload it.
-Issue 136 remains open while the persistence correction and owner report are verified.
-The previous local candidate is signed 1.1.0 build 187 from clean source 9e910fe.
-Mac App Store, Developer ID and universal iOS App Store exports verify. One iOS package supports iPhone and iPad.
-All four exact signed Mac suites pass. All 223 Core and 178 renderer tests and four native builds pass.
-Existing Settings acceptance covers five phone and five tablet cases. New reading refinements add five small-phone
-and six tablet cases for cleanup policy persistence, text navigation, library recovery, tab restoration and dark folder pickers.
-The candidate includes accessible palettes, durable settings, complete table help, matching About artwork, direct
-appearance switching, reversible export cleanup, workspace folder cards and file rows, and readable narrow sidebar labels.
-Artifacts: local/release-artifacts/monoleaf/ReleaseCandidate/1.1.0-187.
-Exact receipt: specs/monoleaf.reading-polish-candidate187.json.
-The Mac test ZIP is Mac/Monoleaf-1.1.0-187-macOS-test.zip. It is not notarized.
-The iOS package is Mobile/AppStore/Monoleaf.ipa.
-Signed physical iPhone/iPad acceptance, refreshed store screenshots and remaining provider/hardware gates remain pending.
-Earlier candidate evidence remains historical. No build 187 upload, submission or publication occurred.
-No upload, submission, notarization or website publication is authorized by this preparation step.
+The current local settings verification build is signed 1.1.0 build 191 from clean source e9f6313.
+Issue 136 remains open until the exact owner workflow is reproduced and accepted.
+
+The correction refreshes defaults in existing Start sessions, prevents passive Settings dismissal from
+clobbering newer defaults, and loads preferences even when history storage is unavailable. The signed app
+passes seven native settings contracts and six checks across two separate app processes. Three phone and
+three tablet relaunch cases pass. All 223 Core/178 renderer tests and four native builds pass.
+
+Review, lifecycle and artifact/copy suites pass on the exact signed Mac app. The presentation suite remains
+failed for light/dark filename screenshot checks. Issue 145 tracks that independent blocker. The failed
+check is not waived. Build 191 is a settings test build, not a release-ready candidate.
+
+Artifacts: local/release-artifacts/monoleaf/ReleaseCandidate/1.1.0-191.
+Receipt: specs/monoleaf.settings-relaunch-candidate191.json.
+Mac ZIP: Mac/Monoleaf-1.1.0-191-macOS-test.zip. It is not notarized.
+iPhone/iPad IPA: Mobile/AppStore/Monoleaf.ipa. Physical acceptance remains pending.
+Original/extracted signatures, installer signing, archive CRCs, symbols and renderer source verify.
+Earlier evidence remains historical. No upload, submission, notarization or installed owner app replacement occurred.
 
 <details>
 <summary>Historical 1.0.0 preparation and artifact observations</summary>

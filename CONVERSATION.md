@@ -1829,8 +1829,23 @@ provided a safe continuation. No personal document text or note data was needed 
 New failing native contracts reproduce stale Start settings, passive dismissal overwriting defaults, and
 defaults failing to load when history cannot open. Done now dismisses without re-saving untouched values.
 Start refreshes current defaults when Settings opens. App defaults load independently of history storage.
-The native review now passes all eight settings checks. Two separate native processes pass six checks
+The native review now passes all seven settings checks. Two separate native processes pass six checks
 for complete app/document settings and reading positions. Three real mobile relaunch cases pass on each
 phone/tablet size. All 223 Core/178 renderer tests, four builds and style/repository checks pass.
 Existing per-file settings semantics remain unchanged. The owner's precise reset context is still pending,
 so issue 136 remains open. No owner app replacement or upload occurred. Evidence: monoleaf.settings-relaunch.json.
+
+## 11 December 2026: Signed settings verification build 191
+
+Clean-source e9f6313 Mac Developer ID/App Store and universal iOS exports verify. The exact signed Mac
+app passes the native review, lifecycle and artifact suites and both separate-process settings phases.
+The independent presentation check fails for light/dark filename capture while every other Boolean
+appearance check passes. The fixed coordinate sample may be layout-dependent. An attempted own-window
+accessibility-frame lookup also failed and was not accepted. Its patch and diagnostics remain local.
+The baseline test stays failed and is tracked in issue 145. It is not waived or called a passing release gate.
+
+Build 191 is a settings verification build. Original/extracted signatures, CRCs, installer signing, symbols
+and embedded renderer source pass. The receipt preserves the failed suite and pending owner acceptance.
+Issue 136 stays open because the installed 187 Start-only font restart did not reproduce every reported
+reset path. Existing per-file precedence remains unchanged and the owner's exact context is pending.
+No installed owner app was replaced and nothing was uploaded, submitted or notarized.

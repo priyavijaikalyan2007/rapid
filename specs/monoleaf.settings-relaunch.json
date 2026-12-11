@@ -65,5 +65,13 @@
   "mac_cua_limit": "Quit while Settings remained open was not confirmed as a new process and is not counted as acceptance. Original line-number and font choices restored.",
   "open_question": "Does the reset occur in the same file, a different previously viewed file, or Start? Saved per-file overrides currently take precedence over defaults.",
   "reset_or_deleted_owner_data": false,
-  "uploaded": false
+  "uploaded": false,
+  "signed_test_build": 191,
+  "signed_receipt": "specs/monoleaf.settings-relaunch-candidate191.json",
+  "signed_processes": "passed",
+  "independent_release_blocker": {
+    "issue": 145,
+    "description": "Light/dark filename screenshot checks failed; not waived"
+  },
+  "native_settings_contracts": 7
 }

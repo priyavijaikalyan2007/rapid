@@ -12,6 +12,16 @@ Created: 2026
 
 Updated on 11 December 2026.
 
+## Settings test build 191
+
+Signed build 191 from source e9f6313 is available for settings verification. The exact signed Mac app passes
+all seven settings contracts and both separate-process phases. Three phone and three tablet UI relaunch
+cases pass. Signatures, archive integrity, installer signing, symbols and renderer source verify.
+The native review, lifecycle and artifact suites pass. The presentation suite remains failed for its light
+and dark filename checks, tracked by issue 145. This is not a release-ready build. Owner acceptance of the
+original settings report remains pending under issue 136. The exact reset context is still needed.
+See [the test-build receipt](monoleaf.settings-relaunch-candidate191.json).
+
 ## Settings acceptance reopened
 
 The owner reports that settings still reset in installed build 187. Issue 136 remains open.

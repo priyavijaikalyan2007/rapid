@@ -1241,5 +1241,12 @@
     "number": 141,
     "progress": "completed and verified",
     "evidence": "specs/monoleaf.codeql-health.json"
+  },
+  "native_filename_capture": {
+    "number": 145,
+    "url": "https://github.com/priyavijaikalyan2007/rapid/issues/145",
+    "parent": 2,
+    "progress": "open; failed native presentation checks are a release blocker",
+    "evidence": "specs/monoleaf.settings-relaunch-candidate191.json"
   }
 }
