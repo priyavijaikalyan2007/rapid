@@ -17,10 +17,20 @@ struct SidebarRestorationOptions: View
         {
             Toggle("Remember Sidebar Layout", isOn: $settings.rememberLayout)
                 .accessibilityIdentifier("remember-sidebar-layout")
-            Text("Restore open or closed panes and their selected tabs for each workspace or standalone file.")
-                .font(.caption).foregroundStyle(.secondary)
-            Text("This choice applies across documents. On iPhone, navigation remains a temporary sheet.")
-                .font(.caption).foregroundStyle(.secondary)
+            Text(
+                """
+                Restore open or closed panes, selected tabs and preferred widths for each workspace or standalone \
+                file.
+                """
+            )
+            .font(.caption).foregroundStyle(.secondary)
+            Text(
+                """
+                Smaller windows use a temporary layout without replacing preferred widths. On iPhone, navigation \
+                stays a sheet.
+                """
+            )
+            .font(.caption).foregroundStyle(.secondary)
         }
     }
 }

@@ -63,6 +63,7 @@ final class ReaderWindowController: NSWindowController, NSWindowDelegate
         ))
         window.setContentSize(NSSize(width: 1120, height: 780))
         restoreWindowPlacement(window)
+        session.updateSidebarAvailableWidth(window.contentLayoutRect.width)
         restoringWindowFrame = false
         window.togglePresentation = { [weak self] in
             self?.togglePresentation()
@@ -225,6 +226,24 @@ final class ReaderWindowController: NSWindowController, NSWindowDelegate
     func windowDidResize(_ notification: Notification)
     {
         rememberWindowPlacement()
+        if let window
+        {
+            session.updateSidebarAvailableWidth(window.contentLayoutRect.width)
+        }
+    }
+
+    func windowWillStartLiveResize(_ notification: Notification)
+    {
+        session.sidebarWindowResizing = true
+    }
+
+    func windowDidEndLiveResize(_ notification: Notification)
+    {
+        session.sidebarWindowResizing = false
+        if let window
+        {
+            session.updateSidebarAvailableWidth(window.contentLayoutRect.width)
+        }
     }
 
     func windowWillEnterFullScreen(_ notification: Notification)

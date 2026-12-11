@@ -24,6 +24,10 @@ import WebKit
         { _, new in
             new
         }
+        report.merge(try await ReviewSidebarWidthSmoke.run(application: application))
+        { _, new in
+            new
+        }
         let restored = try await restore(application, first: first)
         report["tabSnapshotRestored"] = restored.session.state?.zoom == 1.4 && restored.session.preferences
             .bodySize == 19

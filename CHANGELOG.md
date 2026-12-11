@@ -18,6 +18,9 @@ Created: 2026
 
 ### Fixed
 
+- Remember preferred sidebar widths and restore them after temporary narrowing or collapse.
+- Keep resize persistence separate from automatic layout changes and preserve widths through sidebar tab changes.
+
 - Restore both sidebar visibility states and selected tabs per workspace or standalone file.
 - Preserve sidebar layout through mobile tab changes and reject stale native inspector transitions.
 

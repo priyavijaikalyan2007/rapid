@@ -1940,3 +1940,24 @@ Archive CRCs, original/extracted signatures, installer signature, matching symbo
 verify on both platforms. The Mac test ZIP is under ReleaseCandidate/1.1.0-198. Issue 149 is closed.
 Receipt: specs/monoleaf.sidebar-candidate198.json. Physical mobile acceptance was not repeated. No owner
 app replacement, upload, notarization, submission or deployment occurred. Issue 145 remains separate.
+
+## 11 December 2026: Remember preferred sidebar widths
+
+The owner requests width restoration and explicitly allows regular widths or collapse when space is limited,
+without losing the preferred sizes. Optional widths now accompany existing file/workspace/tab layout metadata.
+Remember Sidebar Layout includes widths. Automatic resize/presentation does not replace user preferences.
+A pure budget policy uses regular widths before temporary collapse. Wider windows recover the saved layout.
+
+Native probes use public arranged panes and user-resize notifications without replacing delegates or intercepting
+input. Resize writes debounce for 150 ms and flush on context switch or close. Native restoration waits for
+presentation/layout to settle. UIKit viewport changes preserve requested layout across compact/regular modes.
+
+Prototype runs crashed with invalid raw-subview divider indexes and synthetic framework-wide notifications.
+The corrected probe indexes arrangedSubviews and the test exercises only the app receiver. A decorative-view
+regression and automatic-resize negative case pass. Native inspector presentation readiness and divider-edge
+coordinates are covered by actual width checks. Earlier failures remain evidence, not acceptance.
+
+All nine native width cases, the workspace width switch, and eleven checks across two processes pass. Each
+phone/tablet simulator passes two focused UI cases without skips. Full checks pass 242 Core/179 renderer tests,
+four builds, source style and repository contracts. Owner scheme edit remains unchanged. Issue 150 tracks the
+fix. Clean signed local packaging follows. No owner app replacement, upload, notarization or submission occurs.

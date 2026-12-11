@@ -61,6 +61,7 @@ extension ReaderSession
 
     func openWorkspace(_ folder: URL, previous: WorkspaceRecord? = nil)
     {
+        flushSidebarWidthChanges()
         checkpoint()
         let previousGeneration = generation
         generation = UUID()

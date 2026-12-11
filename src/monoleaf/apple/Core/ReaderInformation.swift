@@ -45,7 +45,8 @@ struct ReaderInformation: Sendable
             Position and Restore Last Window Size controls. Both default off. Size only centers the saved size.
             Position only maximizes on the remembered display. Enable both to restore size and position.
             Remember Sidebar Layout is on by default. Monoleaf restores each workspace's open or closed sidebars
-            and selected tabs. Standalone files keep their own layouts. Disable this option in Reading layout to
+            and selected tabs and widths. Standalone files keep their own layouts. Smaller windows use regular
+            widths or temporary collapse without replacing preferred widths. Wider windows restore them. Disable this option in Reading layout to
             use the default panes. On iPhone, navigation stays a temporary sheet. Reader resets keep this app choice.
             Full-screen presentation does not replace the saved regular placement. If a display is unavailable, the window
             returns to a usable position on a current display.

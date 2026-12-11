@@ -29,6 +29,11 @@ final class ReaderSession: ObservableObject
     let sidebarSettings: SidebarLayoutSettings
     var restoringSidebarLayout = false
     var rememberedSidebarLayout: SidebarLayout?
+    var requestedSidebarLayout = SidebarLayout()
+    var sidebarAvailableWidth = Double.infinity
+    var sidebarWindowResizing = false
+    var sidebarWidthSaveTask: Task<Void, Never>?
+    var sidebarWidthsDirty = false
     var compactNavigation = false
     private var remoteChanges: AnyCancellable?
     var remoteSource: URL?
@@ -106,7 +111,7 @@ final class ReaderSession: ObservableObject
         {
             if showSidebar != oldValue
             {
-                sidebarLayoutDidChange()
+                sidebarLayoutDidChange(leadingVisibilityChanged: true)
             }
         }
     }
@@ -171,8 +176,8 @@ final class ReaderSession: ObservableObject
 
     private func bindAnnotations()
     {
-        annotations.sidebarLayoutChanged = { [weak self] in
-            self?.sidebarLayoutDidChange()
+        annotations.sidebarLayoutChanged = { [weak self] visibilityChanged in
+            self?.sidebarLayoutDidChange(trailingVisibilityChanged: visibilityChanged)
         }
         let attribution = attributionSettings
         annotations.identityProvider = { [weak attribution] in
@@ -252,6 +257,7 @@ final class ReaderSession: ObservableObject
     )
     {
         cancelRemoteImport()
+        flushSidebarWidthChanges()
         checkpoint()
         generation = UUID()
         let ticket = generation
@@ -498,6 +504,7 @@ final class ReaderSession: ObservableObject
 
     func close()
     {
+        flushSidebarWidthChanges()
         cancelRemoteImport()
         if var saved = state, !forgotten
         {

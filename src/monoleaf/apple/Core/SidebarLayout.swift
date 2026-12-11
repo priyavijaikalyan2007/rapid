@@ -14,6 +14,8 @@ struct SidebarLayout: Codable, Equatable, Sendable
     var rightShown = false
     var rightTab = "Annotations"
     var updatedAt = 0.0
+    var leftWidth: Double?
+    var rightWidth: Double?
 
     func normalized() -> Self
     {
@@ -25,6 +27,14 @@ struct SidebarLayout: Codable, Equatable, Sendable
         if !["Annotations", "Notes"].contains(rightTab)
         {
             value.rightTab = "Annotations"
+        }
+        value.leftWidth = leftWidth.flatMap
+        {
+            $0.isFinite ? min(420, max(250, $0)) : nil
+        }
+        value.rightWidth = rightWidth.flatMap
+        {
+            $0.isFinite ? min(480, max(260, $0)) : nil
         }
         if !updatedAt.isFinite
         {

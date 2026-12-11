@@ -27,7 +27,7 @@ final class AnnotationController: ObservableObject
         {
             if shown != oldValue
             {
-                sidebarLayoutChanged?()
+                sidebarLayoutChanged?(true)
             }
             if !shown
             {
@@ -46,12 +46,12 @@ final class AnnotationController: ObservableObject
         {
             if inspectorTab != oldValue
             {
-                sidebarLayoutChanged?()
+                sidebarLayoutChanged?(false)
             }
         }
     }
 
-    var sidebarLayoutChanged: (() -> Void)?
+    var sidebarLayoutChanged: ((Bool) -> Void)?
     @Published var annotationQuery = ""
     @Published var collapsedIDs: Set<String> = []
     @Published var commentHeights: [String: Double] = [:]

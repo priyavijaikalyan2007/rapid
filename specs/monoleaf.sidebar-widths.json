@@ -1,0 +1,132 @@
+{
+  "date": "2026-12-11",
+  "issue": 150,
+  "status": "implemented and verified",
+  "option": "Existing Remember Sidebar Layout, enabled by default",
+  "storage": "Optional leftWidth/rightWidth fields in file/workspace/tab layout metadata; no Markdown or database schema change",
+  "policy": {
+    "preferred_widths": [
+      390,
+      450
+    ],
+    "regular_widths": [
+      280,
+      320
+    ],
+    "tested_window_widths": [
+      1400,
+      1000,
+      650,
+      1400
+    ],
+    "minimum_document_budget": 322,
+    "constraint_behavior": "Use regular widths, then temporarily collapse. Retain preferred sizes and visibility and restore them when space returns."
+  },
+  "native_lifecycle": {
+    "automaticNativeResizeDoesNotReplacePreferences": true,
+    "automaticReload": true,
+    "closedSidebarsRetainSelectedTabs": true,
+    "compactNavigationPreservesRememberedLayout": true,
+    "deletedFileRecovers": true,
+    "displayCount": 2,
+    "duplicateFilenamesIndependent": true,
+    "emptyWorkspaceClearsDocument": true,
+    "explicitTabPositionOverridesCachedHistory": true,
+    "findGetsKeyboardFocus": true,
+    "firstWindowMaximizesWithoutPlacement": true,
+    "helperSubviewsDoNotChangeDividerIndexes": true,
+    "inactivePresentationDoesNotSaveClosedPanes": true,
+    "inactiveRendererReleased": true,
+    "largerWindowRestoresPreferredWidths": true,
+    "manualRefresh": true,
+    "manualReloadPreservesOldView": true,
+    "narrowWindowCollapsePreservesPreferences": true,
+    "nativeTabsGrouped": true,
+    "nativeUserDividerWidthsCaptured": true,
+    "newWorkspaceHasIndependentLayout": true,
+    "notesSurviveReplacementAndRename": true,
+    "otherTabEditsDoNotRememberTemporaryCollapse": true,
+    "passed": true,
+    "presentationDoesNotOverwritePlacement": true,
+    "presentationReturnsToRegularPlacement": true,
+    "reactivatedRenderer": true,
+    "regularWidthFallbackPreservesPreferences": true,
+    "regularWindowRestoresPlacement": true,
+    "renameRetainsIdentity": true,
+    "reopenedWindowRestoresActualDividerWidths": true,
+    "restorationDefaultsIgnoreSavedFrame": true,
+    "restoredTabLoadsOnSelection": true,
+    "restoredTabsInitiallySuspended": true,
+    "restoredTabsKeepOrder": true,
+    "restoresPositionOnlyMaximized": true,
+    "restoresSizeOnlyCentered": true,
+    "sidebarRestorationOptOutUsesDefaults": true,
+    "staleInspectorTransitionCannotOverwriteRestoredState": true,
+    "standaloneLayoutRemainsIndependent": true,
+    "standaloneOpenSidebarsAndTabsRestore": true,
+    "startCanBeSelectedAgain": true,
+    "startSelectedAfterRestore": true,
+    "tabChangesPreservePreferredWidths": true,
+    "tabSnapshotRestored": true,
+    "unavailableDisplayPlacementRecovers": true,
+    "workspaceFileSwitchPreservesPreferredWidths": true,
+    "workspaceLayoutFollowsFiles": true,
+    "workspaceReopens": true,
+    "workspaceSwitch": true,
+    "workspaceSwitchRestoresLayout": true
+  },
+  "separate_process": {
+    "write": {
+      "checks": {
+        "documentOverrideRemainsExplicit": true,
+        "existingStartRefreshesDefaults": true,
+        "passiveDismissalKeepsNewDefaults": true,
+        "regularFrameSavedBeforeExit": true
+      },
+      "passed": true,
+      "phase": "write"
+    },
+    "verify": {
+      "checks": {
+        "appDefaultsAcrossProcessRestart": true,
+        "documentSettingsAcrossProcessRestart": true,
+        "readingPositionAcrossProcessRestart": true,
+        "sidebarLayoutAcrossProcessRestart": true,
+        "sidebarWidthsAcrossProcessRestart": true,
+        "windowPlacementAcrossProcessRestart": true,
+        "windowRestorationChoicesAcrossProcessRestart": true
+      },
+      "passed": true,
+      "phase": "verify"
+    }
+  },
+  "core_tests": 242,
+  "renderer_tests": 179,
+  "native_builds": 4,
+  "source_style": "passed",
+  "repository": "passed",
+  "implementation": {
+    "user_resizes": "Only NSSplitViewUserResizeKey events replace preferred widths. Use arrangedSubviews indexes, not decorative subviews.",
+    "native_restoration": "Passive non-hit-testing/non-accessible probes preserve existing delegates. Defer preferred positions until native presentation/layout settles.",
+    "write_cost": "Debounce divider persistence for 150ms; keep latest widths in memory and flush on file/workspace switch and close.",
+    "mobile": "Adaptive viewport budgeting preserves remembered layout through compact/regular transitions. No new phone divider controls."
+  },
+  "prototype_failures": "Prototype runs crashed with invalid raw-subview divider indexes and framework-wide synthetic drag notifications. Tests now use arranged panes and exercise the app receiver directly. A dedicated decorative-subview regression passes. Earlier failures are retained, not counted as acceptance.",
+  "uploaded": false,
+  "submitted": false,
+  "owner_app_replaced": false,
+  "mobile_ui": {
+    "phone": {
+      "result": "Passed",
+      "passedTests": 2,
+      "failedTests": 0,
+      "skippedTests": 0
+    },
+    "tablet": {
+      "result": "Passed",
+      "passedTests": 2,
+      "failedTests": 0,
+      "skippedTests": 0
+    }
+  }
+}

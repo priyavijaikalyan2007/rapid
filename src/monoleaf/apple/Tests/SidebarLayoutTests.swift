@@ -48,13 +48,15 @@ struct SidebarLayoutTests
         defer { try? FileManager.default.removeItem(at: root) }
         let database = root.appendingPathComponent("workspaces.sqlite")
         let store = try WorkspaceStore(url: database)
-        let layout = SidebarLayout(
+        var layout = SidebarLayout(
             leftShown: true,
             leftTab: "History",
             rightShown: true,
             rightTab: "Notes",
             updatedAt: 4
         )
+        layout.leftWidth = 365
+        layout.rightWidth = 430
         var record = WorkspaceRecord(folder: root)
         record.sidebarLayout = layout
         try await store.remember(record)

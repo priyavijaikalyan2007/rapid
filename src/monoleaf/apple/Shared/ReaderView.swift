@@ -198,7 +198,8 @@ struct ReaderView: View
         .inspector(isPresented: session.inspectorPresentation)
         {
             AnnotationInspector(session: session, controller: annotations)
-                .inspectorColumnWidth(min: 260, ideal: 320, max: 480)
+                .inspectorColumnWidth(min: 260, ideal: session.sidebarSizing.rightWidth, max: 480)
+                .background(SidebarWidthProbe(session: session, leading: false))
         }
         #endif
         .onChange(of: appearance)
@@ -212,6 +213,14 @@ struct ReaderView: View
                 session.command(["type": "appearance", "mode": appearance])
             }
         }
+        #if os(iOS)
+        .onGeometryChange(for: Double.self, of: {
+            Double($0.size.width)
+        })
+        { width in
+            session.updateSidebarAvailableWidth(width)
+        }
+        #endif
         .onChange(of: session.showFind)
         { _, value in
             findFocused = value
@@ -341,17 +350,13 @@ struct ReaderView: View
 
     private var splitNavigation: some View
     {
-        NavigationSplitView(columnVisibility: Binding(
-            get: {
-                session.showSidebar ? .all : .detailOnly
-            },
-            set: {
-                session.showSidebar = $0 != .detailOnly
-            }
-        ))
+        NavigationSplitView(columnVisibility: session.navigationPresentation)
         {
             SidebarView(session: session, openFolder: openFolder)
-                .navigationSplitViewColumnWidth(min: 250, ideal: 280, max: 420)
+                .navigationSplitViewColumnWidth(min: 250, ideal: session.sidebarSizing.leftWidth, max: 420)
+                #if os(macOS)
+                .background(SidebarWidthProbe(session: session, leading: true))
+                #endif
         }
         detail: {
             inspectedDocument
@@ -377,7 +382,7 @@ struct ReaderView: View
                     {
                         Divider()
                         AnnotationInspector(session: session, controller: annotations)
-                            .frame(width: min(320, max(260, geometry.size.width * 0.48)))
+                            .frame(width: min(session.sidebarSizing.rightWidth, max(260, geometry.size.width * 0.48)))
                     }
                 }
             }

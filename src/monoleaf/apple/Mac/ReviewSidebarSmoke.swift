@@ -56,11 +56,17 @@ import WebKit
             rightShown: false
         )
         configure(third.session, shown: true, left: "Links", right: "Notes")
+        third.session.recordSidebarWidth(365, leading: true)
+        third.session.recordSidebarWidth(430, leading: false)
+        third.session.flushSidebarWidthChanges()
         try await workspaceSaved(third.session, folder: folder)
         let two = folder.appendingPathComponent("Two.md")
         third.session.open(two, folder: folder)
         try await loaded(third.session, file: two)
         report["workspaceLayoutFollowsFiles"] = matches(third.session, shown: true, left: "Links", right: "Notes")
+        report["workspaceFileSwitchPreservesPreferredWidths"] = third.session.rememberedSidebarLayout?
+            .leftWidth == 365 &&
+            third.session.rememberedSidebarLayout?.rightWidth == 430
         let oldInspectorBinding = third.session.inspectorPresentation
         third.session.open(file)
         try await loaded(third.session, file: file)

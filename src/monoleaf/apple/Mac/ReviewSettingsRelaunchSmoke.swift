@@ -54,6 +54,8 @@ import Foundation
             document.showSidebar = true
             document.annotations.inspectorTab = "Notes"
             document.annotations.shown = true
+            document.recordSidebarWidth(390, leading: true)
+            document.recordSidebarWidth(450, leading: false)
             document.preferences = expected
             document.state?.zoom = 1.4
             document.state?.anchor = "settings-recovery"
@@ -74,6 +76,8 @@ import Foundation
         }
         else
         {
+            checks["sidebarWidthsAcrossProcessRestart"] = document.rememberedSidebarLayout?.leftWidth == 390 &&
+                document.rememberedSidebarLayout?.rightWidth == 450
             checks["sidebarLayoutAcrossProcessRestart"] = document.showSidebar && document.section == "Links" &&
                 document.annotations.shown && document.annotations.inspectorTab == "Notes"
             checks["documentSettingsAcrossProcessRestart"] = document.preferences == expected

@@ -12,6 +12,15 @@ Created: 2026
 
 Updated on 11 December 2026.
 
+## Preferred sidebar widths
+
+Remember Sidebar Layout now includes preferred left/right widths. Constrained windows temporarily use
+regular widths or collapse without replacing preferred sizes or visibility. Wider windows restore them.
+Native user drag notifications alone replace widths. Metadata remains compatible with old records.
+Nine native width cases, workspace switching, eleven separate-process checks, two phone and two tablet
+UI cases, 242 Core/179 renderer tests, four builds, style and repository checks pass. Signed packaging
+follows under issue 150. See [the evidence](monoleaf.sidebar-widths.json).
+
 ## Sidebar restoration
 
 Both panes now restore open/closed state and selected tabs. Folder documents share a workspace layout.

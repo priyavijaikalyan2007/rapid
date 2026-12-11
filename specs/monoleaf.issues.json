@@ -1282,5 +1282,15 @@
     "progress": "completed and verified; closed before publication",
     "evidence": "specs/monoleaf.sidebar-restoration.json",
     "signed_candidate": "specs/monoleaf.sidebar-candidate198.json"
+  },
+  "sidebar_widths": {
+    "number": 150,
+    "parent": 2,
+    "related": [
+      149
+    ],
+    "url": "https://github.com/priyavijaikalyan2007/rapid/issues/150",
+    "progress": "implemented and verified; signed packaging follows",
+    "evidence": "specs/monoleaf.sidebar-widths.json"
   }
 }
