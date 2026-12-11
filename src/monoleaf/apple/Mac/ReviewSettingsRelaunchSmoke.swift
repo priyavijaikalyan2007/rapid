@@ -3,11 +3,12 @@
 // File GUID: e5c4e2d0-d99b-4604-982b-9cb92805a5f2
 // COMPONENT: Cross-process settings acceptance
 // PURPOSE: Exercise real session startup, old settings dismissal and durable reload in an isolated app domain.
+import AppKit
 import Foundation
 
 @MainActor enum ReviewSettingsRelaunchSmoke
 {
-    static func run(write: Bool) async throws -> [String: Any]
+    static func run(application: AppDelegate, write: Bool) async throws -> [String: Any]
     {
         let arguments = ProcessInfo.processInfo.arguments
         guard let index = arguments.firstIndex(of: "--settings-session"), arguments.indices.contains(index + 1),
@@ -34,7 +35,12 @@ import Foundation
             document.close()
             start.close()
         }
-        var checks: [String: Bool] = [:]
+        var checks = try await windowPlacement(
+            application: application,
+            defaults: defaults,
+            name: "Monoleaf-Process-Window-QA-\(id.uuidString)",
+            write: write
+        )
         let expected = preferences()
         if !write
         {
@@ -76,6 +82,54 @@ import Foundation
                 $0
             }
         ]
+    }
+
+    private static func windowPlacement(
+        application: AppDelegate, defaults: UserDefaults, name: String, write: Bool
+    ) async throws -> [String: Bool]
+    {
+        let controller = ReaderWindowController(application: application, windowPlacementName: name)
+        application.controllers.append(controller)
+        defer
+        {
+            controller.close()
+            if !write
+            {
+                NSWindow.removeFrame(usingName: name)
+            }
+        }
+        guard let window = controller.window, let screen = NSScreen.main
+        else
+        {
+            throw ReaderFailure.unavailable
+        }
+        if write
+        {
+            let visible = screen.visibleFrame
+            let desired = NSRect(
+                x: visible.minX + 48,
+                y: visible.minY + 42,
+                width: min(940, visible.width - 96),
+                height: min(620, visible.height - 84)
+            )
+            controller.showWindow(nil)
+            window.makeKeyAndOrderFront(nil)
+            window.setFrame(desired, display: true)
+            try await Task.sleep(for: .milliseconds(150))
+            defaults.set(NSStringFromRect(window.frame), forKey: "expected-window-frame")
+            return ["regularFrameSavedBeforeExit": UserDefaults.standard
+                .string(forKey: "NSWindow Frame \(name)") != nil]
+        }
+        guard let saved = defaults.string(forKey: "expected-window-frame")
+        else
+        {
+            throw ReaderFailure.unavailable
+        }
+        let expected = NSRectFromString(saved)
+        controller.showWindow(nil)
+        window.makeKeyAndOrderFront(nil)
+        try await Task.sleep(for: .milliseconds(150))
+        return ["windowPlacementAcrossProcessRestart": window.frame == expected]
     }
 
     private static func preferences() -> ReaderPreferences

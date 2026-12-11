@@ -19,6 +19,9 @@ final class ReaderWindowController: NSWindowController, NSWindowDelegate
     let session = ReaderSession()
     var pendingRecord: ReadingState?
     weak var application: AppDelegate?
+    private var placementName: String?
+    private var restoringWindowFrame = true
+    private var nativeFullScreenTransition = false
     private var savedFrame: NSRect?
     private var savedStyle: NSWindow.StyleMask?
     private var savedLevel: NSWindow.Level?
@@ -28,7 +31,7 @@ final class ReaderWindowController: NSWindowController, NSWindowDelegate
     private var tabSelectionObservation: NSKeyValueObservation?
     private var suspensionTask: Task<Void, Never>?
 
-    init(application: AppDelegate)
+    init(application: AppDelegate, windowPlacementName: String? = nil)
     {
         self.application = application
         let window = ReaderWindow(
@@ -38,6 +41,8 @@ final class ReaderWindowController: NSWindowController, NSWindowDelegate
             defer: false
         )
         super.init(window: window)
+        // Temporary reader runs never touch the owner's regular-window preference.
+        placementName = windowPlacementName ?? (session.settingsDefaults == nil ? nil : "Monoleaf.Reader.RegularWindow")
         window.title = "Start"
         window.minSize = NSSize(width: 650, height: 400)
         window.tabbingMode = .preferred
@@ -53,11 +58,8 @@ final class ReaderWindowController: NSWindowController, NSWindowDelegate
             }
         ))
         window.setContentSize(NSSize(width: 1120, height: 780))
-        if let screen = NSScreen.main
-        {
-            // Use a regular maximized window and preserve the menu bar and Dock.
-            window.setFrame(screen.visibleFrame, display: false)
-        }
+        restoreWindowPlacement(window)
+        restoringWindowFrame = false
         window.togglePresentation = { [weak self] in
             self?.togglePresentation()
         }
@@ -137,6 +139,7 @@ final class ReaderWindowController: NSWindowController, NSWindowDelegate
             window.setFrame(restored, display: true)
             savedFrame = nil
             savedStyle = nil
+            rememberWindowPlacement()
             return
         }
         let screen = NSScreen.screens.max
@@ -148,6 +151,7 @@ final class ReaderWindowController: NSWindowController, NSWindowDelegate
         {
             return
         }
+        rememberWindowPlacement()
         savedFrame = window.frame
         savedStyle = window.styleMask
         savedLevel = window.level
@@ -155,6 +159,77 @@ final class ReaderWindowController: NSWindowController, NSWindowDelegate
         window.level = NSWindow.Level(rawValue: NSWindow.Level.mainMenu.rawValue + 1)
         window.hidesOnDeactivate = true
         window.setFrame(screen.frame, display: true)
+    }
+
+    private func restoreWindowPlacement(_ window: NSWindow)
+    {
+        if let placementName, window.setFrameUsingName(placementName)
+        {
+            let screen = NSScreen.screens.max
+            { lhs, rhs in
+                lhs.visibleFrame.intersection(window.frame).area < rhs.visibleFrame.intersection(window.frame).area
+            } ?? NSScreen.main
+            if let screen
+            {
+                let visible = screen.visibleFrame
+                var frame = window.frame
+                frame.size.width = min(frame.width, visible.width)
+                frame.size.height = min(frame.height, visible.height)
+                frame.origin.x = max(visible.minX, min(frame.minX, visible.maxX - frame.width))
+                frame.origin.y = max(visible.minY, min(frame.minY, visible.maxY - frame.height))
+                window.setFrame(frame, display: false)
+            }
+        }
+        else if let screen = NSScreen.main
+        {
+            window.setFrame(screen.visibleFrame, display: false)
+        }
+    }
+
+    private func rememberWindowPlacement()
+    {
+        guard !restoringWindowFrame, !nativeFullScreenTransition, savedFrame == nil,
+              let placementName, let window, window.isVisible, !window.isMiniaturized,
+              !window.styleMask.contains(.fullScreen), window.styleMask.contains(.titled),
+              window.tabGroup == nil || window.tabGroup?.selectedWindow === window
+        else
+        {
+            return
+        }
+        window.saveFrame(usingName: placementName)
+    }
+
+    func windowDidMove(_ notification: Notification)
+    {
+        rememberWindowPlacement()
+    }
+
+    func windowDidResize(_ notification: Notification)
+    {
+        rememberWindowPlacement()
+    }
+
+    func windowWillEnterFullScreen(_ notification: Notification)
+    {
+        rememberWindowPlacement()
+        nativeFullScreenTransition = true
+    }
+
+    func windowWillExitFullScreen(_ notification: Notification)
+    {
+        nativeFullScreenTransition = true
+    }
+
+    func windowDidExitFullScreen(_ notification: Notification)
+    {
+        nativeFullScreenTransition = false
+        rememberWindowPlacement()
+    }
+
+    func windowDidFailToEnterFullScreen(_ window: NSWindow)
+    {
+        nativeFullScreenTransition = false
+        rememberWindowPlacement()
     }
 
     func windowShouldClose(_ sender: NSWindow) -> Bool

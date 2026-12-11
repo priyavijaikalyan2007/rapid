@@ -14,6 +14,8 @@ Created: 2026
 
 ### Fixed
 
+- Remember regular Mac window size and position after the first maximized launch.
+
 - Honor explicit table border widths, including hairlines and zero, when enhanced contrast is active.
 
 - Refresh app defaults before opening Settings in an existing Start session.

@@ -41,6 +41,9 @@ struct ReaderInformation: Sendable
             badges. Clearing viewing history keeps saved reading data in the library. Forgetting a workspace removes
             its workspace entry. Its saved file notes remain available. If file access expires, open the file or folder
             again to grant access. On Mac, View > Start Page returns to Start. On mobile, use Documents > Start Page.
+            On Mac, the first regular window opens maximized. Later launches remember its regular size and position.
+            Full-screen presentation does not replace that saved placement. If a display is unavailable, the window
+            returns to a usable position on a current display.
             """
         ),
         ReaderHelpTopic(

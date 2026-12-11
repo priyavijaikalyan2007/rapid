@@ -1860,3 +1860,18 @@ Enhanced colors and semantic/non-color cues remain. New cascade and virtual-boun
 WebKit now renders 0.5, 0 and 3 exactly at 2x, retains Teal, and keeps document identity. Full review,
 223 Core/179 renderer tests, four native builds and source/repository checks pass.
 Native window restoration is tracked separately in 147. Issue 145 remains a release blocker.
+
+## 11 December 2026: Native window placement
+
+Window placement now uses AppKit saved frames. With no saved regular frame, the window maximizes within
+the usable display. Native move/resize events save visible selected regular windows. Subsequent launches
+restore size and position and constrain unavailable-display positions to a current display. Presentation,
+native full-screen transitions, minimized state and temporary smoke/demo windows do not replace owner placement.
+No extra preference is needed for this default behavior.
+
+The unchanged always-maximized behavior fails the native round-trip regression. Five native checks now pass,
+including a shown restored window and presentation exclusion. Two fresh processes also restore the shown
+window's frame exactly while retaining app/file preferences and reading position. An initial synthetic cleanup
+crash came from a raw NSWindow release-on-close ownership conflict. The fixture now uses Swift ownership,
+and fresh runs pass. All 223 Core/179 renderer tests, four builds and source/repository checks pass.
+Evidence: specs/monoleaf.window-placement.json. Issue 145 remains an independent release blocker.

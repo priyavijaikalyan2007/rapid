@@ -16,6 +16,10 @@ import WebKit
         let first = application.createWindow(file: a, folder: a.deletingLastPathComponent())
         try await rendered(first.session, heading: "alpha")
         var report = try await tabs(application, first: first, other: b)
+        report.merge(try await windowPlacement(application: application))
+        { _, new in
+            new
+        }
         let restored = try await restore(application, first: first)
         report["tabSnapshotRestored"] = restored.session.state?.zoom == 1.4 && restored.session.preferences
             .bodySize == 19
@@ -46,6 +50,70 @@ import WebKit
             controller.close()
         }
         return report
+    }
+
+    private static func windowPlacement(application: AppDelegate) async throws -> [String: Bool]
+    {
+        let name = "Monoleaf-Window-QA-\(UUID().uuidString)"
+        defer { NSWindow.removeFrame(usingName: name) }
+        guard let screen = NSScreen.main
+        else
+        {
+            throw ReaderFailure.unavailable
+        }
+        let visible = screen.visibleFrame
+        let desired = NSRect(
+            x: visible.minX + 48,
+            y: visible.minY + 42,
+            width: min(960, visible.width - 96),
+            height: min(640, visible.height - 84)
+        )
+        let first = ReaderWindowController(application: application, windowPlacementName: name)
+        application.controllers.append(first)
+        defer { first.close() }
+        let maximized = first.window?.frame == visible
+        first.showWindow(nil)
+        first.window?.makeKeyAndOrderFront(nil)
+        first.window?.setFrame(desired, display: true)
+        try await Task.sleep(for: .milliseconds(150))
+        let regular = first.window?.frame
+        let second = ReaderWindowController(application: application, windowPlacementName: name)
+        defer { second.close() }
+        second.showWindow(nil)
+        second.window?.makeKeyAndOrderFront(nil)
+        let restored = second.window?.frame == regular
+        first.showWindow(nil)
+        first.window?.makeKeyAndOrderFront(nil)
+        first.togglePresentation()
+        try await Task.sleep(for: .milliseconds(100))
+        let duringPresentation = ReaderWindowController(application: application, windowPlacementName: name)
+        defer { duringPresentation.close() }
+        let presentationKeptRegular = duringPresentation.window?.frame == regular
+        first.togglePresentation()
+        let returned = first.window?.frame == regular
+        // AppKit must bring an old disconnected-display position back to a current screen.
+        let seed = NSWindow(contentRect: desired, styleMask: [.titled, .resizable], backing: .buffered, defer: false)
+        // Swift owns this synthetic window. Closing must not also release it through AppKit.
+        seed.isReleasedWhenClosed = false
+        defer { seed.close() }
+        seed.setFrame(NSRect(x: 100000, y: 100000, width: desired.width, height: desired.height), display: false)
+        seed.saveFrame(usingName: name)
+        let disconnected = ReaderWindowController(application: application, windowPlacementName: name)
+        defer { disconnected.close() }
+        let recovered = disconnected.window.map
+        { candidate in
+            NSScreen.screens.contains
+            {
+                $0.visibleFrame.contains(candidate.frame)
+            }
+        } ?? false
+        return [
+            "firstWindowMaximizesWithoutPlacement": maximized,
+            "regularWindowRestoresPlacement": restored,
+            "presentationDoesNotOverwritePlacement": presentationKeptRegular,
+            "presentationReturnsToRegularPlacement": returned,
+            "unavailableDisplayPlacementRecovers": recovered
+        ]
     }
 
     private static func fixture() throws -> URL

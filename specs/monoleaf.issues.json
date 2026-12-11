@@ -1260,6 +1260,7 @@
     "number": 147,
     "parent": 2,
     "url": "https://github.com/priyavijaikalyan2007/rapid/issues/147",
-    "progress": "in progress"
+    "progress": "implemented and verified",
+    "evidence": "specs/monoleaf.window-placement.json"
   }
 }

@@ -1,0 +1,57 @@
+{
+  "date": "2026-12-11",
+  "issue": 147,
+  "status": "implemented and verified",
+  "behavior": "First regular window maximizes when no saved frame exists. Later windows restore the last regular size and position, constrained to a current display.",
+  "storage": "Native AppKit saved frame in application defaults; no extra setting. Temporary smoke/demo runs ignore owner placement.",
+  "guards": [
+    "initial restoration",
+    "single-display presentation",
+    "native full-screen transitions",
+    "minimized state",
+    "inactive native tabs"
+  ],
+  "red_native": {
+    "firstWindowMaximizesWithoutPlacement": true,
+    "regularWindowRestoresPlacement": false,
+    "presentationDoesNotOverwritePlacement": false,
+    "presentationReturnsToRegularPlacement": true,
+    "unavailableDisplayPlacementRecovers": true
+  },
+  "green_native": {
+    "firstWindowMaximizesWithoutPlacement": true,
+    "regularWindowRestoresPlacement": true,
+    "presentationDoesNotOverwritePlacement": true,
+    "presentationReturnsToRegularPlacement": true,
+    "unavailableDisplayPlacementRecovers": true
+  },
+  "visible_window_cross_process": {
+    "write": {
+      "checks": {
+        "documentOverrideRemainsExplicit": true,
+        "existingStartRefreshesDefaults": true,
+        "passiveDismissalKeepsNewDefaults": true,
+        "regularFrameSavedBeforeExit": true
+      },
+      "passed": true,
+      "phase": "write"
+    },
+    "verify": {
+      "checks": {
+        "appDefaultsAcrossProcessRestart": true,
+        "documentSettingsAcrossProcessRestart": true,
+        "readingPositionAcrossProcessRestart": true,
+        "windowPlacementAcrossProcessRestart": true
+      },
+      "passed": true,
+      "phase": "verify"
+    }
+  },
+  "core_tests": 223,
+  "renderer_tests": 179,
+  "native_builds": 4,
+  "source_style": "passed",
+  "repository": "passed",
+  "test_cleanup": "Raw synthetic NSWindow uses Swift ownership; release-on-close disabled. The first cleanup crash was investigated and is not counted as acceptance.",
+  "uploaded": false
+}

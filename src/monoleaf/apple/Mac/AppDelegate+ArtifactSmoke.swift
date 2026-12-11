@@ -29,6 +29,7 @@ extension AppDelegate
                         ProcessInfo.processInfo.arguments.contains("--settings-verify-smoke")
                     {
                         report = try await ReviewSettingsRelaunchSmoke.run(
+                            application: self,
                             write: ProcessInfo.processInfo.arguments.contains("--settings-write-smoke")
                         )
                     }

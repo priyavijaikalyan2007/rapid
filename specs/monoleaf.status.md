@@ -12,6 +12,13 @@ Created: 2026
 
 Updated on 11 December 2026.
 
+## Window placement complete
+
+Regular Mac windows maximize only without a saved placement. Native frame persistence now restores the last
+regular size and position, and recovers from unavailable displays. Presentation/full-screen/minimized states
+are excluded. Five native checks and a shown-window round trip across separate processes pass. Evidence:
+[window placement](monoleaf.window-placement.json). Source/component checks pass. Local test packaging follows.
+
 ## Owner settings acceptance and border correction
 
 The owner confirms that the changed font, table-color, spacing and export-cleanup settings survive quit/relaunch.
