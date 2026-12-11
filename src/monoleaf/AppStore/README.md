@@ -12,30 +12,30 @@ The new draft includes remote Markdown/raster images, independent remote-loading
 Use metadata.json for both platform descriptions and What’s New. Use REVIEW.md for the review workflow.
 Build 187 did not pass the owner's settings acceptance. Do not upload it.
 The owner subsequently confirmed that the changed settings survive quit/relaunch. Issue 136 is closed.
-The current signed local test build is 1.1.0 build 198 from clean source 505acc8.
+The current signed local test build is 1.1.0 build 200 from clean source afe922f.
 
-Build 198 restores both sidebar visibility states and selected tabs for workspaces and standalone files.
-Remember Sidebar Layout defaults on under Reading layout and applies across documents. Optional local
-metadata remains compatible with old history, tab and workspace records. Source Markdown does not change.
-Compact sheets and inactive tabs preserve the durable layout. Stale native inspector callbacks cannot
-replace a new document's restored state. Issue 149 is closed.
+Remember Sidebar Layout now includes preferred left/right widths. Smaller windows temporarily use regular
+widths or collapse without replacing preferred sizes or visibility. Wider windows restore the preferred layout.
+Only native user-resize notifications replace widths. Persistence is debounced and flushed before switching
+contexts or closing. Existing optional payloads remain compatible and Markdown stays unchanged.
 
-Independent Restore Last Window Position and Restore Last Window Size controls from build 196 remain off
-by default. The thin-table-border correction remains included.
+Source verification passes nine actual native width cases, workspace switching, 242 Core/179 renderer tests,
+four native builds and two focused UI cases on each phone/tablet simulator. The exact signed Mac app passes
+review, artifact/copy and all eleven separate-process checks, including saved widths and window placement.
+Resumed signed lifecycle and width checks pass. Presentation now reaches its normal checks and fails only
+light/dark filename contrast under issue 145. Earlier locked-desktop timeout reports remain preserved in
+Evidence/Attempts. No failure is waived. Other release acceptance under #28/#65 remains pending.
 
-All four exact signed Mac suites pass: review, lifecycle, artifact/copy and presentation. Ten native sidebar
-cases and ten checks across separate signed app processes pass. Two current-source UI cases pass without
-skips on each phone and tablet simulator. The source passes 235 Core/179 renderer tests and four native
-builds. These checks do not establish physical execution of the exported iPhone/iPad IPA.
-Issue 145 stays open for the prior intermittent filename screenshot failure. Its cause remains unresolved.
+Issue 150's implementation is complete and tested. Its closure does not establish release acceptance.
+Physical mobile acceptance was not repeated. Independent window position/size restoration remains opt-in.
 
-Artifacts: local/release-artifacts/monoleaf/ReleaseCandidate/1.1.0-198.
-Receipt: specs/monoleaf.sidebar-candidate198.json.
-Mac ZIP: Mac/Monoleaf-1.1.0-198-macOS-test.zip. It is not notarized.
-iPhone/iPad IPA: Mobile/AppStore/Monoleaf.ipa. Physical acceptance remains pending.
+Artifacts: local/release-artifacts/monoleaf/ReleaseCandidate/1.1.0-200.
+Receipt: specs/monoleaf.sidebar-widths-candidate200.json.
+Mac ZIP: Mac/Monoleaf-1.1.0-200-macOS-test.zip. It is not notarized.
+iPhone/iPad IPA: Mobile/AppStore/Monoleaf.ipa.
 Original/extracted signatures, installer signing, ZIP/IPA CRCs, symbols and renderer source verify.
-This is a local test build. Remaining release gates are listed below. No upload, submission, notarization
-or installed owner app replacement occurred. Earlier evidence remains historical.
+This is a local test build. No upload, submission, notarization, security-setting change or installed owner app
+replacement occurred. Earlier evidence remains historical.
 
 <details>
 <summary>Historical 1.0.0 preparation and artifact observations</summary>

@@ -1961,3 +1961,26 @@ All nine native width cases, the workspace width switch, and eleven checks acros
 phone/tablet simulator passes two focused UI cases without skips. Full checks pass 242 Core/179 renderer tests,
 four builds, source style and repository contracts. Owner scheme edit remains unchanged. Issue 150 tracks the
 fix. Clean signed local packaging follows. No owner app replacement, upload, notarization or submission occurs.
+
+## 11 December 2026: Signed preferred-width test build 200
+
+Clean source afe922f produces signed Mac and iPhone/iPad exports. Review and artifact suites pass. All eleven
+signed separate-process checks pass, including both widths, app/file settings and window placement. Signatures,
+ZIP/IPA CRCs, installer signing, symbols and source metadata verify. Mac lifecycle and presentation suites time
+out before detailed reports. A lifecycle retry also times out. The desktop subsequently reports locked through
+a read-only CoreGraphics session query. Retain all failures and leave the signed window checks pending an
+unlocked desktop. No failure is waived or counted as passing. The owner was asked to unlock through the UI.
+
+Issue 150's implementation is verified by nine native source width cases, workspace and process checks, all
+platform builds and phone/tablet UI regressions. Its closure is separate from pending release acceptance in
+28/65 and the existing intermittent screenshot check 145. Build 200's test ZIP is ready for local inspection.
+No owner app replacement, upload, notarization, submission, deployment or security-setting change occurred.
+Receipt: specs/monoleaf.sidebar-widths-candidate200.json.
+
+## 11 December 2026: Resumed build 200 sidebar acceptance
+
+The owner requests continuation and reports unified Back/Forward and same-file export usability issues.
+Resumed exact signed lifecycle succeeds, including all actual width cases. Presentation reaches its normal
+checks and fails only the known light/dark filename-contrast samples under issue 145. Earlier timeout reports
+remain preserved. Strict package verification and all eleven signed process checks pass. No uploads, owner
+app replacement or security-setting changes occurred. Finish this sidebar handoff before the new tasks.

@@ -1,0 +1,137 @@
+{
+  "date": "2026-12-11",
+  "version": "1.1.0",
+  "build": 200,
+  "source": "afe922fe09714f56631d756696cc812d1a729420",
+  "source_worktree_clean": true,
+  "purpose": "Preferred sidebar widths survive reopening and temporary constrained layouts",
+  "option": "Remember Sidebar Layout includes preferred widths, default on, app-wide under Reading layout",
+  "artifacts": {
+    "mac_test": {
+      "path": "local/release-artifacts/monoleaf/ReleaseCandidate/1.1.0-200/Mac/Monoleaf-1.1.0-200-macOS-test.zip",
+      "sha256": "979eea3fd41e3254ab52c3285a4a002af98ffebf592a0c487a8b044b5b6fe297"
+    },
+    "mac_store": {
+      "path": "local/release-artifacts/monoleaf/ReleaseCandidate/1.1.0-200/Mac/AppStore/Monoleaf.pkg",
+      "sha256": "7818b174ea745fab7b60221be752f9ffba8bb27057979b2fe7a2c667b248b020"
+    },
+    "ios_store": {
+      "path": "local/release-artifacts/monoleaf/ReleaseCandidate/1.1.0-200/Mobile/AppStore/Monoleaf.ipa",
+      "sha256": "a158394da229fdacaa11eee8f8237ec6b1c93302ef1981a802a701a959b53ae4"
+    }
+  },
+  "mac_signed_suites": {
+    "review": {
+      "passed": true,
+      "report": "local/release-artifacts/monoleaf/ReleaseCandidate/1.1.0-200/Evidence/review-smoke.json"
+    },
+    "lifecycle": {
+      "passed": true,
+      "report": "local/release-artifacts/monoleaf/ReleaseCandidate/1.1.0-200/Evidence/lifecycle-smoke.json"
+    },
+    "artifacts": {
+      "passed": true,
+      "report": "local/release-artifacts/monoleaf/ReleaseCandidate/1.1.0-200/Evidence/artifact-smoke.json"
+    },
+    "presentation": {
+      "passed": false,
+      "report": "local/release-artifacts/monoleaf/ReleaseCandidate/1.1.0-200/Evidence/presentation-smoke.json"
+    }
+  },
+  "sidebar_native_checks": {
+    "standaloneOpenSidebarsAndTabsRestore": true,
+    "closedSidebarsRetainSelectedTabs": true,
+    "newWorkspaceHasIndependentLayout": true,
+    "workspaceLayoutFollowsFiles": true,
+    "standaloneLayoutRemainsIndependent": true,
+    "staleInspectorTransitionCannotOverwriteRestoredState": true,
+    "workspaceSwitchRestoresLayout": true,
+    "inactivePresentationDoesNotSaveClosedPanes": true,
+    "compactNavigationPreservesRememberedLayout": true,
+    "sidebarRestorationOptOutUsesDefaults": true
+  },
+  "width_native_checks": {
+    "nativeUserDividerWidthsCaptured": true,
+    "automaticNativeResizeDoesNotReplacePreferences": true,
+    "helperSubviewsDoNotChangeDividerIndexes": true,
+    "tabChangesPreservePreferredWidths": true,
+    "regularWidthFallbackPreservesPreferences": true,
+    "narrowWindowCollapsePreservesPreferences": true,
+    "otherTabEditsDoNotRememberTemporaryCollapse": true,
+    "largerWindowRestoresPreferredWidths": true,
+    "reopenedWindowRestoresActualDividerWidths": true
+  },
+  "tested_widths": {
+    "left": 390,
+    "right": 450,
+    "regular_left": 280,
+    "regular_right": 320
+  },
+  "signed_separate_process_settings": {
+    "write": {
+      "checks": {
+        "documentOverrideRemainsExplicit": true,
+        "existingStartRefreshesDefaults": true,
+        "passiveDismissalKeepsNewDefaults": true,
+        "regularFrameSavedBeforeExit": true
+      },
+      "passed": true,
+      "phase": "write"
+    },
+    "verify": {
+      "checks": {
+        "appDefaultsAcrossProcessRestart": true,
+        "documentSettingsAcrossProcessRestart": true,
+        "readingPositionAcrossProcessRestart": true,
+        "sidebarLayoutAcrossProcessRestart": true,
+        "sidebarWidthsAcrossProcessRestart": true,
+        "windowPlacementAcrossProcessRestart": true,
+        "windowRestorationChoicesAcrossProcessRestart": true
+      },
+      "passed": true,
+      "phase": "verify"
+    }
+  },
+  "mobile_ui": {
+    "phone": {
+      "result": "Passed",
+      "passedTests": 2,
+      "failedTests": 0,
+      "skippedTests": 0
+    },
+    "tablet": {
+      "result": "Passed",
+      "passedTests": 2,
+      "failedTests": 0,
+      "skippedTests": 0
+    }
+  },
+  "core_tests": 242,
+  "renderer_tests": 179,
+  "native_builds": 4,
+  "original_and_extracted_signatures": "passed",
+  "archive_crc": "passed",
+  "mac_installer_signature": "passed",
+  "matching_debug_symbols": {
+    "Mac": [
+      "UUID: 4DD313C6-9936-3723-93B0-CD6764F39E11",
+      "UUID: EF3D0F06-3680-32D1-9851-9A74B9A7B10F"
+    ],
+    "Mobile": [
+      "UUID: 87329054-2FA5-3B83-9019-23C6DB363CD9"
+    ]
+  },
+  "renderer_embedded_source": "passed on both platforms",
+  "mobile_device_families": [
+    "iPhone",
+    "iPad"
+  ],
+  "physical_mobile_acceptance": "not rerun on this candidate",
+  "presentation_note": "Resumed exact lifecycle and all width cases pass. Exact presentation now fails only the light/dark filename-contrast checks tracked by issue 145. Earlier locked-desktop timeouts are retained under Evidence/Attempts.",
+  "notarized": false,
+  "uploaded": false,
+  "submitted": false,
+  "installed_owner_apps_replaced": false,
+  "replaces_mac_test_build": 198,
+  "replaces_mobile_archive": 198
+}

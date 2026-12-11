@@ -19,7 +19,11 @@ regular widths or collapse without replacing preferred sizes or visibility. Wide
 Native user drag notifications alone replace widths. Metadata remains compatible with old records.
 Nine native width cases, workspace switching, eleven separate-process checks, two phone and two tablet
 UI cases, 242 Core/179 renderer tests, four builds, style and repository checks pass. Signed packaging
-follows under issue 150. See [the evidence](monoleaf.sidebar-widths.json).
+is available as build 200. Signatures, symbols, integrity, embedded source, all signed lifecycle/width cases
+and eleven signed separate-process checks pass. Resumed presentation fails only the light/dark filename
+contrast checks in issue 145. Earlier locked-desktop timeouts remain in Evidence/Attempts. Issue 150's
+implementation is closed. See [source evidence](monoleaf.sidebar-widths.json) and
+[build 200](monoleaf.sidebar-widths-candidate200.json).
 
 ## Sidebar restoration
 

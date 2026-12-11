@@ -1290,7 +1290,9 @@
       149
     ],
     "url": "https://github.com/priyavijaikalyan2007/rapid/issues/150",
-    "progress": "implemented and verified; signed packaging follows",
-    "evidence": "specs/monoleaf.sidebar-widths.json"
+    "progress": "completed and verified; closed before publication",
+    "evidence": "specs/monoleaf.sidebar-widths.json",
+    "signed_candidate": "specs/monoleaf.sidebar-widths-candidate200.json",
+    "signed_window_acceptance": "Resumed exact lifecycle and all width checks pass. Filename-contrast presentation failure remains open in issue 145."
   }
 }
