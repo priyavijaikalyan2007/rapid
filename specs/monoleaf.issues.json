@@ -1265,5 +1265,13 @@
     "progress": "completed and verified; closed before publication",
     "evidence": "specs/monoleaf.window-placement.json",
     "signed_candidate": "specs/monoleaf.border-window-candidate194.json"
+  },
+  "window_restoration_options": {
+    "number": 148,
+    "parent": 2,
+    "url": "https://github.com/priyavijaikalyan2007/rapid/issues/148",
+    "progress": "implemented and verified; signed packaging follows",
+    "evidence": "specs/monoleaf.window-options.json",
+    "supersedes": 147
   }
 }

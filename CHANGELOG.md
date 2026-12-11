@@ -12,6 +12,10 @@ Created: 2026
 
 ## 11 December 2026
 
+### Changed
+
+- Make Mac window position and size restoration separate opt-in settings. Both default off, so launches maximize.
+
 ### Fixed
 
 - Remember regular Mac window size and position after the first maximized launch.

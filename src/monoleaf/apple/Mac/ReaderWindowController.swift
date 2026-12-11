@@ -16,7 +16,7 @@ import WebKit
 @MainActor
 final class ReaderWindowController: NSWindowController, NSWindowDelegate
 {
-    let session = ReaderSession()
+    let session: ReaderSession
     var pendingRecord: ReadingState?
     weak var application: AppDelegate?
     private var placementName: String?
@@ -31,8 +31,11 @@ final class ReaderWindowController: NSWindowController, NSWindowDelegate
     private var tabSelectionObservation: NSKeyValueObservation?
     private var suspensionTask: Task<Void, Never>?
 
-    init(application: AppDelegate, windowPlacementName: String? = nil)
+    init(
+        application: AppDelegate, windowPlacementName: String? = nil, windowPlacementDefaults: UserDefaults? = nil
+    )
     {
+        session = ReaderSession(defaults: windowPlacementDefaults)
         self.application = application
         let window = ReaderWindow(
             contentRect: NSRect(x: 100, y: 100, width: 1120, height: 780),
@@ -163,27 +166,41 @@ final class ReaderWindowController: NSWindowController, NSWindowDelegate
 
     private func restoreWindowPlacement(_ window: NSWindow)
     {
-        if let placementName, window.setFrameUsingName(placementName)
+        guard let main = NSScreen.main
+        else
         {
-            let screen = NSScreen.screens.max
-            { lhs, rhs in
-                lhs.visibleFrame.intersection(window.frame).area < rhs.visibleFrame.intersection(window.frame).area
-            } ?? NSScreen.main
-            if let screen
-            {
-                let visible = screen.visibleFrame
-                var frame = window.frame
-                frame.size.width = min(frame.width, visible.width)
-                frame.size.height = min(frame.height, visible.height)
-                frame.origin.x = max(visible.minX, min(frame.minX, visible.maxX - frame.width))
-                frame.origin.y = max(visible.minY, min(frame.minY, visible.maxY - frame.height))
-                window.setFrame(frame, display: false)
-            }
+            return
         }
-        else if let screen = NSScreen.main
+        let settings = session.windowPlacementSettings
+        guard settings.restorePosition || settings.restoreSize,
+              let placementName, window.setFrameUsingName(placementName)
+        else
         {
-            window.setFrame(screen.visibleFrame, display: false)
+            window.setFrame(main.visibleFrame, display: false)
+            return
         }
+        let saved = window.frame
+        let screen = settings.restorePosition ? NSScreen.screens.max
+        { lhs, rhs in
+            lhs.visibleFrame.intersection(saved).area < rhs.visibleFrame.intersection(saved).area
+        } ?? main : main
+        window.setFrame(restoredFrame(saved, visible: screen.visibleFrame), display: false)
+    }
+
+    private func restoredFrame(_ saved: NSRect, visible: NSRect) -> NSRect
+    {
+        let settings = session.windowPlacementSettings
+        var frame = visible
+        if settings.restoreSize
+        {
+            frame.size.width = min(saved.width, visible.width)
+            frame.size.height = min(saved.height, visible.height)
+        }
+        frame.origin.x = settings.restorePosition ? saved.minX : visible.midX - frame.width / 2
+        frame.origin.y = settings.restorePosition ? saved.minY : visible.midY - frame.height / 2
+        frame.origin.x = max(visible.minX, min(frame.minX, visible.maxX - frame.width))
+        frame.origin.y = max(visible.minY, min(frame.minY, visible.maxY - frame.height))
+        return frame
     }
 
     private func rememberWindowPlacement()

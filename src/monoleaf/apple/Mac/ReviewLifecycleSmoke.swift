@@ -55,7 +55,16 @@ import WebKit
     private static func windowPlacement(application: AppDelegate) async throws -> [String: Bool]
     {
         let name = "Monoleaf-Window-QA-\(UUID().uuidString)"
-        defer { NSWindow.removeFrame(usingName: name) }
+        guard let defaults = UserDefaults(suiteName: name)
+        else
+        {
+            throw ReaderFailure.unavailable
+        }
+        defer
+        {
+            NSWindow.removeFrame(usingName: name)
+            defaults.removePersistentDomain(forName: name)
+        }
         guard let screen = NSScreen.main
         else
         {
@@ -68,7 +77,9 @@ import WebKit
             width: min(960, visible.width - 96),
             height: min(640, visible.height - 84)
         )
-        let first = ReaderWindowController(application: application, windowPlacementName: name)
+        let first = ReaderWindowController(
+            application: application, windowPlacementName: name, windowPlacementDefaults: defaults
+        )
         application.controllers.append(first)
         defer { first.close() }
         let maximized = first.window?.frame == visible
@@ -77,7 +88,33 @@ import WebKit
         first.window?.setFrame(desired, display: true)
         try await Task.sleep(for: .milliseconds(150))
         let regular = first.window?.frame
-        let second = ReaderWindowController(application: application, windowPlacementName: name)
+        let disabled = ReaderWindowController(
+            application: application, windowPlacementName: name, windowPlacementDefaults: defaults
+        )
+        defer { disabled.close() }
+        let defaultsIgnoreSaved = disabled.window?.frame == visible
+        first.session.windowPlacementSettings.restoreSize = true
+        let sizeOnly = ReaderWindowController(
+            application: application, windowPlacementName: name, windowPlacementDefaults: defaults
+        )
+        defer { sizeOnly.close() }
+        // AppKit rounds the origin to a native point without changing saved dimensions.
+        let restoresSizeOnly = sizeOnly.window.map
+        { window in
+            window.frame.size == desired.size && abs(window.frame.midX - visible.midX) <= 0.5 &&
+                abs(window.frame.midY - visible.midY) <= 0.5
+        } ?? false
+        first.session.windowPlacementSettings.restoreSize = false
+        first.session.windowPlacementSettings.restorePosition = true
+        let positionOnly = ReaderWindowController(
+            application: application, windowPlacementName: name, windowPlacementDefaults: defaults
+        )
+        defer { positionOnly.close() }
+        let restoresPositionOnly = positionOnly.window?.frame == visible
+        first.session.windowPlacementSettings.restoreSize = true
+        let second = ReaderWindowController(
+            application: application, windowPlacementName: name, windowPlacementDefaults: defaults
+        )
         defer { second.close() }
         second.showWindow(nil)
         second.window?.makeKeyAndOrderFront(nil)
@@ -86,7 +123,9 @@ import WebKit
         first.window?.makeKeyAndOrderFront(nil)
         first.togglePresentation()
         try await Task.sleep(for: .milliseconds(100))
-        let duringPresentation = ReaderWindowController(application: application, windowPlacementName: name)
+        let duringPresentation = ReaderWindowController(
+            application: application, windowPlacementName: name, windowPlacementDefaults: defaults
+        )
         defer { duringPresentation.close() }
         let presentationKeptRegular = duringPresentation.window?.frame == regular
         first.togglePresentation()
@@ -98,7 +137,9 @@ import WebKit
         defer { seed.close() }
         seed.setFrame(NSRect(x: 100000, y: 100000, width: desired.width, height: desired.height), display: false)
         seed.saveFrame(usingName: name)
-        let disconnected = ReaderWindowController(application: application, windowPlacementName: name)
+        let disconnected = ReaderWindowController(
+            application: application, windowPlacementName: name, windowPlacementDefaults: defaults
+        )
         defer { disconnected.close() }
         let recovered = disconnected.window.map
         { candidate in
@@ -110,6 +151,9 @@ import WebKit
         return [
             "firstWindowMaximizesWithoutPlacement": maximized,
             "regularWindowRestoresPlacement": restored,
+            "restorationDefaultsIgnoreSavedFrame": defaultsIgnoreSaved,
+            "restoresSizeOnlyCentered": restoresSizeOnly,
+            "restoresPositionOnlyMaximized": restoresPositionOnly,
             "presentationDoesNotOverwritePlacement": presentationKeptRegular,
             "presentationReturnsToRegularPlacement": returned,
             "unavailableDisplayPlacementRecovers": recovered

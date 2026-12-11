@@ -25,6 +25,7 @@ final class ReaderSession: ObservableObject
 {
     let remoteSettings: RemoteContentSettings
     let attributionSettings: AnnotationAttributionSettings
+    let windowPlacementSettings: WindowPlacementSettings
     private var remoteChanges: AnyCancellable?
     var remoteSource: URL?
     var remoteImageDirectory: URL
@@ -135,6 +136,7 @@ final class ReaderSession: ObservableObject
         settingsDefaults = defaults ?? (temporary ? nil : UserDefaults.standard)
         remoteSettings = RemoteContentSettings(defaults: settingsDefaults)
         attributionSettings = AnnotationAttributionSettings(defaults: settingsDefaults)
+        windowPlacementSettings = WindowPlacementSettings(defaults: settingsDefaults)
         configureStore(base: base, failure: failure)
         observeRemoteSettings()
         refreshHistory()

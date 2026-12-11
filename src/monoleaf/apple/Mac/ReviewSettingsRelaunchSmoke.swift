@@ -88,7 +88,16 @@ import Foundation
         application: AppDelegate, defaults: UserDefaults, name: String, write: Bool
     ) async throws -> [String: Bool]
     {
-        let controller = ReaderWindowController(application: application, windowPlacementName: name)
+        let settings = WindowPlacementSettings(defaults: defaults)
+        let retained = settings.restorePosition && settings.restoreSize
+        if write
+        {
+            settings.restorePosition = true
+            settings.restoreSize = true
+        }
+        let controller = ReaderWindowController(
+            application: application, windowPlacementName: name, windowPlacementDefaults: defaults
+        )
         application.controllers.append(controller)
         defer
         {
@@ -129,7 +138,10 @@ import Foundation
         controller.showWindow(nil)
         window.makeKeyAndOrderFront(nil)
         try await Task.sleep(for: .milliseconds(150))
-        return ["windowPlacementAcrossProcessRestart": window.frame == expected]
+        return [
+            "windowPlacementAcrossProcessRestart": window.frame == expected,
+            "windowRestorationChoicesAcrossProcessRestart": retained
+        ]
     }
 
     private static func preferences() -> ReaderPreferences

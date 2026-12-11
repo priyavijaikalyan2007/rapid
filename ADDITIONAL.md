@@ -30,6 +30,9 @@ Keep Prepare output bounded, scenario-specific, and independently validated.
 Use fixed preparation phrases for labeled fallback. Preserve on-device processing and the absence of model tools.
 Keep existing source paths. Do not create or move application structure during an instruction update.
 Use native platform themes, colors, components, and interaction guidance for native applications.
+For Monoleaf, expose user-facing behavior choices as settings when users can reasonably prefer either behavior.
+The owner explicitly requires independent opt-in restoration of Mac window position and size. Both default off.
+
 Use on-device processing and AI. Optional licensed resource downloads do not authorize uploads of user content.
 The website's existing external theme and website-only analytics remain separate from native application behavior.
 

@@ -12,6 +12,16 @@ Created: 2026
 
 Updated on 11 December 2026.
 
+## Opt-in window restoration
+
+The owner supersedes build 194's automatic restoration. Settings > Reading layout on Mac now offers
+Restore Last Window Position and Restore Last Window Size. Both default off, even with an existing saved
+frame. Size only centers saved dimensions on the main display. Position only maximizes on the remembered
+display. Both on restore the saved frame within a current display. Preferences apply across documents.
+Eight native window checks, nine checks across two processes, 227 Core/179 renderer tests, four builds,
+source style and repository checks pass. Signed local packaging follows. Evidence:
+[window options](monoleaf.window-options.json). Issue 148 tracks this refinement.
+
 ## Signed test build 194
 
 Clean-source a5783b1 exports for Mac and iPhone/iPad verify. All four exact signed Mac suites pass,

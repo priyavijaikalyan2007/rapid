@@ -1888,3 +1888,21 @@ The earlier filename screenshot failure is intermittent. Its cause remains unres
 This passing run does not close that issue or waive the remaining release gates. Mobile settings UI evidence
 comes from build 191, not a new physical 194 run. The signed test ZIP is under ReleaseCandidate/1.1.0-194.
 No owner app replacement, upload, submission, notarization or deployment occurred.
+
+## 11 December 2026: Independent window restoration choices
+
+The owner corrects the previous automatic choice: offer Restore Last Window Position and Restore Last Window
+Size. Both default off, so ordinary launches maximize after a user resizes or moves a window. The controls
+belong to app-wide Mac Settings > Reading layout and stay separate from file overrides and reader resets.
+Issue 148 supersedes the automatic behavior in 147. Size only centers saved dimensions on the main display.
+Position only maximizes on the remembered display. Both on restore the saved frame within a current display.
+
+A native failing regression demonstrates that the prior code restores saved geometry with no opt-in. New
+Core contracts cover all four persistent combinations and synchronization across settings sessions. Native
+acceptance covers the default, independent modes, full restoration, presentation and missing displays. The
+centered-size test exposed AppKit rounding an origin from 551.5 to 551 points. It requires exact dimensions
+and allows at most half a point of centering error. This preserves the intended centered native behavior.
+
+All eight native window cases and nine separate-process checks pass. Full validation passes 227 Core and
+179 renderer tests, four native builds, source style and repository checks. The owner scheme edit remains
+unchanged. Prepare a clean signed Mac test build after the source commit. Store release gates stay separate.

@@ -45,8 +45,11 @@ extension ReaderSettings
         }
     }
 
-    var readingLayoutSection: some View
+    @ViewBuilder var readingLayoutSection: some View
     {
+        #if os(macOS)
+        WindowPlacementOptions(settings: session.windowPlacementSettings)
+        #endif
         Section("Reading layout")
         {
             Toggle("Automatically reload changed files", isOn: $session.preferences.autoReload)

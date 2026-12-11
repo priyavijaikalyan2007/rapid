@@ -5,6 +5,8 @@
 
 # Table borders and window placement
 
+The automatic window choice below is superseded by [window restoration options](monoleaf.window-options.plan.md).
+
 The owner confirms that build 191 retains note/annotation fonts, first-column emphasis, table colors,
 character spacing, document width and Ask Every Time cleanup across quit/relaunch. Close persistence
 acceptance 136 with that evidence. Track the ineffective 0.5 px table border separately.
