@@ -1,0 +1,74 @@
+{
+  "date": "2026-12-11",
+  "issue": 146,
+  "status": "implemented and verified",
+  "cause": "Enhanced-contrast CSS silently forced table border widths to at least 2px. Explicit width controls now remain authoritative.",
+  "red_native": {
+    "passed": false,
+    "sameDocumentEpoch": true,
+    "samples": [
+      {
+        "dpr": 2,
+        "enhanced": true,
+        "inner": 2,
+        "outer": 2,
+        "requested": 0.5,
+        "tealApplied": true
+      },
+      {
+        "dpr": 2,
+        "enhanced": true,
+        "inner": 2,
+        "outer": 2,
+        "requested": 0,
+        "tealApplied": true
+      },
+      {
+        "dpr": 2,
+        "enhanced": true,
+        "inner": 3,
+        "outer": 3,
+        "requested": 3,
+        "tealApplied": true
+      }
+    ]
+  },
+  "green_native": {
+    "passed": true,
+    "sameDocumentEpoch": true,
+    "samples": [
+      {
+        "dpr": 2,
+        "enhanced": true,
+        "inner": 0.5,
+        "outer": 0.5,
+        "requested": 0.5,
+        "tealApplied": true
+      },
+      {
+        "dpr": 2,
+        "enhanced": true,
+        "inner": 0,
+        "outer": 0,
+        "requested": 0,
+        "tealApplied": true
+      },
+      {
+        "dpr": 2,
+        "enhanced": true,
+        "inner": 3,
+        "outer": 3,
+        "requested": 3,
+        "tealApplied": true
+      }
+    ]
+  },
+  "unit_cascade": "0, 0.5 and 3 px plus virtual table boundary edges pass",
+  "native_review": "passed",
+  "core_tests": 223,
+  "renderer_tests": 179,
+  "native_builds": 4,
+  "source_style": "passed",
+  "repository": "passed",
+  "uploaded": false
+}

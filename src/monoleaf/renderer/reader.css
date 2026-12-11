@@ -180,10 +180,4 @@ th,td { border: 0 solid var(--palette-tableBorder, GrayText); }
     outline: 1px dashed currentColor;
     text-decoration: underline;
 }
-.monoleaf-enhanced-contrast.monoleaf-table-inner table tr > :not(:last-child)
-{ border-right-width: max(2px, var(--table-border-width, 1px)); }
-.monoleaf-enhanced-contrast.monoleaf-table-inner table tr:not(:last-child) > *,
-.monoleaf-enhanced-contrast.monoleaf-table-inner table thead > tr:last-child > *
-{ border-bottom-width: max(2px, var(--table-border-width, 1px)); }
-.monoleaf-enhanced-contrast.monoleaf-table-outer table
-{ border-width: max(2px, var(--table-border-width, 1px)); }
+/* Explicit border widths remain authoritative, including hairlines and zero, in every contrast mode. */

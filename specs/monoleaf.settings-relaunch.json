@@ -1,7 +1,7 @@
 {
   "date": "2026-12-11",
   "issue": 136,
-  "status": "specific regressions corrected; original owner report remains open pending exact context and acceptance",
+  "status": "owner accepted settings persistence after the build 191 handoff",
   "reported_build": 187,
   "fixes": [
     "Refresh defaults before presenting Settings on an existing empty Start session",
@@ -73,5 +73,18 @@
     "issue": 145,
     "description": "Light/dark filename screenshot checks failed; not waived"
   },
-  "native_settings_contracts": 7
+  "native_settings_contracts": 7,
+  "owner_confirmation": {
+    "date": "2026-12-11",
+    "preserved": [
+      "notes and annotation fonts",
+      "first column emphasis",
+      "table border color Teal",
+      "header background Green and text Blue",
+      "character spacing 0.02em",
+      "line width",
+      "Ask Every Time export cleanup"
+    ],
+    "separate_border_rendering_bug": 146
+  }
 }

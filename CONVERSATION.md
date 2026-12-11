@@ -1849,3 +1849,14 @@ and embedded renderer source pass. The receipt preserves the failed suite and pe
 Issue 136 stays open because the installed 187 Start-only font restart did not reproduce every reported
 reset path. Existing per-file precedence remains unchanged and the owner's exact context is pending.
 No installed owner app was replaced and nothing was uploaded, submitted or notarized.
+
+## 11 December 2026: Owner accepts settings and reports thin borders/window placement
+
+Owner input: "ok. Here are the exact settings I changed: Fonts) Changed notes and annotations fonts. Tables) Enabled first column emphasis, changed border width to 0.5px and changed its color to Teal. Changed header row background to Green and text to Blue. Text Size) Changed character spacing to 0.02em and line width. Annotations) Set clear exported data opton to Ask Every Time. Of all these settings, border size for tables didn't take effect at all. Everything else changed correctly and when I quite and restarted, they were preserved too. But, I found another bug too: window position and size is not remembered. Should we offer an option for that? I know I asked you to start the app maximized; that's OK for the first time but if the user ever changes size or location, we should preserve and load that next time. WDYT?"
+
+Closed persistence issue 136 with the owner's exact acceptance. Reproduced border issue 146 in actual
+WebKit: enhanced contrast renders requested 0.5 and 0 px as 2 px. Remove only the silent width minimum.
+Enhanced colors and semantic/non-color cues remain. New cascade and virtual-boundary tests pass. Native
+WebKit now renders 0.5, 0 and 3 exactly at 2x, retains Teal, and keeps document identity. Full review,
+223 Core/179 renderer tests, four native builds and source/repository checks pass.
+Native window restoration is tracked separately in 147. Issue 145 remains a release blocker.

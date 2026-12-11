@@ -1180,7 +1180,7 @@
       "id": 6922373292,
       "url": "https://github.com/priyavijaikalyan2007/rapid/issues/136",
       "parent": 112,
-      "progress": "reopened after owner report on build 187; specific fixes verified; exact context and acceptance pending",
+      "progress": "closed after explicit owner persistence acceptance on 11 December 2026",
       "evidence": "specs/monoleaf.settings-relaunch.json"
     },
     "palettes": {
@@ -1248,5 +1248,18 @@
     "parent": 2,
     "progress": "open; failed native presentation checks are a release blocker",
     "evidence": "specs/monoleaf.settings-relaunch-candidate191.json"
+  },
+  "thin_table_borders": {
+    "number": 146,
+    "parent": 112,
+    "url": "https://github.com/priyavijaikalyan2007/rapid/issues/146",
+    "progress": "implemented and verified",
+    "evidence": "specs/monoleaf.thin-borders.json"
+  },
+  "window_placement": {
+    "number": 147,
+    "parent": 2,
+    "url": "https://github.com/priyavijaikalyan2007/rapid/issues/147",
+    "progress": "in progress"
   }
 }

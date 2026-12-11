@@ -21,7 +21,9 @@ import WebKit
         try await waitDOM(view, "!!document.querySelector('table[data-table-key]')")
         session.command(["type": "find", "query": "Value 19999"])
         try await waitDOM(view, "[...document.querySelectorAll('td')].some(x=>x.textContent==='Value 19999')")
+        let borders = try await borderAppearance(session: session, view: view)
         var report = try await geometry(view)
+        report["explicitBorderWidths"] = borders
         report["completeGridCopy"] = try await copyGrid(session, view: view, expected: csv)
         report["sourceUnchanged"] = try String(contentsOf: source, encoding: .utf8) == original
         report["rows"] = 20000
@@ -38,8 +40,73 @@ import WebKit
         .allSatisfy
         {
             report[$0] as? Bool == true
-        } && printReport["passed"] as? Bool == true
+        } && printReport["passed"] as? Bool == true && borders["passed"] as? Bool == true
         return report
+    }
+
+    private static func borderAppearance(session: ReaderSession, view: WKWebView) async throws -> [String: Any]
+    {
+        let original = session.preferences
+        let epoch = session.documentEpoch
+        defer { session.preferences = original }
+        session.preferences.palette.lightEnhancedContrast = true
+        session.preferences.palette.darkEnhancedContrast = true
+        session.preferences.palette.set(role: .tableBorder, choice: "teal", dark: false)
+        session.preferences.palette.set(role: .tableBorder, choice: "teal", dark: true)
+        var samples: [[String: Any]] = []
+        for width in [0.5, 0, 3]
+        {
+            session.preferences.tableAppearance.borderWidth = width
+            session.preferences.tableAppearance.innerBorders = true
+            session.preferences.tableAppearance.outerBorders = true
+            try await waitDOM(
+                view,
+                "parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--table-border-width'))===\(width)"
+            )
+            guard let sample = try await view.evaluateJavaScript("""
+                (()=>{
+                    const table=document.querySelector('table');
+                    const cell=table.querySelector('th');
+                    const colorProbe=document.createElement('span');
+                    colorProbe.style.color='var(--palette-tableBorder)';document.body.append(colorProbe);
+                    const expectedColor=getComputedStyle(colorProbe).color;colorProbe.remove();
+                    return { requested: \(width), dpr: devicePixelRatio,
+                        enhanced: document.body.classList.contains('monoleaf-enhanced-contrast'),
+                        outer:parseFloat(getComputedStyle(table).borderLeftWidth),
+                        inner:parseFloat(getComputedStyle(cell).borderRightWidth),
+                        tealApplied:getComputedStyle(cell).borderRightColor===expectedColor };
+                })()
+                """) as? [String: Any]
+            else
+            {
+                throw ReaderFailure.unavailable
+            }
+            samples.append(sample)
+        }
+        let passed = samples.allSatisfy
+        { sample in
+            guard let requested = sample["requested"] as? Double,
+                  let outer = sample["outer"] as? Double, let inner = sample["inner"] as? Double,
+                  sample["enhanced"] as? Bool == true, sample["tealApplied"] as? Bool == true
+            else
+            {
+                return false
+            }
+            if requested == 0
+            {
+                return outer == 0 && inner == 0
+            }
+            if requested == 0.5
+            {
+                return outer > 0 && outer <= 1 && inner > 0 && inner <= 1
+            }
+            return abs(outer - requested) < 0.01 && abs(inner - requested) < 0.01
+        }
+        return [
+            "samples": samples,
+            "sameDocumentEpoch": epoch == session.documentEpoch,
+            "passed": passed && epoch == session.documentEpoch
+        ]
     }
 
     private static func copyGrid(_ session: ReaderSession, view: WKWebView, expected: String) async throws -> Bool

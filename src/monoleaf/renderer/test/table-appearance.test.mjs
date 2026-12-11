@@ -77,3 +77,28 @@ test('header colors can be disabled independently and old preferences keep them 
     assert.equal(dom.window.getComputedStyle(header).color, 'rgb(18, 52, 86)');
     dom.window.close();
 });
+
+test('enhanced contrast respects explicit thin, zero and thick borders and virtual table boundaries', () => {
+    const sourceCSS = readFileSync(new URL('../reader.css', import.meta.url), 'utf8');
+    for (const width of [0, 0.5, 3])
+    {
+        // jsdom does not resolve CSS custom properties. Resolve inputs before testing the actual cascade.
+        const css = sourceCSS.replace(/var\((--[\w-]+),\s*([^()]+)\)/g,
+            (_, property, fallback) => property === '--table-border-width' ? `${width}px` : fallback);
+        const dom = new JSDOM(`<style>${css}</style><table><thead><tr><th>A</th><th>B</th></tr></thead>
+            <tbody><tr><td>One</td><td>Two</td></tr><tr><td>Three</td><td>Four</td></tr></tbody></table>
+            <table data-table-start="false" data-table-end="false"><tbody><tr><td>Continuation</td></tr></tbody></table>`);
+        const doc = dom.window.document;
+        applyTableAppearance(doc, { borderWidth: width });
+        applyPalette(doc, {}, false, true);
+        const style = element => dom.window.getComputedStyle(element);
+        assert.equal(style(doc.querySelector('th')).borderRightWidth, `${width}px`);
+        assert.equal(style(doc.querySelector('th')).borderBottomWidth, `${width}px`);
+        assert.equal(style(doc.querySelector('td')).borderBottomWidth, `${width}px`);
+        assert.equal(style(doc.querySelector('table')).borderTopWidth, `${width}px`);
+        const continuation = style(doc.querySelector('table[data-table-start="false"]'));
+        assert.equal(continuation.borderTopWidth, '0px');
+        assert.equal(continuation.borderBottomWidth, '0px');
+        dom.window.close();
+    }
+});

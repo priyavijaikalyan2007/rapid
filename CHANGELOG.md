@@ -14,6 +14,8 @@ Created: 2026
 
 ### Fixed
 
+- Honor explicit table border widths, including hairlines and zero, when enhanced contrast is active.
+
 - Refresh app defaults before opening Settings in an existing Start session.
 - Dismiss Settings without overwriting newer defaults with untouched values from an older session.
 - Load reader preferences even when reading-history storage is unavailable.

@@ -12,6 +12,16 @@ Created: 2026
 
 Updated on 11 December 2026.
 
+## Owner settings acceptance and border correction
+
+The owner confirms that the changed font, table-color, spacing and export-cleanup settings survive quit/relaunch.
+Issue 136 is closed. The separate 0.5 px border problem was reproduced as an enhanced-contrast override.
+Its correction passes actual WebKit, cascade and virtual-boundary checks under issue 146. Counts now stand
+at 223 Core and 179 renderer tests, with four native builds and full native review passing. Window placement
+is in progress under issue 147. The filename screenshot release gate in issue 145 remains open.
+
+Earlier dated sections below retain the evidence and limits from each previous checkpoint.
+
 ## Settings test build 191
 
 Signed build 191 from source e9f6313 is available for settings verification. The exact signed Mac app passes
