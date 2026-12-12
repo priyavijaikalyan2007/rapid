@@ -8,6 +8,54 @@ import XCTest
 @MainActor
 final class MobileSettingsUITests: XCTestCase
 {
+    func testExportChoicesSurviveCancelAndRelaunch() throws
+    {
+        continueAfterFailure = false
+        let app = XCUIApplication()
+        app.launchArguments = ["--smoke-test", "--mobile-ui-test", "--mobile-test-session", UUID().uuidString]
+        app.launch()
+        openReadingExport(in: app)
+        app.switches["export-notes"].coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5)).tap()
+        app.switches["export-timestamps"].coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5)).tap()
+        chooseExport("export-destination", choice: "Annotated document copy", in: app)
+        chooseExport("export-layout", choice: "Inline after highlighted blocks", in: app)
+        app.buttons["Cancel"].tap()
+        openReadingExport(in: app)
+        XCTAssertEqual(app.switches["export-notes"].value as? String, "0")
+        app.terminate()
+        app.launch()
+        openReadingExport(in: app)
+        XCTAssertEqual(app.switches["export-notes"].value as? String, "0")
+        XCTAssertEqual(app.switches["export-timestamps"].value as? String, "1")
+        let destination = app.descendants(matching: .any).matching(identifier: "export-destination").firstMatch
+        XCTAssertTrue(destination.label
+            .contains("Annotated document copy") || (destination.value as? String) == "Annotated document copy")
+        let layout = app.descendants(matching: .any).matching(identifier: "export-layout").firstMatch
+        XCTAssertTrue(layout.label
+            .contains("Inline after highlighted blocks") || (layout.value as? String) ==
+            "Inline after highlighted blocks")
+        app.buttons["Cancel"].tap()
+    }
+
+    private func openReadingExport(in app: XCUIApplication)
+    {
+        XCTAssertTrue(app.webViews.staticTexts["Mobile first document"].waitForExistence(timeout: 15))
+        app.buttons["Document Actions"].tap()
+        app.buttons["Export and Print"].tap()
+        app.buttons["Export Reading Data…"].tap()
+        XCTAssertTrue(app.buttons["Cancel"].waitForExistence(timeout: 5))
+    }
+
+    private func chooseExport(_ identifier: String, choice: String, in app: XCUIApplication)
+    {
+        let picker = app.descendants(matching: .any).matching(identifier: identifier).firstMatch
+        reveal(picker, in: app)
+        picker.tap()
+        let option = app.descendants(matching: .any).matching(identifier: choice).firstMatch
+        XCTAssertTrue(option.waitForExistence(timeout: 5))
+        option.tap()
+    }
+
     func testSectionGutterPersistsAcrossLaunches() throws
     {
         continueAfterFailure = false

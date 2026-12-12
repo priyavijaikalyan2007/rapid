@@ -63,6 +63,7 @@ extension AppDelegate
         {
             return
         }
+        let options = session.preferences.exportOptions
         Task
         {
             guard await session.annotations.drain()
@@ -72,13 +73,13 @@ extension AppDelegate
             }
             do
             {
-                try await writeReadingData(session, source: source, destination: source)
+                try await writeReadingData(session, source: source, destination: source, options: options)
             }
             catch
             {
                 if requiresWriteGrant(error)
                 {
-                    authorizeCurrentExport(session, source: source)
+                    authorizeCurrentExport(session, source: source, options: options)
                 }
                 else
                 {
@@ -95,6 +96,7 @@ extension AppDelegate
         {
             return
         }
+        let options = session.preferences.exportOptions
         Task
         {
             guard await session.annotations.drain()
@@ -102,7 +104,7 @@ extension AppDelegate
             {
                 return
             }
-            chooseExport(session, source: source)
+            chooseExport(session, source: source, options: options)
         }
     }
 

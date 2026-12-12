@@ -5,7 +5,7 @@
 // PURPOSE: Select display/export fields independently of persistent annotation identity.
 import Foundation
 
-struct AnnotationMetadataOptions: Equatable, Sendable
+struct AnnotationMetadataOptions: Codable, Equatable, Sendable
 {
     var timestamps = false
     var identities = false
@@ -71,5 +71,20 @@ struct AnnotationMetadataOptions: Equatable, Sendable
         }
         let value = Date(timeIntervalSince1970: seconds)
         return localized ? value.formatted(date: .abbreviated, time: .shortened) : value.formatted(.iso8601)
+    }
+}
+
+extension AnnotationMetadataOptions
+{
+    private enum CodingKeys: String, CodingKey
+    {
+        case timestamps, identities
+    }
+
+    init(from decoder: Decoder) throws
+    {
+        let values = try decoder.container(keyedBy: CodingKeys.self)
+        timestamps = try values.decodeIfPresent(Bool.self, forKey: .timestamps) ?? false
+        identities = try values.decodeIfPresent(Bool.self, forKey: .identities) ?? false
     }
 }

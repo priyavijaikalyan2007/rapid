@@ -8,10 +8,28 @@ import SwiftUI
 struct ReadingExportView: View
 {
     @Binding var cleanupPolicy: ExportCleanupPolicy
+    @Binding var options: ReadingExportOptions
+    @Binding var destination: ReadingExportDestination
     var export: (ReadingExportOptions, ReadingExportDestination) -> Void
     var cancel: () -> Void
-    @State private var options = ReadingExportOptions()
-    @State private var destination = ReadingExportDestination.readingDataFile
+
+    private var selectedDestination: ReadingExportDestination
+    {
+        #if os(macOS)
+        destination.available(isMac: true)
+        #else
+        destination.available(isMac: false)
+        #endif
+    }
+
+    private var destinationSelection: Binding<ReadingExportDestination>
+    {
+        Binding(get: {
+            selectedDestination
+        }, set: {
+            destination = $0
+        })
+    }
 
     var body: some View
     {
@@ -22,24 +40,27 @@ struct ReadingExportView: View
                 Section("Include")
                 {
                     Toggle("Annotations", isOn: $options.includeAnnotations)
-                    Toggle("Notes", isOn: $options.includeNotes)
+                        .accessibilityIdentifier("export-annotations")
+                    Toggle("Notes", isOn: $options.includeNotes).accessibilityIdentifier("export-notes")
                     Toggle("Annotation timestamps", isOn: $options.metadata.timestamps)
+                        .accessibilityIdentifier("export-timestamps")
                         .disabled(!options.includeAnnotations)
                     Toggle("Recorded author/device labels", isOn: $options.metadata.identities)
+                        .accessibilityIdentifier("export-identities")
                         .disabled(!options.includeAnnotations)
                 }
                 Section("Destination")
                 {
-                    Picker("Destination", selection: $destination)
+                    Picker("Destination", selection: destinationSelection)
                     {
                         #if os(macOS)
                         Text("Current Markdown file").tag(ReadingExportDestination.currentFile)
                         #endif
                         Text("Annotated document copy").tag(ReadingExportDestination.documentCopy)
                         Text("Separate reading-data file").tag(ReadingExportDestination.readingDataFile)
-                    }
+                    }.accessibilityIdentifier("export-destination")
                 }
-                if destination == .currentFile
+                if selectedDestination == .currentFile
                 {
                     Section("After write-back")
                     {
@@ -65,7 +86,8 @@ struct ReadingExportView: View
                     {
                         Text("Section at the end").tag(ReadingExportLayout.endSection)
                         Text("Inline after highlighted blocks").tag(ReadingExportLayout.inline)
-                    }.disabled(!options.includeAnnotations || destination == .readingDataFile)
+                    }.accessibilityIdentifier("export-layout")
+                    .disabled(!options.includeAnnotations || selectedDestination == .readingDataFile)
                     Text(
                         "Inline annotations follow complete blocks, including tables and code. Notes appear at the end."
                     )
@@ -87,8 +109,8 @@ struct ReadingExportView: View
                 Button("Export")
                 {
                     var selected = options
-                    selected.dataOnly = destination == .readingDataFile
-                    export(selected, destination)
+                    selected.dataOnly = selectedDestination == .readingDataFile
+                    export(selected, selectedDestination)
                 }
                 .keyboardShortcut(.defaultAction)
                 .disabled(!options.includeAnnotations && !options.includeNotes)

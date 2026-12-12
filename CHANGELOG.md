@@ -19,6 +19,7 @@ Created: 2026
 
 ### Fixed
 
+- Remember export content, metadata, placement and destination choices across dialog and app launches.
 - Open Settings > About from About Monoleaf, matching Help and avoiding a collapsed standalone window.
 
 ## 11 December 2026

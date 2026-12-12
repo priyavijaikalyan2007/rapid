@@ -1350,7 +1350,8 @@
     "number": 156,
     "parent": 23,
     "url": "https://github.com/priyavijaikalyan2007/rapid/issues/156",
-    "progress": "confirmed by owner; implementation follows",
-    "title": "Remember reading-data export choices"
+    "progress": "completed and verified; closure independent of publication",
+    "title": "Remember reading-data export choices",
+    "evidence": "specs/monoleaf.export-choices.json"
   }
 }

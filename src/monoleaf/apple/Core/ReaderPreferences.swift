@@ -13,6 +13,8 @@ import Foundation
 /// Bounded document appearance. Family names are data, never executable CSS.
 struct ReaderPreferences: Codable, Equatable, Sendable
 {
+    var exportOptions = ReadingExportOptions()
+    var exportDestination = ReadingExportDestination.readingDataFile
     var exportBorderWidth = 1.0
     var exportCleanup = ExportCleanupPolicy.never
     var palette = ReaderPalette()
@@ -48,7 +50,7 @@ struct ReaderPreferences: Codable, Equatable, Sendable
     private enum CodingKeys: String, CodingKey
     {
         case fontFamily, headingFontFamily, codeFontFamily, tableFontFamily, captionFontFamily
-        case exportCleanup, exportBorderWidth
+        case exportCleanup, exportBorderWidth, exportOptions, exportDestination
         case paperSize, layoutMode, palette, tableAppearance, characterSpacing, inspectorAppearance
         case preserveLineBreaks, showLineNumbers, showSectionNumbers, autoReload
         case implicitFileLinks, implicitSectionLinks
@@ -59,6 +61,9 @@ struct ReaderPreferences: Codable, Equatable, Sendable
     init(from decoder: Decoder) throws
     {
         let values = try decoder.container(keyedBy: CodingKeys.self)
+        exportOptions = try values.decodeIfPresent(ReadingExportOptions.self, forKey: .exportOptions) ?? .init()
+        exportDestination = ReadingExportDestination(rawValue: try values
+            .decodeIfPresent(String.self, forKey: .exportDestination) ?? "") ?? .readingDataFile
         exportBorderWidth = try values.decodeIfPresent(Double.self, forKey: .exportBorderWidth) ?? 1
         exportCleanup = ExportCleanupPolicy(rawValue: try values
             .decodeIfPresent(String.self, forKey: .exportCleanup) ?? "never") ?? .never

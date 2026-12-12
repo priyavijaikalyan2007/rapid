@@ -698,5 +698,14 @@
       "MonoleafRenderer",
       "MonoleafExportBoxes"
     ]
+  },
+  {
+    "name": "MonoleafExportChoices",
+    "definition": "ReadingExportView binds content, metadata, placement and destination to existing per-document reader preferences and new-document defaults. Quick current-file/copy commands honor saved options. Codable defaults preserve partial older records. dataOnly is derived, and unavailable mobile write-back maps to a document copy. Cleanup and permission grants remain separate.",
+    "anchor_file": "src/monoleaf/apple/Core/ReadingExportOptions.swift",
+    "related": [
+      "MonoleafExportBoxes",
+      "MonoleafReaderDefaults"
+    ]
   }
 ]

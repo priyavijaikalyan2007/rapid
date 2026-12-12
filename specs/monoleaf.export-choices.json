@@ -1,0 +1,60 @@
+{
+  "date": "2026-12-12",
+  "issue": 156,
+  "status": "implemented and verified",
+  "root_cause": "ReadingExportView initialized temporary @State defaults on each presentation.",
+  "change": "Bind content, metadata, placement and destination to saved per-document ReaderPreferences and new-document defaults. Quick current-file/copy commands reuse saved options. Cleanup remains separate.",
+  "safety": [
+    "Opening or cancelling the export sheet writes no Markdown",
+    "dataOnly remains derived from the selected destination and is not serialized",
+    "Mobile maps an unavailable Mac current-file choice to a document copy",
+    "Legacy/partial settings and future enum values keep safe defaults without losing other reader preferences"
+  ],
+  "verification": {
+    "core_tests": 263,
+    "renderer_tests": 195,
+    "native_builds": 4,
+    "native_review": true,
+    "settings_write": {
+      "checks": {
+        "documentOverrideRemainsExplicit": true,
+        "existingStartRefreshesDefaults": true,
+        "passiveDismissalKeepsNewDefaults": true,
+        "regularFrameSavedBeforeExit": true
+      },
+      "passed": true,
+      "phase": "write"
+    },
+    "settings_verify": {
+      "checks": {
+        "appDefaultsAcrossProcessRestart": true,
+        "documentSettingsAcrossProcessRestart": true,
+        "readingPositionAcrossProcessRestart": true,
+        "sidebarLayoutAcrossProcessRestart": true,
+        "sidebarWidthsAcrossProcessRestart": true,
+        "windowPlacementAcrossProcessRestart": true,
+        "windowRestorationChoicesAcrossProcessRestart": true
+      },
+      "passed": true,
+      "phase": "verify"
+    },
+    "mobile_ui": {
+      "phone": {
+        "result": "Passed",
+        "passedTests": 1,
+        "failedTests": 0,
+        "skippedTests": 0
+      },
+      "ipad": {
+        "result": "Passed",
+        "passedTests": 1,
+        "failedTests": 0,
+        "skippedTests": 0
+      }
+    },
+    "source_style": "passed",
+    "repository": "passed"
+  },
+  "red_evidence": "/tmp/monoleaf-export-options-red.log",
+  "limits": "File authorization155 is a separate investigation. No upload, submission replacement or owner app replacement."
+}

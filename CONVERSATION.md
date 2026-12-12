@@ -2105,3 +2105,14 @@ Ask concerns only local reading-data removal. An isolated sandbox probe receives
 external file during a computer-control timeout. Its saved bookmark supports repeated atomic writes in
 fresh processes, including stale resolution. Platform access can persist. Investigate actual app routing.
 No Store upload, submission replacement, installed owner app replacement or security-setting change.
+
+## 12 December 2026: Preserve export dialog choices
+
+156: replace temporary dialog defaults with bindings to existing reader preference persistence. Retain
+content, metadata, placement and destination. Quick current-file/copy menu actions reuse the saved
+options. dataOnly remains derived, mobile maps unavailable current-file writes to copies, and partial
+records/future enum values keep safe defaults. Red persistence tests precede implementation. 263Core,
+195renderer, four builds, full native review and two-process settings pass. One actual export-dialog
+cancel/reopen/relaunch UI case passes on each phone/iPad. Source style/repository pass. Close156
+independently of publication. The isolated sandbox probe also prepares a read-only synthetic bookmark
+for actual reader authorization regression155. No Store upload, owner replacement or security change.

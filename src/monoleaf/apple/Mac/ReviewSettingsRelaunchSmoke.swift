@@ -176,6 +176,10 @@ import Foundation
         value.exportBorderWidth = 0.5
         value.palette.set(role: .exportAnnotationBorder, choice: "teal", dark: false)
         value.palette.set(role: .exportNotesBackground, choice: "gray", dark: true)
+        value.exportOptions.includeAnnotations = false
+        value.exportOptions.layout = .inline
+        value.exportOptions.metadata = .init(timestamps: true, identities: true)
+        value.exportDestination = .currentFile
         value.exportCleanup = .ask
         value.normalize()
         return value

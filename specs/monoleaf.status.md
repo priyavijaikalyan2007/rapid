@@ -12,6 +12,16 @@ Created: 2026
 
 Updated on 12 December 2026.
 
+## Remembered export choices
+
+The export dialog now remembers content, metadata, placement and destination in reader preferences.
+Opening or cancelling the dialog writes no Markdown. Quick current-file/copy menu commands use those
+choices. Cleanup remains separate, and mobile maps an unavailable Mac write-back choice to a copy.
+263 Core/195 renderer tests, four builds, native review/export, two-process preferences and one actual
+export-dialog restart test on each phone/iPad Simulator pass. Partial/legacy records and future enum
+values preserve safe defaults and other reader settings. Source style/repository checks pass. File
+authorization155 remains separate. See [the evidence](monoleaf.export-choices.json).
+
 ## Optional section gutter numbers
 
 Settings > Reading layout now offers automatic section numbers, independently of source-line labels.

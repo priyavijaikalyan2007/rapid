@@ -264,7 +264,11 @@ struct ReaderView: View
         }
         .sheet(isPresented: $session.showExportOptions, onDismiss: performPendingExport)
         {
-            ReadingExportView(cleanupPolicy: $session.preferences.exportCleanup)
+            ReadingExportView(
+                cleanupPolicy: $session.preferences.exportCleanup,
+                options: $session.preferences.exportOptions,
+                destination: $session.preferences.exportDestination
+            )
             { options, destination in
                 pendingExport = options
                 exportDestination = destination

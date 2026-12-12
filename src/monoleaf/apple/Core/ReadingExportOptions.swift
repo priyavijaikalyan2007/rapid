@@ -3,7 +3,7 @@
 // File GUID: 70b6a3d1-23f7-42b6-8138-dca4e0580021
 // COMPONENT: Selective reading-data export
 // PURPOSE: Keep content and placement choices independent of local autosave.
-struct ReadingExportOptions: Equatable, Sendable
+struct ReadingExportOptions: Codable, Equatable, Sendable
 {
     var includeAnnotations = true
     var includeNotes = true
@@ -48,5 +48,24 @@ struct ReadingExportOptions: Equatable, Sendable
         }
         let clean = try GeneratedReadingSections.clean(source, includeFooter: false)
         return try AnnotationExporter.render(source: clean.text, notes: clean.translating(notes), metadata: metadata)
+    }
+}
+
+// Codable keeps older partial records compatible without persisting the derived destination flag.
+extension ReadingExportOptions
+{
+    private enum CodingKeys: String, CodingKey
+    {
+        case includeAnnotations, includeNotes, layout, metadata
+    }
+
+    init(from decoder: Decoder) throws
+    {
+        let values = try decoder.container(keyedBy: CodingKeys.self)
+        includeAnnotations = try values.decodeIfPresent(Bool.self, forKey: .includeAnnotations) ?? true
+        includeNotes = try values.decodeIfPresent(Bool.self, forKey: .includeNotes) ?? true
+        layout = ReadingExportLayout(rawValue: try values.decodeIfPresent(String.self, forKey: .layout) ?? "")
+            ?? .endSection
+        metadata = try values.decodeIfPresent(AnnotationMetadataOptions.self, forKey: .metadata) ?? .init()
     }
 }
