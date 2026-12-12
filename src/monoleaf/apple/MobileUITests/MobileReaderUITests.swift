@@ -165,8 +165,7 @@ final class MobileReaderUITests: XCTestCase
         expectDocument("Mobile first document", in: app)
         if !app.buttons["Links"].exists
         {
-            app.buttons["Document Actions"].tap()
-            app.buttons["Files and Contents"].tap()
+            app.buttons["reader-sidebar-toggle"].tap()
         }
         app.buttons["Links"].tap()
         let link = app.buttons["Linked section"]
@@ -326,7 +325,8 @@ final class MobileReaderUITests: XCTestCase
         expectDocument("Mobile first document", in: app)
         selectPassage(in: app)
         app.buttons["Notes and Annotations"].tap()
-        let highlight = app.buttons["Highlight"]
+        let highlight = app.scrollViews.containing(.staticText, identifier: "annotation-count")
+            .firstMatch.buttons["Highlight"]
         XCTAssertTrue(highlight.waitForExistence(timeout: 5))
         XCTAssertTrue(highlight.isEnabled)
         highlight.tap()
@@ -538,10 +538,14 @@ final class MobileReaderUITests: XCTestCase
         openNewTab("Third.md", in: app)
         expectDocument("Mobile third document", in: app)
         app.buttons["Documents"].tap()
-        app.buttons["First.md"].tap()
+        app.buttons.matching(NSPredicate(
+            format: "identifier BEGINSWITH 'document-tab-' AND label == %@", "First.md"
+        )).firstMatch.tap()
         expectDocument("Mobile first document", in: app)
         app.buttons["Documents"].tap()
-        app.buttons["Second.md"].tap()
+        app.buttons.matching(NSPredicate(
+            format: "identifier BEGINSWITH 'document-tab-' AND label == %@", "Second.md"
+        )).firstMatch.tap()
         expectDocument("Mobile second document", in: app)
     }
 

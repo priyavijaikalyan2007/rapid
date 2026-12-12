@@ -230,19 +230,7 @@ final class MobileSettingsUITests: XCTestCase
 
     private func reveal(_ element: XCUIElement, in app: XCUIApplication)
     {
-        for _ in 0 ..< 12
-        {
-            let bottom = app.buttons["Done"].exists ? app.buttons["Done"].frame.minY : app.frame.maxY - 80
-            if element.exists, element.isHittable, element.frame.minY > 100, element.frame.maxY < bottom
-            {
-                return
-            }
-            let down = element.exists && element.frame.minY < 100
-            let start = app.coordinate(withNormalizedOffset: CGVector(dx: 0.75, dy: down ? 0.43 : 0.65))
-            let end = app.coordinate(withNormalizedOffset: CGVector(dx: 0.75, dy: down ? 0.65 : 0.43))
-            start.press(forDuration: 0.05, thenDragTo: end)
-        }
-        XCTFail("Settings control is outside the visible form: \(element.identifier), \(element.frame)")
+        SettingsNavigation.reveal(element, in: app)
     }
 
     func testExportCleanupPolicyPersistsAcrossLaunches() throws
@@ -457,6 +445,7 @@ final class MobileSettingsUITests: XCTestCase
         openSettings(in: app)
         select("Annotations", in: app)
         let capture = app.switches["Record author and device labels"]
+        reveal(capture, in: app)
         XCTAssertTrue(capture.waitForExistence(timeout: 5))
         XCTAssertEqual(capture.value as? String, "0")
         editLabel("Author label", value: "Alice Reader", in: app)
@@ -469,6 +458,7 @@ final class MobileSettingsUITests: XCTestCase
         app.launch()
         openSettings(in: app)
         select("Annotations", in: app)
+        reveal(app.textFields["Device label"], in: app)
         XCTAssertEqual(capture.value as? String, "0")
         XCTAssertEqual(app.textFields["Author label"].value as? String, "Alice Reader")
         XCTAssertEqual(app.textFields["Device label"].value as? String, "Review Tablet")
@@ -482,17 +472,9 @@ final class MobileSettingsUITests: XCTestCase
     private func editLabel(_ title: String, value: String, in app: XCUIApplication)
     {
         let field = app.textFields[title]
+        reveal(field, in: app)
         XCTAssertTrue(field.waitForExistence(timeout: 5))
         XCTAssertTrue(field.isEnabled)
-        for _ in 0 ..< 6
-        {
-            if field.isHittable, field.frame.minY > 100, field.frame.maxY < app.frame.maxY - 140
-            {
-                break
-            }
-            app.swipeUp()
-        }
-        XCTAssertTrue(field.isHittable)
         field.tap()
         field.typeText(value)
         XCTAssertEqual(field.value as? String, value)

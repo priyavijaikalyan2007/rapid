@@ -145,15 +145,7 @@ final class MobileReferenceUITests: XCTestCase
         for title in ["Resolve Markdown file references", "Link numbered section references"]
         {
             let toggle = app.switches[title]
-            for _ in 0 ..< 10
-            {
-                if toggle.exists && toggle.isHittable
-                {
-                    break
-                }
-                app.swipeUp()
-            }
-            XCTAssertTrue(toggle.isHittable)
+            SettingsNavigation.reveal(toggle, in: app)
             if toggle.value as? String == "0"
             {
                 toggle.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5)).tap()

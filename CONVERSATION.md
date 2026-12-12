@@ -2185,3 +2185,33 @@ Clean source fe6a14e produced signed universal Mac test build 216. Exact signed 
 regressions and separate-process settings pass. ZIP integrity, original/extracted signatures, embedded source,
 architectures and debug symbols match. Inspected phone/iPad Debug test captures are labeled separately in Evidence.
 The new candidate is local, not notarized or uploaded. Existing Store submissions, mobile archives and owner apps remain unchanged.
+
+
+## 12 December 2026: Verify all platforms and replace the pending build
+
+The owner accepts the Contents gutter and authorizes final checks across iOS, macOS and iPadOS. If checks pass,
+remove the old pending build and submit the current build instead. Freeze accepted product source fe6a14e,
+version 1.1.0 build 216, across Mac and universal iOS. Preserve prior artifacts and the unrelated owner scheme edit.
+Prepare the replacement completely before withdrawing an existing review. Keep manual public release, existing
+privacy/contact and Outcrop Inc. Request browser sign-in and unavailable physical devices while independent checks run.
+Track actual outcomes in issue #159 under #107 and specs/monoleaf.replace204.json. No website deployment is included.
+
+
+## 12 December 2026: Complete build 216 QA and repair mobile test selectors
+
+The owner confirmed both devices awake and refreshed the Outcrop Xcode account. Frozen source fe6a14e
+passes 266 Core tests, 204 renderer tests, four native builds, runtime audit and signed Mac review,
+lifecycle, artifact and presentation checks. The complete mobile suite executes 61 cases per device.
+Initial unexpected failures trace to ambiguous labels and offscreen lazy Settings controls. Repair only
+the UI tests using existing identifiers and bounded detail-column scrolling. All failed journeys pass
+on equivalent retests. Keep the original failures and known expected failures/skips in the receipt.
+Release Files/Notes checks pass two cases per simulator after the test helper respects the restored pane.
+Physical iPhone and iPad each pass four signed Debug cases from the same product source.
+
+The native benchmark passes render, search, jump and viewport checks with synthetic 1 MiB and 10 MiB
+fixtures in a separately identified QA copy of the exact Release executable. The app sandbox remains
+enabled. Original release artifacts remain unchanged. Preserve failed fixture/setup attempts and do
+not count the M5 Pro64GB host as reference-machine or energy acceptance. Validated Mac/iOS216 packages
+have matching symbols, versions, renderer source and signatures. Both CLI upload attempts fail account
+access even after refresh. Organizer recognizes the account and starts the Mac upload. Old submissions
+remain unchanged until both uploads finish and Apple processes the builds.

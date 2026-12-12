@@ -27,6 +27,24 @@ enum SettingsNavigation
         category.tap()
     }
 
+    /// Scroll the detail column and keep the target clear of the fixed Done footer.
+    static func reveal(_ element: XCUIElement, in app: XCUIApplication)
+    {
+        for _ in 0 ..< 12
+        {
+            let bottom = app.buttons["Done"].exists ? app.buttons["Done"].frame.minY : app.frame.maxY - 80
+            if element.exists, element.isHittable, element.frame.minY > 100, element.frame.maxY < bottom
+            {
+                return
+            }
+            let down = element.exists && element.frame.minY < 100
+            let start = app.coordinate(withNormalizedOffset: CGVector(dx: 0.75, dy: down ? 0.43 : 0.65))
+            let end = app.coordinate(withNormalizedOffset: CGVector(dx: 0.75, dy: down ? 0.65 : 0.43))
+            start.press(forDuration: 0.05, thenDragTo: end)
+        }
+        XCTFail("Settings control is outside the visible form: \(element.identifier), \(element.frame)")
+    }
+
     /// A split sidebar can scroll independently. An offscreen category does not imply compact navigation.
     private static func revealCategory(_ category: XCUIElement, in app: XCUIApplication)
     {

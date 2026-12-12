@@ -1369,5 +1369,21 @@
     "url": "https://github.com/priyavijaikalyan2007/rapid/issues/158",
     "progress": "completed and verified; closure independent of publication",
     "evidence": "specs/monoleaf.contents-gutter.json"
+  },
+  "replacement216": {
+    "number": 159,
+    "parent": 107,
+    "url": "https://github.com/priyavijaikalyan2007/rapid/issues/159",
+    "category": "release",
+    "progress": "authorized verification, packaging and replacement submission in progress; old remote submissions unchanged",
+    "evidence": "specs/monoleaf.replace204.json"
+  },
+  "mobile_release_harness": {
+    "number": 160,
+    "parent": 159,
+    "url": "https://github.com/priyavijaikalyan2007/rapid/issues/160",
+    "category": "bug",
+    "progress": "completed and verified; product source unchanged",
+    "evidence": "specs/monoleaf.replace204.json"
   }
 }

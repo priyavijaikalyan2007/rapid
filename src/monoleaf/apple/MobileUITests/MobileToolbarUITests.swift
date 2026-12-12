@@ -285,8 +285,11 @@ final class MobileToolbarUITests: XCTestCase
 
     private func publicNotes(in app: XCUIApplication) -> XCUIElement
     {
-        app.buttons["Notes and Annotations"].tap()
         let notes = app.buttons["Notes"]
+        if !notes.exists || !notes.isHittable
+        {
+            app.buttons["Notes and Annotations"].tap()
+        }
         XCTAssertTrue(notes.waitForExistence(timeout: 5))
         notes.tap()
         let editor = app.descendants(matching: .any).matching(identifier: "reading-notes").firstMatch
