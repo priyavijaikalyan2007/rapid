@@ -5,8 +5,10 @@
 
 # Monoleaf 1.1.0 release preparation
 
-The first release is published for Mac, iPhone and iPad. This folder now prepares the 1.1.0 feature update.
-The owner keeps Free pricing, Outcrop Inc publishing and manual release. The existing app record and bundle identifier remain unchanged.
+Monoleaf 1.1.0 build 204 is submitted for Mac, iPhone and iPad. Both platform submissions show Waiting for
+Review on 12 December 2026. The universal iOS build covers iPhone and iPad. Existing Data Not Collected,
+private review contact and manual release remain. Apple approval and manual public release are pending.
+See specs/monoleaf.update110-submission204.json for the verified submission links and remote build IDs.
 
 The new draft includes remote Markdown/raster images, independent remote-loading/offline controls, native reading fixes and annotation improvements.
 Use metadata.json for both platform descriptions and What’s New. Use REVIEW.md for the review workflow.
@@ -24,9 +26,10 @@ preserves them through temporary regular-width fallback or collapse.
 
 254 Core/181 renderer tests, all four builds, source style and repository checks pass. Source navigation
 acceptance includes nine native cases and two UI cases per phone/iPad simulator. The exact signed Mac app
-passes review/export, artifact/copy and eleven separate-process settings/layout checks. Signed lifecycle
-and presentation were not repeated while the desktop stayed locked. Build203 failures remain in its
-Evidence/Attempts. Build204 records the read-only lock state and pending checks without a waiver.
+passes review/export, artifact/copy and eleven separate-process settings/layout checks. Resumed exact signed
+lifecycle and navigation checks pass. Presentation fails only known filename-contrast samples. Earlier
+locked-desktop reports remain historical. Four new signed Mac captures and five current Release mobile
+captures are inspected. Files/notes recovery passes on both Simulator classes.
 Prior intermittent filename capture145 remains open. External Powerbox/provider authorization is distinct
 from app-owned export fixtures and remains acceptance under24.
 
@@ -37,7 +40,8 @@ Receipt: specs/monoleaf.navigation-export-candidate204.json.
 Mac ZIP: Mac/Monoleaf-1.1.0-204-macOS-test.zip. It is not notarized.
 iPhone/iPad IPA: Mobile/AppStore/Monoleaf.ipa.
 Original/extracted signatures, installer signing, archive CRCs, symbols and embedded renderer source verify.
-No upload, submission, notarization, installed owner app replacement or security-setting change occurred.
+Both uploads and review submissions succeeded. No notarization, installed owner app replacement or
+security-setting change occurred. Public 1.1.0 distribution awaits approval and manual release.
 Earlier evidence remains historical.
 
 <details>

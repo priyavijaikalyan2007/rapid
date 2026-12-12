@@ -1,5 +1,5 @@
 {
-  "status": "Draft 1.1.0 withheld. Signed build 200 exports and all lifecycle/width, review, artifact and eleven process checks verify. Resumed presentation fails only light/dark filename contrast under issue 145. Earlier locked-desktop reports retained. Remaining release gates stay open. Nothing uploaded or submitted.",
+  "status": "Monoleaf 1.1.0 build 204 was submitted for App Review on macOS and universal iOS on 12 December 2026. Both show Waiting for Review. Updated platform descriptions, reviewer instructions and nine current screenshots are saved. Data Not Collected and manual release remain. Public 1.1.0 release has not occurred.",
   "name": "Monoleaf",
   "subtitle": "Markdown, diagrams, and notes",
   "bundleIdentifier": "us.outcrop.MonoMark",
@@ -32,9 +32,9 @@
   "reviewContact": null,
   "releaseMode": "manual",
   "pending": [
-    "Complete or explicitly defer the selected manual/provider/device acceptance",
-    "Use the verified replacement candidate and review updated screenshots and store answers",
-    "Upload/submission decision and manual public release"
+    "Wait for Apple review and address any reviewer requests",
+    "After approval, complete the selected manual public release",
+    "Keep documented hardware/provider/accessibility and filename-contrast investigations separate from Store status"
   ],
   "publisher": "Outcrop Inc",
   "reviewContactSource": "Reuse existing CropPrint private App Review contact; do not store details here",
@@ -44,5 +44,5 @@
     "iOS"
   ],
   "minimumIOS": "18.0",
-  "whatsNew": "Open public Markdown and GitHub file URLs. Read cached documents and raster images offline with independent remote-loading controls.\n\nResolve relative remote links, open linked Markdown in new tabs, and load remote images lazily.\n\nUse quick highlight/comment actions, multiline comments, annotation counts and centered navigation.\n\nFind monospaced fonts first. Use adaptive Mac sidebar controls, automatic link-preview dismissal, Markdown default selection and Finder Services.\n\nReturn to a Start page with recent files and workspaces. Restore previous document tabs and browse every file with saved notes or annotations.\n\nCustomize table headers, borders, colors and character spacing. Resize annotation comments, configure note fonts, and use confirmed bulk annotation actions with Undo.\n\nEdit optional author/device labels before enabling recording. Notes stay open beside the document on iPad when the keyboard appears.\n\nImprove diagram sanitization while preserving literal text and local SVG paint styles.\n\nKeep spacing, fonts, annotation and table settings after relaunch. Choose Blue / Amber, Grayscale and High Contrast palettes, with enhanced text contrast and system Increase Contrast support. Table guidance stays visible above the Settings button bar.\n\nRestore both sidebars and their selected tabs for workspaces and standalone files. Disable Remember Sidebar Layout in Reading layout if preferred. Mac window position and size restoration remain separate opt-in controls.\n\nRemember resized sidebar widths. Smaller windows use regular widths or temporary collapse while retaining preferred sizes for later restoration."
+  "whatsNew": "Open public Markdown and GitHub file URLs. Load remote raster images lazily, or read cached content offline with separate remote-loading controls.\n\nFollow section jumps and file changes through one Back/Forward history. Restore the exact reading location and keep independent document tabs.\n\nAdd highlights and multiline comments through quick actions. Search annotations and notes, resize comment fields, and use annotation counts, separators, bulk actions and Undo.\n\nReturn to a Start page with recent files and workspaces. Browse files with saved reading data. Restore document tabs and both sidebars, including their selected tabs and preferred widths. Narrow windows retain preferred sizes for later restoration.\n\nChoose system fonts, with monospaced families grouped first. Customize character spacing, table headers, columns, borders and colors. Use Blue / Amber, Grayscale or High Contrast palettes and a direct appearance control. Preserve fonts, spacing, tables and note settings after relaunch.\n\nOn Mac, choose Markdown defaults, Finder Services and an optional command-line launcher. Restore window size and position through separate opt-in controls. Export reading data directly to the current file when permitted, with retained explicit file permission instead of repeated Save/overwrite dialogs.\n\nKeep remote content, exports and local reading data under your control. This update also improves diagram sanitization, link-preview dismissal and adaptive reading controls."
 }

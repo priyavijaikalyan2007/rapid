@@ -10,7 +10,22 @@ Created: 2026
 
 # Monoleaf status
 
-Updated on 11 December 2026.
+Updated on 12 December 2026.
+
+## App Store update 1.1.0 build 204
+
+Both platform updates are submitted on 12 December 2026. Apple shows Waiting for Review for macOS and
+universal iOS 1.1.0 build 204. The iOS build supports iPhone and iPad. Platform descriptions, reviewer
+notes and nine current screenshots are saved. Existing private contact and Data Not Collected are retained.
+Both versions use manual release. Approval and public 1.1.0 distribution remain pending under issue 107.
+See [the submission receipt](monoleaf.update110-submission204.json) for both submission links and build IDs.
+
+The owner confirms functional acceptance. Exact signed Mac lifecycle/navigation now passes. Presentation
+still fails the known filename-contrast samples under issue 145. Four current signed Mac captures are
+inspected. Release Simulator Files/notes recovery passes two tests per phone/tablet, plus one large-phone
+capture test. UIKitToolbar runtime warnings are preserved. Physical mobile/TestFlight and existing
+provider/hardware/accessibility limits remain separate. Upload account refresh, browser timeouts, shared-tab
+interruptions and expired-session recovery are recorded without changing the submitted production source.
 
 ## Combined local test build 204
 

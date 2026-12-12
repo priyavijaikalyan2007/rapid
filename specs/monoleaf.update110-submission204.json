@@ -1,0 +1,209 @@
+{
+  "observedAtUTC": "2026-12-12T02:49:32.403946+00:00",
+  "version": "1.1.0",
+  "build": 204,
+  "source": "d1cef3bd643f7f0578e36aa0f3053892cc96473f",
+  "appStoreAppID": "6837811940",
+  "bundleIdentifier": "us.outcrop.MonoMark",
+  "platforms": {
+    "macOS": {
+      "uploadSucceeded": true,
+      "uploadMethod": "xcodebuild exportArchive destination upload",
+      "remoteBuildID": "75b421ea-3467-4da4-8d6b-c311bbfbaa93",
+      "processingVerified": true,
+      "buildAttached": true,
+      "attachmentSaved": true,
+      "reviewSubmitted": true,
+      "reviewStatus": "Waiting for Review",
+      "submissionID": "3228b0f5-a8ed-4934-a459-9524dd0124c0",
+      "submissionURL": "https://appstoreconnect.apple.com/apps/6837811940/distribution/reviewsubmissions/details/3228b0f5-a8ed-4934-a459-9524dd0124c0",
+      "submittedAtDisplayed": "12 December 2026 at 8:18 AM Asia/Kolkata"
+    },
+    "iOS": {
+      "includesIPadOS": true,
+      "uploadSucceeded": true,
+      "uploadMethod": "xcodebuild exportArchive destination upload",
+      "processingVerified": true,
+      "buildAttached": true,
+      "attachmentSaved": true,
+      "remoteBuildID": "6bf55350-df73-4e73-b34e-be89e80da141",
+      "reviewSubmitted": true,
+      "reviewStatus": "Waiting for Review",
+      "submissionID": "521b3ebf-2ff2-4968-96b1-03eabd0ebf60",
+      "submissionURL": "https://appstoreconnect.apple.com/apps/6837811940/distribution/reviewsubmissions/details/521b3ebf-2ff2-4968-96b1-03eabd0ebf60",
+      "submittedAtDisplayed": "12 December 2026 at 8:16 AM Asia/Kolkata"
+    }
+  },
+  "metadata": "Both 1.1.0 versions have saved platform descriptions and reviewer notes. Existing private review contact is retained. Manual release is verified on both.",
+  "appPrivacy": "Published Data Not Collected verified in App Store Connect; no changes made.",
+  "reviewSubmitted": true,
+  "publicRelease": false,
+  "screenshots": [
+    {
+      "path": "local/release-artifacts/monoleaf/ReleaseCandidate/1.1.0-204/Mac/Screenshots/01-reader.png",
+      "sha256": "6ad81948181636c4216b3af83aa9249fc7532ad0c4642ec1933001368dc41668",
+      "image_properties": [
+        "  pixelWidth: 2560",
+        "  pixelHeight: 1600",
+        "  hasAlpha: no"
+      ],
+      "inspected": true,
+      "source": "Exact signed Mac build204 compositor capture"
+    },
+    {
+      "path": "local/release-artifacts/monoleaf/ReleaseCandidate/1.1.0-204/Mac/Screenshots/02-rich-dark.png",
+      "sha256": "8fa3b22f07db9dffb1247dbb1708159b59e6026b9da3275bb2b0c63443b4e715",
+      "image_properties": [
+        "  pixelWidth: 2560",
+        "  pixelHeight: 1600",
+        "  hasAlpha: no"
+      ],
+      "inspected": true,
+      "source": "Exact signed Mac build204 compositor capture"
+    },
+    {
+      "path": "local/release-artifacts/monoleaf/ReleaseCandidate/1.1.0-204/Mac/Screenshots/03-comments.png",
+      "sha256": "92516456b8378b3a5bb458a8c14076c4149df92242efc44b7d3623ed973d508b",
+      "image_properties": [
+        "  pixelWidth: 2560",
+        "  pixelHeight: 1600",
+        "  hasAlpha: no"
+      ],
+      "inspected": true,
+      "source": "Exact signed Mac build204 compositor capture"
+    },
+    {
+      "path": "local/release-artifacts/monoleaf/ReleaseCandidate/1.1.0-204/Mac/Screenshots/04-notes.png",
+      "sha256": "237fa21ed6ed17be142b21081ff22bb8ee6e6f751ae13f76c8e8774222c2877d",
+      "image_properties": [
+        "  pixelWidth: 2560",
+        "  pixelHeight: 1600",
+        "  hasAlpha: no"
+      ],
+      "inspected": true,
+      "source": "Exact signed Mac build204 compositor capture"
+    },
+    {
+      "path": "local/release-artifacts/monoleaf/ReleaseCandidate/1.1.0-204/Mobile/Screenshots/ipad-notes.jpg",
+      "sha256": "5d34887bc5271f38dfc07025cfb13b8eb0f3439d338dbc01dc0e595c1fb0a05d",
+      "image_properties": [
+        "  pixelWidth: 2064",
+        "  pixelHeight: 2752",
+        "  hasAlpha: no"
+      ],
+      "inspected": true,
+      "source": "Clean-source d1cef3b Release Simulator; public examples and invented notes"
+    },
+    {
+      "path": "local/release-artifacts/monoleaf/ReleaseCandidate/1.1.0-204/Mobile/Screenshots/ipad-reader.jpg",
+      "sha256": "896843ba2174955c41e791c4315ecd136b8cc7c7863cf496478e00b497354227",
+      "image_properties": [
+        "  pixelWidth: 2064",
+        "  pixelHeight: 2752",
+        "  hasAlpha: no"
+      ],
+      "inspected": true,
+      "source": "Clean-source d1cef3b Release Simulator; public examples and invented notes"
+    },
+    {
+      "path": "local/release-artifacts/monoleaf/ReleaseCandidate/1.1.0-204/Mobile/Screenshots/large-phone-reader.jpg",
+      "sha256": "d3b4a42323b8e5bcd1b2f6e2622db4c0a2e6b36f0017072f383b3ce5ade627a4",
+      "image_properties": [
+        "  pixelWidth: 1320",
+        "  pixelHeight: 2868",
+        "  hasAlpha: no"
+      ],
+      "inspected": true,
+      "source": "Clean-source d1cef3b Release Simulator; public examples and invented notes"
+    },
+    {
+      "path": "local/release-artifacts/monoleaf/ReleaseCandidate/1.1.0-204/Mobile/Screenshots/phone-notes.jpg",
+      "sha256": "e92a1f0ad1b1d6676d28ee45ed313f2b6f53f71b76094c4451239810ee078fbd",
+      "image_properties": [
+        "  pixelWidth: 1206",
+        "  pixelHeight: 2622",
+        "  hasAlpha: no"
+      ],
+      "inspected": true,
+      "source": "Clean-source d1cef3b Release Simulator; public examples and invented notes"
+    },
+    {
+      "path": "local/release-artifacts/monoleaf/ReleaseCandidate/1.1.0-204/Mobile/Screenshots/phone-reader.jpg",
+      "sha256": "e81cf237985c871bd837a0f0c805aececd04fc0170f4b61af63a5c4e0f324822",
+      "image_properties": [
+        "  pixelWidth: 1206",
+        "  pixelHeight: 2622",
+        "  hasAlpha: no"
+      ],
+      "inspected": true,
+      "source": "Clean-source d1cef3b Release Simulator; public examples and invented notes"
+    }
+  ],
+  "releaseSimulatorTests": {
+    "phone": {
+      "result": "Passed",
+      "passedTests": 2,
+      "failedTests": 0,
+      "skippedTests": 0
+    },
+    "ipad": {
+      "result": "Passed",
+      "passedTests": 2,
+      "failedTests": 0,
+      "skippedTests": 0
+    },
+    "largephone": {
+      "result": "Passed",
+      "passedTests": 1,
+      "failedTests": 0,
+      "skippedTests": 0
+    }
+  },
+  "limitations": [
+    "No physical mobile or TestFlight installation rerun yet",
+    "Known filename screenshot contrast test145 remains open; actual four signed captures inspected",
+    "Release phone tests pass with UIKitToolbar runtime warnings, retained in xcresult attachments",
+    "Existing hardware/provider/accessibility coverage remains separate from owner acceptance and Store status"
+  ],
+  "initialAccountFailures": "Initial uploads failed to use Xcode account; both succeeded after owner refreshed Outcrop account.",
+  "screenshotsRemote": {
+    "macOS": {
+      "processed": 4,
+      "saved": true
+    },
+    "iPhoneMedium": {
+      "processed": 2,
+      "saved": true
+    },
+    "iPhoneLarge": {
+      "processed": 1,
+      "saved": true
+    },
+    "iPad13": {
+      "processed": 2,
+      "saved": true
+    }
+  },
+  "publicPages": {
+    "https://outcrop.us/privacy/": {
+      "status": 200,
+      "containsMonoleaf": true,
+      "finalURL": "https://outcrop.us/privacy/"
+    },
+    "https://outcrop.us/support/": {
+      "status": 200,
+      "containsMonoleaf": true,
+      "finalURL": "https://outcrop.us/support/"
+    }
+  },
+  "submissionBlocker": null,
+  "releaseMode": "Manual on both platforms",
+  "confirmation": "Each platform displayed 1 Item Submitted, followed by Waiting for Review for 1.1.0 build 204.",
+  "remaining": "Apple review, then owner-authorized manual public release. Existing quality investigations remain independent.",
+  "resourceContracts": {
+    "tests": 22,
+    "passed": 21,
+    "skipped": 1,
+    "skipReason": "Optional native capture contract requires explicit opt-in. Exact native capture ran separately and all nine Store images were inspected."
+  }
+}

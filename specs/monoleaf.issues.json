@@ -785,10 +785,10 @@
       "url": "https://github.com/priyavijaikalyan2007/rapid/issues/107",
       "parent": 8,
       "category": "release",
-      "progress": "Signed local Mac test build 161 verified with inline Help/About. Owner acceptance, fresh mobile candidate and release operations remain.",
+      "progress": "Mac and universal iOS1.1.0 build204 uploaded, processed and submitted. Both Waiting for Review on12December2026. Metadata, reviewer notes and9current screenshots saved. Manual release retained.",
       "evidence": "specs/monoleaf.update11-candidate154.json",
-      "currentEvidence": "specs/monoleaf.settings-information-candidate161.json",
-      "remaining": "Owner upgrade check of reading data and category Settings. Prepare the new signed mobile candidate, then complete release decisions. Existing external acceptance gaps remain separate."
+      "currentEvidence": "specs/monoleaf.update110-submission204.json",
+      "remaining": "Apple review and subsequent owner-authorized manual public release. Existing external acceptance gaps and investigations remain separate."
     },
     "canonical-naming": {
       "number": 108,

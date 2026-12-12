@@ -59,7 +59,7 @@
       "report": "local/release-artifacts/monoleaf/ReleaseCandidate/1.1.0-204/Evidence/review-smoke.json"
     },
     "lifecycle": {
-      "passed": null,
+      "passed": true,
       "report": "local/release-artifacts/monoleaf/ReleaseCandidate/1.1.0-204/Evidence/lifecycle-smoke.json"
     },
     "artifacts": {
@@ -67,7 +67,7 @@
       "report": "local/release-artifacts/monoleaf/ReleaseCandidate/1.1.0-204/Evidence/artifact-smoke.json"
     },
     "presentation": {
-      "passed": null,
+      "passed": false,
       "report": "local/release-artifacts/monoleaf/ReleaseCandidate/1.1.0-204/Evidence/presentation-smoke.json"
     }
   },
@@ -160,11 +160,13 @@
     "iPad"
   ],
   "physical_mobile_acceptance": "not rerun on this candidate",
-  "presentation_note": "Exact lifecycle/presentation not run while desktop is locked. Build203 locked-desktop failures retained in its Evidence/Attempts. Source navigation passes; signed UI acceptance remains pending under28/65, and filename capture145 remains open.",
+  "presentation_note": "Resumed exact signed lifecycle and all navigation/sidebar cases pass. Presentation fails only the known light/dark filename contrast samples under145. Earlier locked-desktop evidence remains historical. Owner confirms functional behavior and authorizes Store submission.",
   "notarized": false,
-  "uploaded": false,
-  "submitted": false,
+  "uploaded": true,
+  "submitted": true,
   "installed_owner_apps_replaced": false,
   "replaces_mac_test_build": 203,
-  "replaces_mobile_archive": 203
+  "replaces_mobile_archive": 203,
+  "owner_functional_acceptance": "Owner reports everything works and authorizes macOS/iOS/iPadOS Store updates and review submission.",
+  "submission_receipt": "specs/monoleaf.update110-submission204.json"
 }

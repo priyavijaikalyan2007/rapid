@@ -2032,3 +2032,26 @@ process checks pass. Source verification is254Core/181renderer/fourbuilds plus f
 phone/iPad. The desktop still reports locked, so lifecycle/presentation are not repeated or counted as
 passed. Keep203's earlier failures preserved and request unlock once. No installed owner app replacement,
 upload, notarization, submission, deployment or security change. Receipt: specs/monoleaf.navigation-export-candidate204.json.
+
+## 12 December 2026: Authorized1.1.0 Store uploads and draft preparation
+
+The owner accepts functional behavior and requests all Monoleaf platform updates and review submission.
+Both preserved clean-source d1cef3b build204 archives upload successfully after Xcode account refresh.
+Apple processing and both selected builds are verified. Both1.1.0 drafts use manual release and existing
+private contact. Published Data Not Collected remains unchanged. Public support/privacy return200 using
+a browser user agent. Replace four Mac, two medium-phone, one large-phone and two iPad screenshots with
+inspected current captures. Exact signed Mac lifecycle passes. Filename145 remains. Release Simulator
+Files/notes tests pass2perphone/tablet plus1largephone, with UIKitToolbar warnings retained. No physical
+mobile/TestFlight retest is claimed. Browser automation recovers from timeouts and shared-tab changes.
+The App Store Connect session expires during the owner pause before review submission. Ask owner sign-in
+and preserve exact progress without claiming submission. Receipt: specs/monoleaf.update110-submission204.json.
+
+## 12 December 2026: Both Monoleaf updates submitted for App Review
+
+The owner restores the expired Store session and pauses competing Chrome automation. Verify saved iOS
+1.1.0 build204 and manual release. Submit the ready iOS draft. Apple confirms1ItemSubmitted and Waiting
+forReview at8:16AMAsia/Kolkata, submission521b3ebf-2ff2-4968-96b1-03eabd0ebf60. Verify saved Mac build204,
+four current screenshots and manual release. Add and submit the Mac draft. Apple confirms1ItemSubmitted
+and WaitingforReview at8:18AM, submission3228b0f5-a8ed-4934-a459-9524dd0124c0. Both remote buildIDs and
+review URLs are recorded in specs/monoleaf.update110-submission204.json. No approval or public1.1.0release
+is claimed. Release107 remains open for review outcome and manual release. Owner Xcode scheme preserved.

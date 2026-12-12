@@ -60,3 +60,12 @@ The optional command-line launcher opens a folder or multiple files through the 
 It is not required for any review workflow. The viewer and local Notes remain usable without installing it.
 
 Before submission, verify these instructions against the uploaded build and provide the private App Review contact in App Store Connect.
+
+For reading-location navigation, jump to two headings, follow the companion-file link, and use Back/Forward.
+The same controls return through file changes and section jumps. Ordinary scrolling updates the departure
+position without creating a new stop. Each tab retains its own session trail.
+
+On Mac, Export Notes and Annotations to This File writes directly when access permits. If macOS needs
+a write grant, select the current file in Allow Export once. Later exports reuse that file's explicit
+permission. Ordinary reading grants remain read-only. Export a Copy and separate reading-data exports
+retain destination selection. Cleanup follows the selected Always/Ask Every Time/Never setting.
