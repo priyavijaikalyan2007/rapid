@@ -10,6 +10,12 @@ Created: 2026
 
 # Changelog
 
+## 12 December 2026
+
+### Fixed
+
+- Open Settings > About from About Monoleaf, matching Help and avoiding a collapsed standalone window.
+
 ## 11 December 2026
 
 ### Changed

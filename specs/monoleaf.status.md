@@ -12,6 +12,15 @@ Created: 2026
 
 Updated on 12 December 2026.
 
+## About menu routing
+
+About Monoleaf now selects Settings > About, matching Help. Both actions reuse an open Settings sheet.
+Without a reader window, either action creates a Start window. Five About regressions fail before the
+fix and pass afterward. Help remains green. All six native checks, the full lifecycle suite, 254 Core
+tests, 181 renderer tests, four Apple builds, source style and repository checks pass. Issue 153 records
+the implementation. Submitted build 204 remains unchanged. A clean signed Mac test build follows.
+See [the evidence](monoleaf.about-settings.json).
+
 ## App Store update 1.1.0 build 204
 
 Both platform updates are submitted on 12 December 2026. Apple shows Waiting for Review for macOS and

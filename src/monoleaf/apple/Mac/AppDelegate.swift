@@ -17,7 +17,6 @@ import WebKit
 final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate
 {
     var controllers: [ReaderWindowController] = []
-    var informationWindows: [String: NSWindowController] = [:]
     var smokeStarted = false
     var restoringTabs = false
     weak var selectedController: ReaderWindowController?

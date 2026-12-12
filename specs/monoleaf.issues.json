@@ -1313,5 +1313,17 @@
     "progress": "completed and verified; closed independently of publication",
     "evidence": "specs/monoleaf.current-file-export.json",
     "signed_candidate": "specs/monoleaf.navigation-export-candidate204.json"
+  },
+  "about_settings_routing": {
+    "number": 153,
+    "parent": 2,
+    "related": [
+      122,
+      138,
+      107
+    ],
+    "url": "https://github.com/priyavijaikalyan2007/rapid/issues/153",
+    "progress": "completed and verified; closure independent of publication",
+    "evidence": "specs/monoleaf.about-settings.json"
   }
 }

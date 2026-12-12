@@ -2055,3 +2055,14 @@ four current screenshots and manual release. Add and submit the Mac draft. Apple
 and WaitingforReview at8:18AM, submission3228b0f5-a8ed-4934-a459-9524dd0124c0. Both remote buildIDs and
 review URLs are recorded in specs/monoleaf.update110-submission204.json. No approval or public1.1.0release
 is claimed. Release107 remains open for review outcome and manual release. Owner Xcode scheme preserved.
+
+## 12 December 2026: Route About through Settings
+
+The owner reports a collapsed standalone About window and requests the same Settings route as Help.
+File bug153. Add native regressions first. Five About cases fail before the production change, while
+Help passes. Route both menu actions through one private Settings-category helper. Remove the unused
+standalone window builder and controller dictionary. All six checks and full lifecycle pass, including
+actual sheet dimensions, switching an existing sheet and no-window startup. 254 Core, 181 renderer,
+four builds, style and repository checks pass. A test-helper extraction then passes active ARM build
+and full lifecycle again. Preserve the owner scheme and both submitted build204 artifacts. Prepare a
+clean signed Mac test build without cancelling review, uploading or replacing the submission.

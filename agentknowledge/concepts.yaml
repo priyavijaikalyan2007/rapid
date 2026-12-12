@@ -604,7 +604,7 @@
   },
   {
     "name": "MonoleafSettingsNavigation",
-    "definition": "Native category-based Settings uses a sidebar and focused detail Form on Mac and iPad. Compact mobile navigation starts with categories. Existing preference bindings, automatic saves and horizontal Reset/Done controls remain intact. Help and About are separate inline categories with shared standalone content.",
+    "definition": "Native category-based Settings uses a sidebar and focused detail Form on Mac and iPad. Compact mobile navigation starts with categories. Existing preference bindings, automatic saves and horizontal Reset/Done controls remain intact. Help and About are separate inline categories with shared content.",
     "anchor_file": "src/monoleaf/apple/Shared/ReaderSettings.swift",
     "related": [
       "MonoleafReadingDataMigration",
@@ -613,7 +613,7 @@
   },
   {
     "name": "MonoleafInformationContent",
-    "definition": "Native Help and About sections appear directly in Settings. The Mac Help menu selects Settings Help. About also supplies the standard Mac About window. Content views do not own navigation, scrolling, sizing or dismissal.",
+    "definition": "Native Help and About sections appear directly in Settings. Both Mac menu actions select the corresponding Settings category and reuse an open sheet. Without a reader window, the action creates a Start window. No standalone information window is created. Content views do not own navigation, scrolling, sizing or dismissal.",
     "anchor_file": "src/monoleaf/apple/Shared/ReaderHelpContent.swift",
     "related": [
       "MonoleafSettingsNavigation"

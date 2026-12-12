@@ -10,12 +10,17 @@ import WebKit
 {
     static func run(application: AppDelegate) async throws -> [String: Any]
     {
+        let information = await informationMenus(application: application)
         let root = try fixture()
         let a = root.appendingPathComponent("A/Readme.md")
         let b = root.appendingPathComponent("B/Readme.md")
         let first = application.createWindow(file: a, folder: a.deletingLastPathComponent())
         try await rendered(first.session, heading: "alpha")
         var report = try await tabs(application, first: first, other: b)
+        report.merge(information)
+        { _, new in
+            new
+        }
         report.merge(try await windowPlacement(application: application))
         { _, new in
             new
@@ -62,6 +67,58 @@ import WebKit
             controller.close()
         }
         return report
+    }
+
+    private static func informationMenus(application: AppDelegate) async -> [String: Bool]
+    {
+        let controller = application.createWindow()
+        application.showAbout(nil)
+        let sheet = await settingsSheet(controller)
+        var report = [
+            "aboutMenuSelectsSettingsAbout": controller.session.showSettings &&
+                controller.session.settingsCategory == .about,
+            "aboutSettingsHasVisibleContent": (sheet?.frame.height ?? 0) >= 400 &&
+                (sheet?.frame.width ?? 0) >= 600,
+            "aboutDoesNotCreateStandaloneWindow": !NSApp.windows.contains
+            {
+                $0.title == "About Monoleaf"
+            }
+        ]
+        application.showHelp(nil)
+        report["helpMenuSelectsSettingsHelp"] = controller.session.settingsCategory == .help
+        application.showAbout(nil)
+        report["aboutReusesExistingSettingsSheet"] = controller.session.settingsCategory == .about &&
+            sheet != nil && controller.window?.attachedSheet === sheet
+        controller.session.showSettings = false
+        controller.close()
+        report["aboutWithoutWindowCreatesStartSettings"] = aboutFromEmptyApplication()
+        return report
+    }
+
+    private static func aboutFromEmptyApplication() -> Bool
+    {
+        let empty = AppDelegate()
+        empty.showAbout(nil)
+        let opened = empty.controllers.count == 1 && empty.current?.session.showSettings == true &&
+            empty.current?.session.settingsCategory == .about
+        for controller in empty.controllers
+        {
+            controller.close()
+        }
+        return opened
+    }
+
+    private static func settingsSheet(_ controller: ReaderWindowController) async -> NSWindow?
+    {
+        for _ in 0 ..< 80
+        {
+            if let sheet = controller.window?.attachedSheet
+            {
+                return sheet
+            }
+            try? await Task.sleep(for: .milliseconds(25))
+        }
+        return nil
     }
 
     private static func windowPlacement(application: AppDelegate) async throws -> [String: Bool]
