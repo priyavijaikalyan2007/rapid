@@ -253,6 +253,25 @@ import WebKit
         return report
     }
 
+    /// Check index compatibility, cached width and bounded labels independently of native row layout.
+    private static func contentsGutter(_ session: ReaderSession) throws -> Bool
+    {
+        let entry = session.outline.first
+        {
+            $0.id == "author-controlled-subsection"
+        }
+        let legacyData = Data(#"{"id":"old","title":"Old","kind":"heading","level":1,"blockID":"old"}"#.utf8)
+        let legacy = try JSONDecoder().decode(NavigationEntry.self, from: legacyData)
+        var long = legacy
+        long.sectionNumber = "1.2.3.4.5.6.7.8.9"
+        var artifact = long
+        artifact.kind = "table"
+        return entry?.sectionLabel == "§ 3.1" && legacy.sectionLabel == nil && artifact.sectionLabel == nil &&
+            NavigationEntry.gutterSample(in: [long]).count == 12 &&
+            NavigationEntry.gutterSample(in: [legacy, artifact]).isEmpty &&
+            session.outlineGutterSample == NavigationEntry.gutterSample(in: session.outline)
+    }
+
     private static func sectionGutter(_ session: ReaderSession, view: WKWebView) async throws -> Bool
     {
         session.preferences.showSectionNumbers = true
@@ -276,12 +295,13 @@ import WebKit
         try await waitFor("!document.querySelector('.monoleaf-source-number')", view: view)
         let independent = try await view
             .evaluateJavaScript("!!document.querySelector('.monoleaf-section-number')") as? Bool == true
+        let contents = try contentsGutter(session)
         session.preferences.showSectionNumbers = false
         session.preferences.showLineNumbers = true
         session.updatePreferences()
         session.command(["type": "jump", "id": "3-three-forms"])
         try await waitFor("!!document.getElementById('3-three-forms')", view: view)
-        return both && independent
+        return both && independent && contents
     }
 
     private static func trace(_ stage: String)

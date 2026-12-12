@@ -14,6 +14,9 @@ Created: 2026
 
 ### Added
 
+- Monoleaf Contents now shows matching automatic section numbers in an aligned gutter under the existing section-number setting.
+
+
 - Monoleaf link previews now render bounded Markdown and hide comments and front matter. Content scrolls independently.
   Pointer and keyboard resizing share saved default dimensions and a remember-last-size choice in Navigation settings.
   Smaller viewports temporarily fit the box without overwriting its preferred size. Previews retain native link access checks.

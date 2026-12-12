@@ -19,4 +19,26 @@ struct NavigationEntry: Identifiable, Decodable
     var level: Int
     var parent: String?
     var blockID: String
+    var sectionNumber: String?
+
+    /// The renderer omits automatic labels for document titles and authored numeric prefixes.
+    var sectionLabel: String?
+    {
+        guard kind == "heading", let sectionNumber, !sectionNumber.isEmpty
+        else
+        {
+            return nil
+        }
+        return "§ " + sectionNumber
+    }
+
+    /// A bounded monospace sample gives every native row the same column without measuring every row.
+    static func gutterSample(in entries: [NavigationEntry]) -> String
+    {
+        let count = entries.reduce(0)
+        {
+            max($0, $1.sectionLabel?.count ?? 0)
+        }
+        return String(repeating: "0", count: min(12, count))
+    }
 }

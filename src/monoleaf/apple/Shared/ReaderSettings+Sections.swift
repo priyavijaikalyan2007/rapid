@@ -57,7 +57,7 @@ extension ReaderSettings
             Toggle("Show source line numbers", isOn: $session.preferences.showLineNumbers)
             Text("The gutter marks each block's starting source line. Hover for its source range.")
                 .font(.caption).foregroundStyle(.secondary)
-            Toggle("Show automatic section numbers in gutter", isOn: $session.preferences.showSectionNumbers)
+            Toggle("Show automatic section numbers in gutters", isOn: $session.preferences.showSectionNumbers)
                 .accessibilityIdentifier("show-section-numbers")
             Text("Display only. A sole document title stays unnumbered. Existing authored numbers are not repeated.")
                 .font(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)

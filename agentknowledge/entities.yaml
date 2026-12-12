@@ -406,5 +406,15 @@
     "related": [
       "MonoleafLinkPreviews"
     ]
+  },
+  {
+    "name": "NavigationEntry",
+    "table": null,
+    "file": "src/monoleaf/apple/Shared/NavigationEntry.swift",
+    "description": "Decoded heading/artifact outline entry with stable ID, title, hierarchy and jump block. Optional sectionNumber uses existing renderer metadata and stays compatible with older index payloads. Only automatic heading labels appear in the aligned Contents gutter.",
+    "related": [
+      "MonoleafSectionGutter",
+      "MonoleafRenderer"
+    ]
   }
 ]

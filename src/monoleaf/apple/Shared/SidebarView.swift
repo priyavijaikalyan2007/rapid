@@ -121,11 +121,17 @@ struct SidebarView: View
                     session.command(["type": "jump", "id": entry.id])
                 }
                 label: {
-                    Text(entry.title).padding(.leading, CGFloat(max(0, entry.level - 1) * 10))
-                        .frame(maxWidth: .infinity, alignment: .leading).contentShape(Rectangle())
+                    ContentsEntryLabel(
+                        entry: entry,
+                        gutterSample: session.preferences.showSectionNumbers
+                            ? session.outlineGutterSample : ""
+                    )
                 }
                 .buttonStyle(.plain)
                 .help(entry.kind.capitalized)
+                .accessibilityLabel(session.preferences.showSectionNumbers && entry.sectionLabel != nil
+                    ? "Section \(entry.sectionNumber ?? ""), \(entry.title)" : entry.title)
+                .accessibilityIdentifier("contents-entry-" + entry.id)
             }
         case "Links":
             List(Array(session.links.enumerated()), id: \.offset)

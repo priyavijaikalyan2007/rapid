@@ -1,0 +1,60 @@
+{
+  "issue": 158,
+  "parent": 53,
+  "date": "2026-12-12",
+  "status": "implemented and verified; publication separate",
+  "setting": "Existing Settings > Reading layout > Show automatic section numbers in gutters, default off",
+  "behavior": [
+    "The parser outline and document blocks share existing heading-token sectionNumber metadata.",
+    "Native Contents rows use a separate trailing-aligned monospace number gutter and wrapping titles.",
+    "A cached sample reserves a consistent slot with a 12-character cap. Unusually long numbers truncate in the middle but stay complete in accessible labels.",
+    "The sole title, generated headings and artifacts remain unnumbered. Authored numeric prefixes are not duplicated.",
+    "Existing IDs, hierarchy, source text and jump actions remain unchanged. No new numbering algorithm or persistence record."
+  ],
+  "verification": {
+    "coreTests": 266,
+    "rendererTests": 204,
+    "platformBuilds": [
+      "active ARM64 Mac",
+      "universal Mac",
+      "iOS Simulator",
+      "generic iOS device"
+    ],
+    "componentLog": "/tmp/monoleaf-contents-all.log",
+    "macReviewPassed": true,
+    "macWebKitAndNativeIndex": "sectionGutter includes document/Contents parity, legacy decode, cached sample and bounded/artifact labels. Passed.",
+    "macReviewReport": "/tmp/monoleaf-contents-review.json",
+    "mobile": {
+      "phone": {
+        "result": "Passed",
+        "passedTests": 1,
+        "failedTests": 0,
+        "xcresult": "/tmp/monoleaf-contents-phone-accepted.xcresult"
+      },
+      "ipad": {
+        "result": "Passed",
+        "passedTests": 1,
+        "failedTests": 0,
+        "xcresult": "/tmp/monoleaf-contents-ipad-accepted.xcresult"
+      }
+    },
+    "mobileAcceptance": [
+      "Numbered and unnumbered heading labels",
+      "Blank title and table gutter labels",
+      "Authored numeric heading remains unchanged",
+      "Jump to an initially offscreen section",
+      "Existing toggle hides the number gutter",
+      "iPhone and narrow iPad screenshots inspected, including wrapped long heading"
+    ],
+    "redLog": "/tmp/monoleaf-contents-red-js.log",
+    "redBehavior": "Outline/worker lacked sectionNumber metadata before implementation.",
+    "styleLog": "/tmp/monoleaf-contents-style.log",
+    "repositoryLog": "/tmp/monoleaf-contents-repository.log"
+  },
+  "harnessCorrections": [
+    "Compact navigation closes when a different file opens. Reopen before selecting Contents.",
+    "Scroll.md headings use authored Section N prefixes and correctly have no duplicate automatic labels. Use an isolated Contents.md fixture under an explicit Debug test argument.",
+    "One incremental Xcode retry executed zero tests. It was not counted as passing. Fresh test products and final runs each executed one test per device."
+  ],
+  "releaseBoundary": "No new upload, App Store submission replacement, notarization, signed mobile archive or owner-app replacement. Existing separate release gates remain unchanged."
+}

@@ -1362,5 +1362,12 @@
     "progress": "completed and verified; closure independent of publication",
     "title": "Render and resize local Markdown hover previews",
     "evidence": "specs/monoleaf.hover-preview.json"
+  },
+  "contents_section_gutter": {
+    "number": 158,
+    "parent": 53,
+    "url": "https://github.com/priyavijaikalyan2007/rapid/issues/158",
+    "progress": "completed and verified; closure independent of publication",
+    "evidence": "specs/monoleaf.contents-gutter.json"
   }
 }

@@ -120,7 +120,27 @@ enum MobileReviewFixture
                 try Data(text.utf8).write(to: file)
             }
         }
+        try createContentsFixture(in: folder)
         return folder
+    }
+
+    /// Only the dedicated gutter test adds this document. Authored Section N fixtures stay unchanged.
+    private static func createContentsFixture(in folder: URL) throws
+    {
+        guard ProcessInfo.processInfo.arguments.contains("--contents-gutter-test")
+        else
+        {
+            return
+        }
+        let source = "# Contents example\n\n## Introduction\n\n### Details\n\n" +
+            "#### A longer heading that wraps in a narrow Contents pane\n\n" +
+            "| Item | Value |\n| --- | --- |\n| Local | Yes |\n\n" +
+            (1 ... 50).map
+            {
+                "Paragraph \($0). Synthetic reading text before the destination.\n\n"
+            }.joined() +
+            "## Destination\n\nDestination text.\n\n## 9. Authored\n\n### Follow-up\n\nA final passage.\n"
+        try Data(source.utf8).write(to: folder.appendingPathComponent("Contents.md"))
     }
 
     private static func createRemoteFixture() throws -> URL?

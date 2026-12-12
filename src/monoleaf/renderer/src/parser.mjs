@@ -254,7 +254,8 @@ function indexHeading(tokens, index, context, blockID)
     const level = Number(token.tag.slice(1));
     while (context.headings.at(-1)?.level >= level) { context.headings.pop(); }
     const parent = context.headings.at(-1)?.id || null;
-    context.outline.push({ id, title, level, kind: 'heading', parent, blockID });
+    context.outline.push({ id, title, level, kind: 'heading', parent, blockID,
+        sectionNumber: token.meta?.sectionNumber || '' });
     context.headings.push({ id, level, title });
     token.attrSet('id', id);
     return id;

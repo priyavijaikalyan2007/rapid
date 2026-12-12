@@ -49,7 +49,12 @@ final class ReaderSession: ObservableObject
     let workspaces: WorkspaceLibrary
     @Published var url: URL?
     @Published var root: URL?
+    var outlineGutterSample = ""
     @Published var outline: [NavigationEntry] = []
+    {
+        didSet { outlineGutterSample = NavigationEntry.gutterSample(in: outline) }
+    }
+
     @Published var links: [DocumentLink] = []
     @Published var history: [ReadingState] = []
     @Published var entries: [FolderEntry] = []

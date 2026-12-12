@@ -8,6 +8,101 @@ import XCTest
 @MainActor
 final class MobileSettingsUITests: XCTestCase
 {
+    func testContentsSectionGutterMatchesTheReaderAndSetting() throws
+    {
+        continueAfterFailure = false
+        let app = XCUIApplication()
+        app.launchArguments = [
+            "--smoke-test",
+            "--mobile-ui-test",
+            "--contents-gutter-test",
+            "--mobile-test-session",
+            UUID().uuidString
+        ]
+        app.launch()
+        showContentsDocument(in: app)
+        dismissSidebar(in: app)
+        setSectionNumbers(true, in: app)
+        showContents(in: app)
+        let first = app.buttons["contents-entry-introduction"]
+        XCTAssertTrue(first.waitForExistence(timeout: 5))
+        let snapshot = XCTAttachment(screenshot: app.screenshot())
+        snapshot.name = "Aligned Contents section gutter"
+        snapshot.lifetime = .keepAlways
+        add(snapshot)
+        XCTAssertEqual(first.label, "Section 1, Introduction", app.debugDescription)
+        XCTAssertEqual(app.buttons["contents-entry-details"].label, "Section 1.1, Details")
+        XCTAssertEqual(app.buttons["contents-entry-contents-example"].label, "Contents example")
+        XCTAssertEqual(app.buttons["contents-entry-9-authored"].label, "9. Authored")
+        XCTAssertEqual(app.buttons["contents-entry-monoleaf-table-1"].label, "Table 1")
+        app.buttons["contents-entry-destination"].tap()
+        dismissSidebar(in: app)
+        let destination = app.webViews.staticTexts["Destination"].firstMatch
+        let reached = expectation(
+            for: NSPredicate
+            { _, _ in
+                destination.exists && destination.isHittable
+            },
+            evaluatedWith: nil
+        )
+        wait(for: [reached], timeout: 5)
+        setSectionNumbers(false, in: app)
+        showContents(in: app)
+        XCTAssertTrue(first.waitForExistence(timeout: 5))
+        XCTAssertEqual(first.label, "Introduction")
+    }
+
+    private func setSectionNumbers(_ value: Bool, in app: XCUIApplication)
+    {
+        openSettings(in: app)
+        select("Reading layout", in: app)
+        let control = app.switches["show-section-numbers"]
+        reveal(control, in: app)
+        if (control.value as? String == "1") != value
+        {
+            control.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5)).tap()
+        }
+        XCTAssertEqual(control.value as? String, value ? "1" : "0")
+        app.buttons["Done"].tap()
+    }
+
+    private func showContentsDocument(in app: XCUIApplication)
+    {
+        if !app.buttons["Contents.md"].exists || !app.buttons["Contents.md"].isHittable
+        {
+            app.buttons["reader-sidebar-toggle"].tap()
+        }
+        app.buttons["Files"].firstMatch.tap()
+        let file = app.buttons["Contents.md"]
+        XCTAssertTrue(file.waitForExistence(timeout: 5))
+        file.tap()
+        XCTAssertTrue(app.webViews.staticTexts["Contents example"].waitForExistence(timeout: 10))
+        showContents(in: app)
+    }
+
+    private func showContents(in app: XCUIApplication)
+    {
+        let contents = app.buttons["Contents"].firstMatch
+        if !contents.exists || !contents.isHittable
+        {
+            app.buttons["reader-sidebar-toggle"].tap()
+        }
+        XCTAssertTrue(contents.waitForExistence(timeout: 5))
+        contents.tap()
+    }
+
+    private func dismissSidebar(in app: XCUIApplication)
+    {
+        if app.buttons["Done"].exists
+        {
+            app.buttons["Done"].tap()
+        }
+        else
+        {
+            app.buttons["reader-sidebar-toggle"].tap()
+        }
+    }
+
     func testPreviewSizeChoiceSurvivesRelaunch() throws
     {
         continueAfterFailure = false

@@ -95,3 +95,13 @@ test('preview parsing returns correlated Markdown without replacing the current 
     await self.onmessage({ data: { type: 'range', start: 0, end: 1, request: 56 } });
     assert.match(messages.at(-1).blocks[0].html, /Original/);
 });
+
+
+test('worker outline carries automatic section metadata independently of the enabled display setting', async () =>
+{
+    await self.onmessage({ data: { type: 'load', source: '# Book\n\n## Start\n\n### Details' } });
+    const index = messages.at(-1);
+    assert.deepEqual(index.outline.map(entry => entry.sectionNumber), ['', '1', '1.1']);
+    assert.equal(index.outline[2].id, 'details');
+    assert.equal(index.outline[2].parent, 'start');
+});

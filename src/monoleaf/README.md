@@ -122,6 +122,10 @@ Previews do not load images or run diagrams. Image descriptions and diagram sour
 Link previews close when the pointer leaves both the link and the preview controls.
 Settings lists installed monospaced fonts first, then other font families. Saved font choices remain available.
 
+The automatic section-number option in Settings > Reading layout controls both the document and Contents gutters.
+Contents keeps section labels in a separate aligned column while titles wrap. Titles and object rows stay unnumbered.
+Authored numbering and jump targets remain unchanged.
+
 ## Implementation
 
 A background worker parses document-wide references and creates source-aligned block, heading, object, and link indexes.

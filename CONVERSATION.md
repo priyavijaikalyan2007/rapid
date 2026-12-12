@@ -2164,3 +2164,19 @@ Original/extracted signatures, ZIP integrity, embedded source, architectures and
 optional screenshot write to the external Evidence folder. That attempt is preserved. Signed review passed without the
 optional output. The inspected unsigned source snapshot is labeled separately. No Store upload, notarization, new mobile
 archive or owner-app replacement occurred. The candidate receipt records the exact checks and remaining scope.
+
+
+## 12 December 2026: Section numbers in Contents
+
+The owner requested the automatic document section numbers in a matching gutter in the left Contents pane.
+Pass the existing heading token numbers through the outline index and optional native NavigationEntry field.
+A shared native label reserves an aligned, bounded number column while titles wrap and retain hierarchy.
+Reuse the existing automatic-section-number setting. The document title and artifact rows keep blank slots.
+Authored numbering, source text and jump targets remain unchanged. Cache the column sample when the outline changes.
+Full numbers remain in accessible labels. Issue #158 follows #53. Validation is recorded separately from publication.
+
+The final checks pass: 266 Core tests, 204 renderer tests, four platform builds, Mac review/index compatibility,
+and one native UI case on each iPhone/iPad simulator. Screenshots confirm aligned numbers and wrapped headings.
+The mobile test now opens a dedicated automatic-heading fixture. Existing Scroll.md headings are authored Section N
+prefixes and correctly suppress duplicate labels. A zero-test incremental retry was not counted as passing.
+The source scheme edit remains untouched. A clean signed Mac candidate follows without changing Store submissions.

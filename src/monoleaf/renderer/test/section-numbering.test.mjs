@@ -68,3 +68,18 @@ test('a shallower unseen level continues the root count and large authored numbe
     assert.equal(blocks[1].sectionNumber, '');
     assert.equal(blocks[2].sectionNumber, '2');
 });
+
+
+test('Contents receives the document gutter numbers without modifying labels, IDs or object rows', () =>
+{
+    const parsed = parseDocument('# Document\n\n## Intro\n\n### Detail\n\n| A | B |\n|---|---|\n| 1 | 2 |\n\n## 3. Authored\n\n### More\n\n## Next');
+    const entries = parsed.outline.filter(entry => entry.kind === 'heading');
+    assert.deepEqual(entries.map(entry => entry.sectionNumber), ['', '1', '1.1', '', '3.1', '4']);
+    for (const entry of entries)
+    {
+        assert.equal(entry.sectionNumber, parsed.blocks.find(block => block.id === entry.id).sectionNumber);
+    }
+    assert.equal(entries[1].title, 'Intro'); assert.equal(entries[1].id, 'intro');
+    assert.equal(entries[2].parent, 'intro');
+    assert.equal(parsed.outline.find(entry => entry.kind === 'table').sectionNumber, undefined);
+});
