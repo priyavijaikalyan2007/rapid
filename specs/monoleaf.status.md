@@ -12,6 +12,20 @@ Created: 2026
 
 Updated on 12 December 2026.
 
+## Current build216 replacement submission
+
+Monoleaf 1.1.0 build216 from frozen product source fe6a14e is submitted for macOS and universal iOS.
+Both versions show Waiting for Review. Both prior204 submissions show Removed. Manual public release
+is selected on both platforms. Listings and review notes include the current preview, Contents gutter
+and export behavior. Existing validated default-reading screenshots remain accurate and are retained.
+
+Signed Mac suites, source266Core/204renderer/fourbuilds, runtime audit, release package verification,
+Release simulator Files/Notes and physical mobile checks pass. Initial complete-suite test failures
+are retained and have successful equivalent retests after test-only repairs. Known expected failures,
+skips and separate hardware/provider/accessibility/resource coverage limits remain explicit. See
+[the replacement receipt](monoleaf.replace204.json) for exact results, build IDs and submission links.
+Apple approval and public release remain pending. No notarization or owner-app replacement occurred.
+
 ## Local reading/export test build 212
 
 Clean sourcea4da674 produces signed Mac and universal iPhone/iPad1.1.0 build212 artifacts. Original and

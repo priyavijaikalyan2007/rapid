@@ -1375,7 +1375,7 @@
     "parent": 107,
     "url": "https://github.com/priyavijaikalyan2007/rapid/issues/159",
     "category": "release",
-    "progress": "authorized verification, packaging and replacement submission in progress; old remote submissions unchanged",
+    "progress": "completed: verified, uploaded, old204 removed and both216 versions submitted; waiting for Apple review, manual release",
     "evidence": "specs/monoleaf.replace204.json"
   },
   "mobile_release_harness": {
@@ -1383,7 +1383,7 @@
     "parent": 159,
     "url": "https://github.com/priyavijaikalyan2007/rapid/issues/160",
     "category": "bug",
-    "progress": "completed and verified; product source unchanged",
+    "progress": "closed and verified in 786a58a; product source unchanged",
     "evidence": "specs/monoleaf.replace204.json"
   }
 }

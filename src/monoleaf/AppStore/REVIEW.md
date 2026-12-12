@@ -1,71 +1,51 @@
 <!-- SPDX-FileCopyrightText: 2026 Outcrop Inc -->
 <!-- SPDX-License-Identifier: GPL-3.0-or-later -->
 <!-- File GUID: 347782af-904e-4e5b-b3c0-d23d6a9b2f03 -->
-<!-- AGENT: Draft App Review notes and repeatable synthetic-document workflow. -->
+<!-- AGENT: Submitted App Review workflow and repeatable synthetic-document checks. -->
 
-# Draft App Review notes
+# App Review notes for build 216
 
-Monoleaf 1.1.0 is a Markdown viewer for Mac, iPhone and iPad. It targets readers of technical documents, project notes, and documentation folders.
-It requires no account, login, registration, purchase, subscription, or external rendering service.
-The app is a viewer. It does not edit Markdown source text.
+Monoleaf 1.1.0 build 216 is a Markdown viewer for Mac, iPhone and iPad. It requires no account, purchase,
+subscription or rendering service. It does not edit Markdown source text. The iOS build supports both iPhone and iPad.
 
-Download the example documents from the public source repository:
+Public synthetic examples:
+- https://raw.githubusercontent.com/priyavijaikalyan2007/rapid/main/src/monoleaf/AppStore/Fixtures/Welcome.md
+- https://raw.githubusercontent.com/priyavijaikalyan2007/rapid/main/src/monoleaf/AppStore/Fixtures/Guide.md
 
-- [Welcome.md](https://raw.githubusercontent.com/priyavijaikalyan2007/rapid/main/src/monoleaf/AppStore/Fixtures/Welcome.md)
-- [Guide.md](https://raw.githubusercontent.com/priyavijaikalyan2007/rapid/main/src/monoleaf/AppStore/Fixtures/Guide.md)
+Place both files in one folder. No personal data or network resources are needed after download.
 
-Place both files in the same folder. These examples contain no personal data and need no network resources after download.
+1. Open the folder through the native Open command and select Welcome.md in Files.
+2. Select a heading or artifact in Contents. Follow the companion-file link and use Back/Forward.
+3. Inspect the table, highlighted code, equation and Mermaid diagram. Copy artifact data through its icon controls.
+4. Select a sentence and use Highlight or Comment. Paste into the comment and press Return to add a paragraph.
+5. Open Notes and add a reading note. Close/reopen the document to check local recovery.
+6. Open Export Reading Data to choose an annotated copy or separate reading-data file. On Mac, current-file export is also available.
 
-1. Open the folder through Monoleaf's native Open command.
-2. Select Welcome.md in Files.
-3. Select a heading in Contents to move within the document.
-4. Open the companion guide link in a new tab through the link actions.
-5. Inspect the table, code, equation, and Mermaid diagram.
-6. Hover over an artifact's icon controls to see its copy format.
-7. Copy selected document text through the standard Copy command.
-8. Select a sentence and create a highlight in the right inspector.
-9. Add a comment and paste text into its field.
-10. Switch the right inspector to Notes and add a reading note.
-11. Close and reopen the document to check local reading-data recovery.
-12. Choose File > Export Reading Data to inspect the available output choices.
+Reading positions, preferences, highlights, comments and Notes remain in app data. On Mac, the source changes only after
+explicit export to the current file. Mobile exports create new files and preserve the original. A copy preserves the original. Inline entries follow complete source blocks.
+Notes appear at the end. Generated annotation/Notes boxes are visually distinct and their styling is configurable.
+Export choices are remembered. Clearing exported app data is separate: Always, Ask Every Time or Never.
 
-Reading positions, preferences, highlights, comments, and Notes remain in local application data.
-The original file changes only after an explicit export to the current file.
-An annotated copy preserves the original. Inline comments follow complete source blocks, and Notes appear at the end.
-Users can export annotations, Notes, or both to a separate reading-data file.
+On Mac, Export Notes and Annotations to This File writes directly when permitted. If a write grant is required,
+select the source once in Allow Export. Later exports reuse that explicit grant. Reading grants remain read-only.
+Copies and separate files retain destination selection. File access can require a new selection after permission expires.
 
-Settings provides typography, palettes, Light/Dark/System appearance, automatic reload, and optional view-only reference links.
-Standard Mac window and full-screen controls apply to each document window.
-Local images use the access granted through the native file picker. Remote raster images load through a bounded cache.
-Ordinary web links open in the browser. Linked Markdown opens in a new reader tab. No reading notes or source documents are uploaded to Outcrop or a rendering service.
+Settings provides fonts, palettes, light/dark/system appearance, automatic reload and optional reference links.
+In Reading layout, enable automatic section numbers to show matching document and Contents gutters.
+A sole title stays unnumbered. Authored numbering is not duplicated. Source text and heading IDs stay unchanged.
+Hover or keyboard-focus a local Markdown link for a rendered, scrollable preamble. Drag its corner or focus the
+resize control and use arrow keys. Navigation settings controls saved preview dimensions. Comments and front matter
+are hidden. Previews do not fetch images or execute diagrams. Open the target for complete rendered content.
+On Mac, Help and About open their corresponding Settings pages. Window presentation applies to one screen.
 
-For the new remote-reading flow:
+Remote reading:
+1. Enable Load remote content and disable Offline mode in Settings > Remote content.
+2. Choose Open Markdown URL from File on Mac or Document Actions on mobile.
+3. Enter https://github.com/github/markup/blob/master/README.md and confirm GitHub Markup opens in another tab.
+4. Enable Offline mode and reopen the same URL to read the cached copy.
 
-1. Open Settings > Remote content.
-2. Enable Load remote content.
-3. Disable Offline mode for the first download.
-4. Choose Open Markdown URL in File on Mac or Document Actions on mobile.
-5. Enter https://github.com/github/markup/blob/master/README.md.
-6. Confirm that GitHub Markup renders in another document tab.
-7. Enable Offline mode.
-8. Reopen the same URL to read its cached copy.
+Uncached content is unavailable offline. Remote SVG images are unsupported. Remote downloads contact their HTTPS
+sources. No notes or source documents are uploaded to Outcrop or a rendering service. Ordinary web links open in
+the browser. The optional Mac launcher and Finder/default-app settings are not required for review.
 
-Uncached remote content is unavailable offline. Remote SVG images are unsupported.
-To check sharing, create a shortcut with Open Markdown in Monoleaf.
-Set its Markdown URL parameter to Shortcut Input and enable Show in Share Sheet.
-Run that shortcut from a public Markdown file link in the browser.
-The action executes successfully in local acceptance. The system share-picker UI remains a separate manual check.
-
-The optional command-line launcher opens a folder or multiple files through the installed Mac application.
-It is not required for any review workflow. The viewer and local Notes remain usable without installing it.
-
-Before submission, verify these instructions against the uploaded build and provide the private App Review contact in App Store Connect.
-
-For reading-location navigation, jump to two headings, follow the companion-file link, and use Back/Forward.
-The same controls return through file changes and section jumps. Ordinary scrolling updates the departure
-position without creating a new stop. Each tab retains its own session trail.
-
-On Mac, Export Notes and Annotations to This File writes directly when access permits. If macOS needs
-a write grant, select the current file in Allow Export once. Later exports reuse that file's explicit
-permission. Ordinary reading grants remain read-only. Export a Copy and separate reading-data exports
-retain destination selection. Cleanup follows the selected Always/Ask Every Time/Never setting.
+Existing private review contact remains in App Store Connect. No login credentials are required for this app.

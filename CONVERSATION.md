@@ -2215,3 +2215,20 @@ not count the M5 Pro64GB host as reference-machine or energy acceptance. Validat
 have matching symbols, versions, renderer source and signatures. Both CLI upload attempts fail account
 access even after refresh. Organizer recognizes the account and starts the Mac upload. Old submissions
 remain unchanged until both uploads finish and Apple processes the builds.
+
+
+## 12 December 2026: Replace both pending Store builds with216
+
+The owner confirmed App Store Connect selected and Chrome available. Both216 uploads succeed through
+Xcode Organizer. Apple lists both build216 versions as Ready to Submit. The prior Mac204 entered In
+Review before cancellation. Cancel both prior submissions and confirm Removed. Attach build216 to
+each platform. Preserve private contact and existing privacy/pricing. Update accurate platform
+descriptions, What's New and build216 review notes. Existing default-reading screenshots remain
+accurate and are retained after current-capture comparison. Set manual release explicitly on both
+versions because live UI showed Automatic, despite the previous receipt. Save and verify both choices.
+
+Submit macOS at22:39IST and iOS at22:42IST. Both replacement submission details show build216 and
+Waiting for Review. IDs and links are in specs/monoleaf.replace204.json. Prior204 submissions show
+Removed. No published app, historical build, installed owner app or security setting changed. No
+notarization or public release occurred. Close completed submission task159 and test-harness160, while
+parent107 retains Apple approval/public-release work and separate coverage issues remain open.

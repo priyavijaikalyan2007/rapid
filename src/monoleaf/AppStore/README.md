@@ -5,19 +5,35 @@
 
 # Monoleaf 1.1.0 release preparation
 
-Monoleaf 1.1.0 build 204 is submitted for Mac, iPhone and iPad. Both platform submissions show Waiting for
-Review on 12 December 2026. The universal iOS build covers iPhone and iPad. Existing Data Not Collected,
-private review contact and manual release remain. Apple approval and manual public release are pending.
-See specs/monoleaf.update110-submission204.json for the verified submission links and remote build IDs.
+Monoleaf 1.1.0 build 216 is submitted for Mac, iPhone and iPad. Both platform submissions show
+Waiting for Review on 12 December 2026. Both prior build204 submissions show Removed. The universal
+iOS build covers iPhone and iPad. Manual release is selected and saved for each platform. Apple approval
+and later manual public release remain pending. See specs/monoleaf.replace204.json for current evidence,
+remote build IDs and submission links. The existing contact, privacy and Free pricing were not changed.
 
-The latest local Mac test build is 1.1.0 build 216 from clean source fe6a14e. It adds matching
-section numbers to the Contents gutter under the existing automatic-section-number setting. Signed
-review/index compatibility and separate-process settings pass. ZIP integrity, original/extracted
-signatures, embedded source, universal architectures and matching symbols pass. iPhone/iPad simulator
-screenshots confirm aligned numbers, wrapped titles and unchanged authored numbering. No new mobile
-archive or physical-device test was prepared for this change. The build is not notarized or uploaded.
+Build216 uses clean product source fe6a14e. Source checks pass 266 Core tests, 204 renderer tests,
+four native builds and the bundled-runtime audit. Exact signed Mac review, lifecycle, artifact,
+presentation and separate-process settings checks pass. Both distribution packages pass signatures,
+source/version, architecture and symbol checks. The exported IPA has the correct distribution profile.
+
+Complete mobile regression runs execute 61 cases per simulator class. Initial unexpected failures were
+test-selector and visibility defects. Equivalent retests pass after test-only repairs in 786a58a.
+Known expected failures and skips remain explicit in the receipt. Release Files/Notes checks pass two
+cases on each simulator. Physical iPhone and iPad each pass four signed Debug cases from the same source.
+These physical tests do not establish execution of the Store-signed IPA. Existing hardware, accessibility,
+provider and reference-machine limits remain separate.
+
+Both uploads succeed through Xcode Organizer after the command-line uploader rejects account access.
+Both replacement attachments and manual release settings are verified before submission. Existing
+validated screenshots remain accurate for default reading and are retained. Current216 Mac and mobile
+Release captures are inspected separately. Neither the owner-installed Mac app nor system security
+settings changed. This build is not notarized for direct download.
+
 Mac test ZIP: local/release-artifacts/monoleaf/ReleaseCandidate/1.1.0-216/Mac/Monoleaf-1.1.0-216-macOS-test.zip.
-Receipt: specs/monoleaf.contents-gutter-candidate216.json. Existing submissions and release gates remain unchanged.
+Mac Store package: Mac/AppStore/Monoleaf.pkg. Mobile Store package: Mobile/AppStore/Monoleaf.ipa.
+All package paths are relative to local/release-artifacts/monoleaf/ReleaseCandidate/1.1.0-216.
+
+## Historical candidates and submission evidence
 
 The previous local Mac test build is 1.1.0 build 214 from clean source c6c4042. It adds rendered,
 scrollable and resizable Markdown previews and app-wide saved size controls. The signed universal

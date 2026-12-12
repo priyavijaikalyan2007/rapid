@@ -1,12 +1,12 @@
 {
-  "updatedAtUTC": "2026-12-12T16:58:11.125103+00:00",
+  "updatedAtUTC": "2026-12-12T17:14:01.799145+00:00",
   "issue": 159,
   "parent": 107,
   "version": "1.1.0",
   "build": 216,
   "source": "fe6a14ec712bd9dabc299e54c83d90382fed443d",
   "authorization": "Owner requests all-platform verification, then replacement of old pending build and App Review submission. Preserve published apps and historical artifacts.",
-  "state": "QA complete; Organizer Mac upload in progress after CLI account failures",
+  "state": "Build216 submitted on both platforms; Waiting for Review; manual public release",
   "packages": {
     "source": "fe6a14ec712bd9dabc299e54c83d90382fed443d",
     "version": "1.1.0",
@@ -62,9 +62,9 @@
     "installerSignature": "passed",
     "ipaCRC": "passed",
     "exportedIPAProfile": "Distribution, correct team/app, unexpired, debugging disabled",
-    "localOnly": true,
-    "uploaded": false,
-    "submitted": false
+    "localOnly": false,
+    "uploaded": true,
+    "submitted": true
   },
   "signedMac": {
     "review": {
@@ -89,7 +89,7 @@
   "nativeBuilds": 4,
   "runtimeAudit": {
     "vulnerabilities": 0,
-    "report": "/tmp/monoleaf216-runtime-audit.json"
+    "report": "local/release-artifacts/monoleaf/ReleaseCandidate/1.1.0-216/Evidence/Release/monoleaf216-runtime-audit.json"
   },
   "screenshots": {
     "mac": [
@@ -157,7 +157,7 @@
   "mobileRegression": {
     "phone": {
       "initial": {
-        "summary": "/tmp/monoleaf216-phone-summary.json",
+        "summary": "local/release-artifacts/monoleaf/ReleaseCandidate/1.1.0-216/Evidence/Release/XCTest/monoleaf216-phone-summary.json",
         "result": "Failed",
         "totalTestCount": 61,
         "passedTests": 51,
@@ -166,7 +166,7 @@
         "expectedFailures": 3
       },
       "repairRetest": {
-        "summary": "/tmp/monoleaf216-phone-harness-summary.json",
+        "summary": "local/release-artifacts/monoleaf/ReleaseCandidate/1.1.0-216/Evidence/Release/XCTest/monoleaf216-phone-harness-summary.json",
         "result": "Failed",
         "totalTestCount": 6,
         "passedTests": 5,
@@ -175,7 +175,7 @@
         "expectedFailures": 0
       },
       "finalAttributionRetest": {
-        "summary": "/tmp/monoleaf216-phone-attribution-final-summary.json",
+        "summary": "local/release-artifacts/monoleaf/ReleaseCandidate/1.1.0-216/Evidence/Release/XCTest/monoleaf216-phone-attribution-final-summary.json",
         "result": "Passed",
         "totalTestCount": 1,
         "passedTests": 1,
@@ -186,7 +186,7 @@
     },
     "ipad": {
       "initial": {
-        "summary": "/tmp/monoleaf216-ipad-summary.json",
+        "summary": "local/release-artifacts/monoleaf/ReleaseCandidate/1.1.0-216/Evidence/Release/XCTest/monoleaf216-ipad-summary.json",
         "result": "Failed",
         "totalTestCount": 61,
         "passedTests": 50,
@@ -195,7 +195,7 @@
         "expectedFailures": 3
       },
       "repairRetest": {
-        "summary": "/tmp/monoleaf216-ipad-harness-summary.json",
+        "summary": "local/release-artifacts/monoleaf/ReleaseCandidate/1.1.0-216/Evidence/Release/XCTest/monoleaf216-ipad-harness-summary.json",
         "result": "Failed",
         "totalTestCount": 6,
         "passedTests": 5,
@@ -204,7 +204,7 @@
         "expectedFailures": 0
       },
       "finalAttributionRetest": {
-        "summary": "/tmp/monoleaf216-ipad-attribution-final-summary.json",
+        "summary": "local/release-artifacts/monoleaf/ReleaseCandidate/1.1.0-216/Evidence/Release/XCTest/monoleaf216-ipad-attribution-final-summary.json",
         "result": "Passed",
         "totalTestCount": 1,
         "passedTests": 1,
@@ -218,7 +218,7 @@
   },
   "physical": {
     "phone": {
-      "summary": "/tmp/monoleaf216-physical-phone-ready-summary.json",
+      "summary": "local/release-artifacts/monoleaf/ReleaseCandidate/1.1.0-216/Evidence/Release/XCTest/monoleaf216-physical-phone-ready-summary.json",
       "result": "Passed",
       "totalTestCount": 4,
       "passedTests": 4,
@@ -227,7 +227,7 @@
       "expectedFailures": 0
     },
     "ipad": {
-      "summary": "/tmp/monoleaf216-physical-ipad-awake-summary.json",
+      "summary": "local/release-artifacts/monoleaf/ReleaseCandidate/1.1.0-216/Evidence/Release/XCTest/monoleaf216-physical-ipad-awake-summary.json",
       "result": "Passed",
       "totalTestCount": 4,
       "passedTests": 4,
@@ -240,10 +240,11 @@
   "browser": {
     "control": "Native Chrome CUA fallback because browser host unavailable",
     "account": "Outcrop Inc verified signed in",
-    "iOSOldVersion": "1.1.0 build204 Waiting for Review",
-    "macOSOldVersion": "1.1.0 Waiting for Review, build attachment inspection pending",
+    "iOSOldVersion": "Build204 submission Removed",
+    "macOSOldVersion": "Build204 moved to In Review before cancellation, then Removed",
     "iOSReleaseModeObserved": "Automatic, before any changes. Set manual on replacement per prior agreement.",
-    "oldReviewWithdrawn": false
+    "oldReviewWithdrawn": true,
+    "releaseModeCorrection": "Both previous versions actually had Automatic selected. Replacement216 explicitly set to Manual, saved and verified."
   },
   "performance": {
     "functionalPassed": true,
@@ -253,16 +254,16 @@
     "scope": "Exact Release216 executable in separately identified Developer ID QA copy. Synthetic fixtures added to own bundle so sandbox can read them. Original sandbox entitlements retained. Original artifacts unchanged. M5 Pro64GB results are not reference-machine or energy acceptance.",
     "failedSetupAttemptsRetained": true
   },
-  "uploaded": false,
-  "attached": false,
-  "submitted": false,
-  "oldSubmissionChanged": false,
+  "uploaded": true,
+  "attached": true,
+  "submitted": true,
+  "oldSubmissionChanged": true,
   "publicRelease": false,
   "ownerMacAppReplaced": false,
   "knownSeparateCoverage": "Hardware/minimum-OS/VoiceOver and external-provider investigations remain explicit. Do not treat compile or simulator coverage as physical or TestFlight acceptance.",
   "releaseSimulator": {
     "phone": {
-      "summary": "/tmp/monoleaf216-release-phone-retry-summary.json",
+      "summary": "local/release-artifacts/monoleaf/ReleaseCandidate/1.1.0-216/Evidence/Release/XCTest/monoleaf216-release-phone-retry-summary.json",
       "result": "Passed",
       "totalTestCount": 2,
       "passedTests": 2,
@@ -271,7 +272,7 @@
       "expectedFailures": 0
     },
     "ipad": {
-      "summary": "/tmp/monoleaf216-release-ipad-retry-summary.json",
+      "summary": "local/release-artifacts/monoleaf/ReleaseCandidate/1.1.0-216/Evidence/Release/XCTest/monoleaf216-release-ipad-retry-summary.json",
       "result": "Passed",
       "totalTestCount": 2,
       "passedTests": 2,
@@ -284,8 +285,62 @@
   "uploads": {
     "cliAttempts": 2,
     "cliResult": "Both platforms failed with Failed to Use Accounts, including retry after owner refreshed Outcrop in Xcode.",
-    "organizerMac": "Upload for App Store Connect: Waiting for App Store Connect analysis response",
-    "organizerMobile": "pending",
-    "oldSubmissionChanged": false
+    "organizerMac": "App upload complete: Monoleaf 1.1.0 (216) uploaded",
+    "organizerMobile": "App upload complete: Monoleaf 1.1.0 (216) uploaded",
+    "oldSubmissionChanged": true,
+    "cliMobileAttemptAfterOrganizerAccount": "Failed to Use Accounts",
+    "method": "Xcode Organizer App Store Connect recommended distribution from verified archives",
+    "appleProcessing": "Both build216 versions available to attach and submitted successfully"
+  },
+  "submissions": {
+    "macOS": {
+      "version": "1.1.0",
+      "build": 216,
+      "buildID": "0831b25c-e609-4edf-8326-44242510f5be",
+      "submissionID": "291e28e4-5ca7-4f4e-8588-cd4cd51da29f",
+      "submittedLocal": "12 December 2026 at 22:39 IST",
+      "status": "Waiting for Review",
+      "releaseMode": "manual",
+      "url": "https://appstoreconnect.apple.com/apps/6837811940/distribution/reviewsubmissions/details/291e28e4-5ca7-4f4e-8588-cd4cd51da29f"
+    },
+    "iOS": {
+      "version": "1.1.0",
+      "build": 216,
+      "buildID": "b072a8ce-e869-451f-be3f-c6e8c5e21e11",
+      "submissionID": "fd575e01-b426-43ac-b83e-df39fdefe09c",
+      "submittedLocal": "12 December 2026 at 22:42 IST",
+      "status": "Waiting for Review",
+      "releaseMode": "manual",
+      "deviceFamilies": [
+        "iPhone",
+        "iPad"
+      ],
+      "url": "https://appstoreconnect.apple.com/apps/6837811940/distribution/reviewsubmissions/details/fd575e01-b426-43ac-b83e-df39fdefe09c"
+    }
+  },
+  "previousSubmissions": {
+    "macOS": {
+      "id": "3228b0f5-a8ed-4934-a459-9524dd0124c0",
+      "build": 204,
+      "status": "Removed"
+    },
+    "iOS": {
+      "id": "521b3ebf-2ff2-4968-96b1-03eabd0ebf60",
+      "build": 204,
+      "status": "Removed"
+    }
+  },
+  "listing": {
+    "platformDescriptions": "Updated with rendered previews, matching Contents gutters, saved export choices and styled exported boxes. Mobile copy explicitly preserves original files.",
+    "whatsNew": "Updated and saved on both platforms",
+    "reviewNotes": "Build216 workflow saved on both platforms; private contact unchanged",
+    "screenshots": "Existing validated build204 screenshots retained. Mac reader image compared against current build216 capture. Current216 Release phone Notes and iPad reader/Notes images inspected separately. Optional new features do not invalidate existing default-reading captures.",
+    "privacyPricing": "Existing contact, privacy and Free pricing were not changed. No new collection or paid feature added."
+  },
+  "repositoryChecks": {
+    "sourceStyle": "passed",
+    "repository": "passed, 56 Bats cases and Python checks",
+    "testFixCommit": "786a58a",
+    "productSourceUnchanged": true
   }
 }
