@@ -1,0 +1,67 @@
+{
+  "date": "2026-12-12",
+  "version": "1.1.0",
+  "build": 207,
+  "issue": 153,
+  "source": "6c5c502e5544a1132adc8814507ccc8939ef945a",
+  "source_worktree_clean": true,
+  "purpose": "Mac About menu opens Settings About instead of a standalone window",
+  "artifacts": {
+    "mac_test": {
+      "path": "local/release-artifacts/monoleaf/ReleaseCandidate/1.1.0-207/Mac/Monoleaf-1.1.0-207-macOS-test.zip",
+      "sha256": "8d2e9dcaa53168db285ca5417731bdbe8452da74fb88c4a2e94fb5d6dce9f745"
+    },
+    "mac_store": {
+      "path": "local/release-artifacts/monoleaf/ReleaseCandidate/1.1.0-207/Mac/AppStore/Monoleaf.pkg",
+      "sha256": "6d016060c5ce0ee6ca646657200fde04292272981ea543af19ff654d29db0cb4"
+    }
+  },
+  "exact_signed_information_checks": {
+    "aboutMenuSelectsSettingsAbout": true,
+    "aboutSettingsHasVisibleContent": true,
+    "aboutDoesNotCreateStandaloneWindow": true,
+    "helpMenuSelectsSettingsHelp": true,
+    "aboutReusesExistingSettingsSheet": true,
+    "aboutWithoutWindowCreatesStartSettings": true
+  },
+  "exact_signed_suites": {
+    "review": true,
+    "lifecycle": true,
+    "artifact": true
+  },
+  "exact_signed_settings_process_checks": {
+    "checks": {
+      "appDefaultsAcrossProcessRestart": true,
+      "documentSettingsAcrossProcessRestart": true,
+      "readingPositionAcrossProcessRestart": true,
+      "sidebarLayoutAcrossProcessRestart": true,
+      "sidebarWidthsAcrossProcessRestart": true,
+      "windowPlacementAcrossProcessRestart": true,
+      "windowRestorationChoicesAcrossProcessRestart": true
+    },
+    "passed": true,
+    "phase": "verify"
+  },
+  "original_and_extracted_signatures": "passed",
+  "archive_crc": "passed",
+  "mac_installer_signature": "passed",
+  "matching_debug_symbols": [
+    "UUID: 99EDA603-F19A-3977-91B5-4A3CB0236836 (arm64) /Users/vijaikalyan/Work/pvk2007/rapid/local/release-artifacts/monoleaf/ReleaseCandidate/1.1.0-207/Mac/DeveloperID/Monoleaf.app/Contents/MacOS/Monoleaf",
+    "UUID: EE9E6F9E-CFD7-3B19-95E6-62AEB2B14642 (x86_64) /Users/vijaikalyan/Work/pvk2007/rapid/local/release-artifacts/monoleaf/ReleaseCandidate/1.1.0-207/Mac/DeveloperID/Monoleaf.app/Contents/MacOS/Monoleaf"
+  ],
+  "renderer_embedded_source": "passed",
+  "source_verification": {
+    "core_tests": 254,
+    "renderer_tests": 181,
+    "native_builds": 4,
+    "source_style": "passed",
+    "repository": "passed"
+  },
+  "mobile": "No mobile implementation change or replacement archive. Submitted universal iOS build204 remains unchanged.",
+  "presentation": "Not repeated for this Mac menu-route fix. Existing filename-contrast issue145 remains open.",
+  "notarized": false,
+  "uploaded": false,
+  "submitted": false,
+  "installed_owner_apps_replaced": false,
+  "release_boundary": "Both build204 submissions remain unchanged. Build207 is a concrete local Mac replacement candidate, not a submitted or publicly released fix."
+}

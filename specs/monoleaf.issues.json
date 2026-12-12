@@ -1323,7 +1323,8 @@
       107
     ],
     "url": "https://github.com/priyavijaikalyan2007/rapid/issues/153",
-    "progress": "completed and verified; closure independent of publication",
-    "evidence": "specs/monoleaf.about-settings.json"
+    "progress": "completed and verified; closed independently of publication",
+    "evidence": "specs/monoleaf.about-settings.json",
+    "signed_candidate": "specs/monoleaf.about-settings-candidate207.json"
   }
 }

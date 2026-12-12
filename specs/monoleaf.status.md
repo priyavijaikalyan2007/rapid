@@ -18,8 +18,10 @@ About Monoleaf now selects Settings > About, matching Help. Both actions reuse a
 Without a reader window, either action creates a Start window. Five About regressions fail before the
 fix and pass afterward. Help remains green. All six native checks, the full lifecycle suite, 254 Core
 tests, 181 renderer tests, four Apple builds, source style and repository checks pass. Issue 153 records
-the implementation. Submitted build 204 remains unchanged. A clean signed Mac test build follows.
-See [the evidence](monoleaf.about-settings.json).
+the implementation. Clean signed Mac build 207 passes all six exact About/Help checks, full lifecycle,
+review/export, artifact-copy and separate-process settings checks. Signatures, ZIP integrity, matching
+ARM/Intel symbols and embedded source verify. Submitted build 204 remains unchanged.
+See [source evidence](monoleaf.about-settings.json) and [build 207](monoleaf.about-settings-candidate207.json).
 
 ## App Store update 1.1.0 build 204
 

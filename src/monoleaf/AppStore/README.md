@@ -10,6 +10,14 @@ Review on 12 December 2026. The universal iOS build covers iPhone and iPad. Exis
 private review contact and manual release remain. Apple approval and manual public release are pending.
 See specs/monoleaf.update110-submission204.json for the verified submission links and remote build IDs.
 
+A Mac-only fix now routes About Monoleaf to Settings > About, matching Help. Local signed build 207
+from clean source 6c5c502 passes all six information-menu regressions, full lifecycle, review/export,
+artifact-copy and separate-process settings checks. Signatures, archive integrity, embedded source and
+matching ARM/Intel symbols verify. It is not uploaded, submitted or notarized. Both build 204 submissions
+remain unchanged. No mobile implementation change is required.
+Test ZIP: local/release-artifacts/monoleaf/ReleaseCandidate/1.1.0-207/Mac/Monoleaf-1.1.0-207-macOS-test.zip.
+Receipt: specs/monoleaf.about-settings-candidate207.json.
+
 The new draft includes remote Markdown/raster images, independent remote-loading/offline controls, native reading fixes and annotation improvements.
 Use metadata.json for both platform descriptions and What’s New. Use REVIEW.md for the review workflow.
 Build 187 did not pass the owner's settings acceptance. Do not upload it.

@@ -2066,3 +2066,13 @@ actual sheet dimensions, switching an existing sheet and no-window startup. 254 
 four builds, style and repository checks pass. A test-helper extraction then passes active ARM build
 and full lifecycle again. Preserve the owner scheme and both submitted build204 artifacts. Prepare a
 clean signed Mac test build without cancelling review, uploading or replacing the submission.
+
+## 12 December 2026: Signed About fix build 207
+
+Commit and push source6c5c502, then use a clean detached worktree. Archive/export Mac1.1.0 build207
+with both Developer ID and App Store signing. All six exact About/Help checks, full lifecycle,
+review/export, artifact-copy and separate-process settings checks pass. Original/extracted signing,
+ZIP CRC, installer signing, matching ARM/Intel symbols, version and renderer source verify. Record
+specs/monoleaf.about-settings-candidate207.json. Close153 independently of Store publication. No mobile
+implementation change, upload, review cancellation, replacement submission, notarization or installed
+owner app replacement. Both submitted204 artifacts remain unchanged.
