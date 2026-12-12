@@ -102,7 +102,7 @@ extension ReaderSession
         }
     }
 
-    func preview(_ href: String)
+    func preview(_ href: String, request: Int)
     {
         guard let url, let root
         else
@@ -112,21 +112,32 @@ extension ReaderSession
         let ticket = documentEpoch
         Task
         {
-            var text = "Preview available for Markdown files inside the opened folder."
+            var reply: [String: Any] = [
+                "type": "preview",
+                "href": href,
+                "previewID": request,
+                "text": "Preview available for Markdown files inside the opened folder."
+            ]
             if case .document(let target, _) = LinkPolicy.resolve(href, relativeTo: url, root: root)
             {
-                text = (try? await Task.detached
-                {
+                if let markdown = try? await Task.detached(operation: {
                     try PreviewLoader.load(target, root: root)
-                }.value)
-                    ?? "The preview is unavailable. Open the file or its folder to check access."
+                }).value
+                {
+                    reply["markdown"] = markdown
+                    reply["baseURL"] = target.absoluteString
+                }
+                else
+                {
+                    reply["text"] = "The preview is unavailable. Open the file or its folder to check access."
+                }
             }
             guard ticket == documentEpoch
             else
             {
                 return
             }
-            command(["type": "preview", "href": href, "text": text])
+            command(reply)
         }
     }
 }

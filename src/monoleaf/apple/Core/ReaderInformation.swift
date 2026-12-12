@@ -21,6 +21,19 @@ struct ReaderInformation: Sendable
 
     static let help: [ReaderHelpTopic] = [
         ReaderHelpTopic(
+            title: "Link previews",
+            detail:
+            """
+            Hover over a local Markdown link or focus it from the keyboard to read a rendered preamble.
+            Scroll inside the preview. Drag its bottom-right corner to resize, or focus that control and use arrow keys.
+            Settings > Navigation controls the default dimensions and whether the last size is remembered.
+            Smaller screens temporarily fit the preview without changing its saved size. Use Default Preview Size
+            clears the remembered dimensions. HTML comments and front matter stay hidden. Previews show up to
+            the first 16 KiB and 120 blocks. Images use descriptions and diagrams show source to keep hover loading
+            bounded and offline. Open the file for its complete rendered content. Escape dismisses a preview.
+            """
+        ),
+        ReaderHelpTopic(
             title: "Open files and folders",
             detail:
             """

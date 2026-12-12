@@ -2145,3 +2145,16 @@ external grant evidence remains distinct from canonical/provider acceptance. Sou
 fourbuilds and three targeted UI cases per phone/iPad pass. Neither installed app nor submitted204
 artifacts change. No upload, notarization or submission replacement. Receipt:
 specs/monoleaf.reading-export-candidate212.json.
+
+
+## 12 December 2026: Rendered hover previews
+
+The owner reported raw Markdown, visible comments, and clipped preview content. They requested scrolling, resizing,
+saved default dimensions, remembered last size, and temporary fitting on smaller screens. Issue #157 tracks this work.
+
+Reuse the existing Markdown parser, worker and sanitizer. Keep the read bounded to a local 16 KiB preamble and cap rendered
+blocks/output. Hide complete and truncated comments and front matter. Show images as descriptions and diagrams as source
+without fetching resources on hover. Add independently scrolling content, an accessible pointer/keyboard resize control,
+and app-wide default width/height, remember-last-size, and reset controls under Settings > Navigation. Reject stale replies,
+retain nested-link base paths and native access checks, isolate preview selection, and avoid changing the reader index.
+Validation and remaining limits are recorded in specs/monoleaf.hover-preview.json. Existing Store submissions remain separate.

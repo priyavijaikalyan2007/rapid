@@ -79,8 +79,9 @@ extension ReaderSettings
         }
     }
 
-    var navigationSection: some View
+    @ViewBuilder var navigationSection: some View
     {
+        LinkPreviewOptions(settings: session.previewSettings)
         Section("Navigation")
         {
             Toggle("Resolve Markdown file references", isOn: $session.preferences.implicitFileLinks)

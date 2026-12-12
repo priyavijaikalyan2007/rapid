@@ -9,30 +9,7 @@ let diagramSequence = 0;
 export async function enhanceContent(element, { measure, emit, copyPNG, copyTable, epoch = '', revision = 0 })
 {
     refreshImages(element, { measure, epoch, revision });
-    for (const math of element.querySelectorAll('[data-math]'))
-    {
-        try
-        {
-            const { default: katex } = await import('katex');
-            const source = decodeURIComponent(math.dataset.math);
-            if (source.length > 16384) { throw new Error('limit'); }
-            math.innerHTML = sanitizeDocument(window, katex.renderToString(source, {
-                displayMode: math.dataset.display === 'true', throwOnError: false, trust: false,
-                maxExpand: 500, maxSize: 20, output: 'htmlAndMathml'
-            }));
-        }
-        catch { math.textContent = 'Math could not be rendered.'; }
-    }
-    for (const code of element.querySelectorAll('pre code[class*="language-"]'))
-    {
-        if (code.textContent.length > 100000) { continue; }
-        const { highlightSource } = await import('./syntax.mjs');
-        const language = [...code.classList].find(name => name.startsWith('language-'))?.slice(9);
-        const highlighted = highlightSource(code.textContent, language);
-        code.classList.add('hljs');
-        code.parentElement.dataset.language = highlighted.language;
-        code.innerHTML = sanitizeDocument(window, highlighted.html);
-    }
+    await enhancePreview(element);
     for (const diagram of element.querySelectorAll('[data-mermaid]'))
     {
         try
@@ -73,5 +50,34 @@ export function refreshImages(element, { measure, epoch = '', revision = 0 })
             image.src = url.href;
         }
         else { image.title = 'Unsupported image address.'; }
+    }
+}
+
+/** Preview enhancement never loads images, renders diagrams or installs document actions. */
+export async function enhancePreview(element)
+{
+    for (const math of element.querySelectorAll('[data-math]'))
+    {
+        try
+        {
+            const { default: katex } = await import('katex');
+            const source = decodeURIComponent(math.dataset.math);
+            if (source.length > 16384) { throw new Error('limit'); }
+            math.innerHTML = sanitizeDocument(window, katex.renderToString(source, {
+                displayMode: math.dataset.display === 'true', throwOnError: false, trust: false,
+                maxExpand: 500, maxSize: 20, output: 'htmlAndMathml'
+            }));
+        }
+        catch { math.textContent = 'Math could not be rendered.'; }
+    }
+    for (const code of element.querySelectorAll('pre code[class*="language-"]'))
+    {
+        if (code.textContent.length > 100000) { continue; }
+        const { highlightSource } = await import('./syntax.mjs');
+        const language = [...code.classList].find(name => name.startsWith('language-'))?.slice(9);
+        const highlighted = highlightSource(code.textContent, language);
+        code.classList.add('hljs');
+        code.parentElement.dataset.language = highlighted.language;
+        code.innerHTML = sanitizeDocument(window, highlighted.html);
     }
 }

@@ -403,7 +403,7 @@ test('native commands preserve document context and expose link actions', async 
     const anchor = document.querySelector('a');
     anchor.dispatchEvent(new window.MouseEvent('pointerover', { bubbles: true }));
     assert.equal(messages.at(-1).type, 'preview');
-    window.Monoleaf.command({ type: 'preview', href: 'next.md', text: 'Opening prose' });
+    window.Monoleaf.command({ type: 'preview', href: 'next.md', previewID: messages.findLast(item => item.type === 'preview').previewID, text: 'Opening prose' });
     assert.equal(document.getElementById('monoleaf-preview-text').textContent, 'Opening prose');
     document.getElementById('monoleaf-open-tab').click();
     assert.equal(messages.at(-1).newTab, true);
@@ -850,4 +850,60 @@ test('document link clicks include an immediate departure snapshot', async () =>
     const visit = messages.findLast(value => value.type === 'navigate');
     assert.equal(visit?.position?.anchor, 'link-origin');
     assert.equal(visit?.position?.offset, 29);
+});
+
+
+test('rendered previews reject stale replies, sanitize HTML, resolve nested links and retain document metrics', async () =>
+{
+    window.Monoleaf.command({ type: 'load', epoch: 'preview-render' });
+    await new Promise(resolve => setTimeout(resolve, 20));
+    const worker = workers.at(-1);
+    worker.onmessage({ data: { type: 'index', outline: [], links: [], blocks: [{ id: 'preview-origin', estimate: 80 }] } });
+    worker.onmessage({ data: { type: 'range', request: worker.sent.at(-1).request, start: 0,
+        blocks: [{ id: 'preview-origin', html: '<p><a title="Open next" href="next.md">Next</a><a href="other.md">Other</a></p>' }] } });
+    const links = [...document.querySelectorAll('#monoleaf-document a')];
+    const hover = anchor => anchor.dispatchEvent(new window.MouseEvent('pointerover', { bubbles: true }));
+    hover(links[0]);
+    const first = messages.at(-1).previewID;
+    assert.equal(links[0].hasAttribute('title'), false);
+    hover(links[1]); hover(links[0]);
+    const current = messages.at(-1).previewID;
+    assert.ok(current > first);
+    window.Monoleaf.command({ type: 'preview', href: 'next.md', previewID: first, markdown: '# Stale' });
+    assert.notEqual(worker.sent.at(-1).type, 'preview');
+    window.Monoleaf.command({ type: 'preview', href: 'next.md', previewID: current, markdown: '# Heading',
+        baseURL: 'file:///workspace/sub/next.md' });
+    assert.equal(worker.sent.at(-1).type, 'preview');
+    const before = window.Monoleaf.metrics();
+    worker.onmessage({ data: { type: 'preview-rendered', href: 'next.md', previewID: current,
+        html: '<h1 id="preview-origin">Heading</h1><p><strong>Bold</strong></p><a href="nested.md">Nested</a><script>evil()</script>' } });
+    await new Promise(resolve => setTimeout(resolve, 10));
+    const content = document.getElementById('monoleaf-preview-text');
+    assert.equal(content.querySelector('strong').textContent, 'Bold');
+    assert.equal(content.querySelector('script'), null);
+    assert.equal(content.querySelector('[id]'), null);
+    assert.equal(content.querySelector('a').getAttribute('href'), 'file:///workspace/sub/nested.md');
+    assert.equal(content.querySelector('a').dataset.newTab, 'true');
+    assert.deepEqual(window.Monoleaf.metrics(), before);
+    content.focus();
+    content.dispatchEvent(new window.KeyboardEvent('keydown', { bubbles: true, cancelable: true, metaKey: true, key: 'a' }));
+    assert.equal(window.getSelection().toString(), content.textContent);
+    const nativeCopy = new window.Event('copy', { bubbles: true, cancelable: true });
+    content.dispatchEvent(nativeCopy);
+    assert.equal(nativeCopy.defaultPrevented, false);
+    window.getSelection().removeAllRanges();
+    const handle = document.getElementById('monoleaf-preview-resize');
+    handle.focus();
+    const count = messages.filter(item => item.type === 'previewSize').length;
+    handle.dispatchEvent(new window.KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true, cancelable: true }));
+    assert.equal(messages.filter(item => item.type === 'previewSize').length, count + 1);
+    assert.equal(messages.at(-1).width, 500);
+    window.dispatchEvent(new window.Event('resize'));
+    assert.equal(messages.filter(item => item.type === 'previewSize').length, count + 1);
+    content.dispatchEvent(new window.Event('scroll', { bubbles: false }));
+    assert.equal(document.getElementById('monoleaf-preview').hidden, false);
+    document.dispatchEvent(new window.KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    assert.equal(links[0].title, 'Open next');
+    worker.onmessage({ data: { type: 'preview-rendered', href: 'next.md', previewID: current, html: '<h1>Late</h1>' } });
+    assert.equal(content.querySelector('h1').textContent, 'Heading');
 });

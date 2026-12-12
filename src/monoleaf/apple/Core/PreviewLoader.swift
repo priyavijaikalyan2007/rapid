@@ -10,9 +10,9 @@
 
 import Foundation
 
-/// Local excerpts never create history records or execute Markdown objects.
 enum PreviewLoader
 {
+    /// Keep Markdown intact. The preview parser omits metadata and comments after the bounded read.
     static func load(_ file: URL, root: URL) throws -> String
     {
         guard DocumentAccess.contains(file, in: root)
@@ -20,28 +20,6 @@ enum PreviewLoader
         {
             throw ReaderFailure.denied
         }
-        var text = try DocumentAccess.prefix(file)
-        if text.hasPrefix("---\n"), let end = text.range(
-            of: "\n---",
-            range: text.index(text.startIndex, offsetBy: 4) ..< text.endIndex
-        )
-        {
-            text = String(text[end.upperBound...])
-        }
-        var fenced = false
-        let prose = text.split(separator: "\n").compactMap
-        { line -> String? in
-            if line.hasPrefix("```") || line.hasPrefix("~~~")
-            {
-                fenced.toggle()
-                return nil
-            }
-            if fenced || line.hasPrefix("![")
-            {
-                return nil
-            }
-            return line.trimmingCharacters(in: CharacterSet(charactersIn: "#> *-\t\r"))
-        }.joined(separator: " ")
-        return String(prose.prefix(600))
+        return try DocumentAccess.prefix(file)
     }
 }

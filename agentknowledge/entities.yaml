@@ -397,5 +397,14 @@
       "MonoleafRemoteContent",
       "MonoleafRemoteImages"
     ]
+  },
+  {
+    "name": "LinkPreviewPreferences",
+    "table": null,
+    "file": "src/monoleaf/apple/Core/LinkPreviewPreferences.swift",
+    "description": "App-wide default preview dimensions, independent remember-last-size choice and optional last requested size. Saved in the local link-preview defaults record. Temporary viewport fitting never overwrites the preferred size.",
+    "related": [
+      "MonoleafLinkPreviews"
+    ]
   }
 ]

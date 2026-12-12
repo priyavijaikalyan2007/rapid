@@ -8,6 +8,7 @@
 // RELATES: worker.mjs, ReaderWebView.swift
 // FLOW: Validated command -> bounded view update -> native event.
 
+import { LinkPreview } from './link-preview.mjs';
 import { applyExportAppearance } from './export-appearance.mjs';
 import { compatibleDestination } from './reader-destinations.mjs';
 import { printNodeLimit } from './print-budget.mjs';
@@ -52,6 +53,10 @@ let matches = [];
 let matchIndex = -1;
 let resourceRevision = 0;
 let currentLink = '';
+let previewID = 0;
+let previewBaseURL = '';
+let previewTitle = null;
+const linkPreview = new LinkPreview(window, popover, size => emit('previewSize', size));
 let previewAnchor;
 let previewDismissTimer;
 let previewByPointer = false;
@@ -442,6 +447,8 @@ async function load(command)
 
 function onWorker(data, initial)
 {
+    if (data.type === 'preview-rendered' && !popover.hidden && data.previewID === previewID && data.href === currentLink)
+    { void linkPreview.render(data.html, previewBaseURL); }
     if (data.type === 'table-copy' && data.copyID === tableCopyID)
     {
         tableCopyID = 0;
@@ -504,6 +511,7 @@ function nextMatch(direction)
 function applyPreferences(value)
 {
     preferences = value || {};
+    linkPreview.configure(preferences.linkPreview);
     const style = document.documentElement.style;
     style.setProperty('--reader-font', cssFontFamily(preferences.fontFamily));
     for (const kind of ['heading', 'code', 'table', 'caption'])
@@ -556,6 +564,7 @@ function applyViewingScale()
 {
     displayScale = zoom * (paged ? paper.scale : 1);
     document.body.style.zoom = String(paged ? 1 : zoom);
+    linkPreview.fit();
     viewport.style.width = paged ? `${paper.width}px` : '';
     viewport.style.transform = paged ? `scale(${displayScale})` : '';
     updateStageBounds();
@@ -605,6 +614,10 @@ function hideLink()
 {
     clearTimeout(previewDismissTimer);
     popover.hidden = true;
+    previewID++;
+    linkPreview.drag = null;
+    if (previewAnchor && previewTitle !== null) { previewAnchor.setAttribute('title', previewTitle); }
+    previewTitle = null;
     currentLink = '';
     previewAnchor = null;
 }
@@ -620,17 +633,18 @@ function showLink(anchor, pointer = false)
     clearTimeout(previewDismissTimer);
     const link = anchor.getAttribute('href');
     if (!popover.hidden && currentLink === link && previewAnchor === anchor) { return; }
-    const rect = anchor.getBoundingClientRect();
+    if (previewAnchor && previewTitle !== null) { previewAnchor.setAttribute('title', previewTitle); }
+    previewTitle = anchor.getAttribute('title');
+    anchor.removeAttribute('title');
     previewAnchor = anchor;
     previewByPointer = pointer;
     currentLink = link;
     currentLinkNewTab = anchor.dataset.newTab === 'true';
     popover.hidden = false;
-    popover.style.left = `${Math.max(8, Math.min(rect.left, window.innerWidth - 350))}px`;
-    popover.style.top = `${Math.max(8, Math.min(rect.bottom + 6, window.innerHeight - 230))}px`;
+    linkPreview.show(anchor);
     document.getElementById('monoleaf-preview-address').textContent = link;
     document.getElementById('monoleaf-preview-text').textContent = 'Loading local preview…';
-    emit('preview', { href: link });
+    emit('preview', { href: link, previewID: ++previewID });
 }
 
 function finishPrint()
@@ -769,9 +783,13 @@ window.Monoleaf = {
             zoom = Math.min(3, Math.max(0.5, next));
             configureLayout();
         }
-        if (command.type === 'preview' && command.href === currentLink)
+        if (command.type === 'previewPreferences') { linkPreview.configure(command.value); }
+        if (command.type === 'preview' && !popover.hidden && command.href === currentLink && command.previewID === previewID)
         {
-            document.getElementById('monoleaf-preview-text').textContent = command.text;
+            previewBaseURL = command.baseURL;
+            if (typeof command.markdown === 'string')
+            { worker?.postMessage({ type: 'preview', previewID, href: currentLink, source: command.markdown }); }
+            else { linkPreview.content.textContent = command.text; }
         }
         if (command.type === 'print')
         {
@@ -843,7 +861,7 @@ document.addEventListener('pointerover', event =>
 document.addEventListener('focusin', event =>
 {
     const anchor = event.target.closest('a');
-    if (anchor && !pointerFocus)
+    if (anchor && !pointerFocus && !popover.contains(anchor))
     { showLink(anchor); }
 });
 document.addEventListener('pointerout', event =>
@@ -852,7 +870,7 @@ document.addEventListener('pointerout', event =>
     if (!previewAnchor?.contains(event.target) && !popover.contains(event.target)) { return; }
     const next = event.relatedTarget;
     if (next && (previewAnchor?.contains(next) || popover.contains(next))) { return; }
-    if (!popover.contains(document.activeElement)) { scheduleLinkDismissal(); }
+    if (!popover.contains(document.activeElement) && !linkPreview.drag) { scheduleLinkDismissal(); }
 });
 document.addEventListener('focusout', event =>
 {

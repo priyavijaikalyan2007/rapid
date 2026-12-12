@@ -212,6 +212,13 @@ import WebKit
         {
             $0 as? Bool == true
         }
+        trace("rendered previews")
+        let previews = try await ReviewPreviewSmoke.run(session: session)
+        report["renderedPreviews"] = previews
+        report["passed"] = report["passed"] as? Bool == true && previews.values.allSatisfy
+        {
+            $0
+        }
         trace("large selection")
         let selection = try await ReviewSelectionSmoke.run(session: session)
         report["longSelection"] = selection

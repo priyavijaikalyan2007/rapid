@@ -114,6 +114,11 @@ These shortcuts follow Pages. A new comment opens its native multiline editor.
 Return inserts a newline. Command-Return or Control-Return finishes editing. Comments save automatically in app data.
 The inspector shows counts, filtered counts, persistent list numbers, and separators.
 Selecting an annotation centers the marked passage and reveals the annotation in the inspector when possible.
+Link previews render a scrollable Markdown preamble and omit HTML comments and front matter.
+Drag the bottom-right corner to resize. Focus that control and use arrow keys to resize from the keyboard.
+Settings > Navigation offers default width and height, remembered size, and a reset to the default size.
+A smaller window temporarily fits the preview without replacing its preferred size.
+Previews do not load images or run diagrams. Image descriptions and diagram source remain visible.
 Link previews close when the pointer leaves both the link and the preview controls.
 Settings lists installed monospaced fonts first, then other font families. Saved font choices remain available.
 

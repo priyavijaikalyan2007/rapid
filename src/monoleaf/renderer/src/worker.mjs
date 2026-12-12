@@ -8,6 +8,7 @@
 // RELATES: specs/monoleaf.implementation.md
 // FLOW: Source -> indexed blocks -> visible content.
 
+import { renderPreview } from './preview-renderer.mjs';
 import { resolveAnnotations } from './anchor-resolution.mjs';
 import { parseDocument, findBlocks } from './parser.mjs';
 import { documentStamp } from './document-stamp.mjs';
@@ -21,6 +22,13 @@ self.onmessage = async ({ data }) =>
 {
     try
     {
+        if (data.type === 'preview')
+        {
+            let html = '';
+            try { html = renderPreview(data.source); } catch { html = '<p>Preview could not be rendered.</p>'; }
+            self.postMessage({ type: 'preview-rendered', previewID: data.previewID, href: data.href, html });
+            return;
+        }
         if (data.type === 'load')
         {
             const sourceHash = data.sourceHash || await documentStamp(data.source);

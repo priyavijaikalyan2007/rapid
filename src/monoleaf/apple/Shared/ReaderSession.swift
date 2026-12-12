@@ -23,6 +23,8 @@ import UIKit
 @MainActor
 final class ReaderSession: ObservableObject
 {
+    let previewSettings: LinkPreviewSettings
+    private var previewChanges: AnyCancellable?
     let remoteSettings: RemoteContentSettings
     let attributionSettings: AnnotationAttributionSettings
     let windowPlacementSettings: WindowPlacementSettings
@@ -164,12 +166,17 @@ final class ReaderSession: ObservableObject
         library = ReadingLibrary(store: annotations.store, workspaces: workspaces)
         importDirectory = base.appendingPathComponent("Imported Documents")
         settingsDefaults = defaults ?? (temporary ? nil : UserDefaults.standard)
+        previewSettings = LinkPreviewSettings(defaults: settingsDefaults)
         remoteSettings = RemoteContentSettings(defaults: settingsDefaults)
         attributionSettings = AnnotationAttributionSettings(defaults: settingsDefaults)
         windowPlacementSettings = WindowPlacementSettings(defaults: settingsDefaults)
         sidebarSettings = SidebarLayoutSettings(defaults: settingsDefaults)
         configureStore(base: base, failure: failure)
         observeRemoteSettings()
+        previewChanges = previewSettings.$preferences.dropFirst().sink
+        { [weak self] value in
+            self?.command(["type": "previewPreferences", "value": self?.dictionary(value) ?? [:]])
+        }
         refreshHistory()
         bindAnnotations()
     }
@@ -475,7 +482,12 @@ final class ReaderSession: ObservableObject
             }
             navigate(message["href"] as? String ?? "", newTab: message["newTab"] as? Bool ?? false)
         case "navigationJump": recordNavigationJump(message)
-        case "preview": preview(message["href"] as? String ?? "")
+        case "preview": preview(message["href"] as? String ?? "", request: message["previewID"] as? Int ?? 0)
+        case "previewSize":
+            if let width = message["width"] as? Double, let height = message["height"] as? Double
+            {
+                previewSettings.remember(width: width, height: height)
+            }
         case "copy": copy(message["href"] as? String ?? "")
         case "copyText":
             if let text = message["text"] as? String, ClipboardText.accepts(text)

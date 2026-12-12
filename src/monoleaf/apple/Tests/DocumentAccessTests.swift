@@ -47,14 +47,14 @@ struct DocumentAccessTests
         #expect(!DocumentAccess.contains(link, in: root))
     }
 
-    @Test func previewSkipsFrontMatterAndBoundsOutput() throws
+    @Test func previewRetainsSourceForMetadataAwareParser() throws
     {
         let root = try folder()
         let file = root.appendingPathComponent("book.md")
         try "---\nsecret: yes\n---\n# Title\n\nOpening prose."
             .write(to: file, atomically: true, encoding: .utf8)
         #expect(try PreviewLoader.load(file, root: root).contains("Opening prose"))
-        #expect(try !PreviewLoader.load(file, root: root).contains("secret"))
+        #expect(try PreviewLoader.load(file, root: root).hasPrefix("---\n"))
     }
 
     @Test func rejectsInvalidPreferences()
@@ -126,7 +126,7 @@ struct DocumentAccessTests
         #expect(throws: (any Error).self) { _ = try PreviewLoader.load(URL(fileURLWithPath: "/etc/hosts"), root: root) }
     }
 
-    @Test func previewSkipsCodeAndImageBodies() throws
+    @Test func previewRetainsCodeAndImagesForSafeRenderer() throws
     {
         let root = try folder()
         let file = root.appendingPathComponent("preview.md")
@@ -136,7 +136,8 @@ struct DocumentAccessTests
             encoding: .utf8
         )
         let text = try PreviewLoader.load(file, root: root)
-        #expect(text == "Opening prose.")
+        #expect(text.contains("```swift\nprivate code\n```"))
+        #expect(text.contains("Opening prose."))
     }
 
     @Test(arguments: [ReaderFailure.unavailable, .oversized, .denied, .invalidStore, .invalidEncoding])

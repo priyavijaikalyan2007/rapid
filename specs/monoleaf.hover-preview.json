@@ -1,0 +1,72 @@
+{
+  "issue": 157,
+  "parent": 2,
+  "date": "2026-12-12",
+  "status": "implemented and verified locally; not uploaded or submitted",
+  "plan": "specs/monoleaf.hover-preview.plan.md",
+  "behavior": {
+    "renderer": "same Markdown parser and sanitizer, throwaway worker index, safe math/code enhancement",
+    "readLimitBytes": 16384,
+    "blockLimit": 120,
+    "htmlLimitCodeUnits": 262144,
+    "metadata": "complete and truncated HTML comments and front matter hidden outside literal code",
+    "resources": "image descriptions and Mermaid source only; no resource fetching on hover",
+    "navigation": "target-relative links retain native access checks and open-new-tab actions",
+    "size": "480x360 default; width 240...1200, height 180...1000; pointer and focused arrow-key resize",
+    "persistence": "app-wide default width/height, independent remember-last-size, reset remembered size; temporary fitting never saved",
+    "staleResponses": "native/worker replies correlated by request ID and document worker generation",
+    "selection": "preview Select All and Copy stay independent of virtualized reader selection"
+  },
+  "tdd": {
+    "rendererRed": "/tmp/monoleaf-preview-red-js.log",
+    "coreRed": "/tmp/monoleaf-preview-red-core.log",
+    "redReason": "missing renderer/geometry/store and absent preview worker response before production edits"
+  },
+  "verification": {
+    "coreTests": 266,
+    "rendererTests": 202,
+    "builds": [
+      "active ARM64 Mac",
+      "universal Mac",
+      "iOS Simulator",
+      "generic iOS device"
+    ],
+    "componentLog": "/tmp/monoleaf-preview-all.log",
+    "macWebKit": {
+      "commentsHidden": true,
+      "contentScrolls": true,
+      "dismissed": true,
+      "keyboardSizeStored": true,
+      "markdown": true,
+      "noDocumentNavigation": true,
+      "sourceUnchanged": true,
+      "zoomAndFit": true
+    },
+    "macReviewPassed": true,
+    "twoProcessSettings": {
+      "checks": {
+        "appDefaultsAcrossProcessRestart": true,
+        "documentSettingsAcrossProcessRestart": true,
+        "previewSizeAcrossProcessRestart": true,
+        "readingPositionAcrossProcessRestart": true,
+        "sidebarLayoutAcrossProcessRestart": true,
+        "sidebarWidthsAcrossProcessRestart": true,
+        "windowPlacementAcrossProcessRestart": true,
+        "windowRestorationChoicesAcrossProcessRestart": true
+      },
+      "passed": true,
+      "phase": "verify"
+    },
+    "phoneSimulator": "Passed",
+    "ipadSimulator": "Passed",
+    "styleLog": "/tmp/monoleaf-preview-style.log",
+    "repositoryLog": "/tmp/monoleaf-preview-repository.log",
+    "snapshot": "/tmp/monoleaf-preview-after.png"
+  },
+  "limits": [
+    "Preview remains a bounded preamble. Open the file for full content and rendered images/diagrams.",
+    "Mobile preferences checked on simulators. No new physical-device hover or external-keyboard acceptance claimed.",
+    "Store submission build204 and prior release gates remain separate.",
+    "Owner UITest scheme edit preserved byte-for-byte."
+  ]
+}

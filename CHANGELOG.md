@@ -14,6 +14,11 @@ Created: 2026
 
 ### Added
 
+- Monoleaf link previews now render bounded Markdown and hide comments and front matter. Content scrolls independently.
+  Pointer and keyboard resizing share saved default dimensions and a remember-last-size choice in Navigation settings.
+  Smaller viewports temporarily fit the box without overwriting its preferred size. Previews retain native link access checks.
+
+
 - Show optional automatic section numbers in the gutter without changing Markdown, heading text or links.
 - Export complete annotations and notes inside Markdown quotation boxes. Configure saved border width and light/dark box colors in Settings > Annotations.
 

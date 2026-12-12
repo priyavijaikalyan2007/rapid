@@ -47,8 +47,35 @@ tr:nth-child(even) td { background: color-mix(in srgb, CanvasText 5%, Canvas); }
 .monoleaf-column-banding tr:nth-child(even) td { background: transparent; }
 .monoleaf-column-banding td:nth-child(even) { background: color-mix(in srgb, CanvasText 5%, Canvas); }
 #monoleaf-status { font: -apple-system-body; color: GrayText; }
-#monoleaf-preview { position: fixed; z-index: 10; width: 310px; max-height: 200px; overflow: auto; padding: 14px; background: Canvas; border: 1px solid GrayText; border-radius: 8px; box-shadow: 0 5px 20px #0003; font: 13px/1.5 -apple-system, sans-serif; }
-#monoleaf-preview-address { overflow-wrap: anywhere; font-weight: 600; } #monoleaf-preview button { font: inherit; }
+#monoleaf-preview
+{
+    position: fixed;
+    z-index: 10;
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    box-sizing: border-box;
+    overflow: hidden;
+    padding: 12px;
+    gap: 8px;
+    background: Canvas;
+    color: CanvasText;
+    border: 1px solid GrayText;
+    border-radius: 8px;
+    box-shadow: 0 5px 20px #0003;
+    font: 13px/1.5 var(--reader-font), monospace;
+}
+#monoleaf-preview[hidden] { display: none; }
+#monoleaf-preview-address { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-weight: 600; }
+#monoleaf-preview-text { overflow: auto; min-height: 0; overscroll-behavior: contain; overflow-wrap: anywhere; }
+#monoleaf-preview-text > :first-child { margin-top: 0; }
+#monoleaf-preview-text :is(h1,h2,h3,h4,h5,h6) { font-size: 1.15em; line-height: 1.4; }
+#monoleaf-preview-text h1 { font-size: 1.5em; }
+#monoleaf-preview-text h2 { font-size: 1.3em; }
+#monoleaf-preview-text pre { font-size: inherit; }
+#monoleaf-preview-text table { font-size: inherit; }
+#monoleaf-preview-actions { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+#monoleaf-preview button { font: 12px/1.4 -apple-system, sans-serif; min-height: 24px; }
+#monoleaf-preview-resize { margin-left: auto; cursor: nwse-resize; touch-action: none; }
 @media (prefers-contrast: more) { th, td, pre { border-width: 2px; } }
 @media print { body { padding: 0; zoom: 1 !important; } #monoleaf-preview,#monoleaf-status { display: none; } .monoleaf-block { break-inside: auto; } table { display: table; width: 100%; overflow: visible; } thead { display: table-header-group; } tr { break-inside: avoid; } pre,code { white-space: pre-wrap; overflow-wrap: anywhere; } }
 h1,h2,h3,h4,h5,h6 { font-family: var(--heading-font, var(--reader-font)), monospace; }

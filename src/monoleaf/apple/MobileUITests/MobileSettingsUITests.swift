@@ -8,6 +8,28 @@ import XCTest
 @MainActor
 final class MobileSettingsUITests: XCTestCase
 {
+    func testPreviewSizeChoiceSurvivesRelaunch() throws
+    {
+        continueAfterFailure = false
+        let app = XCUIApplication()
+        app.launchArguments = ["--smoke-test", "--mobile-ui-test", "--mobile-test-session", UUID().uuidString]
+        app.launch()
+        openSettings(in: app)
+        select("Navigation", in: app)
+        let choice = app.switches["preview-remember-size"]
+        reveal(choice, in: app)
+        XCTAssertEqual(choice.value as? String, "1")
+        choice.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5)).tap()
+        app.terminate()
+        app.launch()
+        openSettings(in: app)
+        select("Navigation", in: app)
+        reveal(choice, in: app)
+        XCTAssertEqual(choice.value as? String, "0")
+        XCTAssertTrue(app.steppers["preview-default-width"].exists)
+        XCTAssertTrue(app.steppers["preview-default-height"].exists)
+    }
+
     func testExportChoicesSurviveCancelAndRelaunch() throws
     {
         continueAfterFailure = false

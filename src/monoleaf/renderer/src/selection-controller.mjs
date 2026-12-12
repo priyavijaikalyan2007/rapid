@@ -146,7 +146,14 @@ class DocumentSelectionController
         {
             this.selection.extending = event.shiftKey;
             if (event.metaKey && !event.ctrlKey && event.key.toLowerCase() === 'a' &&
-                !event.target.closest?.('input, textarea, [contenteditable="true"]'))
+                event.target.closest?.('#monoleaf-preview'))
+            {
+                event.preventDefault();
+                this.window.getSelection().selectAllChildren(this.window.document.getElementById('monoleaf-preview-text'));
+                return;
+            }
+            if (event.metaKey && !event.ctrlKey && event.key.toLowerCase() === 'a' &&
+                !event.target.closest?.('input, textarea, [contenteditable="true"], #monoleaf-preview'))
             { event.preventDefault(); this.selectAll(); }
         });
         this.window.document.addEventListener('keyup', () => { this.report(); this.selection.extending = false; });

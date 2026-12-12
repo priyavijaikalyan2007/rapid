@@ -45,6 +45,19 @@ import Foundation
             name: "Monoleaf-Process-Window-QA-\(id.uuidString)",
             write: write
         )
+        if write
+        {
+            start.previewSettings.preferences.width = 620
+            start.previewSettings.preferences.height = 440
+            start.previewSettings.remember(width: 760, height: 520)
+        }
+        else
+        {
+            checks["previewSizeAcrossProcessRestart"] = start.previewSettings.preferences.width == 620 &&
+                start.previewSettings.preferences.height == 440 &&
+                start.previewSettings.preferences.effectiveWidth == 760 &&
+                start.previewSettings.preferences.effectiveHeight == 520
+        }
         let expected = preferences()
         if !write
         {

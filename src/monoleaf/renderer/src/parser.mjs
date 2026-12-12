@@ -83,8 +83,8 @@ export function parseDocument(source, referenceOptions = {})
     {
         if (state.src.slice(state.pos, state.pos + 4) !== '<!--') { return false; }
         const end = state.src.indexOf('-->', state.pos + 4);
-        if (end < 0) { return false; }
-        state.pos = end + 3;
+        if (end < 0 && !referenceOptions.preview) { return false; }
+        state.pos = end < 0 ? state.src.length : end + 3;
         return true;
     });
     md.block.ruler.before('paragraph', 'document_comment', (state, startLine, endLine, silent) =>
@@ -93,7 +93,7 @@ export function parseDocument(source, referenceOptions = {})
         if (state.src.slice(start, start + 4) !== '<!--') { return false; }
         let line = startLine;
         while (line < endLine && !state.src.slice(state.bMarks[line], state.eMarks[line]).includes('-->')) { line++; }
-        if (line >= endLine) { return false; }
+        if (line >= endLine && !referenceOptions.preview) { return false; }
         if (silent) { return true; }
         const physicalStart = state.src.lastIndexOf('\n', start - 1) + 1;
         recordGeneratedMarker(state.src.slice(physicalStart, state.eMarks[startLine]), startLine, generated);
@@ -104,7 +104,7 @@ export function parseDocument(source, referenceOptions = {})
     md.renderer.rules.fence = (tokens, index, ...rest) =>
     {
         const token = tokens[index];
-        if (token.info.trim() === 'mermaid')
+        if (token.info.trim() === 'mermaid' && !referenceOptions.preview)
         {
             return `<div class="monoleaf-diagram" data-mermaid="${escape(encodeURIComponent(token.content))}"></div>`;
         }
@@ -113,6 +113,7 @@ export function parseDocument(source, referenceOptions = {})
     md.renderer.rules.image = (tokens, index) =>
     {
         const token = tokens[index];
+        if (referenceOptions.preview) { return `<span class="monoleaf-preview-image">[Image: ${escape(token.content)}]</span>`; }
         const id = token.attrGet('id');
         return `<img${id ? ` id="${escape(id)}"` : ''} loading="lazy" data-src="${escape(token.attrGet('src') || '')}" alt="${escape(token.content)}">`;
     };

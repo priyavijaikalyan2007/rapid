@@ -82,3 +82,16 @@ test('document replacement clears cached quote resolutions',async()=>{
     await self.onmessage({data:{type:'resolve-annotations',annotationID:95,annotations}});
     assert.equal(messages.at(-1).annotations[0].anchors[0].resolution,'ambiguous');
 });
+
+
+test('preview parsing returns correlated Markdown without replacing the current document index', async () =>
+{
+    await self.onmessage({ data: { type: 'load', source: '# Original\n\nReader text.', sourceHash: 'b'.repeat(64) } });
+    await self.onmessage({ data: { type: 'preview', previewID: 55, href: 'next.md', source: '# Preview\n\n<!-- hidden -->\n**bold**' } });
+    const reply = messages.at(-1);
+    assert.equal(reply.type, 'preview-rendered'); assert.equal(reply.previewID, 55);
+    assert.equal(reply.href, 'next.md'); assert.match(reply.html, /<strong>bold/);
+    assert.doesNotMatch(reply.html, /hidden/);
+    await self.onmessage({ data: { type: 'range', start: 0, end: 1, request: 56 } });
+    assert.match(messages.at(-1).blocks[0].html, /Original/);
+});

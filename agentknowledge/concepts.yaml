@@ -716,5 +716,13 @@
       "MonoleafHistory",
       "MonoleafExportChoices"
     ]
+  },
+  {
+    "name": "MonoleafLinkPreviews",
+    "definition": "Bounded local Markdown preambles parsed in the existing worker, sanitized before display and independent of the active reader index. Comments and front matter remain hidden. Scrolling and keyboard/pointer resizing preserve app-wide preferred dimensions across smaller viewports. No image fetching or diagram execution on hover.",
+    "anchor_file": "src/monoleaf/renderer/src/link-preview.mjs",
+    "related": [
+      "Monoleaf"
+    ]
   }
 ]

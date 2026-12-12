@@ -29,6 +29,7 @@ extension ReaderSession
     func rendererPreferences() -> [String: Any]
     {
         var value = dictionary(preferences)
+        value["linkPreview"] = dictionary(previewSettings.preferences)
         value["palettes"] = [
             "light": preferences.palette.resolve(dark: false),
             "dark": preferences.palette.resolve(dark: true),

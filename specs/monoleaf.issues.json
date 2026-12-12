@@ -1354,5 +1354,13 @@
     "progress": "completed and verified; closure independent of publication",
     "title": "Remember reading-data export choices",
     "evidence": "specs/monoleaf.export-choices.json"
+  },
+  "rendered_hover_previews": {
+    "number": 157,
+    "parent": 2,
+    "url": "https://github.com/priyavijaikalyan2007/rapid/issues/157",
+    "progress": "completed and verified; closure independent of publication",
+    "title": "Render and resize local Markdown hover previews",
+    "evidence": "specs/monoleaf.hover-preview.json"
   }
 }
