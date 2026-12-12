@@ -10,7 +10,16 @@ Review on 12 December 2026. The universal iOS build covers iPhone and iPad. Exis
 private review contact and manual release remain. Apple approval and manual public release are pending.
 See specs/monoleaf.update110-submission204.json for the verified submission links and remote build IDs.
 
-The latest local Mac test build is 1.1.0 build 214 from clean source c6c4042. It adds rendered,
+The latest local Mac test build is 1.1.0 build 216 from clean source fe6a14e. It adds matching
+section numbers to the Contents gutter under the existing automatic-section-number setting. Signed
+review/index compatibility and separate-process settings pass. ZIP integrity, original/extracted
+signatures, embedded source, universal architectures and matching symbols pass. iPhone/iPad simulator
+screenshots confirm aligned numbers, wrapped titles and unchanged authored numbering. No new mobile
+archive or physical-device test was prepared for this change. The build is not notarized or uploaded.
+Mac test ZIP: local/release-artifacts/monoleaf/ReleaseCandidate/1.1.0-216/Mac/Monoleaf-1.1.0-216-macOS-test.zip.
+Receipt: specs/monoleaf.contents-gutter-candidate216.json. Existing submissions and release gates remain unchanged.
+
+The previous local Mac test build is 1.1.0 build 214 from clean source c6c4042. It adds rendered,
 scrollable and resizable Markdown previews and app-wide saved size controls. The signed universal
 Mac app passes preview review and two-process settings checks. Original/extracted signatures, ZIP
 integrity, source stamp, architectures and debug symbols match. This build is not notarized or uploaded.

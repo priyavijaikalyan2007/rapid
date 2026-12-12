@@ -2180,3 +2180,8 @@ and one native UI case on each iPhone/iPad simulator. Screenshots confirm aligne
 The mobile test now opens a dedicated automatic-heading fixture. Existing Scroll.md headings are authored Section N
 prefixes and correctly suppress duplicate labels. A zero-test incremental retry was not counted as passing.
 The source scheme edit remains untouched. A clean signed Mac candidate follows without changing Store submissions.
+
+Clean source fe6a14e produced signed universal Mac test build 216. Exact signed Contents/index review, preview
+regressions and separate-process settings pass. ZIP integrity, original/extracted signatures, embedded source,
+architectures and debug symbols match. Inspected phone/iPad Debug test captures are labeled separately in Evidence.
+The new candidate is local, not notarized or uploaded. Existing Store submissions, mobile archives and owner apps remain unchanged.

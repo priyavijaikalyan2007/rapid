@@ -1,0 +1,52 @@
+{
+  "version": "1.1.0",
+  "build": 216,
+  "source": "fe6a14ec712bd9dabc299e54c83d90382fed443d",
+  "issue": 158,
+  "scope": "Clean-source signed universal Mac test build with matching Contents section gutter.",
+  "macTest": {
+    "path": "local/release-artifacts/monoleaf/ReleaseCandidate/1.1.0-216/Mac/Monoleaf-1.1.0-216-macOS-test.zip",
+    "sha256": "c1388dd70b47ea6aa0f79b613ec910885c9d1746172ca6f142331e6e21876740",
+    "signatures": "original and extracted app verified",
+    "crc": "passed",
+    "matchingSymbols": [
+      "UUID: 1B6395AE-D9E8-3412-BD90-23E800C26BD9",
+      "UUID: 86B2CA6B-8B81-3943-BD96-2AB62D4C652E"
+    ],
+    "embeddedRendererSource": "matches clean source"
+  },
+  "signedReviewPassed": true,
+  "signedSectionGutterAndContentsIndex": true,
+  "signedPreviewRegression": {
+    "commentsHidden": true,
+    "contentScrolls": true,
+    "dismissed": true,
+    "keyboardSizeStored": true,
+    "markdown": true,
+    "noDocumentNavigation": true,
+    "sourceUnchanged": true,
+    "zoomAndFit": true
+  },
+  "twoProcessSettings": {
+    "checks": {
+      "appDefaultsAcrossProcessRestart": true,
+      "documentSettingsAcrossProcessRestart": true,
+      "previewSizeAcrossProcessRestart": true,
+      "readingPositionAcrossProcessRestart": true,
+      "sidebarLayoutAcrossProcessRestart": true,
+      "sidebarWidthsAcrossProcessRestart": true,
+      "windowPlacementAcrossProcessRestart": true,
+      "windowRestorationChoicesAcrossProcessRestart": true
+    },
+    "passed": true,
+    "phase": "verify"
+  },
+  "sourceVerification": "266 Core and 204 renderer tests, four native builds, Mac review, iPhone/iPad simulator gutter/toggle/jump checks, style and repository pass. See monoleaf.contents-gutter.json.",
+  "snapshots": "Inspected native iPhone/iPad simulator Debug test captures copied to Evidence/phone-contents.png and ipad-contents.png. They are not captures of the signed Mac app.",
+  "mobile": "No new signed mobile archive or physical-device test in this task.",
+  "notarized": false,
+  "uploaded": false,
+  "submitted": false,
+  "ownerAppReplaced": false,
+  "releaseBoundary": "Existing build204 submissions and separate provider/hardware/accessibility and lifecycle release gates remain unchanged."
+}
