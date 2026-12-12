@@ -19,6 +19,7 @@ Created: 2026
 
 ### Fixed
 
+- Reuse saved current-file export permission when an older tab lacks the grant in memory. Clarify that Ask every time controls cleanup.
 - Remember export content, metadata, placement and destination choices across dialog and app launches.
 - Open Settings > About from About Monoleaf, matching Help and avoiding a collapsed standalone window.
 

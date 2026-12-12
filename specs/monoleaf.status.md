@@ -12,6 +12,16 @@ Created: 2026
 
 Updated on 12 December 2026.
 
+## Retained current-file export access
+
+Current-file export now consults the latest durable write grant when the active tab has stale metadata.
+The actual sandboxed QA reader reproduces Cocoa513 before the fix, then reuses the grant afterward.
+Two approved writes, the stale-tab case and two fresh-process writes pass while cleanup remains Ask.
+A fresh read-only control denies writes before approved access is applied. The QA app uses a separate
+bundle identity and one synthetic external file. 263 Core/195 renderer tests, four builds and regular
+native review/export pass. Source style/repository pass. First approval can still be necessary. Cloud
+providers and canonical external Powerbox acceptance remain under24. See [evidence](monoleaf.export-access.json).
+
 ## Remembered export choices
 
 The export dialog now remembers content, metadata, placement and destination in reader preferences.

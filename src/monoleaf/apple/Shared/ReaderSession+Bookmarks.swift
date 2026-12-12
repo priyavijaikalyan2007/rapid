@@ -34,14 +34,27 @@ extension ReaderSession
     {
         let canonical = source.resolvingSymlinksInPath().standardizedFileURL
         guard destination.resolvingSymlinksInPath().standardizedFileURL == canonical,
-              url?.resolvingSymlinksInPath().standardizedFileURL == canonical,
-              let granted = resolve(state?.writeBookmark),
-              granted.resolvingSymlinksInPath().standardizedFileURL == canonical
+              url?.resolvingSymlinksInPath().standardizedFileURL == canonical
         else
         {
             return destination
         }
-        return granted
+        let stored = state.flatMap
+        {
+            try? store?.state(id: $0.id, path: $0.path)
+        }
+        let latest = ReadingState.latestForRestore(snapshot: state, stored: stored)
+        // Another tab can approve export after this tab loads. Reuse only saved file-write grants.
+        for data in [latest?.writeBookmark, state?.writeBookmark, stored?.writeBookmark].compactMap({
+            $0
+        })
+        {
+            if let granted = resolve(data), granted.resolvingSymlinksInPath().standardizedFileURL == canonical
+            {
+                return granted
+            }
+        }
+        return destination
     }
 
     func resolve(_ data: Data?) -> URL?

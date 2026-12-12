@@ -1343,8 +1343,9 @@
     "number": 155,
     "parent": 23,
     "url": "https://github.com/priyavijaikalyan2007/rapid/issues/155",
-    "progress": "confirmed by owner; implementation follows",
-    "title": "Reuse approved current-file export access"
+    "progress": "completed and verified; closure independent of publication",
+    "title": "Reuse approved current-file export access",
+    "evidence": "specs/monoleaf.export-access.json"
   },
   "export_choice_persistence": {
     "number": 156,

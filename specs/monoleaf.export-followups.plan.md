@@ -42,3 +42,12 @@ production-boundary regression before changing grant selection or persistence.
 Run failing tests before implementation, then component/platform builds, exact native checks,
 two-process settings and applicable phone/iPad controls. Keep provider/hardware and unexecuted checks
 separate. Preserve the owner scheme and already submitted204 artifacts. Commit/push verified changes.
+
+155 concrete files after investigation: Mac/ReviewExportAccessSmoke.swift,
+Mac/ReviewSettingsRelaunchSmoke.swift, apple/Monoleaf.xcodeproj/project.pbxproj,
+Shared/ReaderSession+Bookmarks.swift, Shared/ReaderSession+Export.swift, Mac/AppDelegate+Export.swift,
+Shared/ReaderSettings+Annotations.swift, Shared/ReadingExportView.swift, Core/ReaderInformation.swift,
+and plan/evidence/issue/status/change/conversation/knowledge records. The regression is gated to a
+separate QA bundle ID and uses only the synthetic file's previously approved app-scoped bookmarks.
+Test an active read-only reader with a durable write grant, two writes, a fresh process, and a stale
+in-memory tab that lacks the durable grant. Error diagnostics contain only domain/code.

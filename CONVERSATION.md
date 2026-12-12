@@ -2116,3 +2116,19 @@ records/future enum values keep safe defaults. Red persistence tests precede imp
 cancel/reopen/relaunch UI case passes on each phone/iPad. Source style/repository pass. Close156
 independently of publication. The isolated sandbox probe also prepares a read-only synthetic bookmark
 for actual reader authorization regression155. No Store upload, owner replacement or security change.
+
+## 12 December 2026: Reuse durable export permission in older tabs
+
+155: isolate a signed QA application and one synthetic external file. The CUA picker call times out for
+almost three hours, but the probe subsequently reports that the expected file was selected and written.
+Verify the stored sandbox bookmark in fresh probe processes without another picker. Add an actual reader
+regression gated to the separate QA identity. Approved exports work, but a tab with a nil in-memory grant
+fails Cocoa513 despite a durable history grant. Only then change exportURL to consult latest durable
+state and memory, validating the exact granted file and current source/destination. The regression turns
+green. Fresh read-only access denies writing before approval is applied, stale-tab recovery passes, and
+two exports in a fresh process pass with cleanup Ask. Refresh the read-only test control after replacements
+and save restart state after all writes. Do not mislabel an already approved restored file as unapproved.
+Refactor test helpers and repeat. 263Core/195renderer/fourbuilds/regularNativeReview/style/repository pass.
+No normal owner app metadata/content, cloud provider data or system security settings were changed. The
+QA identity is distinct from canonical distribution. Keep external provider/canonical gates under24.
+Prepare a clean signed candidate next. No upload, notarization, submission replacement or owner replacement.

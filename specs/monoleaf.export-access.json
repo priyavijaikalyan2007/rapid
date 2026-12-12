@@ -1,0 +1,64 @@
+{
+  "date": "2026-12-12",
+  "issue": 155,
+  "status": "implemented and verified",
+  "root_cause": "A loaded tab could lack an in-memory write bookmark even though another export retained the approved grant in history. exportURL consulted memory alone, causing Cocoa513 on the external synthetic file.",
+  "change": "Consult the latest saved reading state as well as memory when selecting an explicit file-write bookmark. Validate current source and destination paths against the resolved granted URL. Copy destinations and ordinary read bookmarks remain separate.",
+  "cleanup": "Ask every time controls local annotation/note removal after a successful write. Captions now distinguish cleanup from file permission.",
+  "signed_sandbox_regression": {
+    "variant": "Actual Release reader code signed by Outcrop under separate QA bundle ID us.outcrop.Monoleaf.ExportGrantQA",
+    "source": "Only one synthetic external file approved through the normal macOS picker",
+    "red": {
+      "checks": {
+        "approvedExportsReusePermission": true,
+        "cleanupAskDoesNotChangePermission": true,
+        "readingGrantDoesNotAuthorizeWrites": true,
+        "staleTabUsesDurableWriteGrant": false,
+        "writeGrantIsDurable": true
+      },
+      "diagnostic": "NSCocoaErrorDomain:513",
+      "passed": false,
+      "phase": "write"
+    },
+    "green_write": {
+      "checks": {
+        "approvedExportsReusePermission": true,
+        "cleanupAskDoesNotChangePermission": true,
+        "freshReadOnlyGrantDoesNotAuthorizeWrites": true,
+        "staleTabUsesDurableWriteGrant": true,
+        "writeGrantIsDurable": true
+      },
+      "diagnostic": "",
+      "passed": true,
+      "phase": "write"
+    },
+    "green_fresh_process": {
+      "checks": {
+        "approvedExportsReusePermission": true,
+        "approvedFileRestoresReadingAccess": true,
+        "cleanupAskDoesNotChangePermission": true,
+        "writeGrantIsDurable": true
+      },
+      "diagnostic": "",
+      "passed": true,
+      "phase": "verify"
+    },
+    "notes": "Before export approval is applied to the reader, a fresh read-only bookmark denies file writing. Already approved restoration verifies read access and two exports without another picker. A stale tab with nil memory grant reuses the durable grant.",
+    "fixture_corrections": "After atomic replacement, refresh the synthetic read-only control bookmark before a new first-phase test. Save the restart snapshot after all exports. Do not call a previously approved restored file unapproved. Earlier failed/strict-control reports remain in /tmp."
+  },
+  "verification": {
+    "core_tests": 263,
+    "renderer_tests": 195,
+    "native_builds": 4,
+    "native_review": true,
+    "source_style": "passed",
+    "repository": "passed"
+  },
+  "evidence_logs": [
+    "/tmp/monoleaf-external-grant-red.json",
+    "/tmp/monoleaf-export-grant-write.json",
+    "/tmp/monoleaf-export-grant-verify.json",
+    "/tmp/monoleaf-export-grant-all.log"
+  ],
+  "limits": "Signed QA variant uses the same reader source, not the canonical distribution identity. Local file access only. Cloud/provider and canonical external Powerbox acceptance remain under24. No owner file content, normal app metadata or system security settings were changed. No Store upload or submission replacement."
+}

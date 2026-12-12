@@ -707,5 +707,14 @@
       "MonoleafExportBoxes",
       "MonoleafReaderDefaults"
     ]
+  },
+  {
+    "name": "MonoleafExportAccess",
+    "definition": "Current-file export resolves the freshest explicit write bookmark from durable history and memory, then validates its canonical URL against the current document and chosen destination. An older tab cannot force reapproval merely because its memory snapshot lacks the retained grant. Copy destinations and read-only viewer bookmarks remain separate. Cleanup Ask does not control file permission.",
+    "anchor_file": "src/monoleaf/apple/Shared/ReaderSession+Bookmarks.swift",
+    "related": [
+      "MonoleafHistory",
+      "MonoleafExportChoices"
+    ]
   }
 ]

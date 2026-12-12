@@ -34,7 +34,7 @@ extension ReaderSettings
             Text(
                 """
                 Clear only exported notes and annotations after a successful write-back. Copies keep app data. \
-                Never preserves existing behavior.
+                Ask every time asks about clearing app data. File permission is separate.
                 """
             )
             .font(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)

@@ -74,7 +74,7 @@ struct ReadingExportView: View
                         Text(
                             """
                             Applies only after a successful write. Newer edits stay in Monoleaf. Undo Cleanup \
-                            restores cleared data.
+                            restores cleared data. This choice does not control file permission.
                             """
                         )
                         .font(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)

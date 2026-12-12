@@ -18,6 +18,10 @@ import Foundation
         {
             throw ReaderFailure.unavailable
         }
+        if arguments.contains("--external-export-smoke"), let session = application.current?.session
+        {
+            return try await ReviewExportAccessSmoke.run(session: session, id: id, write: write)
+        }
         let directory = FileManager.default.temporaryDirectory
             .appendingPathComponent("monoleaf-settings-relaunch-\(id.uuidString)")
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)

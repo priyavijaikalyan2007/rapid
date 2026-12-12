@@ -100,7 +100,8 @@ struct ReaderInformation: Sendable
             """
             Notes save automatically inside the app. On Mac, File > Export Notes and Annotations to This File \
             writes directly to the current file when permission allows. If macOS needs permission, select the
-            existing file in Allow Export once. Monoleaf retains that file's write permission for later exports.
+            existing file in Allow Export once. Monoleaf retains that file's write permission for later exports,
+            including tabs that opened before approval. Ask every time controls only cleanup, not permission.
             The export dialog remembers content, placement, metadata and destination choices for this document.
             New documents inherit the latest export defaults. These choices do not authorize file access.
             Ask every time concerns only clearing local reading data after a successful write.
