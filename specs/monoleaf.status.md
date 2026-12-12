@@ -12,6 +12,16 @@ Created: 2026
 
 Updated on 12 December 2026.
 
+## Local reading/export test build 212
+
+Clean sourcea4da674 produces signed Mac and universal iPhone/iPad1.1.0 build212 artifacts. Original and
+extracted signatures, ZIP/IPA integrity, Mac installer, distribution profile, symbols, architectures
+and embedded source verify. Exact signed review/export, artifact/copy and two-process settings pass.
+Window lifecycle fails while the desktop is locked. Preserve the attempt, record the read-only lock
+flag and request unlock. This check is pending, not passed or waived. Existing hardware/provider/
+accessibility and filename-contrast145 gates remain separate. No owner app replacement, notarization,
+upload or submission replacement occurred. See [the receipt](monoleaf.reading-export-candidate212.json).
+
 ## Retained current-file export access
 
 Current-file export now consults the latest durable write grant when the active tab has stale metadata.

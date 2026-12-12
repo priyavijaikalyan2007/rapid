@@ -2132,3 +2132,16 @@ Refactor test helpers and repeat. 263Core/195renderer/fourbuilds/regularNativeRe
 No normal owner app metadata/content, cloud provider data or system security settings were changed. The
 QA identity is distinct from canonical distribution. Keep external provider/canonical gates under24.
 Prepare a clean signed candidate next. No upload, notarization, submission replacement or owner replacement.
+
+## 12 December 2026: Clean signed reading/export candidate 212
+
+Archive clean sourcea4da674 for Mac and iPhone/iPad. Export Developer ID and both local Store artifacts.
+Original/extracted signatures, CRCs, installer, architectures, matching symbols, source/version and the
+exported IPA distribution profile verify. Correct the verifier to inspect the exported profile rather
+than the archive development profile. Exact signed review/export, artifact/copy and two-process
+settings pass. Lifecycle fails with file-unavailable during the locked desktop. Preserve the original
+attempt and read-only lock flag. Ask owner unlock and keep the gate pending, not waived. Source QA
+external grant evidence remains distinct from canonical/provider acceptance. Source263Core/195renderer/
+fourbuilds and three targeted UI cases per phone/iPad pass. Neither installed app nor submitted204
+artifacts change. No upload, notarization or submission replacement. Receipt:
+specs/monoleaf.reading-export-candidate212.json.

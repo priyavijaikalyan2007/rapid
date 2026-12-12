@@ -10,6 +10,21 @@ Review on 12 December 2026. The universal iOS build covers iPhone and iPad. Exis
 private review contact and manual release remain. Apple approval and manual public release are pending.
 See specs/monoleaf.update110-submission204.json for the verified submission links and remote build IDs.
 
+The current local replacement candidate is1.1.0 build212 from clean sourcea4da674. It includes About
+routing, complete exported reading-data boxes, optional section gutter numbers, saved export choices
+and stale-tab write-permission recovery. Mac Developer ID, Mac App Store and iPhone/iPad App Store
+exports pass signatures, archive integrity, embedded source, architectures, profile and symbols.
+The distribution profile check applies to the exported IPA, not the archive's development profile.
+Exact signed Mac review/export, artifact/copy and two-process settings pass. Signed lifecycle fails
+while the desktop is locked. Its original report is preserved under Evidence/Attempts and remains
+pending, not waived. The owner was asked to unlock. Existing filename-contrast145/provider/hardware
+limits remain. Signed external access uses a separate QA identity and one approved synthetic file.
+The ordinary installed app and submitted204 artifacts remain unchanged. Nothing new was uploaded.
+
+Mac test ZIP: local/release-artifacts/monoleaf/ReleaseCandidate/1.1.0-212/Mac/Monoleaf-1.1.0-212-macOS-test.zip.
+Mobile Store IPA: local/release-artifacts/monoleaf/ReleaseCandidate/1.1.0-212/Mobile/AppStore/Monoleaf.ipa.
+Receipt: specs/monoleaf.reading-export-candidate212.json. The test ZIP is not notarized.
+
 A Mac-only fix now routes About Monoleaf to Settings > About, matching Help. Local signed build 207
 from clean source 6c5c502 passes all six information-menu regressions, full lifecycle, review/export,
 artifact-copy and separate-process settings checks. Signatures, archive integrity, embedded source and
@@ -22,7 +37,7 @@ The new draft includes remote Markdown/raster images, independent remote-loading
 Use metadata.json for both platform descriptions and What’s New. Use REVIEW.md for the review workflow.
 Build 187 did not pass the owner's settings acceptance. Do not upload it.
 The owner subsequently confirmed that the changed settings survive quit/relaunch. Issue 136 is closed.
-The current signed local test build is 1.1.0 build 204 from clean source d1cef3b.
+Submitted build 204 uses clean source d1cef3b.
 It also preserves approved export access when another tab writes a newer reading checkpoint.
 
 Back and Forward now share a bounded per-tab history for section jumps and file changes. In-file

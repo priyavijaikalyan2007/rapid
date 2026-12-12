@@ -1,0 +1,152 @@
+{
+  "date": "2026-12-12",
+  "version": "1.1.0",
+  "build": 212,
+  "source": "a4da674753d894bcb797edf7449901890b417b8d",
+  "source_worktree_clean": true,
+  "purpose": "Complete exported reading-data boxes, optional section gutter numbers, retained export choices and durable export permission recovery",
+  "issues": [
+    154,
+    53,
+    156,
+    155
+  ],
+  "artifacts": {
+    "mac_test": {
+      "path": "local/release-artifacts/monoleaf/ReleaseCandidate/1.1.0-212/Mac/Monoleaf-1.1.0-212-macOS-test.zip",
+      "sha256": "c94d3fc8149b6c24d2f97db4932a9f043a0623127a3398f96f757c1c25b97c6c"
+    },
+    "mac_store": {
+      "path": "local/release-artifacts/monoleaf/ReleaseCandidate/1.1.0-212/Mac/AppStore/Monoleaf.pkg",
+      "sha256": "0b09371a69a7adfc9f6e0087a735b0cbe602d717ff17c7971699234dee175434"
+    },
+    "ios_store": {
+      "path": "local/release-artifacts/monoleaf/ReleaseCandidate/1.1.0-212/Mobile/AppStore/Monoleaf.ipa",
+      "sha256": "b9fdb8cf4cdf1bb7d4d0cec7a39dbc1f2c0577fb5c4aee3c53ed2c886846a39e"
+    }
+  },
+  "exact_signed_suites": {
+    "review": {
+      "passed": true,
+      "report": "local/release-artifacts/monoleaf/ReleaseCandidate/1.1.0-212/Evidence/review-smoke.json"
+    },
+    "lifecycle": {
+      "passed": false,
+      "report": "local/release-artifacts/monoleaf/ReleaseCandidate/1.1.0-212/Evidence/lifecycle-smoke.json"
+    },
+    "artifact": {
+      "passed": true,
+      "report": "local/release-artifacts/monoleaf/ReleaseCandidate/1.1.0-212/Evidence/artifact-smoke.json"
+    }
+  },
+  "exact_signed_settings_process_checks": {
+    "write": {
+      "checks": {
+        "documentOverrideRemainsExplicit": true,
+        "existingStartRefreshesDefaults": true,
+        "passiveDismissalKeepsNewDefaults": true,
+        "regularFrameSavedBeforeExit": true
+      },
+      "passed": true,
+      "phase": "write"
+    },
+    "verify": {
+      "checks": {
+        "appDefaultsAcrossProcessRestart": true,
+        "documentSettingsAcrossProcessRestart": true,
+        "readingPositionAcrossProcessRestart": true,
+        "sidebarLayoutAcrossProcessRestart": true,
+        "sidebarWidthsAcrossProcessRestart": true,
+        "windowPlacementAcrossProcessRestart": true,
+        "windowRestorationChoicesAcrossProcessRestart": true
+      },
+      "passed": true,
+      "phase": "verify"
+    }
+  },
+  "signed_external_access_qa": {
+    "write": {
+      "checks": {
+        "approvedExportsReusePermission": true,
+        "cleanupAskDoesNotChangePermission": true,
+        "freshReadOnlyGrantDoesNotAuthorizeWrites": true,
+        "staleTabUsesDurableWriteGrant": true,
+        "writeGrantIsDurable": true
+      },
+      "diagnostic": "",
+      "passed": true,
+      "phase": "write"
+    },
+    "verify": {
+      "checks": {
+        "approvedExportsReusePermission": true,
+        "approvedFileRestoresReadingAccess": true,
+        "cleanupAskDoesNotChangePermission": true,
+        "writeGrantIsDurable": true
+      },
+      "diagnostic": "",
+      "passed": true,
+      "phase": "verify"
+    }
+  },
+  "external_access_scope": "Same Release reader source under separate QA bundle identity. One explicitly approved synthetic local file. Canonical external/provider acceptance remains separate under24.",
+  "original_and_extracted_signatures": "passed",
+  "archive_crc": "passed",
+  "mac_installer_signature": "passed",
+  "mobile_distribution_profile": "passed",
+  "matching_debug_symbols": {
+    "Mac": [
+      "UUID: 4D6CD26D-80CC-3DFB-958C-5F304A85E6D7",
+      "UUID: B0027A80-0010-3808-A1E3-C26E6E87E7D5"
+    ],
+    "Mobile": [
+      "UUID: C0EFC6E8-F2AE-392C-BF0F-97146D686E88"
+    ]
+  },
+  "renderer_embedded_source": "passed on both platforms",
+  "source_verification": {
+    "core_tests": 263,
+    "renderer_tests": 195,
+    "native_builds": 4,
+    "source_style": "passed",
+    "repository": "passed"
+  },
+  "mobile_ui": {
+    "settings": {
+      "phone": {
+        "result": "Passed",
+        "passedTests": 2,
+        "failedTests": 0,
+        "skippedTests": 0
+      },
+      "ipad": {
+        "result": "Passed",
+        "passedTests": 2,
+        "failedTests": 0,
+        "skippedTests": 0
+      }
+    },
+    "export_choices": {
+      "phone": {
+        "result": "Passed",
+        "passedTests": 1,
+        "failedTests": 0,
+        "skippedTests": 0
+      },
+      "ipad": {
+        "result": "Passed",
+        "passedTests": 1,
+        "failedTests": 0,
+        "skippedTests": 0
+      }
+    }
+  },
+  "lifecycle": "Pending an unlocked desktop. Failure preserved, lock flag confirmed true, owner asked to unlock. Not waived or counted as passed.",
+  "physical_mobile": "Not repeated on this candidate",
+  "presentation": "Existing filename-contrast issue145 remains open; no new presentation run for this candidate.",
+  "notarized": false,
+  "uploaded": false,
+  "submitted": false,
+  "installed_owner_apps_replaced": false,
+  "release_boundary": "Both build204 submissions remain unchanged. These are local replacement candidates."
+}
