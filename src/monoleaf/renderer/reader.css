@@ -181,3 +181,34 @@ th,td { border: 0 solid var(--palette-tableBorder, GrayText); }
     text-decoration: underline;
 }
 /* Explicit border widths remain authoritative, including hairlines and zero, in every contrast mode. */
+
+/* A whole exported entry remains one Markdown quotation and one visible outline. */
+.monoleaf-export-annotation, .monoleaf-export-notes
+{
+    box-sizing: border-box;
+    width: 100%;
+    border: var(--export-border-width, 1px) solid;
+    padding: 14px 18px;
+    margin: 0.6em 0;
+    color: var(--palette-readerText, CanvasText);
+    overflow-wrap: anywhere;
+}
+.monoleaf-export-annotation
+{
+    border-color: var(--palette-exportAnnotationBorder, light-dark(#915300, #f5c26b));
+    background: var(--palette-exportAnnotationBackground, light-dark(#fff4df, #342b1d));
+}
+.monoleaf-export-notes
+{
+    border-color: var(--palette-exportNotesBorder, light-dark(#255b9a, #9fc9ff));
+    background: var(--palette-exportNotesBackground, light-dark(#edf4ff, #202c3a));
+}
+.monoleaf-export-annotation > blockquote, .monoleaf-export-notes > blockquote
+{
+    background: transparent;
+    color: inherit;
+}
+@media print
+{
+    .monoleaf-export-annotation, .monoleaf-export-notes { break-inside: auto; }
+}

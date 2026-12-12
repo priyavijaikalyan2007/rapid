@@ -13,6 +13,7 @@ import Foundation
 /// Bounded document appearance. Family names are data, never executable CSS.
 struct ReaderPreferences: Codable, Equatable, Sendable
 {
+    var exportBorderWidth = 1.0
     var exportCleanup = ExportCleanupPolicy.never
     var palette = ReaderPalette()
     var tableAppearance = TableAppearance()
@@ -46,7 +47,7 @@ struct ReaderPreferences: Codable, Equatable, Sendable
     private enum CodingKeys: String, CodingKey
     {
         case fontFamily, headingFontFamily, codeFontFamily, tableFontFamily, captionFontFamily
-        case exportCleanup
+        case exportCleanup, exportBorderWidth
         case paperSize, layoutMode, palette, tableAppearance, characterSpacing, inspectorAppearance
         case preserveLineBreaks, showLineNumbers, autoReload
         case implicitFileLinks, implicitSectionLinks
@@ -57,6 +58,7 @@ struct ReaderPreferences: Codable, Equatable, Sendable
     init(from decoder: Decoder) throws
     {
         let values = try decoder.container(keyedBy: CodingKeys.self)
+        exportBorderWidth = try values.decodeIfPresent(Double.self, forKey: .exportBorderWidth) ?? 1
         exportCleanup = ExportCleanupPolicy(rawValue: try values
             .decodeIfPresent(String.self, forKey: .exportCleanup) ?? "never") ?? .never
         fontFamily = try values.decodeIfPresent(String.self, forKey: .fontFamily) ?? "ui-monospace"
@@ -91,6 +93,7 @@ struct ReaderPreferences: Codable, Equatable, Sendable
     /// Normalize persisted values before applying them to native or web views.
     mutating func normalize()
     {
+        exportBorderWidth = Self.bound(exportBorderWidth, 0 ... 6, fallback: 1)
         palette.normalize()
         tableAppearance.normalize()
         inspectorAppearance.normalize()

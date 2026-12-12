@@ -172,6 +172,9 @@ import Foundation
         value.inspectorAppearance.notesSize = 23
         value.palette.preset("blue-amber", dark: true)
         value.palette.preset("high-contrast", dark: false)
+        value.exportBorderWidth = 0.5
+        value.palette.set(role: .exportAnnotationBorder, choice: "teal", dark: false)
+        value.palette.set(role: .exportNotesBackground, choice: "gray", dark: true)
         value.exportCleanup = .ask
         value.normalize()
         return value

@@ -95,13 +95,25 @@ enum AnnotationExporter
         ]
         for (index, annotation) in notes.annotations.enumerated()
         {
-            lines += annotationLines(annotation, index: index, metadata: metadata) + [""]
+            lines += box(annotationLines(annotation, index: index, metadata: metadata)) + [""]
         }
         if !notes.text.isEmpty
         {
-            lines += ["### Notes", ""] + noteLines(notes) + [""]
+            lines += box(["### Notes", ""] + noteLines(notes)) + [""]
         }
         return lines + [end]
+    }
+
+    /// A complete entry stays one portable Markdown blockquote in every export layout.
+    static func box(_ lines: [String]) -> [String]
+    {
+        lines.flatMap
+        {
+            $0.components(separatedBy: "\n")
+        }.map
+        {
+            "> " + $0
+        }
     }
 
     static func annotationLines(

@@ -63,17 +63,89 @@ import WebKit
             "onlyOriginalHighlighted": oneHighlight,
             "notesOnlySidecar": sidecarText.contains("A native export note.") && !sidecarText
                 .contains("### Annotation"),
-            "inlineComment": first.contains("**Comment:**\n\nA comment about the highlighted heading\\."),
+            "inlineComment": first.contains("> **Comment:**\n> \n> A comment about the highlighted heading\\."),
             "exportCleanup": cleanup.values.allSatisfy
             {
                 $0
             }
         ]
+        result.merge(try await boxedEntries(session: session, folder: copy.deletingLastPathComponent()))
+        { _, new in
+            new
+        }
         for (key, value) in cleanup
         {
             result[key] = value
         }
         return result
+    }
+
+    private static func boxedEntries(session: ReaderSession, folder: URL) async throws -> [String: Bool]
+    {
+        let file = folder.appendingPathComponent("Boxed entries.md")
+        var checks: [String: Bool] = [:]
+        for layout in [ReadingExportLayout.inline, .endSection]
+        {
+            let text = try boxFixture(layout: layout)
+            try text.write(to: file, atomically: true, encoding: .utf8)
+            session.open(file)
+            try await waitForDocument(file, session: session)
+            session.preferences.exportBorderWidth = 0.5
+            session.updatePreferences()
+            for mode in ["light", "dark"]
+            {
+                session.command(["type": "appearance", "mode": mode])
+                try await Task.sleep(for: .milliseconds(150))
+                for (key, value) in try await boxGeometry(session)
+                {
+                    checks["\(layout.rawValue)-\(mode)-\(key)"] = value
+                }
+            }
+        }
+        return checks
+    }
+
+    private static func boxFixture(layout: ReadingExportLayout) throws -> String
+    {
+        let source = "# Export boxes\n\nSynthetic source.\n\n"
+        let anchor = TextAnchor(
+            blockID: "block-1",
+            quote: "Synthetic",
+            prefix: "",
+            suffix: " source.",
+            start: 0,
+            location: SourceLocation(line: 3, endLine: 3, section: "Export boxes")
+        )
+        let notes = ReadingNotes(
+            annotations: [ReadingAnnotation(anchors: [anchor], comment: "A complete comment.")],
+            text: "A **Markdown** note.",
+            sourceHash: DocumentStamp.make(source)
+        )
+        return try ReadingExportOptions(layout: layout).render(source: source, notes: notes)
+    }
+
+    private static func boxGeometry(_ session: ReaderSession) async throws -> [String: Bool]
+    {
+        let result = try await session.webView?.evaluateJavaScript(
+            """
+            (() => {
+                const annotation = document.querySelector('.monoleaf-export-annotation');
+                const notes = document.querySelector('.monoleaf-export-notes');
+                if (!annotation || !notes) return { annotationMounted: !!annotation, notesMounted: !!notes };
+                const a = getComputedStyle(annotation), n = getComputedStyle(notes);
+                return {
+                    fullOutline: a.borderTopStyle === 'solid',
+                    fractionalAnnotationBorder: a.borderTopWidth === '0.5px',
+                    fractionalNotesBorder: n.borderTopWidth === '0.5px',
+                    distinctBackgrounds: a.backgroundColor !== n.backgroundColor,
+                    containsQuote: annotation.textContent.includes('Highlighted text:'),
+                    containsComment: annotation.textContent.includes('A complete comment.'),
+                    containsNotes: notes.textContent.includes('A Markdown note.')
+                };
+            })()
+            """
+        )
+        return result as? [String: Bool] ?? ["geometryUnavailable": false]
     }
 
     private static func cleanupChecks(session: ReaderSession, source: URL) async throws -> [String: Bool]

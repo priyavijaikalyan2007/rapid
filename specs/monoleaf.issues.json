@@ -1326,5 +1326,16 @@
     "progress": "completed and verified; closed independently of publication",
     "evidence": "specs/monoleaf.about-settings.json",
     "signed_candidate": "specs/monoleaf.about-settings-candidate207.json"
+  },
+  "exported_reading_boxes": {
+    "number": 154,
+    "parent": 5,
+    "related": [
+      23,
+      107
+    ],
+    "url": "https://github.com/priyavijaikalyan2007/rapid/issues/154",
+    "progress": "implemented and verified; closure independent of publication",
+    "evidence": "specs/monoleaf.export-boxes.json"
   }
 }

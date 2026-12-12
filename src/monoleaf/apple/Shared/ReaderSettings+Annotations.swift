@@ -39,6 +39,36 @@ extension ReaderSettings
             )
             .font(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
         }
+        exportedBoxesSection
         AnnotationAttributionOptions(settings: session.attributionSettings)
+    }
+
+    private var exportedBoxesSection: some View
+    {
+        Section("Exported annotation and notes boxes")
+        {
+            Stepper(
+                "Border width: \(session.preferences.exportBorderWidth.formatted()) px",
+                value: $session.preferences.exportBorderWidth, in: 0 ... 6, step: 0.5
+            ).accessibilityIdentifier("export-box-border-width")
+            Picker("Edit palette", selection: $exportPaletteDark)
+            {
+                Text("Light").tag(false)
+                Text("Dark").tag(true)
+            }.pickerStyle(.segmented)
+            ForEach([
+                PaletteRole.exportAnnotationBorder,
+                .exportAnnotationBackground,
+                .exportNotesBorder,
+                .exportNotesBackground
+            ], id: \.rawValue)
+            {
+                ReaderPaletteRolePicker(session: session, role: $0, dark: exportPaletteDark)
+            }
+            Text(
+                "Each exported entry uses a Markdown quotation. These colors and borders apply when viewed in Monoleaf."
+            )
+            .font(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+        }
     }
 }

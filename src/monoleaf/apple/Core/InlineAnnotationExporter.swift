@@ -38,7 +38,7 @@ enum InlineAnnotationExporter
                 "### Notes",
                 ""
             ] + AnnotationExporter.noteLines(translated)
-            output += wrapped(lines, id: "notes", join: needsBreak(output), newline: newline)
+            output += wrapped(AnnotationExporter.box(lines), id: "notes", join: needsBreak(output), newline: newline)
         }
         return output
     }
@@ -61,7 +61,7 @@ enum InlineAnnotationExporter
                 throw AnnotationFailure.unresolvedLocations
             }
             let lines = AnnotationExporter.annotationLines(annotation, index: index, inline: true, metadata: metadata)
-            let added = wrapped(lines, id: annotation.id, join: false, newline: newline)
+            let added = wrapped(AnnotationExporter.box(lines), id: annotation.id, join: false, newline: newline)
                 .components(separatedBy: newline).count - 1
             return InlineAnnotationPlacement(annotation: annotation, index: index, endLine: end, addedLines: added)
         }.sorted
@@ -99,7 +99,12 @@ enum InlineAnnotationExporter
                     index: placement.index,
                     inline: true, metadata: metadata
                 )
-                output += wrapped(lines, id: placement.annotation.id, join: needsBreak(output), newline: newline)
+                output += wrapped(
+                    AnnotationExporter.box(lines),
+                    id: placement.annotation.id,
+                    join: needsBreak(output),
+                    newline: newline
+                )
                 next += 1
             }
         }

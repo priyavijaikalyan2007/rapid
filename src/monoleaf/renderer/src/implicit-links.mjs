@@ -149,10 +149,10 @@ export function headingTargets(tokens, context, options, uniqueID)
     for (let index = 0; index < tokens.length; index++)
     {
         if (tokens[index].type !== 'heading_open') { continue; }
+        if (generatedLine(tokens[index].map?.[0] || 0, context.generatedRanges)) { continue; }
         const title = tokens[index + 1]?.content || 'Heading';
         const id = uniqueID(title, context);
         tokens[index].attrSet('id', id);
-        if (generatedLine(tokens[index].map?.[0] || 0, context.generatedRanges)) { continue; }
         const number = sectionNumber(title);
         if (number) { add(sections, numberKey(number), id); }
     }

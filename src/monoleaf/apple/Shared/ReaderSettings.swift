@@ -17,6 +17,7 @@ struct ReaderSettings: View
     @AppStorage("appearance-mode") var appearance = "system"
     @State var palette = false
     @State var tablePaletteDark = false
+    @State var exportPaletteDark = false
     @State private var compactColumn: NavigationSplitViewColumn = .sidebar
 
     var body: some View

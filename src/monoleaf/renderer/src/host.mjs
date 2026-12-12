@@ -8,6 +8,7 @@
 // RELATES: worker.mjs, ReaderWebView.swift
 // FLOW: Validated command -> bounded view update -> native event.
 
+import { applyExportAppearance } from './export-appearance.mjs';
 import { compatibleDestination } from './reader-destinations.mjs';
 import { printNodeLimit } from './print-budget.mjs';
 import { windowRange } from './viewport.mjs';
@@ -514,6 +515,7 @@ function applyPreferences(value)
     (preferences.headingSizes || [30, 25, 21, 18, 16, 15]).forEach((size, index) => style.setProperty(`--h${index + 1}`, `${Number(size)}px`));
     style.setProperty('--line-height', String(preferences.lineHeight || 1.65));
     applyTableAppearance(document, preferences.tableAppearance);
+    applyExportAppearance(document, preferences.exportBorderWidth);
     applyCharacterSpacing(document, preferences.characterSpacing);
     document.body.classList.toggle('monoleaf-column-banding', !!preferences.columnBanding);
     document.body.classList.toggle('monoleaf-preserve-breaks', !!preferences.preserveLineBreaks);

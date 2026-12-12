@@ -680,5 +680,14 @@
       "MonoleafExportLocations",
       "MonoleafInlineExports"
     ]
+  },
+  {
+    "name": "MonoleafExportBoxes",
+    "definition": "Complete annotations and notes export as portable Markdown blockquotes inside canonical generated markers. Parser styling applies only inside generated ranges. Reader preferences retain fractional export border width and separate light/dark annotation/notes border/background palette roles. Native WebKit verifies complete entry boundaries, colors and widths.",
+    "anchor_file": "src/monoleaf/apple/Core/AnnotationExporter.swift",
+    "related": [
+      "MonoleafAnnotations",
+      "MonoleafPalette"
+    ]
   }
 ]

@@ -12,6 +12,16 @@ Created: 2026
 
 Updated on 12 December 2026.
 
+## Exported reading-data boxes
+
+Each annotation and notes entry now exports as one portable Markdown blockquote. Monoleaf applies a
+complete border and background in inline and end-section layouts. Settings > Annotations saves border
+width and separate light/dark annotation/notes colors. Reader contrast safeguards include both surfaces.
+258 Core/188 renderer tests, four builds and28real WebKit geometry checks pass. Two-process settings,
+source style and repository checks pass. Native diagnostics caught and corrected the different inline
+notes title. Re-export applies boxes to older output. Other viewers use their own quotation styles.
+See [the evidence](monoleaf.export-boxes.json). Store submissions remain unchanged.
+
 ## About menu routing
 
 About Monoleaf now selects Settings > About, matching Help. Both actions reuse an open Settings sheet.

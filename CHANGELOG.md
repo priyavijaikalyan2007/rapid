@@ -12,6 +12,10 @@ Created: 2026
 
 ## 12 December 2026
 
+### Added
+
+- Export complete annotations and notes inside Markdown quotation boxes. Configure saved border width and light/dark box colors in Settings > Annotations.
+
 ### Fixed
 
 - Open Settings > About from About Monoleaf, matching Help and avoiding a collapsed standalone window.

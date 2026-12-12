@@ -7,7 +7,8 @@ const ROLES = ['heading1', 'heading2', 'heading3', 'heading4', 'heading5', 'head
     'calloutText', 'calloutBackground', 'calloutBorder', 'tableText', 'tableBackground', 'tableHeaderBackground',
     'rowAlternate', 'columnAlternate', 'tableHeaderText', 'tableFooterText', 'tableFooterBackground',
     'firstColumnText', 'firstColumnBackground', 'lastColumnText', 'lastColumnBackground', 'tableBorder',
-    'readerText', 'readerBackground', 'linkText'];
+    'readerText', 'readerBackground', 'linkText', 'exportAnnotationBorder', 'exportAnnotationBackground',
+    'exportNotesBorder', 'exportNotesBackground'];
 
 /** Authored diagram SVG and syntax token colors stay under their existing rendering rules. */
 export function applyPalette(document, palettes, dark, increasedContrast = false)

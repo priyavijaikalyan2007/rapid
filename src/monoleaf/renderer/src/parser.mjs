@@ -272,13 +272,13 @@ function indexTable(token, context, blockID, table)
     return id;
 }
 
-function indexTokens(tokens, context, blockID, table)
+function indexTokens(tokens, context, blockID, table, generated)
 {
     let id = blockID;
     for (let index = 0; index < tokens.length; index++)
     {
         const token = tokens[index];
-        if (token.type === 'heading_open')
+        if (token.type === 'heading_open' && !generated)
         {
             id = indexHeading(tokens, index, context, blockID);
         }
@@ -293,10 +293,21 @@ function indexTokens(tokens, context, blockID, table)
     return id;
 }
 
+/** Only app-owned complete entries receive exported-box styling. Ordinary quotations keep their appearance. */
+function decorateExportBox(tokens, generated)
+{
+    if (!generated || tokens[0]?.type !== 'blockquote_open') { return; }
+    const title = tokens.find(token => token.type === 'inline')?.content || '';
+    const kind = ['Notes', 'Monoleaf reading notes'].includes(title) ? 'notes' :
+        /^(?:\*\*Monoleaf annotation|Annotation) \d+ \([a-z]+\)(?:\*\*)?$/.test(title) ? 'annotation' : null;
+    if (kind) { tokens[0].attrJoin('class', `monoleaf-export-${kind}`); }
+}
+
 function renderBlock(tokens, md, environment, context, { blockID, generated, table, unsupported })
 {
     if (!unsupported) { parseInlines(tokens, md, environment, context, generated); }
-    const id = indexTokens(tokens, context, blockID, table);
+    const id = indexTokens(tokens, context, blockID, table, generated);
+    decorateExportBox(tokens, generated);
     const { text, copyBreaks, artifactText } = blockSelectionText(tokens);
     let html = unsupported ? '<p>This table exceeds the supported limit of 1,024 columns.</p>' :
         md.renderer.render(tokens, md.options, environment);

@@ -17,7 +17,7 @@ struct AnnotationExporterTests
             comment: "~~Literal~~ $9 =\nNext line"
         )
         let result = try AnnotationExporter.render(source: "# CRLF\r\n", notes: ReadingNotes(annotations: [mark]))
-        #expect(result.contains("\\~\\~Literal\\~\\~ \\$9 \\=  \r\nNext line"))
+        #expect(result.contains("\\~\\~Literal\\~\\~ \\$9 \\=  \r\n> Next line"))
         #expect(!result.replacingOccurrences(of: "\r\n", with: "").contains("\n"))
     }
 
@@ -96,9 +96,9 @@ struct AnnotationExporterTests
         let result = try AnnotationExporter.render(source: "", notes: ReadingNotes(annotations: [mark]))
         #expect(result.contains("> A quote"))
         #expect(result.contains("green"))
-        #expect(result.contains("**Comment:**\n\nA comment"))
-        #expect(result.contains("**Highlighted text:**\n\n> A quote"))
-        #expect(!result.contains("> A comment"))
+        #expect(result.contains("> **Comment:**\n> \n> A comment"))
+        #expect(result.contains("> **Highlighted text:**\n> \n> > A quote"))
+        #expect(!result.contains("> > A comment"))
         #expect(result.contains("Auto-generated"))
     }
 
@@ -116,6 +116,6 @@ struct AnnotationExporterTests
             source: "",
             notes: ReadingNotes(text: "**Literal**\n```", format: "plain")
         )
-        #expect(result.contains("> ````text\n> **Literal**\n> ```\n> ````"))
+        #expect(result.contains("> > ````text\n> > **Literal**\n> > ```\n> > ````"))
     }
 }

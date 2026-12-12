@@ -2076,3 +2076,17 @@ ZIP CRC, installer signing, matching ARM/Intel symbols, version and renderer sou
 specs/monoleaf.about-settings-candidate207.json. Close153 independently of Store publication. No mobile
 implementation change, upload, review cancellation, replacement submission, notarization or installed
 owner app replacement. Both submitted204 artifacts remain unchanged.
+
+## 12 December 2026: Complete exported annotation and notes boxes
+
+The owner requests complete outlined entries for inline and end-section exports, including persisted
+appearance options. File154, add failing Core and renderer tests, then wrap entire entries in portable
+Markdown blockquotes. Generated markers remain outside boxes. Add bounded fractional border width and
+four adaptive palette roles under Annotations. Source context ignores generated headings. Native
+diagnostics find the inline Notes heading differs from footer Notes. Add a failing regression and
+recognize both. All28geometry checks pass in real WebKit, across two layouts and two modes. 258Core,
+187renderer, fourbuilds, style/repository and two-process settings pass. Preserve legacy export replacement,
+source-line translation and literal comments. Old exports gain boxes on re-export. Other viewers choose
+their own quotation appearance. Optional numbering53 follows. The first-use export permission can be
+necessary because reader grants are read-only. Ask whether approval repeats before changing permissions.
+No Store upload, submission replacement, installed owner app replacement or security change.

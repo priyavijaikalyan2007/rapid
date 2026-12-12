@@ -13,11 +13,16 @@ enum PaletteRole: String, CaseIterable, Sendable
     case tableHeaderText, tableFooterText, tableFooterBackground
     case firstColumnText, firstColumnBackground, lastColumnText, lastColumnBackground, tableBorder
     case readerText, readerBackground, linkText
+    case exportAnnotationBorder, exportAnnotationBackground, exportNotesBorder, exportNotesBackground
 
     var label: String
     {
         switch self
         {
+        case .exportAnnotationBorder: "Annotation box border"
+        case .exportAnnotationBackground: "Annotation box background"
+        case .exportNotesBorder: "Notes box border"
+        case .exportNotesBackground: "Notes box background"
         case .readerText: "Document text"
         case .readerBackground: "Document background"
         case .linkText: "Links"
@@ -52,6 +57,8 @@ enum PaletteRole: String, CaseIterable, Sendable
     {
         [
             .readerBackground,
+            .exportAnnotationBackground,
+            .exportNotesBackground,
             .calloutBackground,
             .tableBackground,
             .tableHeaderBackground,
@@ -86,6 +93,8 @@ enum PaletteRole: String, CaseIterable, Sendable
     {
         switch self
         {
+        case .exportAnnotationBorder, .exportAnnotationBackground: .orange
+        case .exportNotesBorder, .exportNotesBackground: .blue
         case .linkText: .blue
         case .heading1, .heading4, .calloutBackground, .calloutBorder, .columnAlternate, .firstColumnBackground: .blue
         case .heading2, .equation: .purple

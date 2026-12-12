@@ -102,7 +102,10 @@ struct ReaderInformation: Sendable
             writes directly to the current file when permission allows. If macOS needs permission, select the
             existing file in Allow Export once. Monoleaf retains that file's write permission for later exports.
             Export writes a marked, auto-generated Markdown section. Each export replaces that section and preserves
-            the surrounding source. Highlighted text appears as a labeled quotation. Comments appear separately. Export a Copy keeps the original unchanged and is also available on mobile. Save \
+            the surrounding source. Each exported annotation and notes entry is a complete Markdown quotation box.
+            Settings > Annotations offers border width and separate light/dark border and background colors
+            for Monoleaf viewing. Other Markdown apps use their own quotation styles.
+            Highlighted text appears as a labeled quotation. Comments appear separately. Export a Copy keeps the original unchanged and is also available on mobile. Save \
             and Command-S do not write reading notes into the original file. Settings > Annotations controls \
             cleanup after successful write-back: Always, Ask every time or Never. Never is the default. Only \
             exported items are cleared. Copies and failed writes keep app data. Newer edits are kept. The \

@@ -38,8 +38,8 @@ struct InlineExportTests
         let start = try #require(output.range(of: "<!-- monoleaf:inline:"))
         let next = try #require(output.range(of: "## Next"))
         #expect(start.lowerBound < next.lowerBound)
-        #expect(output.contains("**Comment:**\n\nA comment"))
-        #expect(output.contains("**Highlighted text:**\n\n> First source\\."))
+        #expect(output.contains("> **Comment:**\n> \n> A comment"))
+        #expect(output.contains("> **Highlighted text:**\n> \n> > First source\\."))
         #expect(output.range(of: "My note")!.lowerBound > next.lowerBound)
         #expect(try GeneratedReadingSections.clean(output).text == source)
     }
