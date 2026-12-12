@@ -125,6 +125,20 @@
       },
       "passed": true,
       "phase": "verify"
+    },
+    "mobile_ui": {
+      "phone": {
+        "result": "Passed",
+        "passedTests": 2,
+        "failedTests": 0,
+        "skippedTests": 0
+      },
+      "ipad": {
+        "result": "Passed",
+        "passedTests": 2,
+        "failedTests": 0,
+        "skippedTests": 0
+      }
     }
   },
   "red_evidence": [

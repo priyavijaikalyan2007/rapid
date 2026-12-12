@@ -1111,7 +1111,8 @@
       "url": "https://github.com/priyavijaikalyan2007/rapid/issues/53",
       "parent": 2,
       "category": "enhancement",
-      "progress": "deferred optional proposal"
+      "progress": "completed and verified; closure independent of publication",
+      "evidence": "specs/monoleaf.section-numbering.json"
     },
     "source-line-gutter": {
       "number": 54,
@@ -1335,7 +1336,21 @@
       107
     ],
     "url": "https://github.com/priyavijaikalyan2007/rapid/issues/154",
-    "progress": "implemented and verified; closure independent of publication",
+    "progress": "completed and verified; closed independently of publication",
     "evidence": "specs/monoleaf.export-boxes.json"
+  },
+  "repeated_export_grant": {
+    "number": 155,
+    "parent": 23,
+    "url": "https://github.com/priyavijaikalyan2007/rapid/issues/155",
+    "progress": "confirmed by owner; implementation follows",
+    "title": "Reuse approved current-file export access"
+  },
+  "export_choice_persistence": {
+    "number": 156,
+    "parent": 23,
+    "url": "https://github.com/priyavijaikalyan2007/rapid/issues/156",
+    "progress": "confirmed by owner; implementation follows",
+    "title": "Remember reading-data export choices"
   }
 }

@@ -144,7 +144,9 @@ struct ReaderInformation: Sendable
             scrolling. Choose paper size in Settings. Counts are estimates \
             and change with width and typography. Optional source line numbers mark block starts, with ranges on hover. \
             Preserve source line breaks keeps single source newlines visible. Both options are in Reading layout. \
-            Subsection numbering follows the source author. Large objects stay on expanded sheets. Printed breaks can differ.
+            Optional automatic section numbers appear only in the gutter. The Markdown, heading text and links stay
+            unchanged. A sole document title stays unnumbered, skipped heading levels compress, and existing authored
+            numbers are not repeated. Source-line labels are independent. Large objects stay on expanded sheets. Printed breaks can differ.
             """
         ),
         ReaderHelpTopic(

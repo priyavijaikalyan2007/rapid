@@ -14,6 +14,7 @@ Created: 2026
 
 ### Added
 
+- Show optional automatic section numbers in the gutter without changing Markdown, heading text or links.
 - Export complete annotations and notes inside Markdown quotation boxes. Configure saved border width and light/dark box colors in Settings > Annotations.
 
 ### Fixed

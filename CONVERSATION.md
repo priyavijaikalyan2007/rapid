@@ -2090,3 +2090,18 @@ source-line translation and literal comments. Old exports gain boxes on re-expor
 their own quotation appearance. Optional numbering53 follows. The first-use export permission can be
 necessary because reader grants are read-only. Ask whether approval repeats before changing permissions.
 No Store upload, submission replacement, installed owner app replacement or security change.
+
+## 12 December 2026: Optional automatic section gutter numbers
+
+Activate deferred53 at the owner request. Add failing renderer and persistence tests first. Compute
+heading numbers once during parsing, skip a sole document title and generated headings, compress
+skipped levels and continue authored numeric sequences without duplicate labels. Mount display-only
+labels in the existing non-selectable gutter, independent of source lines. Cache maximum label width.
+259Core/195renderer/fourbuilds, native WebKit geometry/copy and two-process settings pass. Two targeted
+Settings tests pass on each phone/iPad Simulator. Retain initial Release temporary-fixture errors,
+runner preflight failures and test gesture/popup-type corrections. No product persistence workaround.
+The owner confirms every export asks for file permission and export choices reset. File155/156. Cleanup
+Ask concerns only local reading-data removal. An isolated sandbox probe receives approval for a synthetic
+external file during a computer-control timeout. Its saved bookmark supports repeated atomic writes in
+fresh processes, including stale resolution. Platform access can persist. Investigate actual app routing.
+No Store upload, submission replacement, installed owner app replacement or security-setting change.

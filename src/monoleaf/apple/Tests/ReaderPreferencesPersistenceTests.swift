@@ -133,4 +133,16 @@ struct ReaderPreferencesPersistenceTests
         #expect(restored?.offset == tab.offset)
         #expect(restored?.preferences == checkpoint.preferences)
     }
+
+    @Test func sectionGutterChoiceDecodesAndEncodesWithoutChangingSourceLineChoice() throws
+    {
+        let input = Data("{\"showSectionNumbers\":true,\"showLineNumbers\":false}".utf8)
+        let preferences = try JSONDecoder().decode(ReaderPreferences.self, from: input)
+        let json = try #require(JSONSerialization.jsonObject(with: JSONEncoder().encode(preferences)) as? [String: Any])
+        #expect(json["showSectionNumbers"] as? Bool == true)
+        #expect(preferences.showLineNumbers == false)
+        let legacy = try JSONDecoder().decode(ReaderPreferences.self, from: Data("{}".utf8))
+        let oldJSON = try #require(JSONSerialization.jsonObject(with: JSONEncoder().encode(legacy)) as? [String: Any])
+        #expect(oldJSON["showSectionNumbers"] as? Bool == false)
+    }
 }

@@ -1,0 +1,61 @@
+{
+  "date": "2026-12-12",
+  "issue": 53,
+  "status": "implemented and verified",
+  "option": "Settings > Reading layout > Show automatic section numbers in gutter, default off",
+  "rules": [
+    "A sole leading H1 is an unnumbered document title",
+    "Skipped heading levels compress to actual hierarchy",
+    "Authored numbers are not duplicated; automatic following headings continue the sequence",
+    "Generated reading-data headings do not count",
+    "No source, heading IDs, copy text or link destinations change",
+    "Source-line numbers are an independent setting"
+  ],
+  "verification": {
+    "core_tests": 259,
+    "renderer_tests": 195,
+    "native_builds": 4,
+    "native_webkit_gutter": true,
+    "native_review": true,
+    "two_process_settings": {
+      "checks": {
+        "appDefaultsAcrossProcessRestart": true,
+        "documentSettingsAcrossProcessRestart": true,
+        "readingPositionAcrossProcessRestart": true,
+        "sidebarLayoutAcrossProcessRestart": true,
+        "sidebarWidthsAcrossProcessRestart": true,
+        "windowPlacementAcrossProcessRestart": true,
+        "windowRestorationChoicesAcrossProcessRestart": true
+      },
+      "passed": true,
+      "phase": "verify"
+    },
+    "source_style": "passed",
+    "repository": "passed"
+  },
+  "red_evidence": [
+    "/tmp/monoleaf-numbering-core-red.log",
+    "/tmp/monoleaf-numbering-renderer-red.log"
+  ],
+  "mobile_ui": {
+    "phone": {
+      "result": "Passed",
+      "passedTests": 2,
+      "failedTests": 0,
+      "skippedTests": 0
+    },
+    "ipad": {
+      "result": "Passed",
+      "passedTests": 2,
+      "failedTests": 0,
+      "skippedTests": 0
+    }
+  },
+  "release_boundary": "No upload, submission replacement, notarization or owner app replacement.",
+  "test_harness_corrections": [
+    "Release smoke intentionally has no durable test defaults; use existing isolated Debug session fixture",
+    "Simulator preflight Busy failures executed no product checks; explicit boot retried",
+    "Large test swipes overshot the target; short directional drags keep controls visible",
+    "iPad popup color choices expose a different accessibility type; query the exact Teal label across native types"
+  ]
+}

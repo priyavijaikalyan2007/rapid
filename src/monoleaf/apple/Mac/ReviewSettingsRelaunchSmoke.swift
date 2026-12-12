@@ -158,6 +158,7 @@ import Foundation
     {
         var value = ReaderPreferences()
         value.showLineNumbers = true
+        value.showSectionNumbers = true
         value.fontFamily = "JetBrains Mono"
         value.headingFontFamily = "Courier"
         value.tableFontFamily = "Menlo"

@@ -11,6 +11,7 @@
 import MarkdownIt from 'markdown-it';
 import footnote from 'markdown-it-footnote';
 import { full as emoji } from 'markdown-it-emoji';
+import { numberSections } from './section-numbering.mjs';
 import { recordGeneratedMarker, generatedLine } from './generated-content.mjs';
 import { fileResolver, headingTargets, implicitTokens } from './implicit-links.mjs';
 import { boundedLabel } from './navigation-label.mjs';
@@ -125,6 +126,7 @@ export function parseDocument(source, referenceOptions = {})
     md.block.parse(text, md, environment, tokens);
     const context = { outline: [], links: [], used: new Map(), headings: [], counts: {}, blocks: [], tables: new Map(),
         generatedRanges: generated.ranges, sourceBlocks: 0, generatedBlocks: 0 };
+    numberSections(tokens, generated.ranges);
     context.references = { ...referenceOptions,
         file: fileResolver(referenceOptions.linkPaths, referenceOptions.documentPath),
         sections: headingTargets(tokens, context, referenceOptions, uniqueID) };
@@ -325,6 +327,7 @@ function renderBlock(tokens, md, environment, context, { blockID, generated, tab
         generated: generated || !!unsupported,
         ...(table ? { tableKey: table.key, tableContinuation: table.part > 0, tableHeaderLength,
             displayLine: table.part ? line + 2 + table.rowStart : line } : {}),
+        sectionNumber: tokens.find(token => token.type === 'heading_open')?.meta?.sectionNumber || '',
         section: boundedLabel(context.headings.map(heading => heading.title).join(' › ')),
         endLine: tokens.reduce((end, token) => Math.max(end, token.map?.[1] || 0), 0),
         estimate: Math.min(12000, Math.max(48, Math.ceil(text.length / 90) * 26 + (html.includes('<table') ? 100 : 0))) });

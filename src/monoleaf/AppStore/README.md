@@ -150,7 +150,7 @@ Keep these gates open until executed:
 
 The owner has no second display or another supported Mac available. Those hardware checks remain unexecuted.
 The current update covers both platforms. Keep unexecuted physical acceptance visible in #28.
-Optional subsection numbering #53 remains a future proposal.
+Optional section numbering now uses a saved Reading layout gutter setting. It changes no source or heading IDs.
 Use specs/monoleaf.manual-release-checks.md and GitHub release #65 to track the remaining work.
 Notarization uploads, App Store uploads, review submission, and public distribution remain separate release actions.
 

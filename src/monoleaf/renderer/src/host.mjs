@@ -20,7 +20,7 @@ import { paperGeometry, layoutBlocks, pageAt, reconcileViewport, updateViewportS
 import { enhanceContent, refreshImages } from './rich-content.mjs';
 import { applyPalette } from './palette.mjs';
 import { applyTableAppearance, applyCharacterSpacing } from './table-appearance.mjs';
-import { decorateSourceLine } from './source-lines.mjs';
+import { decorateSourceLine, decorateSectionNumber } from './source-lines.mjs';
 import { createDocumentSelection } from './selection-controller.mjs';
 import { createSelectionActions } from './selection-actions.mjs';
 
@@ -32,6 +32,7 @@ let worker;
 let metadata = [];
 let knownBlockIDs = new Set();
 let sourceLines = 0;
+let sectionDigits = 0;
 let indexed = false;
 let indexMilliseconds = 0;
 let indexSourceBytes = 0;
@@ -262,6 +263,7 @@ function makeBlock(block, index)
     else { element.innerHTML = sanitizeDocument(window, block.html); }
     if (preferences.showLineNumbers)
     { decorateSourceLine(document, element, { ...block, line: block.displayLine ?? block.line }, sourceLines); }
+    if (preferences.showSectionNumbers) { decorateSectionNumber(document, element, block); }
     return element;
 }
 
@@ -465,7 +467,8 @@ function onWorker(data, initial)
         if (annotations.length) { requestAnnotationResolution(); }
         knownBlockIDs = new Set(metadata.filter(block => !block.generated).flatMap(block => [block.id, block.blockID]));
         sourceLines = data.sourceLines || 0;
-        document.documentElement.style.setProperty('--line-digits', String(Math.max(2, String(sourceLines).length)));
+        sectionDigits = metadata.reduce((width, block) => Math.max(width, block.sectionNumber?.length || 0), 0);
+        configureGutter();
         outline = data.outline;
         heights = metadata.map(block => block.estimate);
         rebuildOffsets();
@@ -520,8 +523,18 @@ function applyPreferences(value)
     document.body.classList.toggle('monoleaf-column-banding', !!preferences.columnBanding);
     document.body.classList.toggle('monoleaf-preserve-breaks', !!preferences.preserveLineBreaks);
     document.body.classList.toggle('monoleaf-line-numbers', !!preferences.showLineNumbers);
+    document.body.classList.toggle('monoleaf-section-numbers', !!preferences.showSectionNumbers);
+    configureGutter();
     applyReaderPalette();
     configureLayout();
+}
+
+/** The index caches maximum label width. Preference changes need no full-document scan. */
+function configureGutter()
+{
+    const lines = preferences.showLineNumbers ? Math.max(2, String(sourceLines).length) : 0;
+    const sections = preferences.showSectionNumbers ? sectionDigits + 2 : 0;
+    document.documentElement.style.setProperty('--gutter-digits', String(Math.min(48, Math.max(2, lines, sections))));
 }
 
 function configureLayout()

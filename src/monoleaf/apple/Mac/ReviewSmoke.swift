@@ -158,6 +158,7 @@ import WebKit
         trace("epochChanged=\(initialEpoch != session.documentEpoch), " +
             "suspended=\(session.isSuspended), attached=\(view.window != nil)")
         let accessible = try await ReviewPresentationSmoke.accessiblePalettes(session, view: view)
+        let gutter = try await sectionGutter(session, view: view)
         trace("heading selection")
         try await selectHeading(view)
         try await Task.sleep(for: .milliseconds(200))
@@ -179,6 +180,7 @@ import WebKit
         try await waitFor("!!document.querySelector('h2 mark') && !!document.querySelector('th')", view: view)
         var report = try await geometry(view)
         report["accessiblePalettes"] = accessible
+        report["sectionGutter"] = gutter
         report["selectionKeptDocumentEpoch"] = initialEpoch == session.documentEpoch
         report["beforeJump"] = before
         report["headingQuote"] = annotation.anchors.map(\.quote).joined(separator: "\n")
@@ -189,7 +191,8 @@ import WebKit
         let exported = try AnnotationExporter.render(source: String(decoding: original, as: UTF8.self), notes: notes)
         report["exportSourceHash"] = notes.sourceHash == DocumentStamp.make(String(decoding: original, as: UTF8.self))
         report["exportSectionAndLine"] = exported.contains("**Source lines:** 8") && exported.contains("Three forms")
-        report["passed"] = accessible && checksPass(report, typography: false) && checksPass(before) && annotation
+        report["passed"] = accessible && gutter && checksPass(report, typography: false) && checksPass(before) &&
+            annotation
             .anchors
             .count == 1 &&
             annotation.anchors.first?.quote == "3. Three forms" && report["sourceUnchanged"] as? Bool == true
@@ -241,6 +244,37 @@ import WebKit
             $0
         }
         return report
+    }
+
+    private static func sectionGutter(_ session: ReaderSession, view: WKWebView) async throws -> Bool
+    {
+        session.preferences.showSectionNumbers = true
+        session.updatePreferences()
+        session.command(["type": "jump", "id": "author-controlled-subsection"])
+        try await waitFor("!!document.querySelector('.monoleaf-section-number')", view: view)
+        let both = try await view.evaluateJavaScript(
+            """
+            (() => {
+                const heading = document.getElementById('author-controlled-subsection');
+                const block = heading?.closest('section');
+                const label = block?.querySelector('.monoleaf-section-number');
+                return heading?.textContent === 'Author-controlled subsection' && label?.textContent === '§ 3.1' &&
+                    !!block.querySelector('.monoleaf-source-number') &&
+                    label.getBoundingClientRect().right < heading.getBoundingClientRect().left;
+            })()
+            """
+        ) as? Bool == true
+        session.preferences.showLineNumbers = false
+        session.updatePreferences()
+        try await waitFor("!document.querySelector('.monoleaf-source-number')", view: view)
+        let independent = try await view
+            .evaluateJavaScript("!!document.querySelector('.monoleaf-section-number')") as? Bool == true
+        session.preferences.showSectionNumbers = false
+        session.preferences.showLineNumbers = true
+        session.updatePreferences()
+        session.command(["type": "jump", "id": "3-three-forms"])
+        try await waitFor("!!document.getElementById('3-three-forms')", view: view)
+        return both && independent
     }
 
     private static func trace(_ stage: String)

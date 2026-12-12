@@ -12,6 +12,16 @@ Created: 2026
 
 Updated on 12 December 2026.
 
+## Optional section gutter numbers
+
+Settings > Reading layout now offers automatic section numbers, independently of source-line labels.
+The Markdown, heading text, copied text and links stay unchanged. A sole document title is unnumbered.
+Skipped levels compress, and authored numbers are not duplicated. Generated reading-data headings do
+not count. 259 Core/195 renderer tests, four builds, native WebKit placement/copy checks and two-process
+settings pass. Two Settings tests pass on each phone/iPad Simulator, including fractional export borders
+and color recovery. Initial temporary Release fixture, runner preflight and test gesture/type failures
+remain recorded. See [the evidence](monoleaf.section-numbering.json). Confirmed export bugs155/156 follow.
+
 ## Exported reading-data boxes
 
 Each annotation and notes entry now exports as one portable Markdown blockquote. Monoleaf applies a

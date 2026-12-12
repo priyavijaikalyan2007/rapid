@@ -15,10 +15,31 @@ export function decorateSourceLine(document, element, block, total)
 {
     if (!Number.isInteger(block.line)) { return; }
     const label = document.createElement('span');
-    label.className = 'monoleaf-line-number';
+    label.className = 'monoleaf-source-number';
     label.textContent = sourceLineLabel(block.line, total);
-    label.setAttribute('aria-hidden', 'true');
-    label.setAttribute('contenteditable', 'false');
     label.title = `Source lines ${block.line + 1}–${Math.max(block.line + 1, block.endLine || block.line + 1)}`;
-    element.prepend(label);
+    numberGutter(document, element).append(label);
+}
+
+/** A section label is a view decoration, excluded from document selection like source lines. */
+export function decorateSectionNumber(document, element, block)
+{
+    if (!block.sectionNumber || !/^\d+(?:\.\d+)*$/.test(block.sectionNumber)) { return; }
+    const label = document.createElement('span');
+    label.className = 'monoleaf-section-number';
+    label.textContent = `§ ${block.sectionNumber}`;
+    label.title = `Section ${block.sectionNumber}`;
+    numberGutter(document, element).append(label);
+}
+
+function numberGutter(document, element)
+{
+    let gutter = element.querySelector(':scope > .monoleaf-line-number');
+    if (gutter) { return gutter; }
+    gutter = document.createElement('span');
+    gutter.className = 'monoleaf-line-number';
+    gutter.setAttribute('aria-hidden', 'true');
+    gutter.setAttribute('contenteditable', 'false');
+    element.prepend(gutter);
+    return gutter;
 }

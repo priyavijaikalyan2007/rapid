@@ -8,6 +8,78 @@ import XCTest
 @MainActor
 final class MobileSettingsUITests: XCTestCase
 {
+    func testSectionGutterPersistsAcrossLaunches() throws
+    {
+        continueAfterFailure = false
+        let app = XCUIApplication()
+        app.launchArguments = ["--smoke-test", "--mobile-ui-test", "--mobile-test-session", UUID().uuidString]
+        app.launch()
+        openSettings(in: app)
+        select("Reading layout", in: app)
+        let section = app.switches["show-section-numbers"]
+        reveal(section, in: app)
+        XCTAssertEqual(section.value as? String, "0")
+        section.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5)).tap()
+        XCTAssertEqual(section.value as? String, "1")
+        app.terminate()
+        app.launch()
+        openSettings(in: app)
+        select("Reading layout", in: app)
+        reveal(section, in: app)
+        XCTAssertEqual(section.value as? String, "1")
+        XCTAssertEqual(app.switches["Show source line numbers"].value as? String, "0")
+        app.buttons["Done"].tap()
+    }
+
+    func testExportBoxAppearancePersistsAcrossLaunches() throws
+    {
+        continueAfterFailure = false
+        let app = XCUIApplication()
+        app.launchArguments = ["--smoke-test", "--mobile-ui-test", "--mobile-test-session", UUID().uuidString]
+        app.launch()
+        openSettings(in: app)
+        select("Annotations", in: app)
+        let decrement = app.buttons["export-box-border-width-Decrement"]
+        reveal(decrement, in: app)
+        decrement.tap()
+        let border = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Annotation box border,'")).firstMatch
+        reveal(border, in: app)
+        border.tap()
+        let teal = app.descendants(matching: .any).matching(identifier: "Teal").firstMatch
+        XCTAssertTrue(teal.waitForExistence(timeout: 5))
+        teal.tap()
+        app.terminate()
+        app.launch()
+        openSettings(in: app)
+        select("Annotations", in: app)
+        reveal(decrement, in: app)
+        XCTAssertEqual(Double(app.steppers["export-box-border-width"].value as? String ?? ""), 0.5)
+        reveal(border, in: app)
+        XCTAssertTrue(border.label.contains("Teal"))
+        let capture = XCTAttachment(screenshot: app.screenshot())
+        capture.name = "Persisted exported reading-data appearance"
+        capture.lifetime = .keepAlways
+        add(capture)
+        app.buttons["Done"].tap()
+    }
+
+    private func reveal(_ element: XCUIElement, in app: XCUIApplication)
+    {
+        for _ in 0 ..< 12
+        {
+            let bottom = app.buttons["Done"].exists ? app.buttons["Done"].frame.minY : app.frame.maxY - 80
+            if element.exists, element.isHittable, element.frame.minY > 100, element.frame.maxY < bottom
+            {
+                return
+            }
+            let down = element.exists && element.frame.minY < 100
+            let start = app.coordinate(withNormalizedOffset: CGVector(dx: 0.75, dy: down ? 0.43 : 0.65))
+            let end = app.coordinate(withNormalizedOffset: CGVector(dx: 0.75, dy: down ? 0.65 : 0.43))
+            start.press(forDuration: 0.05, thenDragTo: end)
+        }
+        XCTFail("Settings control is outside the visible form: \(element.identifier), \(element.frame)")
+    }
+
     func testExportCleanupPolicyPersistsAcrossLaunches() throws
     {
         continueAfterFailure = false

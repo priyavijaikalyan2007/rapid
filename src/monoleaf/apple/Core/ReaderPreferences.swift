@@ -34,6 +34,7 @@ struct ReaderPreferences: Codable, Equatable, Sendable
     var columnBanding = false
     var preserveLineBreaks = false
     var showLineNumbers = false
+    var showSectionNumbers = false
     var autoReload = true
     var implicitFileLinks = false
     var implicitSectionLinks = false
@@ -49,7 +50,7 @@ struct ReaderPreferences: Codable, Equatable, Sendable
         case fontFamily, headingFontFamily, codeFontFamily, tableFontFamily, captionFontFamily
         case exportCleanup, exportBorderWidth
         case paperSize, layoutMode, palette, tableAppearance, characterSpacing, inspectorAppearance
-        case preserveLineBreaks, showLineNumbers, autoReload
+        case preserveLineBreaks, showLineNumbers, showSectionNumbers, autoReload
         case implicitFileLinks, implicitSectionLinks
         case bodySize, headingSizes, codeSize, tableSize, captionSize, lineHeight, pageWidth, columnBanding
     }
@@ -76,6 +77,7 @@ struct ReaderPreferences: Codable, Equatable, Sendable
         columnBanding = try values.decodeIfPresent(Bool.self, forKey: .columnBanding) ?? false
         preserveLineBreaks = try values.decodeIfPresent(Bool.self, forKey: .preserveLineBreaks) ?? false
         showLineNumbers = try values.decodeIfPresent(Bool.self, forKey: .showLineNumbers) ?? false
+        showSectionNumbers = try values.decodeIfPresent(Bool.self, forKey: .showSectionNumbers) ?? false
         autoReload = try values.decodeIfPresent(Bool.self, forKey: .autoReload) ?? true
         implicitFileLinks = try values.decodeIfPresent(Bool.self, forKey: .implicitFileLinks) ?? false
         implicitSectionLinks = try values.decodeIfPresent(Bool.self, forKey: .implicitSectionLinks) ?? false

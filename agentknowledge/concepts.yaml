@@ -689,5 +689,14 @@
       "MonoleafAnnotations",
       "MonoleafPalette"
     ]
+  },
+  {
+    "name": "MonoleafSectionGutter",
+    "definition": "Saved optional showSectionNumbers displays automatic hierarchical numbers in the non-selectable source gutter. A sole title and generated headings do not count. Authored numeric prefixes are not duplicated. Skipped levels compress. Source text, heading IDs, copied text and links remain unchanged. Maximum label width is cached at index receipt.",
+    "anchor_file": "src/monoleaf/renderer/src/section-numbering.mjs",
+    "related": [
+      "MonoleafRenderer",
+      "MonoleafExportBoxes"
+    ]
   }
 ]
