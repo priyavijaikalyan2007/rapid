@@ -10,7 +10,18 @@ Review on 12 December 2026. The universal iOS build covers iPhone and iPad. Exis
 private review contact and manual release remain. Apple approval and manual public release are pending.
 See specs/monoleaf.update110-submission204.json for the verified submission links and remote build IDs.
 
-The current local replacement candidate is1.1.0 build212 from clean sourcea4da674. It includes About
+The latest local Mac test build is 1.1.0 build 214 from clean source c6c4042. It adds rendered,
+scrollable and resizable Markdown previews and app-wide saved size controls. The signed universal
+Mac app passes preview review and two-process settings checks. Original/extracted signatures, ZIP
+integrity, source stamp, architectures and debug symbols match. This build is not notarized or uploaded.
+The optional signed screenshot output was blocked by the sandbox. That attempt is preserved separately.
+The signed review passed without that optional output. The inspected unsigned source capture is labeled.
+Mac test ZIP: local/release-artifacts/monoleaf/ReleaseCandidate/1.1.0-214/Mac/Monoleaf-1.1.0-214-macOS-test.zip.
+Receipt: specs/monoleaf.hover-preview-candidate214.json. No new mobile archive was prepared for this fix.
+The mobile renderer and native code compile, and iPhone/iPad simulator preferences pass relaunch checks.
+Existing Store submissions and prior acceptance gates remain separate.
+
+The previous two-platform local replacement candidate is 1.1.0 build 212 from clean source a4da674. It includes About
 routing, complete exported reading-data boxes, optional section gutter numbers, saved export choices
 and stale-tab write-permission recovery. Mac Developer ID, Mac App Store and iPhone/iPad App Store
 exports pass signatures, archive integrity, embedded source, architectures, profile and symbols.

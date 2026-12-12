@@ -1,0 +1,50 @@
+{
+  "version": "1.1.0",
+  "build": 214,
+  "source": "c6c404209dee79c4aaf36ea49cd44848221da371",
+  "scope": "Clean-source signed universal Mac test build for issue157. No Store replacement.",
+  "macTest": {
+    "path": "local/release-artifacts/monoleaf/ReleaseCandidate/1.1.0-214/Mac/Monoleaf-1.1.0-214-macOS-test.zip",
+    "sha256": "440de8eb52dd77b8c5c1190ceafa68f4902526938e1443be123c5c9ccfc4dc04",
+    "signature": "original and extracted app verified",
+    "crc": "passed",
+    "matchingSymbols": [
+      "UUID: 1CAE5C14-034B-390F-A173-4CA9CE5BE507",
+      "UUID: 46F2D27C-ACC9-387D-901C-234A98E59F2D"
+    ],
+    "embeddedRendererSource": "matches clean source"
+  },
+  "nativePreviewChecks": {
+    "commentsHidden": true,
+    "contentScrolls": true,
+    "dismissed": true,
+    "keyboardSizeStored": true,
+    "markdown": true,
+    "noDocumentNavigation": true,
+    "sourceUnchanged": true,
+    "zoomAndFit": true
+  },
+  "signedReview": "passed",
+  "twoProcessSettings": {
+    "checks": {
+      "appDefaultsAcrossProcessRestart": true,
+      "documentSettingsAcrossProcessRestart": true,
+      "previewSizeAcrossProcessRestart": true,
+      "readingPositionAcrossProcessRestart": true,
+      "sidebarLayoutAcrossProcessRestart": true,
+      "sidebarWidthsAcrossProcessRestart": true,
+      "windowPlacementAcrossProcessRestart": true,
+      "windowRestorationChoicesAcrossProcessRestart": true
+    },
+    "passed": true,
+    "phase": "verify"
+  },
+  "sourceVerification": "266 Core and 202 renderer tests, four native builds, style and repository pass. See monoleaf.hover-preview.json.",
+  "mobile": "iPhone and iPad simulator setting/relaunch tests passed. No new signed mobile archive or physical test in this task.",
+  "snapshot": "Unsigned source WebKit capture inspected, copied under Evidence/unsigned-source-hover-preview.png. Signed optional external Evidence-path write denied by sandbox. Failed attempt preserved under Evidence/Attempts/sandbox-snapshot-path.json. Signed checks rerun without that optional output and passed.",
+  "notarized": false,
+  "uploaded": false,
+  "submitted": false,
+  "ownerAppReplaced": false,
+  "releaseBoundary": "Existing build204 submissions and prior release acceptance gates remain unchanged."
+}

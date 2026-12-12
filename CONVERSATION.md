@@ -2158,3 +2158,9 @@ without fetching resources on hover. Add independently scrolling content, an acc
 and app-wide default width/height, remember-last-size, and reset controls under Settings > Navigation. Reject stale replies,
 retain nested-link base paths and native access checks, isolate preview selection, and avoid changing the reader index.
 Validation and remaining limits are recorded in specs/monoleaf.hover-preview.json. Existing Store submissions remain separate.
+
+Clean source c6c4042 produced signed universal Mac test build 214. Preview and separate-process settings checks pass.
+Original/extracted signatures, ZIP integrity, embedded source, architectures and symbols match. The sandbox denied the
+optional screenshot write to the external Evidence folder. That attempt is preserved. Signed review passed without the
+optional output. The inspected unsigned source snapshot is labeled separately. No Store upload, notarization, new mobile
+archive or owner-app replacement occurred. The candidate receipt records the exact checks and remaining scope.
