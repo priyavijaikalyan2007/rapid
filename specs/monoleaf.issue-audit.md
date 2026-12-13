@@ -3,37 +3,38 @@
 <!-- File GUID: 32df7014-a621-40be-b068-78edd84a4a3e -->
 <!-- AGENT: Current Monoleaf issue disposition and remaining work. -->
 
-# Monoleaf issue audit — 10 December 2026
+# Monoleaf issue audit — 13 December 2026
 
 ## Current disposition
 
-The owner requests closure of completed implementation independently of App Store publication.
-Close feature #2 reader/navigation, #3 complex Markdown and #6 notes/export. Their implementations and
-relevant tests pass. Remaining quality tasks stay open and are not recorded as passed by these closures.
-Source 914b3c9 and the signed Mac build 161 receipt provide current evidence. All 181 Core tests,
-169 renderer tests, four platform builds and focused phone/tablet Simulator cases pass. The exported
-Mac app passes four synthetic signed suites, signature, symbol and ZIP checks.
-
-Live GitHub verification after closure shows 13 open issues. Two are umbrella trackers, #1 and #8.
-The other eleven are listed below. These are not eleven missing reader features.
+The 15 live open issues contain no additional completed implementation task to close. The owner then
+confirms App Store approval/distribution. Apple lookup verifies1.1.0. Close release #107 and completed
+website/launch-draft task #161. The repository then retains 14 open issues, including three parent trackers.
+Current build 216 acceptance and historical submission receipts remain separate from unexecuted checks.
 
 | Issue | Disposition | Remaining action |
 | --- | --- | --- |
-| #11 | Acceptance | Distant saved position in the normal app and offline/evicted provider recovery. |
-| #14 | Acceptance | Reference-hardware resource/energy budgets and broader workloads. |
-| #24 | Acceptance | Physical mobile third-party provider export/recovery. |
-| #27 | Tooling | Restore Mac XCTest UI-runner execution. CUA and signed synthetic checks remain distinct. |
-| #28 | Acceptance | Hardware, minimum-runtime, keyboard and VoiceOver listening coverage. |
-| #53 | Deferred | Optional subsection numbering. Not selected for this update. |
-| #65 | Release | Notarize and distribute the current direct-download candidate. |
-| #89 | Investigation | Distinguish synthesized keyboard failures from physical keyboard behavior. |
-| #90 | Investigation | Identify and repair the anonymous WebKit accessibility hit-region finding. |
-| #94 | Acceptance | Select the configured shortcut through Safari's share picker. |
-| #107 | Release | Refresh signed mobile/store candidates and complete approved store release operations. |
+| #1 / #8 | Monoleaf parent trackers | Keep selected incomplete acceptance and direct distribution visible. |
+| #11 | Acceptance | Normal-app distant position and offline/evicted provider recovery. |
+| #14 | Reference measurements | Resource budgets, calibrated energy and broader workloads on reference hardware. |
+| #24 | Provider acceptance | Physical mobile third-party cloud-provider export/recovery. |
+| #27 | Tooling | Restore Mac XCTest UI initialization. Working CUA and signed native suites do not close this gate. |
+| #28 | Hardware/accessibility | Additional display, minimum/Intel runtime, memory pressure, physical keyboard and VoiceOver coverage. |
+| #65 | Direct distribution | Notarize the current216 Developer ID app and publish an approved direct download. |
+| #89 | Investigation | Separate synthesized command failures from physical keyboard behavior. |
+| #90 | Investigation | Identify and resolve the anonymous WebKit accessibility hit-region finding. |
+| #94 | Share acceptance | Select the registered shortcut through Safari's system share picker. |
+| #145 | Screenshot investigation | Earlier intermittent filename sample failures lack an established cause. Current216 presentation passes. |
+| #128 / #134 | Security | Resolve or substantiate CodeQL alert 14 and confirm a clean default-branch rescan. |
 
-App Store publication remains separate from completed feature implementation. Current signed Mac test
-build 161 is local and not notarized or uploaded. The refreshed signed mobile candidate remains pending.
-See [the closure receipt](monoleaf.issue-closure-20261210.json) and [the candidate receipt](monoleaf.settings-information-candidate161.json).
+Dependabot has zero open alerts. One CodeQL bad-tag-filter finding remains at a test assertion in
+src/monoleaf/renderer/test/export-boxes.test.mjs:39. Fresh main scans report no configuration error.
+This finding does not establish a production sanitizer defect. No finding is dismissed by this audit.
+The earlier remediation PR #135 is merged. Security parents remain open while the current finding exists.
+
+Issue #53's optional numbering and the completed implementation/submission tasks are already closed.
+No unfinished check is marked passed to reduce the issue count. See [the publication record](monoleaf.publication110.json),
+[build 216 QA](monoleaf.replace204.json) and the currentAudit field in monoleaf.issue-audit.json.
 
 ## Earlier audit snapshots
 

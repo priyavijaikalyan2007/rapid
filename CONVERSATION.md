@@ -2254,3 +2254,22 @@ platform links, screenshot provenance, analytics and native privacy boundaries r
 tests/build/generated-site validation and lint pass. Deploy the committed site through the explicit
 Cloudflare command under the owner's request, then verify live pages. Social drafts remain unpublished.
 Issue161 tracks this work. The unrelated owner scheme edit remains untouched.
+
+
+## 13 December 2026: Live website and editable launch posts
+
+Website source b5ecbba deploys successfully through the maintained explicit command. Cloudflare version
+32a02423-9067-4a94-bca5-8a1a39e430c5 serves the product, support and privacy changes. All five checked
+URLs return200. Both hostnames agree. Current version wording, remote controls, privacy source-request
+disclosure, offline caching and three canonical platform download links pass live checks.
+
+Prepare LinkedIn and Show HN drafts in src/monoleaf/AppStore/LAUNCH-POSTS.md. Each explains reading
+specifications and taking notes without changing source before describing Monoleaf. Keep claims tied
+to implemented features and omit unsupported speed rankings or reference-machine claims. Follow
+instructions/LANGUAGE.md and current Show HN guidance. Neither draft is posted.
+
+Refresh stale issue1/8/65/107 and tooling/security summaries using current evidence. Close107 now that
+the owner and public Apple lookup confirm distribution. Keep security128/134 open for the remaining
+CodeQL finding in a test assertion. Keep145 open despite current presentation passing because its earlier
+intermittent failure lacks an established cause. Incomplete acceptance and direct download remain open.
+Close161 after committing verified drafts and publication records. Remaining issue counts are checked live.

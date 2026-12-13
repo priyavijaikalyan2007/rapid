@@ -15,6 +15,7 @@ Created: 2026
 | Repository setup | [Repository status](repository.status.md) | [Setup plan](repository-setup.plan.md) and [project profile](../PROJECT_PROFILE.md) |
 | Source audit | [Audit report](source-audit.report.md) | [File inventory](source-audit.inventory.md) and [audit plan](source-audit.plan.md) |
 | CropPrint | [CropPrint status](cropprint.status.md) | [Application guide](../src/cropprint/README.md) and [publishing guide](../PUBLISHING.md) |
+| Monoleaf1.1 public release | [Published release and live website](monoleaf.publication110.json) | [Publication plan](monoleaf.publication110.plan.md) |
 | Monoleaf build216 replacement | [Submitted Mac and iPhone/iPad, manual release](monoleaf.replace204.json) | [Plan](monoleaf.replace204.plan.md) |
 | Monoleaf Contents numbers | [Verified sidebar gutter](monoleaf.contents-gutter.json), [signed Mac test build 216](monoleaf.contents-gutter-candidate216.json) | [Plan](monoleaf.contents-gutter.plan.md) |
 | Monoleaf hover previews | [Verified rendering and sizing](monoleaf.hover-preview.json), [signed Mac test build 214](monoleaf.hover-preview-candidate214.json) | [Plan](monoleaf.hover-preview.plan.md) |

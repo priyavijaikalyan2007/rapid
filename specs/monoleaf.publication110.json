@@ -1,0 +1,127 @@
+{
+  "date": "2026-12-13",
+  "observedAtUTC": "2026-12-13T06:29:41.343940+00:00",
+  "issue": 161,
+  "releaseIssue": 107,
+  "ownerConfirmed": "All apps approved and distributed",
+  "appStore": {
+    "url": "https://apps.apple.com/us/app/monoleaf/id6837811940",
+    "publicVersion": "1.1.0",
+    "publisher": "Outcrop Inc",
+    "price": "Free",
+    "releaseDateUTC": "2026-12-12T18:44:39Z",
+    "lookup": {
+      "ios": [
+        {
+          "trackName": "Monoleaf",
+          "sellerName": "Outcrop Inc",
+          "version": "1.1.0",
+          "currentVersionReleaseDate": "2026-12-12T18:44:39Z",
+          "trackViewUrl": "https://apps.apple.com/us/app/monoleaf/id6837811940?uo=4",
+          "price": 0.0
+        }
+      ],
+      "mac": [
+        {
+          "trackName": "Monoleaf",
+          "sellerName": "Outcrop Inc",
+          "version": "1.1.0",
+          "currentVersionReleaseDate": "2026-12-12T18:44:39Z",
+          "trackViewUrl": "https://apps.apple.com/us/app/monoleaf/id6837811940?uo=4",
+          "price": 0.0
+        }
+      ]
+    },
+    "lookupURLs": [
+      "https://itunes.apple.com/lookup?id=6837811940&country=us&entity=software",
+      "https://itunes.apple.com/lookup?id=6837811940&country=us&entity=macSoftware"
+    ],
+    "previouslyVerifiedSubmittedBuild": 216,
+    "buildNumberLimit": "Public lookup verifies marketing version, not installed binary build. Owner confirms release after both216 replacement submissions.",
+    "submissionEvidence": "specs/monoleaf.replace204.json"
+  },
+  "website": {
+    "versionID": "32a02423-9067-4a94-bca5-8a1a39e430c5",
+    "source": "b5ecbba",
+    "pages": {
+      "https://outcrop.us/": {
+        "status": 200,
+        "sha256": "03d3be94fd5fe9e53260e3b697784c2e7de67cce59ce47750ce6d1ac305feeda",
+        "finalURL": "https://outcrop.us/"
+      },
+      "https://outcrop.us/apps/monoleaf/": {
+        "status": 200,
+        "sha256": "8a6b6b41d14a6aea9c569033f91400118c5cdd9630f2444f05aa1dc49111b4a9",
+        "finalURL": "https://outcrop.us/apps/monoleaf/"
+      },
+      "https://outcrop.us/support/": {
+        "status": 200,
+        "sha256": "37c2c51f41d627ffee4c831f8d695dbab7aebcb5da74183e1a4f8ccb8e392fdb",
+        "finalURL": "https://outcrop.us/support/"
+      },
+      "https://outcrop.us/privacy/": {
+        "status": 200,
+        "sha256": "5a4821bae66773f53a37fff20c86702530056cc888f9b83a346f44acf7aca119",
+        "finalURL": "https://outcrop.us/privacy/"
+      },
+      "https://www.outcrop.us/apps/monoleaf/": {
+        "status": 200,
+        "sha256": "8a6b6b41d14a6aea9c569033f91400118c5cdd9630f2444f05aa1dc49111b4a9",
+        "finalURL": "https://www.outcrop.us/apps/monoleaf/"
+      }
+    },
+    "checks": {
+      "version11": true,
+      "remoteControls": true,
+      "privacySourceRequests": true,
+      "cachedOffline": true,
+      "oldRemoteClaimRemoved": true,
+      "platformLinks": true
+    },
+    "beforeDeployment": {
+      "status": 200,
+      "bytes": 23689,
+      "obsoleteRemoteClaim": true
+    }
+  },
+  "validation": {
+    "websiteTestsAndBuild": "passed",
+    "generatedHTMLPages": 7,
+    "lint": "passed",
+    "repository": "passed",
+    "newTests": "None. Copy-only update uses existing validators.",
+    "nativeCodeChanged": false
+  },
+  "drafts": {
+    "path": "src/monoleaf/AppStore/LAUNCH-POSTS.md",
+    "published": false,
+    "style": "instructions/LANGUAGE.md",
+    "whyFirst": true,
+    "showHNGuidance": "https://news.ycombinator.com/showhn.html"
+  },
+  "ownerSchemePreserved": true,
+  "issueAudit": {
+    "closed": [
+      107,
+      161
+    ],
+    "openAfter": 14,
+    "verifiedOn": "2026-12-13",
+    "remaining": [
+      145,
+      134,
+      128,
+      94,
+      90,
+      89,
+      65,
+      28,
+      27,
+      24,
+      14,
+      11,
+      8,
+      1
+    ]
+  }
+}

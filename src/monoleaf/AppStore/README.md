@@ -3,15 +3,16 @@
 <!-- File GUID: 6212aed3-8c22-4bfb-9a3a-d3f78110eed2 -->
 <!-- AGENT: Platform release handoffs, account prerequisites, and local archive/export instructions. -->
 
-# Monoleaf 1.1.0 release preparation
+# Monoleaf 1.1.0 published release
 
-Monoleaf 1.1.0 build 216 is submitted for Mac, iPhone and iPad. Both platform submissions show
-Waiting for Review on 12 December 2026. Both prior build204 submissions show Removed. The universal
-iOS build covers iPhone and iPad. Manual release is selected and saved for each platform. Apple approval
-and later manual public release remain pending. See specs/monoleaf.replace204.json for current evidence,
-remote build IDs and submission links. The existing contact, privacy and Free pricing were not changed.
+Monoleaf 1.1.0 is published for Mac, iPhone and iPad. The owner confirms approval and distribution
+on 13 December 2026. Current Apple lookup confirms version 1.1.0, Outcrop Inc and Free. The previously
+verified replacement submissions used build 216. Public lookup reports the marketing version, not
+the installed binary build. The universal iOS app covers iPhone and iPad. See
+specs/monoleaf.publication110.json for public release and deployed website evidence.
+Historical submission statuses remain in specs/monoleaf.replace204.json. Direct download remains #65.
 
-Build216 uses clean product source fe6a14e. Source checks pass 266 Core tests, 204 renderer tests,
+Build 216 uses clean product source fe6a14e. Source checks pass 266 Core tests, 204 renderer tests,
 four native builds and the bundled-runtime audit. Exact signed Mac review, lifecycle, artifact,
 presentation and separate-process settings checks pass. Both distribution packages pass signatures,
 source/version, architecture and symbol checks. The exported IPA has the correct distribution profile.
@@ -159,7 +160,7 @@ The earlier Xcode account and agreement blockers are resolved.
 
 Use metadata.json, STORE-ANSWERS.md, and REVIEW.md. Proposed store answers are not entered in App Store Connect.
 Use the restored record under Outcrop Inc with name Monoleaf, bundle ID us.outcrop.MonoMark and its existing SKU monomark-2026.
-The owner confirmed that Monoleaf is available after Apple rejected Monoleaf.
+The owner selected Monoleaf after Apple rejected the previous name.
 
 Create a new 1.1.0 version under each existing platform in the same record.
 Keep the existing macOS and iOS platforms. One iOS build supports iPhone and iPad.
@@ -214,3 +215,9 @@ The report contains four opaque 2560 by 1600 PNG images, encoded as base64 for l
 The default report omits image bytes. Explicit --screenshots-input remains available for a separately granted fixture folder.
 Use MONOLEAF_CAPTURE_APP with test/test_monoleaf_release.py to run the native PNG contract explicitly.
 This uses only app-owned compositor windows and synthetic reading data. It does not expand filesystem or Screen Recording access.
+
+
+## Launch drafts
+
+[LinkedIn and Show HN drafts](LAUNCH-POSTS.md) explain the reading problem before the app.
+They follow instructions/LANGUAGE.md and remain unpublished for owner editing.

@@ -125,3 +125,8 @@ Project license selection is also recorded in .instructions/INITIALIZATION.json.
 Use [SETUP.md](SETUP.md) for setup completion and remaining owner actions.
 Use [specs/README.md](specs/README.md) for component status and verified results.
 Use [agentknowledge/README.md](agentknowledge/README.md) for code navigation and recorded decisions.
+
+
+Monoleaf 1.1.0 is public as of 13 December 2026. The owner confirms approval/distribution and Apple's
+current lookup reports 1.1.0. The website reflects optional remote loading and current reading/export
+behavior. See specs/monoleaf.publication110.json. Direct-download distribution remains separate.

@@ -534,5 +534,122 @@
       }
     ],
     "website_draft": "Validated local commit 878f1b6. Explicit publication decision pending."
+  },
+  "currentAudit": {
+    "date": "2026-12-13",
+    "openBefore": 15,
+    "createdDuringWork": [
+      161
+    ],
+    "closedAfterPublication": [
+      107,
+      161
+    ],
+    "parentTrackers": [
+      1,
+      8,
+      128
+    ],
+    "openIssues": [
+      1,
+      8,
+      11,
+      14,
+      24,
+      27,
+      28,
+      65,
+      89,
+      90,
+      94,
+      128,
+      134,
+      145
+    ],
+    "release": "1.1.0 published, public lookup and owner confirmation",
+    "security": {
+      "dependabotOpen": 0,
+      "codeQLOpen": 1,
+      "alert": 14,
+      "path": "src/monoleaf/renderer/test/export-boxes.test.mjs:39",
+      "scope": "Test assertion regex. No production sanitizer defect or false-positive dismissal established.",
+      "mainScanCommit": "d0944660d72dd7b9ce2a9fb02dc9d3b64cedf3e0",
+      "scanConfigurationErrors": false
+    },
+    "evidence": "specs/monoleaf.publication110.json",
+    "nativeTestsRerun": false,
+    "openAfterVerifiedClosures": 14,
+    "liveOpenIssues": [
+      {
+        "number": 145,
+        "title": "Bug: investigate native filename screenshot checks under adaptive sidebar layouts",
+        "url": "https://github.com/priyavijaikalyan2007/rapid/issues/145"
+      },
+      {
+        "number": 134,
+        "title": "Security: Verify security-alert closure after default-branch rescan",
+        "url": "https://github.com/priyavijaikalyan2007/rapid/issues/134"
+      },
+      {
+        "number": 128,
+        "title": "Epic: remediate repository security alerts",
+        "url": "https://github.com/priyavijaikalyan2007/rapid/issues/128"
+      },
+      {
+        "number": 94,
+        "title": "Verification: Monoleaf share-sheet and external URL handoff",
+        "url": "https://github.com/priyavijaikalyan2007/rapid/issues/94"
+      },
+      {
+        "number": 90,
+        "title": "Investigate Monoleaf WebKit accessibility hit-region finding",
+        "url": "https://github.com/priyavijaikalyan2007/rapid/issues/90"
+      },
+      {
+        "number": 89,
+        "title": "Investigate Monoleaf synthesized keyboard command failures",
+        "url": "https://github.com/priyavijaikalyan2007/rapid/issues/89"
+      },
+      {
+        "number": 65,
+        "title": "Release: finish Monoleaf direct-download distribution",
+        "url": "https://github.com/priyavijaikalyan2007/rapid/issues/65"
+      },
+      {
+        "number": 28,
+        "title": "Task: complete Monoleaf hardware, accessibility and runtime coverage",
+        "url": "https://github.com/priyavijaikalyan2007/rapid/issues/28"
+      },
+      {
+        "number": 27,
+        "title": "Task: restore Monoleaf Mac UI test execution",
+        "url": "https://github.com/priyavijaikalyan2007/rapid/issues/27"
+      },
+      {
+        "number": 24,
+        "title": "Task: verify Monoleaf provider exports and Mac write grants",
+        "url": "https://github.com/priyavijaikalyan2007/rapid/issues/24"
+      },
+      {
+        "number": 14,
+        "title": "Task: Monoleaf set and validate large-document resource budgets",
+        "url": "https://github.com/priyavijaikalyan2007/rapid/issues/14"
+      },
+      {
+        "number": 11,
+        "title": "Task: Monoleaf verify scoped reopening, native tabs, and window lifecycle",
+        "url": "https://github.com/priyavijaikalyan2007/rapid/issues/11"
+      },
+      {
+        "number": 8,
+        "title": "Feature: Monoleaf native acceptance and packaging",
+        "url": "https://github.com/priyavijaikalyan2007/rapid/issues/8"
+      },
+      {
+        "number": 1,
+        "title": "Epic: Monoleaf Markdown reader and reading workspace",
+        "url": "https://github.com/priyavijaikalyan2007/rapid/issues/1"
+      }
+    ]
   }
 }

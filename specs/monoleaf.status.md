@@ -10,9 +10,19 @@ Created: 2026
 
 # Monoleaf status
 
-Updated on 12 December 2026.
+Updated on 13 December 2026.
 
-## Current build216 replacement submission
+## Published 1.1 and launch material
+
+The owner confirms approval/distribution on 13 December 2026. Apple's current lookup reports 1.1.0,
+Outcrop Inc and Free. Both previously verified replacement submissions used build 216. Public lookup does
+not expose the installed binary build number. Close completed App Store release #107 independently
+of direct-download #65 and incomplete acceptance. The live website now documents optional remote
+loading, offline caching, previews, Contents numbering and export choices. All three platform links
+remain present. Editable LinkedIn and Show HN drafts remain unpublished in AppStore/LAUNCH-POSTS.md.
+See [the publication record](monoleaf.publication110.json). The older submission snapshot follows.
+
+## Build 216 submission snapshot — 12 December 2026
 
 Monoleaf 1.1.0 build216 from frozen product source fe6a14e is submitted for macOS and universal iOS.
 Both versions show Waiting for Review. Both prior204 submissions show Removed. Manual public release

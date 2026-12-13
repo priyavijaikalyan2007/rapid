@@ -1,5 +1,5 @@
 {
-  "status": "Monoleaf 1.1.0 build216 submitted for macOS and universal iOS on 12 December 2026. Both Waiting for Review. Prior204 submissions Removed. Manual public release verified on both platforms.",
+  "status": "Monoleaf 1.1.0 is published for Mac, iPhone and iPad. Owner confirms approval/distribution on 13 December 2026. Current public Apple lookup verifies1.1.0. Both previously verified replacement submissions used216.",
   "name": "Monoleaf",
   "subtitle": "Markdown, diagrams, and notes",
   "bundleIdentifier": "us.outcrop.MonoMark",
@@ -32,9 +32,8 @@
   "reviewContact": null,
   "releaseMode": "manual",
   "pending": [
-    "Apple App Review and approval for both216 submissions",
-    "Manual public release after approval",
-    "Keep separate documented provider, hardware, accessibility and reference-machine coverage limits explicit"
+    "Separate direct-download notarization/distribution remains under65",
+    "Independent provider, hardware, accessibility and reference-machine follow-ups stay open"
   ],
   "publisher": "Outcrop Inc",
   "reviewContactSource": "Reuse existing CropPrint private App Review contact; do not store details here",

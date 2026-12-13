@@ -80,7 +80,7 @@
       "npm_audit": 0
     }
   },
-  "code_scanning": "All eight reported finding locations have tested source remediation. Fresh GitHub analysis remains pending.",
+  "code_scanning": "Original remediation is merged. Current default branch has one open CodeQL finding in a test assertion. See verificationOn20261213.",
   "default_branch_alerts_cleared": false,
   "uploaded_or_deployed": false,
   "workflow_permissions": {
@@ -117,9 +117,80 @@
   "review": {
     "pull_request": 135,
     "url": "https://github.com/priyavijaikalyan2007/rapid/pull/135",
-    "draft": true,
-    "merged": false,
+    "draft": false,
+    "merged": true,
     "ci_formatter_repair": "0cbc21b",
-    "ci_status": "rerunning"
+    "ci_status": "Fresh main CodeQL scans complete without configuration errors; alert14 remains",
+    "mergeCommit": "5a087c42e30fadd0a9c3db936a7b35018a702f4c",
+    "mergedAt": "2026-12-11T04:05:12Z"
+  },
+  "verificationOn20261213": {
+    "dependabotOpen": 0,
+    "codeScanningOpen": 1,
+    "remainingAlert": {
+      "instance": {
+        "commit": "d0944660d72dd7b9ce2a9fb02dc9d3b64cedf3e0",
+        "location": {
+          "end_column": 57,
+          "end_line": 39,
+          "path": "src/monoleaf/renderer/test/export-boxes.test.mjs",
+          "start_column": 49,
+          "start_line": 39
+        },
+        "message": {
+          "markdown": "This regular expression does not match upper case <SCRIPT> tags.",
+          "text": "This regular expression does not match upper case <SCRIPT> tags."
+        },
+        "ref": "refs/heads/main"
+      },
+      "number": 14,
+      "rule": "js/bad-tag-filter",
+      "state": "open",
+      "url": "https://github.com/priyavijaikalyan2007/rapid/security/code-scanning/14"
+    },
+    "analyses": [
+      {
+        "commit_sha": "d0944660d72dd7b9ce2a9fb02dc9d3b64cedf3e0",
+        "created_at": "2026-12-12T17:33:03Z",
+        "error": "",
+        "id": 2383388324,
+        "tool": "CodeQL",
+        "warning": ""
+      },
+      {
+        "commit_sha": "d0944660d72dd7b9ce2a9fb02dc9d3b64cedf3e0",
+        "created_at": "2026-12-12T17:16:10Z",
+        "error": "",
+        "id": 2383335344,
+        "tool": "CodeQL",
+        "warning": ""
+      },
+      {
+        "commit_sha": "d0944660d72dd7b9ce2a9fb02dc9d3b64cedf3e0",
+        "created_at": "2026-12-12T17:15:54Z",
+        "error": "",
+        "id": 2383334470,
+        "tool": "CodeQL",
+        "warning": ""
+      },
+      {
+        "commit_sha": "786a58a97a0b6070ac80e2c977b884e6f1c2d3b6",
+        "created_at": "2026-12-12T17:15:32Z",
+        "error": "",
+        "id": 2383333206,
+        "tool": "CodeQL",
+        "warning": ""
+      },
+      {
+        "commit_sha": "786a58a97a0b6070ac80e2c977b884e6f1c2d3b6",
+        "created_at": "2026-12-12T17:01:48Z",
+        "error": "",
+        "id": 2383288783,
+        "tool": "CodeQL",
+        "warning": ""
+      }
+    ],
+    "closure": "Keep128/134 open. Remaining test assertion finding is not dismissed.",
+    "productionChangesInThisAudit": false
   }
 }

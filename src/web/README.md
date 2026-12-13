@@ -230,3 +230,12 @@ and four unchanged Release133 mobile JPEG captures. The mobile captures are expl
 See specs/monoleaf.mobile-store-assets133.json for original capture hashes. No screenshot contains private reading data.
 The product page uses the existing application icon through the standard icon-copy step.
 The support page accepts both the current #monoleaf and historical #monoleaf anchors.
+
+
+## Monoleaf 1.1 website update
+
+The owner confirms the update is distributed. Current Apple lookup verifies 1.1.0 on 13 December 2026.
+The product, support and privacy pages now explain optional remote downloads and offline caching.
+The guide also covers rendered previews, Contents numbering and saved reading-data exports.
+Canonical iPhone, iPad and Mac buttons remain unchanged. Existing screenshots retain their labeled provenance.
+See specs/monoleaf.publication110.json for the deployed Cloudflare version and live checks.

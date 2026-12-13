@@ -352,8 +352,8 @@
       "parent": 8,
       "progress": "direct-download notarization/distribution pending",
       "evidence": "specs/monoleaf.release-candidate.json",
-      "remaining": "Current candidate needs matching notarization and approved direct distribution. First App Store release is published. Next feature update is #107.",
-      "currentEvidence": "specs/monoleaf.issue-audit.json"
+      "remaining": "Current216 Developer ID candidate needs separate notarization and approved direct distribution. Store1.1 is published.",
+      "currentEvidence": "specs/monoleaf.publication110.json"
     },
     "mac-icon": {
       "number": 66,
@@ -785,10 +785,10 @@
       "url": "https://github.com/priyavijaikalyan2007/rapid/issues/107",
       "parent": 8,
       "category": "release",
-      "progress": "Mac and universal iOS1.1.0 build204 uploaded, processed and submitted. Both Waiting for Review on12December2026. Metadata, reviewer notes and9current screenshots saved. Manual release retained.",
+      "progress": "completed:1.1.0 approved and distributed; owner confirmation and live Apple lookup",
       "evidence": "specs/monoleaf.update11-candidate154.json",
-      "currentEvidence": "specs/monoleaf.update110-submission204.json",
-      "remaining": "Apple review and subsequent owner-authorized manual public release. Existing external acceptance gaps and investigations remain separate."
+      "currentEvidence": "specs/monoleaf.publication110.json",
+      "remaining": "No work remains in the1.1 App Store release. Independent acceptance and direct-download issues stay open."
     },
     "canonical-naming": {
       "number": 108,
@@ -1385,5 +1385,12 @@
     "category": "bug",
     "progress": "closed and verified in 786a58a; product source unchanged",
     "evidence": "specs/monoleaf.replace204.json"
+  },
+  "publication110": {
+    "number": 161,
+    "parent": 107,
+    "url": "https://github.com/priyavijaikalyan2007/rapid/issues/161",
+    "progress": "closed: website deployed and live-verified, editable launch drafts complete",
+    "evidence": "specs/monoleaf.publication110.json"
   }
 }
