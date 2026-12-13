@@ -2232,3 +2232,25 @@ Waiting for Review. IDs and links are in specs/monoleaf.replace204.json. Prior20
 Removed. No published app, historical build, installed owner app or security setting changed. No
 notarization or public release occurred. Close completed submission task159 and test-harness160, while
 parent107 retains Apple approval/public-release work and separate coverage issues remain open.
+
+
+## 13 December 2026: Publication, issue audit and launch drafts
+
+The owner requests: "great. check the status of issues on teh repo and close any that are done please."
+Read all15 live open issues and their relevant evidence. Completed feature/submission tasks are already
+closed. Dependabot has zero open alerts. CodeQL has one open bad-tag-filter finding in a renderer test
+assertion, not a confirmed production sanitizer defect. Fresh main scans run without configuration errors.
+Preserve security128/134 and incomplete provider/hardware/tooling/investigation issues.
+
+The owner then confirms: "ok. the apps are approved and distributed. update the website if needed. then,
+let's working on a short and sweet linkedin post and a hacker news showhn post. I want to highlight the
+why first followed by the tool itsefl. Use the guidelines in LANGUAGE.md to writei t and then I can edit further."
+
+Apple's current public lookup confirms1.1.0, Outcrop Inc and Free, released12December18:44:39UTC.
+Cached public search HTML still shows older copy and is not treated as the current version source.
+The live website still claims remote images are blocked. Update product/support/privacy copy to describe
+optional source-site downloads, offline cache, previews, Contents numbering and export behavior. Existing
+platform links, screenshot provenance, analytics and native privacy boundaries remain unchanged. Website
+tests/build/generated-site validation and lint pass. Deploy the committed site through the explicit
+Cloudflare command under the owner's request, then verify live pages. Social drafts remain unpublished.
+Issue161 tracks this work. The unrelated owner scheme edit remains untouched.

@@ -10,6 +10,12 @@ Created: 2026
 
 # Changelog
 
+## 13 December 2026
+
+### Changed
+
+- Update Monoleaf website guides for published 1.1, optional remote downloads, rendered previews and reading-data exports.
+
 ## 12 December 2026
 
 ### Added

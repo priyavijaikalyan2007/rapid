@@ -85,6 +85,7 @@ FLOW: Authored source -> component validation -> local result.
                                 and notes beside the text.
                             </p>
                             <p class="badge text-bg-success">{{appStatus}}</p>
+                            <p>Version 1.1 is available for Mac, iPhone, and iPad.</p>
                             <div class="marketinghero-actions">
                                 {{appStoreLinks}}
                                 <a class="btn btn-outline-primary" href="#screenshots">See the reader</a>
@@ -146,7 +147,7 @@ FLOW: Authored source -> component validation -> local result.
                             <h3>Read rich Markdown</h3>
                             <p>
                                 View tables, syntax-highlighted code, LaTeX equations, Mermaid diagrams,
-                                emoji, and local images. Copy source text, table data, or rendered diagrams
+                                emoji, and images. Copy source text, table data, or rendered diagrams
                                 and equations.
                             </p>
                         </article>
@@ -155,6 +156,7 @@ FLOW: Authored source -> component validation -> local result.
                             <p>
                                 Choose installed fonts, text sizes, and colors. Use Light, Dark, or System appearance,
                                 optional source line numbers, and paged or continuous views.
+                                Show matching automatic section numbers in the document and Contents.
                             </p>
                         </article>
                         <article>
@@ -162,6 +164,7 @@ FLOW: Authored source -> component validation -> local result.
                             <p>
                                 Monoleaf remembers reading positions and settings locally.
                                 Choose automatic reload for changed files, or refresh when you are ready.
+                                Restore open tabs and the last sidebar layout.
                             </p>
                         </article>
                     </div>
@@ -170,6 +173,11 @@ FLOW: Authored source -> component validation -> local result.
                         The iPad toolbar gives direct access to history, navigation, reading notes, layout, and zoom.
                         The iPhone keeps essential reading controls in a compact bottom toolbar.
                         Switch open files through the Documents menu.
+                    </p>
+                    <p>
+                        Open public Markdown and GitHub file URLs. Optional reference linking helps you follow
+                        file names and numbered sections. Local Markdown link previews render a scrollable preamble.
+                        Resize previews and choose default or remembered dimensions in Settings.
                     </p>
                 </section>
 
@@ -297,11 +305,19 @@ FLOW: Authored source -> component validation -> local result.
                     <p>
                         Annotations include the quoted passage, comment, section, and source line where available.
                         Generated sections are marked and can be replaced on a later export.
+                        Annotation and note boxes have configurable borders and backgrounds.
+                        Monoleaf remembers your export choices. Choose whether to clear exported app data
+                        always, after confirmation, or never.
                     </p>
                     <p>
                         Check the export destination before confirming. On Mac, exporting to the current file changes it.
                         On iPhone and iPad, choose a destination through the system file picker for the exported copy.
                         Changes to the source can also move an annotation away from its original passage.
+                    </p>
+                    <p>
+                        On Mac, current-file export writes directly when permitted. If macOS requires a write grant,
+                        select the source once in Allow Export. Monoleaf reuses that grant while it remains valid.
+                        Copy exports still ask for a destination.
                     </p>
                 </section>
 
@@ -313,8 +329,11 @@ FLOW: Authored source -> component validation -> local result.
                         Markdown, math, and diagrams render locally without an external rendering service.
                     </p>
                     <p>
-                        Local images use access granted through the file picker. Remote images are blocked.
-                        External links open in your browser.
+                        Local images use access granted through the file picker.
+                        Enable Load remote content in Settings to download public Markdown and remote raster images.
+                        Downloads contact the source websites. Remote SVG images are unsupported.
+                        Offline mode uses cached content and prevents new remote downloads.
+                        Ordinary web links open in your browser. Markdown document links can open in another tab.
                     </p>
                     <p>
                         Use the built-in Help on Mac or the <a href="/support/#monoleaf">Monoleaf support guide</a>.
