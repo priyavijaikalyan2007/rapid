@@ -8,7 +8,12 @@ Created: 2026
 
 <!-- AGENT: Project-owned setup completion checklist. -->
 
-# Project setup checklist
+# Original repository setup
+
+For a new checkout, follow the [current prerequisites](PROJECT.md#development-prerequisites)
+and [maintainer instructions](CONTRIBUTING.md#maintainer-source-checks).
+For individual app builds, see the [root README](README.md#build-from-source).
+The checklist below records the original setup. Later releases and deployments have separate [status records](specs/README.md).
 
 Setup reviewed and completed locally on 23 October 2026.
 This record separates completed setup from release and deployment work.
@@ -52,8 +57,8 @@ The website validator rejected a temporary fixture that directed vulnerabilities
 
 ## Work outside setup
 
-The private GitHub reporting setting is live.
-The policy files, updated security.txt sources, and license text remain local until an authorized push and deployment.
+GitHub private reporting was active at setup.
+The policy files, updated security.txt sources, and license text were local at that time.
 The supplied contact address was recorded. This task did not send a test email or verify mailbox delivery.
 Physical-device testing, signed archives, App Store Connect state, uploads, and App Review submissions remain separate release work.
 The original setup left Composure as planning documents only.

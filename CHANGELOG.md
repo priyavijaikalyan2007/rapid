@@ -14,6 +14,7 @@ Created: 2026
 
 ### Changed
 
+- Update the repository guide for Monoleaf and CropPrint, including download links, app builds, and export settings.
 - Update Monoleaf website guides for published 1.1, optional remote downloads, rendered previews and reading-data exports.
 
 ## 12 December 2026

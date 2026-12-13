@@ -26,15 +26,15 @@ Read [project facts](PROJECT.md) for prerequisites and component commands.
 Read AGENTS.md and the selected guides before changing code.
 Write a failing test before implementing software behavior.
 Run ./test.sh for the full local validation sequence.
-Use ./test.sh repository for repository-only work and ./test.sh web for website-only validation.
+Use `./test.sh repository` for repository checks or `./test.sh web` for website validation.
+Use `./test.sh monoleaf` or `./test.sh cropprint` to test one published app.
 Use ./build.sh for the complete unsigned application and website build.
 Record results and limitations in the owning status file under specs/.
-Keep changes focused, preserve unrelated files, and commit verified changes without an automatic push.
+Keep changes focused and preserve unrelated files. Follow the [current push instructions](ADDITIONAL.md#operations).
 
 ## Reporting bugs
 
-Repository: https://github.com/priyavijaikalyan2007/rapid
-Public issues are enabled at https://github.com/priyavijaikalyan2007/rapid/issues.
+Report bugs in [GitHub Issues](https://github.com/priyavijaikalyan2007/rapid/issues).
 Include the observed behavior, expected behavior, affected version, and reproduction steps.
 Exclude credentials and private customer content.
 Report vulnerabilities through [the security policy](SECURITY.md).
@@ -52,15 +52,18 @@ Use the checked-in editor defaults, SwiftFormat rules, and website ESLint rules 
 The build workflow checks these conventions before it builds the applications.
 The conventions remain subject to the full shared instructions. Format checks do not replace review or behavior tests.
 
+Start at the repository root. The [build workflow](.github/workflows/build.yml) uses Node.js 26.
+
 1. Install the validation tools with `brew install bats-core swiftformat shellcheck shfmt`.
 2. Install locked website tools with `npm ci --prefix src/web --ignore-scripts`.
-3. Run `./scripts/check-source-style.sh`.
-4. Run `npm run lint --prefix src/web`.
-5. Run `./test.sh`.
+3. Install Monoleaf renderer dependencies with `npm ci --prefix src/monoleaf/renderer --ignore-scripts`.
+4. Run `./scripts/check-source-style.sh`.
+5. Run `npm run lint --prefix src/web`.
+6. Run `./test.sh`.
 
 The audit used SwiftFormat 0.64.1, ShellCheck 0.11.0, shfmt 3.14.1, ESLint 10.13.0, and Node.js 26.
 The formatting configuration requires SwiftFormat 0.64.1 or later.
 CI downloads SwiftFormat 0.64.1 from its official release and verifies its SHA-256 digest before extraction.
 CI uses a macOS 26 host because Composure's package tests require that operating system baseline.
 The native and shell checker uses installed tools and never downloads a formatter during validation.
-CI installs its tools explicitly. The hosted workflow must still run after an authorized push.
+The hosted workflow runs on pushes to `main` and on pull requests.

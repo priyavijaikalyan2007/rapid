@@ -1,9 +1,10 @@
-# Publishing CropPrint
+# Publishing Outcrop apps
 
-Monoleaf has a separate [Mac App Store preparation guide](src/monoleaf/AppStore/README.md).
-Use its bundle identifier, export options, and archive command. The CropPrint commands below do not package Monoleaf.
+For Monoleaf on Mac, iPhone, and iPad, use the [Monoleaf release guide](src/monoleaf/AppStore/README.md).
+It contains the app's release records and platform-specific instructions.
 
-This guide describes how to publish CropPrint for macOS, iPhone, and iPad. Complete the steps in order.
+The remaining instructions apply only to CropPrint. For an update, use the existing App Store Connect record.
+The account and app creation steps apply only to initial setup.
 
 ## Current release setup
 
@@ -264,7 +265,8 @@ CONFIRM_APP_STORE_UPLOAD=YES \
 
 An upload does not submit the applications for App Review. It only sends the builds to App Store Connect.
 
-The upload script records the last uploaded Git SHA. It refuses another upload from the same commit.
+The upload script records the last uploaded Git SHA in `src/cropprint/.publish-state`.
+Cleanup preserves this local record. The script refuses another upload from the same commit by default.
 
 Use `FORCE_APP_STORE_UPLOAD=YES` only when Apple requires another upload from the same source commit. Always use a new build number.
 
@@ -334,7 +336,8 @@ CropPrint response text is stored in `src/cropprint/AppStore/APP-REVIEW-RESPONSE
 
 ## GitHub Actions publishing
 
-The App Store workflow remains disabled until the repository variable `ENABLE_APP_STORE_PUBLISH` equals `true`.
+The [CropPrint workflow](.github/workflows/app-store.yml) checks `ENABLE_APP_STORE_PUBLISH` for automatic uploads.
+Only the value `true` enables automatic uploads. A manual run uses its own `publish` choice.
 
 Run the workflow manually with `publish` disabled to validate the workflow and application tests. This mode does not sign or upload applications.
 
@@ -380,3 +383,10 @@ For direct downloads, sign with a Developer ID Application certificate. Then not
 The tag-based `.github/workflows/release.yml` workflow prepares a signed and notarized macOS GitHub release. Configure its certificate and notarization secrets before you create a release tag.
 
 Do not distribute the unsigned development package as a normal public release. Gatekeeper will warn users because the package lacks Developer ID signing and notarization.
+
+## Apple references
+
+- [Distribute builds through Xcode](https://developer.apple.com/documentation/xcode/distributing-your-app-for-beta-testing-and-releases)
+- [Create an App Store Connect record](https://developer.apple.com/help/app-store-connect/create-an-app-record/add-a-new-app/)
+- [Upload builds](https://developer.apple.com/help/app-store-connect/manage-builds/upload-builds/)
+- [Configure the macOS App Sandbox](https://developer.apple.com/documentation/xcode/configuring-the-macos-app-sandbox)

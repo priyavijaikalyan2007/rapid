@@ -15,8 +15,10 @@ FLOW: Authored source -> component validation -> local result.
 
 # CropPrint
 
-CropPrint is a private photo-cropping app for macOS, iPhone, and iPad. It does not use login, analytics,
-advertising, or data collection.
+CropPrint crops photos and prepares print sheets on your device. It requires no account and collects no telemetry.
+Get [CropPrint for iPhone and iPad](https://apps.apple.com/us/app/cropprint/id6808373041)
+or read the [user guide](https://outcrop.us/apps/cropprint/).
+This directory also includes the native Mac target and its [build instructions](#build-and-run-in-xcode).
 
 Both applications use `us.outcrop.apps.cropprint` for one multi-platform App Store listing. Both products
 include the shared privacy manifest under `Shared`.

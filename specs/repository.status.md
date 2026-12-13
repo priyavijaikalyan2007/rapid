@@ -10,7 +10,13 @@ Created: 2026
 
 # Repository status
 
-Updated on 23 October 2026.
+## Current documentation
+
+Use the [app catalog and build instructions](../README.md) for Monoleaf and CropPrint.
+The [project facts](../PROJECT.md) describe the full build, including the paused Mac component.
+See [website status](website.status.md) for the public catalog and deployment record.
+
+## Original setup on 23 October 2026
 
 The local setup is complete. configure.sh corrected the profile and managed instruction routing.
 Enabled components are CropPrint, the public website, documentation, and repository tools.

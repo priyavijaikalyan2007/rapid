@@ -10,7 +10,15 @@ Created: 2026
 
 # Website status
 
-Reviewed on 23 October 2026.
+## Public site on 13 December 2026
+
+The [catalog](https://outcrop.us/) links to [Monoleaf](https://outcrop.us/apps/monoleaf/)
+and [CropPrint](https://outcrop.us/apps/cropprint/).
+The deployed Monoleaf guide covers version 1.1, including remote content, offline reading, previews, and exports.
+The [publication record](monoleaf.publication110.json) includes the deployed revision and verification results.
+Use [Monoleaf support](https://outcrop.us/support/#monoleaf) for current links.
+
+## Original setup on 23 October 2026
 
 The website source and Cloudflare configuration exist under src/web.
 The source includes the application catalog, CropPrint page, support, privacy, terms, and an error page.

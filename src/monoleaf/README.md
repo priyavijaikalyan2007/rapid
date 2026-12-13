@@ -9,12 +9,16 @@ Created: 2026
 
 # Monoleaf
 
-Version 1.1.0 is in local release preparation. The first 1.0 release remains the published version.
-See [the update plan](../../specs/monoleaf.update11.plan.md) for scope and release gates.
-
 Monoleaf is a local Markdown reader for macOS 15 or later and iOS/iPadOS 18 or later.
 The Mac product supports Apple silicon and Intel. Mobile uses the same core and offline renderer.
 The app does not provide a Markdown source editor.
+
+Get Monoleaf on the App Store for [Mac](https://apps.apple.com/us/app/monoleaf/id6837811940?platform=mac),
+[iPhone](https://apps.apple.com/us/app/monoleaf/id6837811940?platform=iphone), or
+[iPad](https://apps.apple.com/us/app/monoleaf/id6837811940?platform=ipad).
+See the [user guide](https://outcrop.us/apps/monoleaf/) and [published 1.1.0 release record](AppStore/README.md).
+
+## Reading and navigation
 
 The reader includes native document tabs, Files/Contents/Links/History navigation, durable reading positions,
 per-document typography, local link previews, diagram and math rendering, syntax highlighting, emoji, and table styles.
@@ -29,22 +33,20 @@ The sun/moon toolbar control switches Light/Dark immediately. Its menu offers Sy
 The right inspector provides colored highlights, quote comments, and Markdown or plain-text reading notes.
 Annotation panels support expansion, collapse, quote jumps, and search. Notes provide separate search with standard Mac Find commands.
 Font selectors include installed system families. Settings has separate Help and About categories with their content directly in the detail pane.
-About shows version/build/revision details, and Help works offline. The Mac menu windows share the same content.
+About shows the version, build, and revision. On Mac, the About and Help menu items open their pages in Settings.
 Reading Layout switches between Pages and Pageless. Settings offers System, A4, US Letter, and US Legal paper sizes.
 The status bar shows estimated current and total pages. Settings save automatically. New documents inherit the latest defaults.
 Pages keeps whole blocks inside separate paper boxes and expands sheets for oversized objects.
-Page counts change with width, fonts, and measured content. Printed page breaks can differ.
+In Pages mode, the selected paper size sets the layout. Smaller screens scale the page and its contents together.
+Printed page breaks can differ.
 Mac printing uses a private copy of printer settings. Mobile chooses the nearest paper supported by the printer.
 These records save locally. The reader does not change the source file during reading or note editing.
 
-On Mac, use File > Export Notes and Annotations to This File for explicit source export.
-Export replaces one marked generated section and preserves surrounding content. File > Export a Copy preserves the original.
-Saved read-only access may require the system destination picker before the first source export.
-On iPhone and iPad, Document Actions provides Export a Copy and Print.
+See [export options](#inline-and-selective-exports) to share a copy or write notes back to the file on Mac.
 
 ## Build and run
 
-Install the locked renderer dependencies:
+Run both commands from the repository root. First install the locked renderer dependencies.
 
 ```sh
 npm ci --prefix src/monoleaf/renderer --ignore-scripts
@@ -57,14 +59,13 @@ Build and test both platform targets without distribution signing:
 ```
 
 Use `test`, `macos`, or `ios` to select a narrower build.
-Open `build/DerivedData/Build/Products/Release/Monoleaf.app` after a Mac build.
-Internal project and scheme names remain unchanged. Use `apple/Monoleaf.xcodeproj` and the Monoleaf or MonoleafMobile scheme in Xcode.
+After a Mac build, open `src/monoleaf/build/DerivedData/Build/Products/Release/Monoleaf.app`.
+In Xcode, open `src/monoleaf/apple/Monoleaf.xcodeproj` and select the Monoleaf or MonoleafMobile scheme.
 A signed mobile-device installation requires your development team and normal Apple provisioning.
 These commands do not upload, publish, notarize, or submit an application.
 
 ## Open links, defaults, and Finder actions
 
-These changes are in the development source and need the next app update.
 Use File > Open Markdown URL on Mac, or Document Actions > Open Markdown URL on iPhone and iPad.
 A public GitHub Markdown file link opens its raw content. A raw HTTPS .md, .markdown or .mdown URL also works.
 The app downloads a local UTF-8 copy, up to 16 MiB, and retains its original source URL.
@@ -146,7 +147,8 @@ Conflicting updates preserve the visible draft and offer explicit retry or reloa
 The source limit is 100 MiB. A rendered block larger than 1 MiB receives an explicit fallback.
 Code highlighting is bounded to 100,000 characters per block. Mermaid and math source are bounded to 16,384 characters.
 Local raster images are supported within granted access, with a 20 MiB encoded-file limit.
-Remote image requests are blocked. The Links tab can open their sources in the browser.
+Remote images follow the [remote content settings](#open-links-defaults-and-finder-actions).
+When loading is enabled and you are online, image requests contact the image host.
 Printing supports up to 5,000 blocks, 16 MiB of rendered HTML, and 100,000 rendered elements.
 The element count includes expanded equations and diagrams. Each block must fit the 1 MiB rendered-object limit.
 A larger job reports its limit instead of printing incomplete content.
@@ -158,7 +160,7 @@ PNG copies wait for local image decoding and fit the full artifact into the avai
 Large objects may produce reduced-resolution images. Native acceptance verifies copied math, image pixels, and diagrams.
 
 The first implementation does not establish release performance on an untested reference machine.
-Multi-display behavior and physical mobile devices need direct acceptance tests.
+See the [issue audit](../../specs/monoleaf.issue-audit.md) for remaining display and device checks.
 Selections span unloaded blocks without mounting them. Clipboard text has a 128 MiB UTF-8 limit. Highlights retain at most 128 anchors and 16,000 UTF-16 units per quoted block.
 Reading notes support up to 1 MiB of UTF-8 text. Unattached quotations remain visible in the inspector.
 Quote reattachment across extensive external edits needs further acceptance work.
@@ -197,22 +199,27 @@ Use `monoleaf .` or `monoleaf ..` to open a folder workspace. Use `monoleaf firs
 in separate native tabs. Quote paths that contain spaces. `monoleaf --dry-run <paths>` prints the resolved launch.
 The launcher validates every path before opening anything and accepts at most 100 file arguments.
 
-Annotation exports include section paths and source-line ranges when the quotation resolves. A SHA-256
-stamp verifies that the source still matches the displayed document before a coordinated export write.
-If the source changed, refresh and retry. Missing locations stay absent rather than receiving guessed line numbers.
-
 ## Inline and selective exports
 
-Choose File > Export Reading Data on Mac, or Document Actions > Export Reading Data on mobile.
+On Mac, choose **File > Export Reading Data**.
+On iPhone or iPad, choose **Document Actions > Export and Print > Export Reading Data**.
 Select annotations, notes, or both. Choose an annotated document copy or a separate reading-data file.
 Mac also offers the current Markdown file. Mobile exports copies through its file exporter.
+
+On Mac, **File > Export Notes and Annotations to This File** writes directly to the current file.
+If Monoleaf needs write access, select that file in **Allow Export**. Monoleaf reuses valid permission.
+If the source changed, refresh and retry. Annotations include the section and source lines when Monoleaf can locate the quote.
 
 For document output, choose a section at the end or inline annotations after highlighted blocks.
 Inline annotations follow the last complete block in each selection. They do not split paragraphs, tables, lists,
 or code fences. Notes appear at the end. Section paths and line references identify the source text.
 Inline references account for inserted generated lines. Repeated exports replace validated marked sections.
 
-Reading data remains in the app. The export does not clear local comments or notes.
+By default, Monoleaf keeps your notes and annotations after export.
+On Mac, **Settings > Annotations > Clear exported app data** controls what happens after a successful write to the original.
+Choose **Never**, **Ask every time**, or **Always**. This choice controls cleanup only. File permission is separate.
+Exporting a copy always keeps the app data.
+
 Missing or stale inline locations stop the export before a write. Refresh and check the quotation, then retry.
 A separate reading-data file cannot replace the source through a file alias. Notes-only output remains available
 when the original file has disappeared. Existing direct end-section and Export a Copy actions remain available.
@@ -237,7 +244,7 @@ It preserves source, installed renderer dependencies, SwiftPM configuration and 
 Help and unsupported arguments do not delete files. Linked or unexpected output paths stop cleanup before deletion.
 
 Preserved release exports and listing files live under local/release-artifacts/monoleaf at the repository root.
-The uploaded build 107 archive remains in its isolated release worktree. Component cleanup does not visit those paths.
+Component cleanup does not visit those paths.
 Run `./build.sh all` to rebuild and verify the renderer, Core, universal Mac and mobile targets.
 
 ### Opt-in live GitHub check

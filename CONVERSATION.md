@@ -2273,3 +2273,15 @@ the owner and public Apple lookup confirm distribution. Keep security128/134 ope
 CodeQL finding in a test assertion. Keep145 open despite current presentation passing because its earlier
 intermittent failure lacks an established cause. Incomplete acceptance and direct download remain open.
 Close161 after committing verified drafts and publication records. Remaining issue counts are checked live.
+
+## 13 December 2026 — Public repository documentation
+
+The owner asked whether the root documents and links still describe Rapid.
+The owner then clarified that Composure is on hold and should stay out of the public app list.
+
+The root README now introduces Monoleaf and CropPrint and links to their store pages, guides, and source.
+The build table uses each app's iOS command because the root command also invokes a Mac-only component.
+The maintainer guides distinguish the full build from individual app builds. Earlier setup records remain dated.
+The Monoleaf guide now reflects the published version, remote loading, and optional cleanup after export.
+Repository tests passed with one Python skip. No product code, build routing, or website deployment changed.
+The separate live support page still has two identical Monoleaf IDs and no former-name anchor.

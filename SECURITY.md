@@ -31,14 +31,14 @@ Include affected versions, reproduction steps, impact, and relevant environment 
 
 ## Scope and response
 
-This policy covers CropPrint, the Outcrop website source, and repository build and release tooling.
-Composure currently contains specifications. Report privacy or security defects in those requirements through the same channel.
+This policy covers all application source in this repository, including Monoleaf and CropPrint.
+It also covers the Outcrop website, specifications, build scripts, and release tools.
 Report upstream dependency defects to the dependency maintainer and explain any impact on this repository.
 
 Outcrop Inc owns triage and assigns maintainers as needed.
 The project does not promise acknowledgment, remediation, or release within a fixed period.
 Maintainers use the private report to clarify impact, reproduce the issue, and coordinate a fix and disclosure.
 Share only the information needed to reproduce the issue. Use synthetic data where possible.
-Do not send credentials, private photos, or meeting content.
+Do not send credentials, private documents, annotations, photos, or meeting content.
 Discuss public disclosure timing and attribution with the maintainer before publication.
 Maintainers will ask for your preferred credit before naming you in a public advisory.
