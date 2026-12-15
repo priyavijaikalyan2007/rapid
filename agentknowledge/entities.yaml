@@ -416,5 +416,14 @@
       "MonoleafSectionGutter",
       "MonoleafRenderer"
     ]
+  },
+  {
+    "name": "ShareInput",
+    "table": null,
+    "file": "src/monoleaf/apple/Core/ShareInput.swift",
+    "description": "One validated HTTPS Markdown address or UTF-8 file copy. The extension obtains the bytes before the provider releases them and saves only after confirmation.",
+    "related": [
+      "MonoleafMobileSharing"
+    ]
   }
 ]

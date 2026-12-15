@@ -10,6 +10,13 @@ Created: 2026
 
 # Changelog
 
+## 15 December 2026
+
+### Fixed
+
+- Add Monoleaf to Share on iPhone and iPad for Markdown files and links, including GitHub file pages.
+- Register Monoleaf separately for Markdown and plain text so Files can offer a Markdown default.
+
 ## 13 December 2026
 
 ### Changed

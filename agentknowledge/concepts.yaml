@@ -724,5 +724,14 @@
     "related": [
       "Monoleaf"
     ]
+  },
+  {
+    "name": "MonoleafMobileSharing",
+    "definition": "The iPhone and iPad Share extension accepts a public Markdown link or a local Markdown file. The app opens pending items on activation through its document and remote loading paths.",
+    "anchor_file": "src/monoleaf/apple/Share/ShareViewController.swift",
+    "related": [
+      "MonoleafMobileTabs",
+      "MonoleafRemoteMarkdown"
+    ]
   }
 ]

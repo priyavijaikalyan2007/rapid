@@ -84,7 +84,28 @@ The image cache keeps at most 128 MiB and 512 files. Remote SVG images are not s
 Mermaid diagrams and equations retain their existing rendering. Reopening a URL downloads a fresh Markdown copy when online.
 The imported copy is separate from the original website. Export does not write back to GitHub.
 
-To send a link from the iPhone or iPad share sheet:
+### Share on iPhone and iPad
+
+1. Open a public GitHub Markdown file page, a direct HTTPS Markdown link, or a Markdown file.
+2. Tap Share.
+3. Choose Monoleaf in the app row. If necessary, tap More to find it.
+4. Check the file name and tap Add to Monoleaf.
+5. Switch to Monoleaf. The document opens without pasting the link or choosing Raw.
+
+Share one item at a time. Monoleaf accepts up to eight pending items.
+A GitHub repository home page does not identify a file. Open the file first.
+Remote loading and offline settings apply when Monoleaf opens the link.
+Shared local files must use UTF-8 and end in `.md`, `.markdown`, or `.mdown`. The limit is 16 MiB per share.
+Monoleaf keeps separate copies under Shared in its Documents folder. Open the original through Files to read it in place.
+
+Where Files offers Always Open With, you can choose a default for a saved Markdown file or its file type.
+Touch and hold the file in Files. Choose Get Info > Always Open With > Monoleaf.
+Confirm the scope in Files. Web links still open in your browser.
+
+### Optional shortcut for immediate launch
+
+Apple does not support launching the containing app from a Share extension.
+To launch Monoleaf directly from a shared link, set up a shortcut once.
 
 1. Create a shortcut named Read in Monoleaf in the Shortcuts app.
 2. Add the Open Markdown in Monoleaf action.
@@ -96,10 +117,11 @@ To send a link from the iPhone or iPad share sheet:
 The action launches Monoleaf and opens the shared file. The same action is available in Shortcuts on Mac.
 Monoleaf uses its own URL scheme for this handoff. It does not replace the browser for all GitHub pages.
 
+### Mac defaults and Finder actions
+
 On Mac, choose File > Use Monoleaf for Markdown Files to request the default for Markdown files.
 The native consent flow keeps the choice explicit. The command-line equivalent is `monoleaf --set-default`.
 After that choice, `open file.md` follows the system default. `monoleaf file.md` chooses Monoleaf directly.
-On iPhone and iPad, select Monoleaf through Files or the share shortcut. This menu does not set a global iOS document default.
 
 Markdown files appear under Finder's Open With menu through normal app registration.
 For files or folders, use the Finder context menu's Services > Open in Monoleaf action.

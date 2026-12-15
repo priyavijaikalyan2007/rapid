@@ -5,6 +5,7 @@
 // PURPOSE: Configure every document tab and retain stable selection while pending notes finish saving.
 // FLOW: Native tab action -> stable identity -> reader session -> existing persistence services.
 import SwiftUI
+import OSLog
 
 @MainActor
 final class MobileReaderTabs: ObservableObject
@@ -38,6 +39,51 @@ final class MobileReaderTabs: ObservableObject
             selection.append(restoredID)
         }
         selection.select(id)
+    }
+
+    // Several iPad windows may become active together. Only one can consume the group inbox.
+    private static var readingShares = false
+
+    func openSharedItems()
+    {
+        guard !Self.readingShares, let inbox = ShareInbox.shared
+        else
+        {
+            return
+        }
+        Self.readingShares = true
+        Task
+        {
+            defer { Self.readingShares = false }
+            do
+            {
+                while let source = try await Task.detached(priority: .userInitiated, operation: {
+                    try inbox.takeNext(documents: .documentsDirectory)
+                }).value
+                {
+                    openShare(source)
+                }
+            }
+            catch
+            {
+                Logger(subsystem: "us.outcrop.MonoMark", category: "Import").error("Cannot read shared item")
+                current.message = "Monoleaf could not read a shared item. Check free space and reopen the app."
+            }
+        }
+    }
+
+    func openShare(_ source: URL)
+    {
+        if source.isFileURL
+        {
+            newTab(file: source)
+            return
+        }
+        if current.url != nil || current.root != nil || current.isLoading
+        {
+            newTab()
+        }
+        current.beginRemoteImport(source.absoluteString)
     }
 
     func session(_ id: UUID) -> ReaderSession?

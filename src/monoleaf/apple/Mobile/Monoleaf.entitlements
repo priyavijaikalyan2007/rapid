@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+SPDX-FileCopyrightText: 2026 Outcrop Inc
+SPDX-License-Identifier: GPL-3.0-or-later
+Repository: rapid
+File GUID: 2650934d-7357-42df-81bf-faa4865c74c1
+Created: 2026
+COMPONENT: Monoleaf mobile share registration
+PURPOSE: Declare the system share target and private transfer boundary.
+-->
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>com.apple.security.application-groups</key>
+    <array>
+        <string>group.us.outcrop.MonoMark</string>
+    </array>
+</dict>
+</plist>

@@ -660,7 +660,8 @@
       "evidence": "specs/monoleaf.postrelease-feedback.json",
       "commit": "82c361e",
       "currentEvidence": "specs/monoleaf.issue-audit.json",
-      "remaining": "Shortcuts share-sheet execution. Mac external URL handoff and mobile live URL-form import pass."
+      "mobileShare": "See specs/monoleaf.status.md for the native Share extension and Files checks.",
+      "remaining": "Verify signed device sharing and the optional foreground shortcut on iPhone and iPad."
     },
     "postrelease-default-markdown": {
       "parent": 8,

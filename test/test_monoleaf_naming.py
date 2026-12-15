@@ -32,7 +32,18 @@ class MonoleafNamingTests(unittest.TestCase):
     def test_native_targets_have_canonical_names(self):
         names = {value["name"] for value in self.project().values()
                  if value.get("isa") == "PBXNativeTarget"}
-        self.assertEqual(names, {"Monoleaf", "MonoleafMobile", "MonoleafUITests", "MonoleafMobileUITests"})
+        self.assertEqual(
+            names, {"Monoleaf", "MonoleafMobile", "MonoleafShare", "MonoleafUITests", "MonoleafMobileUITests"}
+        )
+
+    def test_share_identifier_extends_the_published_mobile_identifier(self):
+        objects = self.project()
+        target = next(value for value in objects.values()
+                      if value.get("isa") == "PBXNativeTarget" and value["name"] == "MonoleafShare")
+        for config in objects[target["buildConfigurationList"]]["buildConfigurations"]:
+            settings = objects[config]["buildSettings"]
+            self.assertEqual(settings["PRODUCT_BUNDLE_IDENTIFIER"], "us.outcrop.MonoMark.Share")
+            self.assertEqual(settings["APPLICATION_EXTENSION_API_ONLY"], "YES")
 
     def test_main_app_targets_keep_the_published_bundle_identifier(self):
         objects = self.project()

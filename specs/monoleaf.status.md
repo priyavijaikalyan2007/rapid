@@ -10,7 +10,33 @@ Created: 2026
 
 # Monoleaf status
 
-Updated on 13 December 2026.
+Updated on 15 December 2026.
+
+## Mobile sharing — 15 December 2026
+
+The development build adds Monoleaf to the Share app row for iPhone and iPad.
+Open a public GitHub Markdown file page or direct Markdown link. Choose Share > Monoleaf > Add to Monoleaf.
+Switch to Monoleaf to open the document. The extension also accepts one UTF-8 Markdown file up to 16 MiB.
+The optional Shortcuts action in #94 still supports foreground launch. Files controls saved file defaults.
+
+The app and extension use the App Group `group.us.outcrop.MonoMark`.
+Before release, verify provisioning for the existing app and `us.outcrop.MonoMark.Share`.
+Check the signed builds on physical iPhone and iPad, including a cold launch, file providers, and iPad multitasking.
+No device provisioning or App Store operation is part of this change.
+
+The initial registration tests failed before implementation. All 11 new core tests now pass.
+The Monoleaf all command passed 277 core tests, 204 renderer tests, and four unsigned builds.
+Repository checks passed with one Python skip. Website tests passed separately.
+The full repository command stopped twice in ComposureModelsTests when the test process exited on signal 5.
+
+The live Safari test shared a public GitHub file page on iOS 26.5 iPhone 12 mini and iPad Pro 13-inch simulators.
+The reader displayed GitHub Markup and retained the existing First.md tab. One earlier iPad run timed out
+before the heading appeared. Subsequent runs passed. The cause of that timeout remains unknown.
+The final run passed both Safari and Files on each simulator. Files showed Monoleaf under Always Open With
+for Guide.md. No default was changed. Earlier checks depended on Files search or missed the combined app label.
+The final test browses the sample folder directly and checks the current app before opening the menu.
+Use TEST_RUNNER_MONOLEAF_LIVE_SHARE=1 for the opt-in tests in LiveRemoteMarkdownUITests.
+The separate live URL form test skipped because its own environment variable was absent.
 
 ## Published 1.1 and launch material
 

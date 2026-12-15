@@ -47,30 +47,23 @@ struct MobileReaderView: View
         )
         .onOpenURL
         { incoming in
-            if incoming.isFileURL
+            do
             {
-                tabs.newTab(file: incoming)
+                let source = try incoming.isFileURL ? incoming : RemoteMarkdownLocation.sharedURL(incoming)
+                tabs.openShare(source)
             }
-            else
+            catch
             {
-                do
-                {
-                    let source = try RemoteMarkdownLocation.sharedURL(incoming)
-                    if tabs.current.url != nil || tabs.current.root != nil
-                    {
-                        tabs.newTab()
-                    }
-                    tabs.current.beginRemoteImport(source.absoluteString)
-                }
-                catch
-                {
-                    tabs.current.message = error.localizedDescription
-                }
+                tabs.current.message = error.localizedDescription
             }
         }
-        .onChange(of: scenePhase)
-        { _, phase in
-            if phase != .active
+        .onChange(of: scenePhase, initial: true)
+        { previous, phase in
+            if phase == .active
+            {
+                tabs.openSharedItems()
+            }
+            else if previous != phase
             {
                 let background = UIApplication.shared.beginBackgroundTask()
                 Task

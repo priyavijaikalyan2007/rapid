@@ -2285,3 +2285,13 @@ The maintainer guides distinguish the full build from individual app builds. Ear
 The Monoleaf guide now reflects the published version, remote loading, and optional cleanup after export.
 Repository tests passed with one Python skip. No product code, build routing, or website deployment changed.
 The separate live support page still has two identical Monoleaf IDs and no former-name anchor.
+
+## 15 December 2026 — Monoleaf mobile sharing
+
+> I found some bugs in the Monoleaf app when using it on iPhone & iPad. In the "Share" dialog, Monoleaf does not appear as an option to select or set as default for Markdown files, especially viewed on the web. I couldn't add it either. So, I had to copy the Raw markdown URL from say, gitHub and open via the "Open URL" button i the app. That's inconvenient ...
+
+The previous browser action required a user-created shortcut. The mobile app now includes a Share extension.
+It passes the confirmed link or file copy to Monoleaf when the reader becomes active.
+The reader accepts GitHub file pages and applies existing remote loading settings.
+Files uses a separate Markdown registration. The shortcut remains available for immediate launch.
+See specs/monoleaf.status.md for simulator evidence, release requirements and verification limits.

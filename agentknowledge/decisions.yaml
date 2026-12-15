@@ -469,5 +469,18 @@
       "src/monoleaf/apple/Shared/ReaderHelpContent.swift",
       "src/monoleaf/apple/Shared/ReaderAboutContent.swift"
     ]
+  },
+  {
+    "id": "ADR-038",
+    "title": "Receive Markdown through a mobile Share extension",
+    "date": "2026-12-15",
+    "status": "Observed",
+    "context": "The foreground shortcut in ADR-034 requires manual setup. A system Share extension can appear in the app row, but cannot launch its containing app through a supported API. It stores confirmed items in the shared App Group. Monoleaf consumes them on activation. Only the reader downloads remote content, so offline and remote loading policies still apply. Files controls defaults for saved documents.",
+    "files": [
+      "src/monoleaf/apple/Share/Info.plist",
+      "src/monoleaf/apple/Core/ShareInbox.swift",
+      "src/monoleaf/apple/Core/ShareInput.swift",
+      "src/monoleaf/apple/Mobile/MobileReaderTabs.swift"
+    ]
   }
 ]

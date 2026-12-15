@@ -173,7 +173,13 @@ struct ReaderInformation: Sendable
             Choose Open Markdown URL in the Mac File menu or mobile Document Actions. Paste a public HTTPS \
             Markdown URL or GitHub file link. Monoleaf downloads a local UTF-8 copy up to 16 MiB. This action \
             retains the original source URL. Relative images use that source. Clicked Markdown links open in new tabs. Exports change the local copy, not the website. \
-            For a share-sheet action, create a shortcut with Open Markdown in Monoleaf. Set Markdown URL to \
+            On iPhone or iPad, open the GitHub file page or direct Markdown link. Tap Share and choose Monoleaf. \
+            If necessary, tap More in the app row. Tap Add to Monoleaf, then switch to Monoleaf. \
+            You can also share a UTF-8 Markdown file up to 16 MiB. Monoleaf saves a separate copy. \
+            To open the original, use Files. Where available, touch and hold the file and choose Get Info > \
+            Always Open With > Monoleaf. This choice applies to saved files.
+
+            For immediate launch, create a shortcut with Open Markdown in Monoleaf. Set Markdown URL to \
             Shortcut Input. Enable Show in Share Sheet and accept URLs. Run that shortcut from the browser's share sheet.
             """
         ),
