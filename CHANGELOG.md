@@ -10,6 +10,12 @@ Created: 2026
 
 # Changelog
 
+## 16 December 2026
+
+### Changed
+
+- Exclude paused Composure work from shared builds, tests, cleanup, and style checks.
+
 ## 15 December 2026
 
 ### Fixed

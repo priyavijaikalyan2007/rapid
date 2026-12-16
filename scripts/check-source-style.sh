@@ -48,9 +48,10 @@ main()
     swift_formatter="$(resolve_tool swiftformat local/tools/swiftformat/swiftformat)"
     shell_checker="$(resolve_tool shellcheck local/tools/shellcheck-v0.11.0/shellcheck)"
     shell_formatter="$(resolve_tool shfmt local/tools/shfmt)"
-    "$swift_formatter" src/cropprint src/composure src/monoleaf/apple \
+    # Composure is paused. Exclude its Swift and shell sources from shared checks.
+    "$swift_formatter" src/cropprint src/monoleaf/apple \
         --config src/.swiftformat --cache ignore --lint --quiet
-    local sources=(src/cropprint/*.sh src/cropprint/scripts/*.sh src/composure/*.sh src/web/*.sh
+    local sources=(src/cropprint/*.sh src/cropprint/scripts/*.sh src/web/*.sh
         src/monoleaf/build.sh src/monoleaf/clean.sh scripts/check-source-style.sh)
     "$shell_checker" -x "${sources[@]}"
     "$shell_formatter" -d -i 4 -ci -fn "${sources[@]}"

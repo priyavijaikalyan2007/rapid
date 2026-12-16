@@ -18,7 +18,13 @@ Record observed designs separately from accepted decisions. Do not infer origina
 
 ## Product scope
 
-CropPrint is implemented. Composure provides privacy onboarding, saved profile settings, memory-only Prepare mode, and speech-asset setup.
+CropPrint is implemented.
+
+Composure is paused as of 16 December 2026. Keep its source and existing outputs intact.
+Do not run its tests, builds, cleanup, style checks, benchmarks, or other scripts during work on another project.
+Wait for an explicit request to resume Composure work. Its existing scope follows for reference.
+
+Composure provides privacy onboarding, saved profile settings, memory-only Prepare mode, and speech-asset setup.
 Composure now provides explicit Mac remote live coaching with temporary speech context and a floating cue panel.
 Composure's core goal is automatic coaching during an explicitly started listening session.
 Do not substitute manual help requests, preparation, or rehearsal for the automatic, always-on coaching goal.
@@ -28,6 +34,7 @@ Do not treat the 64 GiB M5 development host as reference-machine acceptance evid
 Verified speaker-dependent detectors remain planned. A separate Debug Mac audio check remains available.
 Keep Prepare output bounded, scenario-specific, and independently validated.
 Use fixed preparation phrases for labeled fallback. Preserve on-device processing and the absence of model tools.
+
 Keep existing source paths. Do not create or move application structure during an instruction update.
 Use native platform themes, colors, components, and interaction guidance for native applications.
 For Monoleaf, expose user-facing behavior choices as settings when users can reasonably prefer either behavior.
@@ -52,9 +59,9 @@ This instruction replaces the shared workflow's default to commit without pushin
 For now, commit and push verified work directly to main, as authorized by the owner on 11 December 2026.
 Do not create a pull request unless the owner requests one or a repository rule requires one.
 
-Use ./test.sh for repository checks, CropPrint tests, Composure core tests, and website validation.
-Use ./src/composure/build.sh all after shared Composure changes to test Core and compile active and generic ARM64 Mac destinations.
-Composure mobile builds and device gates are outside V1. CropPrint retains its mobile build and release scope.
+Use ./test.sh for repository checks, CropPrint tests, Monoleaf tests, and website validation.
+Keep Composure out of automatic script and test discovery, including local and hosted checks.
+CropPrint retains its mobile build and release scope.
 Use ./test.sh repository when the task only changes repository tooling or knowledge files.
 Use Python 3.10 or later and Bats 1.12 or later for repository checks.
 The configurator's generic readiness output does not inspect completion. Read SETUP.md for verified setup status.

@@ -16,6 +16,8 @@ setup()
     mkdir -p "$fixture/scripts" "$fixture/bin" "$fixture/src/cropprint/scripts" "$fixture/src/web"
     cp "$repository_root/scripts/check-source-style.sh" "$fixture/scripts/"
     touch "$fixture/src/cropprint/build.sh" "$fixture/src/cropprint/scripts/tool.sh" "$fixture/src/web/build.sh"
+    mkdir -p "$fixture/src/composure"
+    touch "$fixture/src/composure/build.sh"
     export STYLE_CALL_LOG="$fixture/calls"
     for tool in swiftformat shellcheck shfmt; do
         cat > "$fixture/bin/$tool" <<'STUB'
@@ -40,7 +42,7 @@ STUB
     [[ "$(wc -l < "$STYLE_CALL_LOG" | tr -d ' ')" -eq 3 ]]
     run cat "$STYLE_CALL_LOG"
     [[ "$output" == *'--lint'* ]]
-    [[ "$output" == *'src/composure'* ]]
+    [[ "$output" != *'src/composure'* ]]
     [[ "$output" == *'src/monoleaf/apple'* ]]
     [[ "$output" == *'shfmt:-d '* ]]
     [[ "$output" != *'--fix'* ]]

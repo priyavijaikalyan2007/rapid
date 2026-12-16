@@ -16,7 +16,7 @@ repository_root="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 
 usage()
 {
-    printf '%s\n' 'Usage: ./test.sh [all|repository|cropprint|composure|monoleaf|web]' \
+    printf '%s\n' 'Usage: ./test.sh [all|repository|cropprint|monoleaf|web]' \
         'Default: all. Repository checks require Python 3.10+ and Bats 1.12+.'
 }
 
@@ -31,8 +31,24 @@ check_repository()
         printf '%s\n' 'Bats is unavailable. Install bats-core or set BATS_BIN to its executable.' >&2
         return 1
     fi
-    python3 -m unittest discover -s "$repository_root/test" -p 'test_*.py'
-    "$bats_bin" "$repository_root"/test/*.bats
+    # Filter before import. Unittest discovery would load the paused benchmark helpers.
+    local file
+    local python_tests=() shell_tests=()
+    for file in "$repository_root"/test/test_*.py "$repository_root"/test/*.bats; do
+        [[ -f "$file" ]] || continue
+        case "${file##*/}" in
+            test_composure*.py | composure*.bats) continue ;;
+            *.py) python_tests+=("${file##*/}") ;;
+            *.bats) shell_tests+=("$file") ;;
+        esac
+    done
+    # An empty unittest argument list would restart unfiltered discovery.
+    if ((${#python_tests[@]} == 0 || ${#shell_tests[@]} == 0)); then
+        printf '%s\n' 'No active Python or Bats tests found. Check the test directory.' >&2
+        return 1
+    fi
+    (cd "$repository_root/test" && python3 -m unittest "${python_tests[@]}")
+    "$bats_bin" "${shell_tests[@]}"
 }
 
 validate_arguments()
@@ -42,7 +58,7 @@ validate_arguments()
         return 2
     fi
     case "${1:-all}" in
-        all | repository | cropprint | composure | monoleaf | web | --help | -h) ;;
+        all | repository | cropprint | monoleaf | web | --help | -h) ;;
         *)
             usage >&2
             return 2
@@ -65,9 +81,10 @@ main()
     if [[ "$mode" == all || "$mode" == cropprint ]]; then
         "$repository_root/src/cropprint/build.sh" test
     fi
-    if [[ "$mode" == all || "$mode" == composure ]]; then
-        "$repository_root/src/composure/build.sh" test
-    fi
+    # Composure is paused. Keep this call disabled until the owner resumes work.
+    # if [[ "$mode" == all || "$mode" == composure ]]; then
+    #     "$repository_root/src/composure/build.sh" test
+    # fi
     if [[ "$mode" == monoleaf || ("$mode" == all && -x "$repository_root/src/monoleaf/build.sh") ]]; then
         "$repository_root/src/monoleaf/build.sh" test
     fi

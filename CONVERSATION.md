@@ -2295,3 +2295,15 @@ It passes the confirmed link or file copy to Monoleaf when the reader becomes ac
 The reader accepts GitHub file pages and applies existing remote loading settings.
 Files uses a separate Markdown registration. The shortcut remains available for immediate launch.
 See specs/monoleaf.status.md for simulator evidence, release requirements and verification limits.
+
+## 16 December 2026 — Pause Composure in shared workflows
+
+> sorry were there any problems durign this run/
+
+The Monoleaf tests passed. The full run stopped in ComposureModelsTests.
+
+> Composure is paused for now. Don't run its tests or builds or anything as part of other projects. Note it and comment any calls into its scripts out.
+
+Disabled the Composure profile and commented out the direct test call. Shared builds, cleanup, style checks,
+and Python and Bats test discovery now exclude the paused project. The active suite and root iOS build passed.
+No Composure code ran during this change. Its earlier test crash remains unresolved.

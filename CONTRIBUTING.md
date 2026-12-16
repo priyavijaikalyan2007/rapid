@@ -64,6 +64,6 @@ Start at the repository root. The [build workflow](.github/workflows/build.yml) 
 The audit used SwiftFormat 0.64.1, ShellCheck 0.11.0, shfmt 3.14.1, ESLint 10.13.0, and Node.js 26.
 The formatting configuration requires SwiftFormat 0.64.1 or later.
 CI downloads SwiftFormat 0.64.1 from its official release and verifies its SHA-256 digest before extraction.
-CI uses a macOS 26 host because Composure's package tests require that operating system baseline.
+CI uses a macOS 26 host. Shared builds, tests, cleanup, and style checks exclude Composure while it is paused.
 The native and shell checker uses installed tools and never downloads a formatter during validation.
 The hosted workflow runs on pushes to `main` and on pull requests.

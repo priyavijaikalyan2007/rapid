@@ -54,10 +54,10 @@ Cloudflare Workers Static Assets serves the generated dist directory.
 The existing website uses an external theme and website-only Google Analytics.
 Native application processing and privacy constraints do not describe website analytics.
 
-## Repository build dependency
+## Paused development
 
-Composure development is on hold. The root build and test scripts still include its Mac targets and core tests.
-Use the individual app commands below to build or test the published apps independently.
+Composure development is on hold. Shared builds, tests, cleanup, and style checks exclude it.
+The component source, tests, and scripts remain available for future work.
 See the [existing technical record](specs/composure.status.md) for earlier work.
 
 ## Development prerequisites
@@ -76,26 +76,23 @@ Follow the [maintainer setup](CONTRIBUTING.md#maintainer-source-checks) to insta
 | Command | Result |
 | --- | --- |
 | ./configure.sh --check | Validates profile selections and instruction routing |
-| ./test.sh | Checks the repository, tests all three native components and the renderer, and validates the website |
+| ./test.sh | Checks the repository, tests CropPrint, Monoleaf, and the renderer, and validates the website |
 | ./test.sh repository | Checks profile, knowledge, index helpers, and command contracts |
 | ./test.sh cropprint | Runs CropPrint Mac unit tests |
 | ./test.sh monoleaf | Builds the renderer and runs its tests and the Swift core tests |
-| ./test.sh composure | Runs shared ComposureCore package tests with coverage |
 | ./test.sh web | Builds and validates the static website |
-| ./build.sh | Runs each component build, including app tests, unsigned native builds, and website validation |
+| ./build.sh | Runs each active component build, including app tests, unsigned native builds, and website validation |
 | ./src/monoleaf/build.sh all | Tests Monoleaf and builds unsigned Mac, iPhone, and iPad targets |
 | ./src/cropprint/build.sh all | Tests CropPrint, packages the Mac app, and builds mobile targets |
 | ./build.sh web | Builds and validates only the website |
-| ./src/composure/build.sh all | Tests ComposureCore and compiles active and generic unsigned ARM64 Mac destinations |
 | ./package.sh macos | Creates src/cropprint/build/CropPrint-unsigned.zip |
 | ./run.sh web | Starts the existing local website preview |
 | ./smoke.sh web | Checks generated website files and local links |
 | ./deploy.sh --dry-run | Previews the configured website deployment |
 | ./deploy.sh deploy | Publishes the website after an explicit deployment request |
-| ./clean.sh | Removes generated component output and documented local caches |
+| ./clean.sh | Removes generated output and local caches for active components |
 
-Use the [per-app build commands](README.md#build-from-source) for iOS. The root script passes the same mode
-to every native component, and the Mac-only component rejects iOS builds.
+Use `./build.sh ios` for both apps or the [per-app build commands](README.md#build-from-source) for one app.
 For signing and distribution, follow the [CropPrint guide](PUBLISHING.md) or
 [Monoleaf guide](src/monoleaf/AppStore/README.md).
 No local build command implies permission to publish.

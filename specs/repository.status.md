@@ -10,10 +10,22 @@ Created: 2026
 
 # Repository status
 
+## Composure pause on 16 December 2026
+
+The owner paused Composure. Shared commands skip its builds, tests, cleanup, and style checks.
+The repository test runner excludes its Python and Bats files before loading them.
+The project profile keeps the native component disabled. Its source and outputs remain in place.
+The hosted workflow uses the same root scripts.
+
+The local test suite passed for the active projects. Python ran 48 checks with one skip.
+All 50 Bats checks passed. CropPrint tests, 277 Monoleaf core tests, 204 renderer tests, and 56 website tests passed.
+The root iOS build passed for CropPrint and Monoleaf. Isolated cleanup tests preserved the paused folder.
+These results exclude the earlier Composure test failure.
+
 ## Current documentation
 
 Use the [app catalog and build instructions](../README.md) for Monoleaf and CropPrint.
-The [project facts](../PROJECT.md) describe the full build, including the paused Mac component.
+The [project facts](../PROJECT.md) describe the active build for both apps and the website.
 See [website status](website.status.md) for the public catalog and deployment record.
 
 ## Original setup on 23 October 2026

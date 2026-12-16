@@ -10,7 +10,13 @@ Created: 2026
 
 # Composure status
 
-Updated on 3 November 2026.
+## Paused on 16 December 2026
+
+The owner paused Composure. Shared commands exclude its builds, tests, tools, style checks, and cleanup.
+Keep the source and earlier results for reference. Resume work only at the owner's request.
+The earlier ComposureModelsTests failure remains unresolved.
+
+## Previous status on 3 November 2026
 
 Composure has an executable native foundation under src/composure.
 The active Mac target uses a local Swift package with strict Swift 6 concurrency.

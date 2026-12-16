@@ -1,4 +1,11 @@
 #!/bin/bash
+# SPDX-FileCopyrightText: 2026 Outcrop Inc
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Repository: rapid
+# File GUID: dfe132a6-5c03-4e4b-94c9-3db74956a865
+# Created: 2026
+# COMPONENT: Repository build routing
+# PURPOSE: Forward the requested mode to active components only.
 
 set -euo pipefail
 
@@ -26,6 +33,10 @@ fi
 
 for builder in "${app_builders[@]}"; do
   app_directory="$(dirname "$builder")"
+  # Composure is paused. Exclude its automatically discovered builder in every mode.
+  if [[ "$app_directory" == "$repository_root/src/composure" ]]; then
+    continue
+  fi
   echo "Building $(basename "$app_directory")"
   "$builder" "$@"
 done

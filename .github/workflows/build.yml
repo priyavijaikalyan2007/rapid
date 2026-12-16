@@ -21,7 +21,6 @@ on:
 
 jobs:
   test-and-package:
-    # Composure's package tests require a macOS 26 host, matching the application baseline.
     runs-on: macos-26
     steps:
       - uses: actions/checkout@v4
@@ -62,7 +61,7 @@ jobs:
       - name: Validate repository instructions and tools
         run: ./test.sh repository
 
-      - name: Build and test all applications
+      - name: Build and test CropPrint, Monoleaf, and the website
         run: ./build.sh
 
       - name: Upload unsigned app

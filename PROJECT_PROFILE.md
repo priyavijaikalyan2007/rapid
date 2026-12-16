@@ -107,7 +107,7 @@ Keep Source state: planned explicit for absent paths. Do not enable future compo
 ### documentation
 
 - [x] Enabled
-- Source paths: docs, specs, agentknowledge, src/composure, src/monoleaf/AppStore
+- Source paths: docs, specs, agentknowledge, src/monoleaf/AppStore
 - Targets: documentation
 - Languages: none
 - Platforms: none
@@ -118,7 +118,7 @@ Keep Source state: planned explicit for absent paths. Do not enable future compo
 ### tool
 
 - [x] Enabled
-- Source paths: scripts, configure.sh, build.sh, clean.sh, test.sh, run.sh, package.sh, test, smoke.sh, deploy.sh, .github/workflows/build.yml, src/composure/build.sh, src/composure/clean.sh
+- Source paths: scripts, configure.sh, build.sh, clean.sh, test.sh, run.sh, package.sh, test, smoke.sh, deploy.sh, .github/workflows/build.yml
 - Targets: tools
 - Languages: Python, Shell
 - Platforms: macOS
@@ -152,7 +152,7 @@ Keep Source state: planned explicit for absent paths. Do not enable future compo
 
 ### composure-native
 
-- [x] Enabled
+- [ ] Enabled
 - Source paths: src/composure/Apps, src/composure/Packages, src/composure/Tests, src/composure/Composure.xcodeproj
 - Source state: existing
 - Targets: apps
