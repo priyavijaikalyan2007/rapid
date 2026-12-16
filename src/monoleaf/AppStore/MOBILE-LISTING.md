@@ -3,10 +3,10 @@
 <!-- File GUID: c4aed39b-ad7b-49d7-a9de-2e4c98a8be97 -->
 <!-- AGENT: iPhone and iPad listing draft and release handoff. -->
 
-# Monoleaf 1.1.0 iOS, including iPadOS listing handoff
+# Monoleaf 1.1.1 iOS, including iPadOS listing handoff
 
-The first 1.0 release is published. Use the existing Monoleaf record, app 6837811940, for this update.
-Create version 1.1.0 under its iOS, including iPadOS platform. Do not create another app record or an App Bundle.
+Apple lists version 1.1.0 build 216 as Ready for Distribution. Use the existing Monoleaf record, app 6837811940, for this update.
+Create version 1.1.1 under its iOS, including iPadOS platform. Do not create another app record or an App Bundle.
 One iOS build supports both iPhone and iPad. Keep Free pricing, Outcrop Inc publishing and manual release.
 
 ## Fields
@@ -15,8 +15,8 @@ One iOS build supports both iPhone and iPad. Keep Free pricing, Outcrop Inc publ
 | --- | --- |
 | Name | Monoleaf |
 | Subtitle | Markdown, diagrams, and notes |
-| Version | 1.1.0 |
-| Build | Use the verified replacement candidate in specs/monoleaf.update11-completion.json |
+| Version | 1.1.1 |
+| Build | Use the verified 1.1.1 iOS archive for both devices |
 | Bundle identifier | us.outcrop.MonoMark |
 | Publisher | Outcrop Inc |
 | Minimum system | iOS/iPadOS 18.0 |
@@ -26,7 +26,10 @@ One iOS build supports both iPhone and iPad. Keep Free pricing, Outcrop Inc publ
 | Support | https://outcrop.us/support/ |
 | Privacy | https://outcrop.us/privacy/ |
 
-Use metadata.json for the exact shared description, keywords, promotional text and What’s New.
+Keep the published iOS description, keywords and promotional text. Use iOS.whatsNew in metadata.json for this update.
+For review, open https://github.com/github/markup/blob/master/README.md in Safari.
+Choose Share > Monoleaf > Add to Monoleaf. Switch to Monoleaf and check the GitHub Markup heading.
+For a saved Markdown file, check Get Info > Always Open With in Files on iOS 26.
 Use REVIEW.md and STORE-ANSWERS.md for the proposed reviewer and privacy answers.
 Keep the authorized CropPrint review contact in App Store Connect. Do not copy private contact details into source.
 The uploaded build supplies the compiled AppIcon. A separate icon upload is not required.
@@ -38,7 +41,7 @@ Compare them with the replacement Release Simulator reader/Notes captures before
 Simulator checks do not establish physical-device acceptance. Keep the two kinds of evidence distinct.
 
 The final candidate receipt records source, numeric build, signatures, symbols, exact-artifact checks and remaining acceptance.
-No 1.1 upload or submission is recorded by this draft. Upload and review submission remain separate operations.
+This draft records no 1.1.1 upload or submission. Upload and review submission remain separate operations.
 
 ## Historical evidence
 

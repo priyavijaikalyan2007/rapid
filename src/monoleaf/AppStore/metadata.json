@@ -13,6 +13,10 @@
   "secondaryCategory": "Utilities",
   "price": "Free",
   "version": "1.1.0",
+  "iOS": {
+    "version": "1.1.1",
+    "whatsNew": "Share a Markdown file or public Markdown link directly to Monoleaf on iPhone and iPad. You can share a GitHub file page without copying its raw URL. Choose Add to Monoleaf, then switch to Monoleaf to read it. In Files, you can also choose Monoleaf under Always Open With for Markdown files on supported systems."
+  },
   "minimumMacOS": "15.0",
   "privacyPolicyURL": "https://outcrop.us/privacy/",
   "supportURL": "https://outcrop.us/support/",

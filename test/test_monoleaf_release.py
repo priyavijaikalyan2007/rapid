@@ -120,19 +120,23 @@ class MonoleafReleaseTests(unittest.TestCase):
         self.assertEqual(result.returncode, 2)
         self.assertIn("Usage:", result.stderr)
 
-    def test_all_native_products_target_feature_update_with_numeric_builds(self):
+    def test_mobile_patch_and_share_extension_match_without_changing_mac(self):
         project = subprocess.run(
             ["plutil", "-convert", "json", "-o", "-", str(APPLE / "Monoleaf.xcodeproj/project.pbxproj")],
             capture_output=True, text=True, check=True,
         )
         objects = json.loads(project.stdout)["objects"]
-        for target_name in ["Monoleaf", "MonoleafMobile"]:
+        draft = json.loads((APPLE.parent / "AppStore/metadata.json").read_text())
+        versions = {"Monoleaf": "1.1.0", "MonoleafMobile": "1.1.1", "MonoleafShare": "1.1.1"}
+        for target_name, version in versions.items():
             target = next(x for x in objects.values() if x.get("isa") == "PBXNativeTarget"
                           and x.get("name") == target_name)
             for ref in objects[target["buildConfigurationList"]]["buildConfigurations"]:
                 settings = objects[ref]["buildSettings"]
-                self.assertEqual(settings["MARKETING_VERSION"], "1.1.0")
+                self.assertEqual(settings["MARKETING_VERSION"], version)
                 self.assertRegex(settings["CURRENT_PROJECT_VERSION"], r"^[1-9][0-9]*$")
+        self.assertEqual(draft["iOS"]["version"], versions["MonoleafMobile"])
+        self.assertTrue(0 < len(draft["iOS"]["whatsNew"]) <= 4000)
         mobile = plistlib.loads((APPLE / "Mobile/Info.plist").read_bytes())
         self.assertEqual(mobile["CFBundleShortVersionString"], "$(MARKETING_VERSION)")
         self.assertEqual(mobile["CFBundleVersion"], "$(CURRENT_PROJECT_VERSION)")

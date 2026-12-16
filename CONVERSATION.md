@@ -2307,3 +2307,17 @@ The Monoleaf tests passed. The full run stopped in ComposureModelsTests.
 Disabled the Composure profile and commented out the direct test call. Shared builds, cleanup, style checks,
 and Python and Bats test discovery now exclude the paused project. The active suite and root iOS build passed.
 No Composure code ran during this change. Its earlier test crash remains unresolved.
+
+## 16 December 2026 — Verify Monoleaf sharing and prepare the mobile patch
+
+> ok. have we fixed the bug I pointed out with Monoleaf?
+
+> well iphone is connected; you can verify on it.
+
+> also in Chrome, I have logged into app store conncet if you want to make the submissions once done.
+
+> is everything done? are you just wiating for the iphone and ipad to connect?
+
+The Share fix passed on both simulators. App Store Connect showed iOS 1.1.0 build 216.
+Prepared iOS 1.1.1 and a separate development app to protect the installed copy.
+See specs/monoleaf.status.md for device results and submission status.

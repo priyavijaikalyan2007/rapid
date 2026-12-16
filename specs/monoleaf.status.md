@@ -10,7 +10,20 @@ Created: 2026
 
 # Monoleaf status
 
-Updated on 15 December 2026.
+Updated on 16 December 2026.
+
+## Mobile patch 1.1.1 — 16 December 2026
+
+App Store Connect lists iOS 1.1.0 build 216 as Ready for Distribution. The connected iPhone had that build.
+The iOS 1.1.1 candidate changes both mobile targets. The Mac and renderer remain at 1.1.0.
+The mobile version test failed on the old settings and passed after the change.
+Repository checks and the Monoleaf all command passed, including 277 core tests and 204 renderer tests.
+
+Xcode created development profiles for the app and Share extension with the same App Group.
+The separate Monoleaf QA build uses distinct identifiers and a separate group to preserve the installed app.
+The command line reported no accounts. The Xcode app recognized the team and provisioned both pairs.
+The iPhone was locked before the initial test launch. Xcode later listed both physical devices as unavailable.
+Device acceptance, distribution signing and submission remain open. See the simulator evidence below.
 
 ## Mobile sharing — 15 December 2026
 
