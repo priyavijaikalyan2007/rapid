@@ -20,12 +20,15 @@
     "limits": "The unsigned simulator handoff failed. The signed repeat passed all four cases. Xcode reported a simulator diagnostics collection error after testing.",
     "physical": {
       "iPhone 12 mini": "Safari passed on iOS 26.6.1. After two swipes in the app row, the test selected Monoleaf QA, tapped Add to Monoleaf and returned to the reader. GitHub Markup appeared and First.md stayed open. Files passed after the owner tapped Get Info for Guide.md. The local testCurrentGuideChooser tapped the right edge of Always Open With. Files listed Monoleaf and Monoleaf QA. Monoleaf was already selected. No default changed.",
-      "iPad Air": "The iPad was locked. Xcode could not start development services."
+      "iPad Air": "Safari passed on iPadOS 26.4.2. Sharing the GitHub file page opened GitHub Markup in README.md and kept First.md open. Earlier Files attempts timed out or saw the folder view. The owner opened Always Open With for Guide.md and confirmed both entries. A focused test read Monoleaf and Monoleaf QA in the open menu. No default changed."
     },
     "physicalBuild": "Separate signed Debug installation, Monoleaf QA 1.1.1 (224). The app, extension and App Group have separate test IDs. This checks behavior, not execution of the Store IPA."
   },
-  "uploaded": false,
+  "appStoreValidation": "Xcode Organizer reported that Monoleaf 1.1.1 (225) passed all validation checks.",
+  "uploaded": true,
+  "uploadEvidence": "Xcode Organizer reported App upload complete for Monoleaf 1.1.1 (225). The hash below identifies the local export. Apple processing was not verified.",
   "submitted": false,
+  "releaseStatus": "The owner paused submission for another feature. The new iOS version form was canceled before creation. Use a new build number for the next archive.",
   "sourceCommit": "d11ad263230b4ce219c5490c4908b537844914de",
   "sourceClean": true,
   "storeExportSucceeded": true,

@@ -2355,3 +2355,21 @@ The phone locked before the test could read Always Open With. The earlier Safari
 The owner opened Get Info for Guide.md. The iPhone showed Monoleaf as the current app.
 The first tap missed the picker. A focused test tapped the arrow beside Always Open With.
 Files listed Monoleaf and Monoleaf QA. No selection changed. The iPad Air remained locked.
+
+## 17 December 2026 — Physical iPad verification and submission hold
+
+> ipad is also connected and unlocked
+
+> done
+
+> Unlocked, with Get Info open
+
+> Both Monoleaf and Monoleaf QA
+
+Safari sharing passed on the iPad Air. The GitHub README opened and First.md stayed open.
+The owner and a focused test confirmed both apps under Always Open With for Guide.md. No selection changed.
+
+> I have one more feature to add so may be wait for that instead?
+
+Xcode Organizer confirmed validation and upload of version 1.1.1 build 225.
+The new version form was canceled before creation. Submission is on hold for the next feature.

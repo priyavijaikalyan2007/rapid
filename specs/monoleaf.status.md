@@ -23,7 +23,7 @@ An unsigned simulator run passed Files but failed to dismiss Add to Monoleaf aft
 Use CODE_SIGNING_ALLOWED=YES and TEST_RUNNER_MONOLEAF_LIVE_SHARE=1 for the live Share tests.
 The signed simulator rerun passed Safari and Files on both iOS 26.5 simulators. No default was changed.
 Xcode could not find simctl during diagnostic collection after the tests. All four test cases reported success.
-The physical test copy uses separate identifiers. The exported App Store package remains local.
+Both physical devices ran signed Debug build 224 under separate identifiers. Neither ran the Store package.
 
 On the iPhone 12 mini, the first Safari test expanded the action list instead of the app list.
 The revised local test scrolled the app row twice and selected Monoleaf QA on iOS 26.6.1.
@@ -34,8 +34,14 @@ Files also passed on the physical iPhone. Earlier attempts timed out at the Guid
 The owner tapped Get Info. Files showed Monoleaf as the current app under Always Open With.
 Tapping the center of the row left the picker closed. The local testCurrentGuideChooser tapped the right edge.
 The picker listed separate buttons for Monoleaf and Monoleaf QA. The test left the current default unchanged.
-The iPad Air remained locked. Its hardware checks are still open.
-No App Store upload, submission or release occurred.
+
+On the iPad Air, Safari sharing passed on iPadOS 26.4.2. The reader showed GitHub Markup and kept both tabs open.
+The first Files checks timed out or saw the folder view. The owner opened Always Open With for Guide.md.
+The owner and a focused test confirmed both Monoleaf entries. The test left the default unchanged.
+
+Xcode Organizer confirmed validation and upload of iOS build 225. Apple processing remains unverified.
+The owner paused submission to include another feature. The new version form was canceled before creation.
+No App Review submission or public release occurred. Use a new build number for the next archive.
 
 ## Mobile patch 1.1.1 — 16 December 2026
 

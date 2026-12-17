@@ -6,7 +6,8 @@
 # Monoleaf 1.1.1 iOS, including iPadOS listing handoff
 
 Apple lists version 1.1.0 build 216 as Ready for Distribution. Use the existing Monoleaf record, app 6837811940, for this update.
-Create version 1.1.1 under its iOS, including iPadOS platform. Do not create another app record or an App Bundle.
+The owner paused submission on 17 December 2026 to include another feature. The new version form was canceled before creation.
+When work resumes, use the existing iOS platform. Do not create another app record or an App Bundle.
 One iOS build supports both iPhone and iPad. Keep Free pricing, Outcrop Inc publishing and manual release.
 
 ## Fields
@@ -16,7 +17,7 @@ One iOS build supports both iPhone and iPad. Keep Free pricing, Outcrop Inc publ
 | Name | Monoleaf |
 | Subtitle | Markdown, diagrams, and notes |
 | Version | 1.1.1 |
-| Build | Use the verified 1.1.1 iOS archive for both devices |
+| Build | Use a new build number above 225 for both devices |
 | Bundle identifier | us.outcrop.MonoMark |
 | Publisher | Outcrop Inc |
 | Minimum system | iOS/iPadOS 18.0 |
@@ -40,8 +41,9 @@ The public first release uses the assets recorded in specs/monoleaf.mobile-store
 Compare them with the replacement Release Simulator reader/Notes captures before reusing them.
 Simulator checks do not establish physical-device acceptance. Keep the two kinds of evidence distinct.
 
-The final candidate receipt records source, numeric build, signatures, symbols, exact-artifact checks and remaining acceptance.
-This draft records no 1.1.1 upload or submission. Upload and review submission remain separate operations.
+Xcode Organizer confirmed validation and upload of 1.1.1 build 225. No submission or release occurred.
+See specs/monoleaf.mobile-release-candidate225.json for the signed archive and separate device checks.
+Before submission, update the review notes and release text for the new feature. Verify the replacement build.
 
 ## Historical evidence
 
