@@ -30,7 +30,9 @@ The revised local test scrolled the app row twice and selected Monoleaf QA on iO
 After Add to Monoleaf, the reader displayed GitHub Markup and kept First.md open.
 This test used the GitHub file page directly and signed QA build 224. It did not run the Store package.
 The Files recording showed Get Info for Guide.md. The test timed out while reading that menu.
-Xcode reported that the phone was locked. Always Open With remains unverified on the phone.
+On the unlocked retry, the test opened the Guide.md menu again. The press-and-slide gesture left that menu open.
+Xcode waited 30 seconds for Files to become idle. The phone locked before the test could check Always Open With.
+The test did not reach the app list. This result does not establish whether Monoleaf appears in that list.
 The test did not change any file default. The locked iPad could not start development services.
 No App Store upload, submission or release occurred.
 

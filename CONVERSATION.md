@@ -2340,3 +2340,10 @@ See specs/monoleaf.mobile-release-candidate225.json for the exact package checks
 The iPhone 12 mini passed the Safari test in Monoleaf QA. The Share app row needed two swipes.
 The reader opened the GitHub README and retained First.md. The test did not use a shortcut or copy a raw URL.
 See specs/monoleaf.mobile-release-candidate225.json for the separate Files check and release limits.
+
+## 17 December 2026 — Retry Files on the unlocked iPhone
+
+> phone is unlocked, test again
+
+The signed QA test reached the Guide.md menu. The recording showed that the gesture did not select Get Info.
+The phone locked before the test could read Always Open With. The earlier Safari result remains valid.
