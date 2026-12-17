@@ -25,10 +25,13 @@ The signed simulator rerun passed Safari and Files on both iOS 26.5 simulators. 
 Xcode could not find simctl during diagnostic collection after the tests. All four test cases reported success.
 The physical test copy uses separate identifiers. The exported App Store package remains local.
 
-The iPhone launched the isolated QA build after authentication. Files showed Get Info for the test document.
-Automation could not tap that item. In Safari, the test expanded the action list instead of the app list.
-The revised local test scrolls the app row. The phone locked before the retry could start.
-The locked iPad could not start development services. Both hardware checks remain open.
+On the iPhone 12 mini, the first Safari test expanded the action list instead of the app list.
+The revised local test scrolled the app row twice and selected Monoleaf QA on iOS 26.6.1.
+After Add to Monoleaf, the reader displayed GitHub Markup and kept First.md open.
+This test used the GitHub file page directly and signed QA build 224. It did not run the Store package.
+The Files recording showed Get Info for Guide.md. The test timed out while reading that menu.
+Xcode reported that the phone was locked. Always Open With remains unverified on the phone.
+The test did not change any file default. The locked iPad could not start development services.
 No App Store upload, submission or release occurred.
 
 ## Mobile patch 1.1.1 — 16 December 2026

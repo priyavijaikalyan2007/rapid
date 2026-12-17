@@ -2332,3 +2332,11 @@ Xcode Organizer exported the signed iPhone and iPad package from clean commit d1
 The signed simulator tests passed on both device classes. The iPhone first required device authentication.
 Its Share menu had separate More controls for actions and apps. The development test uses the app row.
 See specs/monoleaf.mobile-release-candidate225.json for the exact package checks and device results.
+
+## 17 December 2026 — Physical iPhone retry
+
+> try the iphone again
+
+The iPhone 12 mini passed the Safari test in Monoleaf QA. The Share app row needed two swipes.
+The reader opened the GitHub README and retained First.md. The test did not use a shortcut or copy a raw URL.
+See specs/monoleaf.mobile-release-candidate225.json for the separate Files check and release limits.
