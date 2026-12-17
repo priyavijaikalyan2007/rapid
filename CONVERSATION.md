@@ -2321,3 +2321,14 @@ No Composure code ran during this change. Its earlier test crash remains unresol
 The Share fix passed on both simulators. App Store Connect showed iOS 1.1.0 build 216.
 Prepared iOS 1.1.1 and a separate development app to protect the installed copy.
 See specs/monoleaf.status.md for device results and submission status.
+
+## 17 December 2026 — Mobile candidate 225 and device verification
+
+> the iphone is connected
+
+> Retry now. I will approve on the iPhone.
+
+Xcode Organizer exported the signed iPhone and iPad package from clean commit d11ad26.
+The signed simulator tests passed on both device classes. The iPhone first required device authentication.
+Its Share menu had separate More controls for actions and apps. The development test uses the app row.
+See specs/monoleaf.mobile-release-candidate225.json for the exact package checks and device results.

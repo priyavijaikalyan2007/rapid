@@ -1,0 +1,34 @@
+{
+  "date": "2026-12-17",
+  "version": "1.1.1",
+  "build": 225,
+  "platform": "iOS and iPadOS",
+  "localDirectory": "local/release-artifacts/monoleaf/ReleaseCandidate/1.1.1-225/Mobile",
+  "archive": "Monoleaf-iOS.xcarchive",
+  "export": "AppStore/Monoleaf.ipa",
+  "signing": {
+    "app": "us.outcrop.MonoMark",
+    "extension": "us.outcrop.MonoMark.Share",
+    "appGroup": "group.us.outcrop.MonoMark",
+    "exportMethod": "Xcode Organizer custom App Store Connect export without upload",
+    "checks": "Both distribution signatures, profiles, entitlements, version, build and symbol UUIDs match. ZIP integrity and the embedded source revision passed."
+  },
+  "tests": {
+    "corePassed": 277,
+    "rendererPassed": 204,
+    "simulators": "Signed Debug tests passed Safari GitHub sharing and Files Always Open With on iOS 26.5 iPhone and iPad simulators. No default was changed.",
+    "limits": "The unsigned simulator handoff failed. The signed repeat passed all four cases. Xcode reported a simulator diagnostics collection error after testing.",
+    "physical": {
+      "iPhone 12 mini": "The runner started after approval. Files showed Get Info for Guide.md, but automation could not tap it. Safari expanded the actions menu instead of the app list. The phone locked before the revised test could run. Neither check passed on hardware.",
+      "iPad Air": "The iPad was locked. Xcode could not start development services."
+    },
+    "physicalBuild": "Separate signed Debug installation, Monoleaf QA 1.1.1 (224). The app, extension and App Group have separate test IDs. This checks behavior, not execution of the Store IPA."
+  },
+  "uploaded": false,
+  "submitted": false,
+  "sourceCommit": "d11ad263230b4ce219c5490c4908b537844914de",
+  "sourceClean": true,
+  "storeExportSucceeded": true,
+  "ipaBytes": 7805757,
+  "ipaSHA256": "e00e548ccc3c73c21260b776c97df5d631b1fda2605facf4b9409177c84ac220"
+}

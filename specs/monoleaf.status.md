@@ -10,7 +10,26 @@ Created: 2026
 
 # Monoleaf status
 
-Updated on 16 December 2026.
+Updated on 17 December 2026.
+
+## Signed mobile candidate 225 — 17 December 2026
+
+Clean source d11ad263230b produced version 1.1.1 build 225. The command-line archive passed.
+The command-line export lacked account access and current profiles. Xcode Organizer exported the same archive locally.
+Both distribution profiles include the production App Group. Both signatures and symbol identifiers verified.
+The package passed the ZIP integrity, source and version checks. See specs/monoleaf.mobile-release-candidate225.json.
+
+An unsigned simulator run passed Files but failed to dismiss Add to Monoleaf after confirmation on both devices.
+Use CODE_SIGNING_ALLOWED=YES and TEST_RUNNER_MONOLEAF_LIVE_SHARE=1 for the live Share tests.
+The signed simulator rerun passed Safari and Files on both iOS 26.5 simulators. No default was changed.
+Xcode could not find simctl during diagnostic collection after the tests. All four test cases reported success.
+The physical test copy uses separate identifiers. The exported App Store package remains local.
+
+The iPhone launched the isolated QA build after authentication. Files showed Get Info for the test document.
+Automation could not tap that item. In Safari, the test expanded the action list instead of the app list.
+The revised local test scrolls the app row. The phone locked before the retry could start.
+The locked iPad could not start development services. Both hardware checks remain open.
+No App Store upload, submission or release occurred.
 
 ## Mobile patch 1.1.1 — 16 December 2026
 
