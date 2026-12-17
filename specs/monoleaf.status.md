@@ -29,11 +29,12 @@ On the iPhone 12 mini, the first Safari test expanded the action list instead of
 The revised local test scrolled the app row twice and selected Monoleaf QA on iOS 26.6.1.
 After Add to Monoleaf, the reader displayed GitHub Markup and kept First.md open.
 This test used the GitHub file page directly and signed QA build 224. It did not run the Store package.
-The Files recording showed Get Info for Guide.md. The test timed out while reading that menu.
-On the unlocked retry, the test opened the Guide.md menu again. The press-and-slide gesture left that menu open.
-Xcode waited 30 seconds for Files to become idle. The phone locked before the test could check Always Open With.
-The test did not reach the app list. This result does not establish whether Monoleaf appears in that list.
-The test did not change any file default. The locked iPad could not start development services.
+
+Files also passed on the physical iPhone. Earlier attempts timed out at the Guide.md menu.
+The owner tapped Get Info. Files showed Monoleaf as the current app under Always Open With.
+Tapping the center of the row left the picker closed. The local testCurrentGuideChooser tapped the right edge.
+The picker listed separate buttons for Monoleaf and Monoleaf QA. The test left the current default unchanged.
+The iPad Air remained locked. Its hardware checks are still open.
 No App Store upload, submission or release occurred.
 
 ## Mobile patch 1.1.1 — 16 December 2026

@@ -661,7 +661,7 @@
       "commit": "82c361e",
       "currentEvidence": "specs/monoleaf.issue-audit.json",
       "mobileShare": "See specs/monoleaf.status.md for the native Share extension and Files checks.",
-      "remaining": "Verify signed device sharing and the optional foreground shortcut on iPhone and iPad."
+      "remaining": "Verify Safari sharing and Files on a physical iPad. Check the optional foreground shortcut on iPhone and iPad."
     },
     "postrelease-default-markdown": {
       "parent": 8,

@@ -2347,3 +2347,11 @@ See specs/monoleaf.mobile-release-candidate225.json for the separate Files check
 
 The signed QA test reached the Guide.md menu. The recording showed that the gesture did not select Get Info.
 The phone locked before the test could read Always Open With. The earlier Safari result remains valid.
+
+> Ready. I will tap Get Info.
+
+> done
+
+The owner opened Get Info for Guide.md. The iPhone showed Monoleaf as the current app.
+The first tap missed the picker. A focused test tapped the arrow beside Always Open With.
+Files listed Monoleaf and Monoleaf QA. No selection changed. The iPad Air remained locked.

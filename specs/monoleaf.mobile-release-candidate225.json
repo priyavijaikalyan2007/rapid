@@ -19,7 +19,7 @@
     "simulators": "Signed Debug tests passed Safari GitHub sharing and Files Always Open With on iOS 26.5 iPhone and iPad simulators. No default was changed.",
     "limits": "The unsigned simulator handoff failed. The signed repeat passed all four cases. Xcode reported a simulator diagnostics collection error after testing.",
     "physical": {
-      "iPhone 12 mini": "Safari passed on iOS 26.6.1. After two swipes in the app row, the test selected Monoleaf QA, tapped Add to Monoleaf and returned to the reader. GitHub Markup appeared and First.md stayed open. Files showed Get Info for Guide.md. The test timed out while reading that menu. The phone was locked at the next check. Always Open With remains unverified. No default changed.",
+      "iPhone 12 mini": "Safari passed on iOS 26.6.1. After two swipes in the app row, the test selected Monoleaf QA, tapped Add to Monoleaf and returned to the reader. GitHub Markup appeared and First.md stayed open. Files passed after the owner tapped Get Info for Guide.md. The local testCurrentGuideChooser tapped the right edge of Always Open With. Files listed Monoleaf and Monoleaf QA. Monoleaf was already selected. No default changed.",
       "iPad Air": "The iPad was locked. Xcode could not start development services."
     },
     "physicalBuild": "Separate signed Debug installation, Monoleaf QA 1.1.1 (224). The app, extension and App Group have separate test IDs. This checks behavior, not execution of the Store IPA."
