@@ -52,6 +52,35 @@ final class MobileSettingsUITests: XCTestCase
         XCTAssertEqual(first.label, "Introduction")
     }
 
+    func testReplaceAuthoredSectionNumbers() throws
+    {
+        continueAfterFailure = false
+        let app = XCUIApplication()
+        app.launchArguments = [
+            "--smoke-test", "--mobile-ui-test", "--contents-gutter-test", "--mobile-test-session", UUID().uuidString
+        ]
+        app.launch()
+        showContentsDocument(in: app)
+        dismissSidebar(in: app)
+        openSettings(in: app)
+        select("Reading layout", in: app)
+        for identifier in ["hide-section-numbers", "show-section-numbers"]
+        {
+            let toggle = app.switches[identifier]
+            reveal(toggle, in: app)
+            toggle.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5)).tap()
+            XCTAssertEqual(toggle.value as? String, "1")
+        }
+        chooseOption("section-scheme", choice: "Mixed hierarchy", in: app)
+        app.buttons["Done"].tap()
+        showContents(in: app)
+        let authored = app.buttons["contents-entry-9-authored"]
+        XCTAssertTrue(authored.waitForExistence(timeout: 5))
+        XCTAssertEqual(authored.label, "Section C, Authored")
+        XCTAssertEqual(app.buttons["contents-entry-details"].label, "Section A.I, Details")
+        XCTAssertEqual(app.buttons["contents-entry-contents-example"].label, "Contents example")
+    }
+
     private func setSectionNumbers(_ value: Bool, in app: XCUIApplication)
     {
         openSettings(in: app)
@@ -134,8 +163,8 @@ final class MobileSettingsUITests: XCTestCase
         openReadingExport(in: app)
         app.switches["export-notes"].coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5)).tap()
         app.switches["export-timestamps"].coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5)).tap()
-        chooseExport("export-destination", choice: "Annotated document copy", in: app)
-        chooseExport("export-layout", choice: "Inline after highlighted blocks", in: app)
+        chooseOption("export-destination", choice: "Annotated document copy", in: app)
+        chooseOption("export-layout", choice: "Inline after highlighted blocks", in: app)
         app.buttons["Cancel"].tap()
         openReadingExport(in: app)
         XCTAssertEqual(app.switches["export-notes"].value as? String, "0")
@@ -163,7 +192,7 @@ final class MobileSettingsUITests: XCTestCase
         XCTAssertTrue(app.buttons["Cancel"].waitForExistence(timeout: 5))
     }
 
-    private func chooseExport(_ identifier: String, choice: String, in app: XCUIApplication)
+    private func chooseOption(_ identifier: String, choice: String, in app: XCUIApplication)
     {
         let picker = app.descendants(matching: .any).matching(identifier: identifier).firstMatch
         reveal(picker, in: app)

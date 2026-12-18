@@ -35,7 +35,7 @@ export function captureSelection(window, root)
         let end;
         for (const node of nodes)
         {
-            if (range.intersectsNode(node))
+            if (!node.parentElement.closest('.monoleaf-authored-number') && range.intersectsNode(node))
             {
                 start ??= cursor + (node === range.startContainer ? range.startOffset : 0);
                 end = cursor + (node === range.endContainer ? range.endOffset : node.length);
@@ -144,7 +144,8 @@ export function scrollToAnnotation(window, root, id)
 {
     const mark = [...root.querySelectorAll('mark[data-annotation]')].find(node => node.dataset.annotation === id);
     if (!mark) { return false; }
-    const rect = mark.getBoundingClientRect();
+    const target = mark.closest('.monoleaf-authored-number') ? mark.closest('h1,h2,h3,h4,h5,h6') : mark;
+    const rect = (target || mark).getBoundingClientRect();
     window.scrollTo(0, Math.max(0, rect.top + window.scrollY + rect.height / 2 - window.innerHeight / 2));
     return true;
 }

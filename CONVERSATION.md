@@ -2373,3 +2373,16 @@ The owner and a focused test confirmed both apps under Always Open With for Guid
 
 Xcode Organizer confirmed validation and upload of version 1.1.1 build 225.
 The new version form was canceled before creation. Submission is on hold for the next feature.
+
+## 17–18 December 2026 — Display-only section numbering
+
+> Somebody has asked for really two features: 1) Many agent generated markdown files have automatic section numbering schemes inside the document. For example, 1, 1.1, 1.2, 1.2.1 and so on. In fact, we also do this in Monoleaf where we can toggle section numbering if we want. A customer asked for the opposite: they want an option to strip section numbering out of the markdown file when viewing. In particular, the section numbering format might be quite different from a standard one, and the markdown file shoudl not be edited. So this is purely a display affordance. 2) The second feature is to do automatic section numbering from a vareity of format combinations. For example, Title is nevered numbered, but Heading 1 is a capital letter, while Heading 2 is a Roman number while Heading 3 is always a arabic numeral and so on which is a custom numbering format. But built in formats might use standard forms like A, A.1 and so on. Antyhing that looks like an Appendix might use Appendix A and so on (only if detected). And the kicker: we have to do all this statically without any LLM at runtime. This stuff has been configurable via settings too. Doable?
+
+> Right. What will happen when I add an annotation? I hope the original section numbering won't change right?
+
+> looks good. go ahead.
+
+Implemented independent hiding and generation controls under Reading layout. The worker uses local patterns and heading sequences.
+The reader and Contents share a display outline. Original heading IDs, quotation positions and export text remain independent.
+The annotation tests include a number that disappears from view and returns when the original display is restored.
+App Review remains on hold. The uploaded build 225 predates these changes. See specs/monoleaf.status.md and issue #162.

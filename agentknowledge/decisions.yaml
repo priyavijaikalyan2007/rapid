@@ -482,5 +482,17 @@
       "src/monoleaf/apple/Core/ShareInput.swift",
       "src/monoleaf/apple/Mobile/MobileReaderTabs.swift"
     ]
+  },
+  {
+    "id": "ADR-039",
+    "title": "Keep section numbering separate from annotation text",
+    "date": "2026-12-18",
+    "status": "Accepted",
+    "context": "The owner requires display-only numbering. The worker derives labels from the original outline. Hidden prefixes retain their text positions and generated labels stay outside selection. This preserves links and original headings during export.",
+    "files": [
+      "src/monoleaf/renderer/src/section-display.mjs",
+      "src/monoleaf/renderer/src/source-lines.mjs",
+      "src/monoleaf/apple/Core/SectionNumbering.swift"
+    ]
   }
 ]

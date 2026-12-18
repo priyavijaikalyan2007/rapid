@@ -15,7 +15,7 @@ import { numberSections } from './section-numbering.mjs';
 import { recordGeneratedMarker, generatedLine } from './generated-content.mjs';
 import { fileResolver, headingTargets, implicitTokens } from './implicit-links.mjs';
 import { boundedLabel } from './navigation-label.mjs';
-import { blockSelectionText } from './selection-text.mjs';
+import { blockSelectionText, inlineText } from './selection-text.mjs';
 import { tableGroups, tableCopyRows, tableColumns } from './table-groups.mjs';
 
 const escape = new MarkdownIt().utils.escapeHtml;
@@ -68,8 +68,15 @@ function mathPlugin(md)
     }
 }
 
-/** One authoritative parse resolves whole-document references before extracting independently renderable blocks. */
+/** Standalone callers receive the same default numbering as the interactive worker. */
 export function parseDocument(source, referenceOptions = {})
+{
+    const index = indexDocument(source, referenceOptions);
+    return { ...index, outline: numberSections(index) };
+}
+
+/** Keep the original titles so the worker can switch formats without parsing the document again. */
+export function indexDocument(source, referenceOptions = {})
 {
     const generated = { active: null, ranges: [] };
     const started = performance.now();
@@ -127,7 +134,6 @@ export function parseDocument(source, referenceOptions = {})
     md.block.parse(text, md, environment, tokens);
     const context = { outline: [], links: [], used: new Map(), headings: [], counts: {}, blocks: [], tables: new Map(),
         generatedRanges: generated.ranges, sourceBlocks: 0, generatedBlocks: 0 };
-    numberSections(tokens, generated.ranges);
     context.references = { ...referenceOptions,
         file: fileResolver(referenceOptions.linkPaths, referenceOptions.documentPath),
         sections: headingTargets(tokens, context, referenceOptions, uniqueID) };
@@ -254,8 +260,8 @@ function indexHeading(tokens, index, context, blockID)
     const level = Number(token.tag.slice(1));
     while (context.headings.at(-1)?.level >= level) { context.headings.pop(); }
     const parent = context.headings.at(-1)?.id || null;
-    context.outline.push({ id, title, level, kind: 'heading', parent, blockID,
-        sectionNumber: token.meta?.sectionNumber || '' });
+    const plainTitle = boundedLabel(inlineText(tokens[index + 1]));
+    context.outline.push({ id, title, level, ...(plainTitle !== title ? { plainTitle } : {}), kind: 'heading', parent, blockID });
     context.headings.push({ id, level, title });
     token.attrSet('id', id);
     return id;
@@ -329,7 +335,6 @@ function renderBlock(tokens, md, environment, context, { blockID, generated, tab
         generated: generated || !!unsupported,
         ...(table ? { tableKey: table.key, tableContinuation: table.part > 0, tableHeaderLength,
             displayLine: table.part ? line + 2 + table.rowStart : line } : {}),
-        sectionNumber: tokens.find(token => token.type === 'heading_open')?.meta?.sectionNumber || '',
         section: boundedLabel(context.headings.map(heading => heading.title).join(' › ')),
         endLine: tokens.reduce((end, token) => Math.max(end, token.map?.[1] || 0), 0),
         estimate: Math.min(12000, Math.max(48, Math.ceil(text.length / 90) * 26 + (html.includes('<table') ? 100 : 0))) });

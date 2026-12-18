@@ -161,9 +161,23 @@ struct ReaderInformation: Sendable
             scrolling. Choose paper size in Settings. Counts are estimates \
             and change with width and typography. Optional source line numbers mark block starts, with ranges on hover. \
             Preserve source line breaks keeps single source newlines visible. Both options are in Reading layout. \
-            Optional automatic section numbers appear in the document gutter and the Contents gutter.
-            The Markdown, heading text and links stay unchanged. A sole document title stays unnumbered, skipped heading levels compress, and existing authored
-            numbers are not repeated. Source-line labels are independent. Large objects stay on expanded sheets. Printed breaks can differ.
+            Large objects stay on expanded sheets. Printed breaks can differ.
+            """
+        ),
+        ReaderHelpTopic(
+            title: "Section numbering",
+            detail:
+            """
+            In Reading layout, hide existing numbers, show automatic section numbers, or enable both to replace them. \
+            The reader and Contents use the same scheme. A single leading title stays unnumbered. \
+            Skipped heading levels do not create extra numbers.
+
+            Standard detection recognizes common labels and checks sequences for ambiguous numbers. \
+            Conservative detection requires a matching sequence. Custom adds patterns such as [Part {n}]. \
+            Choose a preset or customize each level. Appendix and Annex headings can start a separate sequence.
+
+            Numbering only changes the display. The original Markdown, links and exported headings keep their text. \
+            If you highlight a number and hide it, restore existing numbers to see the highlight again.
             """
         ),
         ReaderHelpTopic(

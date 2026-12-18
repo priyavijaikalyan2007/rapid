@@ -30,6 +30,8 @@ body { margin: 0; padding: 28px 32px; background: Canvas; color: CanvasText; fon
     user-select: none;
 }
 .monoleaf-line-number > span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.monoleaf-inline-number { user-select: none; -webkit-user-select: none; overflow-wrap: anywhere; }
+.monoleaf-authored-number[hidden] { display: none; }
 .monoleaf-section-number { font-weight: 600; color: var(--palette-caption, CanvasText); }
 @media print { .monoleaf-line-number { display: none; } .monoleaf-line-numbers .monoleaf-block, .monoleaf-section-numbers .monoleaf-block { padding-left: 0; } }
 h1 { font-size: var(--h1, 30px); } h2 { font-size: var(--h2, 25px); } h3 { font-size: var(--h3, 21px); }

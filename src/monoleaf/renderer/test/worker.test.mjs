@@ -105,3 +105,29 @@ test('worker outline carries automatic section metadata independently of the ena
     assert.equal(index.outline[2].id, 'details');
     assert.equal(index.outline[2].parent, 'start');
 });
+
+test('live renumbering leaves original links, quotes and export blocks unchanged', async () =>
+{
+    const source = '# Book\n\n## 3.2.1 Security\n\nSee §3.2.1.\n\n## End';
+    const send = async data => { await self.onmessage({ data }); return messages.at(-1); };
+    const original = await send({ type: 'load', source, references: { implicitSectionLinks: true } });
+    const id = original.outline[1].id;
+    const range = { anchor: { index: 1, offset: 0 }, focus: { index: 1, offset: 14 } };
+    const change = await send({ type: 'sections', sections: { hide: true, levels: [{ style: 'A' }] }, revision: 1 });
+    assert.equal(change.outline[1].id, id);
+    assert.equal(change.outline[1].title, 'Security');
+    assert.equal(change.outline[1].sectionNumber, 'A');
+    assert.equal((await send({ type: 'selection', purpose: 'copy', range })).text, 'Security');
+    const selected = await send({ type: 'selection', purpose: 'anchors', range });
+    assert.equal(selected.anchors[0].start, 6);
+    assert.equal(selected.anchors[0].quote, 'Security');
+    assert.equal(selected.anchors[0].prefix, '3.2.1 ');
+    const exported = await send({ type: 'export-locations', exportID: 12, ids: [id] });
+    assert.equal(exported.blocks[0].text, '3.2.1 Security');
+    assert.equal(exported.blocks[0].section, 'Book › 3.2.1 Security');
+    const restored = await send({ type: 'sections', sections: { hide: false }, revision: 2 });
+    assert.equal(restored.outline[1].title, '3.2.1 Security');
+    assert.equal((await send({ type: 'selection', purpose: 'copy', range })).text, '3.2.1 Security');
+    const current = await send({ type: 'range', start: 2, end: 3 });
+    assert.ok(current.blocks[0].html.includes('#' + id));
+});

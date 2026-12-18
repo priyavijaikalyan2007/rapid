@@ -8,14 +8,28 @@
 // RELATES: specs/monoleaf.implementation.md
 // FLOW: Source -> indexed blocks -> visible content.
 
+import { numberSections } from './section-numbering.mjs';
 import { renderPreview } from './preview-renderer.mjs';
 import { resolveAnnotations } from './anchor-resolution.mjs';
-import { parseDocument, findBlocks } from './parser.mjs';
+import { indexDocument, findBlocks } from './parser.mjs';
 import { documentStamp } from './document-stamp.mjs';
 import { selectionResult } from './selection-text.mjs';
 import { printBudget } from './print-budget.mjs';
 import { tableClipboard } from './table-clipboard.mjs';
 let documentIndex;
+let hiddenStarts = new Map();
+
+// Keep original blocks, heading paths and inline locations independent of the displayed outline.
+function displayOutline(options)
+{
+    hiddenStarts = new Map();
+    const outline = numberSections(documentIndex, options);
+    for (const entry of outline)
+    {
+        if (entry.prefix) { hiddenStarts.set(entry.id, entry.prefix); }
+    }
+    return outline;
+}
 let annotationGeneration = 0;
 const anchorCache = new Map();
 self.onmessage = async ({ data }) =>
@@ -32,11 +46,17 @@ self.onmessage = async ({ data }) =>
         if (data.type === 'load')
         {
             const sourceHash = data.sourceHash || await documentStamp(data.source);
-            documentIndex = parseDocument(data.source, data.references);
+            documentIndex = indexDocument(data.source, data.references);
             documentIndex.sourceHash = sourceHash;
             annotationGeneration++; anchorCache.clear();
             const { blocks, tables, ...index } = documentIndex;
-            self.postMessage({ type: 'index', ...index, blocks: blocks.map(({ html, text, copyBreaks, artifactText, ...block }) => block) });
+            const outline = displayOutline(data.sections);
+            self.postMessage({ type: 'index', ...index, sectionRevision: data.sectionRevision, outline,
+                blocks: blocks.map(({ html, text, copyBreaks, artifactText, ...block }) => block) });
+        }
+        if (data.type === 'sections')
+        {
+            self.postMessage({ type: 'sections', outline: displayOutline(data.sections), revision: data.revision });
         }
         if (data.type === 'range')
         {
@@ -56,7 +76,7 @@ self.onmessage = async ({ data }) =>
         if (data.type === 'selection')
         {
             self.postMessage({ type: 'selection-result', selectionID: data.selectionID, purpose: data.purpose,
-                ...selectionResult(documentIndex.blocks, data.range, data.purpose) });
+                ...selectionResult(documentIndex.blocks, data.range, data.purpose, undefined, hiddenStarts) });
         }
         if (data.type === 'table-copy')
         {

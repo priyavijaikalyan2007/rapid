@@ -9,6 +9,45 @@ import Testing
 
 struct ReaderPreferencesPersistenceTests
 {
+    @Test func numberingMigratesAndRetainsTheCustomScheme() throws
+    {
+        let old = Data(#"{"showSectionNumbers":true}"#.utf8)
+        var reader = try JSONDecoder().decode(ReaderPreferences.self, from: old)
+        #expect(reader.showSectionNumbers)
+        #expect(!reader.sections.hide)
+        #expect(reader.sections.samples.prefix(3) == ["1", "1.1", "1.1.1"])
+        reader.sections.scheme = "Custom"
+        reader.sections.hide = true
+        reader.sections.inline = true
+        reader.sections.detection = "custom"
+        reader.sections.patterns = "[Part {n}]"
+        reader.sections.custom = [SectionLevel(style: "A"), SectionLevel(style: "I", parents: false, suffix: ".")]
+        reader.normalize()
+        let saved = try JSONEncoder().encode(reader)
+        let restored = try JSONDecoder().decode(ReaderPreferences.self, from: saved)
+        #expect(restored == reader)
+        #expect(restored.sections.samples.prefix(3) == ["A", "I.", "A.I.1"])
+        #expect(!restored.sections.hasInvalidPatterns)
+    }
+
+    @Test func numberingPresetsAndBounds() throws
+    {
+        var options = SectionNumbering()
+        let expected = ["1.1.1", "A.1.1", "I.1.1", "1.", "(i)", "A.I.1"]
+        for (scheme, sample) in zip(SectionNumbering.schemes, expected)
+        {
+            options.scheme = scheme
+            #expect(options.samples[2] == sample)
+        }
+        options.custom[0].style = "invalid"
+        options.custom[0].prefix = String(repeating: "X", count: 50)
+        options.patterns = "missing placeholder"
+        options.normalize()
+        #expect(options.custom[0].style == "1")
+        #expect(options.custom[0].prefix.count == 16)
+        #expect(options.hasInvalidPatterns)
+    }
+
     @Test func sourceLineNumbersSurviveReopeningDefaults() throws
     {
         let name = "monoleaf-settings-test-\(UUID())"

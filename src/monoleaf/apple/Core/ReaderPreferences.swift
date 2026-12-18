@@ -37,6 +37,7 @@ struct ReaderPreferences: Codable, Equatable, Sendable
     var preserveLineBreaks = false
     var showLineNumbers = false
     var showSectionNumbers = false
+    var sections = SectionNumbering()
     var autoReload = true
     var implicitFileLinks = false
     var implicitSectionLinks = false
@@ -52,7 +53,7 @@ struct ReaderPreferences: Codable, Equatable, Sendable
         case fontFamily, headingFontFamily, codeFontFamily, tableFontFamily, captionFontFamily
         case exportCleanup, exportBorderWidth, exportOptions, exportDestination
         case paperSize, layoutMode, palette, tableAppearance, characterSpacing, inspectorAppearance
-        case preserveLineBreaks, showLineNumbers, showSectionNumbers, autoReload
+        case preserveLineBreaks, showLineNumbers, showSectionNumbers, sections, autoReload
         case implicitFileLinks, implicitSectionLinks
         case bodySize, headingSizes, codeSize, tableSize, captionSize, lineHeight, pageWidth, columnBanding
     }
@@ -83,6 +84,7 @@ struct ReaderPreferences: Codable, Equatable, Sendable
         preserveLineBreaks = try values.decodeIfPresent(Bool.self, forKey: .preserveLineBreaks) ?? false
         showLineNumbers = try values.decodeIfPresent(Bool.self, forKey: .showLineNumbers) ?? false
         showSectionNumbers = try values.decodeIfPresent(Bool.self, forKey: .showSectionNumbers) ?? false
+        sections = (try? values.decode(SectionNumbering.self, forKey: .sections)) ?? SectionNumbering()
         autoReload = try values.decodeIfPresent(Bool.self, forKey: .autoReload) ?? true
         implicitFileLinks = try values.decodeIfPresent(Bool.self, forKey: .implicitFileLinks) ?? false
         implicitSectionLinks = try values.decodeIfPresent(Bool.self, forKey: .implicitSectionLinks) ?? false
@@ -102,6 +104,7 @@ struct ReaderPreferences: Codable, Equatable, Sendable
     {
         exportBorderWidth = Self.bound(exportBorderWidth, 0 ... 6, fallback: 1)
         palette.normalize()
+        sections.normalize()
         tableAppearance.normalize()
         inspectorAppearance.normalize()
         characterSpacing = Self.bound(characterSpacing, -0.05 ... 0.25, fallback: 0)

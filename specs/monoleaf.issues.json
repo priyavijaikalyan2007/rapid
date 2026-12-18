@@ -1393,5 +1393,14 @@
     "url": "https://github.com/priyavijaikalyan2007/rapid/issues/161",
     "progress": "closed: website deployed and live-verified, editable launch drafts complete",
     "evidence": "specs/monoleaf.publication110.json"
+  },
+  "heading_display": {
+    "number": 162,
+    "id": 7082870830,
+    "parent": 2,
+    "category": "enhancement",
+    "url": "https://github.com/priyavijaikalyan2007/rapid/issues/162",
+    "progress": "Implemented and verified on Mac and both mobile simulators. Physical release checks remain separate.",
+    "evidence": "specs/monoleaf.status.md"
   }
 }

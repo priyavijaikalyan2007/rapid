@@ -75,7 +75,7 @@ function quoteAnchor(block, start, end)
 }
 
 /** Fail atomically at the explicit clipboard/annotation budgets. Never copy a truncated selection. */
-export function selectionResult(blocks, range, mode, byteLimit = 128 * 1024 * 1024)
+export function selectionResult(blocks, range, mode, byteLimit = 128 * 1024 * 1024, hiddenStarts)
 {
     if (!range?.anchor || !range?.focus) { return { error: 'Select document text first.' }; }
     const [first, last] = orderedSelection(range);
@@ -89,7 +89,9 @@ export function selectionResult(blocks, range, mode, byteLimit = 128 * 1024 * 10
     for (let index = first.index; index <= last.index; index++)
     {
         const block = blocks[index];
-        const start = index === first.index ? Math.min(first.offset, block.text.length) : 0;
+        const prefix = hiddenStarts?.get(block.id);
+        const minimum = prefix && block.text.startsWith(prefix) ? prefix.length : 0;
+        const start = Math.max(minimum, index === first.index ? Math.min(first.offset, block.text.length) : 0);
         const end = index === last.index ? Math.min(last.offset, block.text.length) : block.text.length;
         if (mode === 'copy')
         {

@@ -39,7 +39,12 @@ globalThis.Worker = class {
     terminate() {}
 };
 await import('../src/host.mjs');
-after(() => dom.window.close());
+after(() =>
+{
+    // Cancel pending selection and position callbacks before jsdom releases the document.
+    window.Monoleaf.command({ type: 'clear', epoch: 'test-cleanup' });
+    dom.window.close();
+});
 
 test('paged viewing scales the complete canonical paper instead of shrinking its text column', async () => {
     const originalWidth = window.innerWidth;
@@ -906,4 +911,30 @@ test('rendered previews reject stale replies, sanitize HTML, resolve nested link
     assert.equal(links[0].title, 'Open next');
     worker.onmessage({ data: { type: 'preview-rendered', href: 'next.md', previewID: current, html: '<h1>Late</h1>' } });
     assert.equal(content.querySelector('h1').textContent, 'Heading');
+});
+
+test('changing numbering refreshes the reader and Contents without reloading or accepting stale labels', async () =>
+{
+    window.Monoleaf.command({ type: 'preferences', value: {} });
+    window.Monoleaf.command({ type: 'load', epoch: 'new-labels' });
+    await new Promise(resolve => setTimeout(resolve, 20));
+    const worker = workers.at(-1);
+    const entry = { id: '3-name', kind: 'heading', blockID: 'block-0', title: '3. Name' };
+    const blocks = [{ ...entry, html: '<h2 id="3-name">3. Name</h2>', estimate: 80 }];
+    worker.onmessage({ data: { type: 'index', outline: [entry], links: [], blocks } });
+    const mount = () => worker.onmessage({ data: { type: 'range', start: 0, request: worker.sent.at(-1).request, blocks } });
+    mount();
+    const options = { sections: { hide: true, inline: true }, showSectionNumbers: true };
+    window.Monoleaf.command({ type: 'preferences', value: options });
+    const { revision } = worker.sent.findLast(request => request.type === 'sections');
+    const outline = [{ ...entry, title: 'Name', prefix: '3. ', sectionNumber: 'B' }];
+    worker.onmessage({ data: { type: 'sections', revision, outline } });
+    worker.onmessage({ data: { type: 'sections', revision: revision - 1, outline: [entry] } });
+    mount();
+    assert.equal(messages.findLast(message => message.type === 'sections').outline[0].title, 'Name');
+    assert.equal(document.querySelector('.monoleaf-inline-number').textContent, 'B ');
+    assert.equal(document.querySelector('h2 [hidden]').textContent, '3. ');
+    assert.equal(document.getElementById('3-name').lastChild.data, 'Name');
+    assert.equal(worker.sent.filter(message => message.type === 'load').length, 1);
+    window.Monoleaf.command({ type: 'preferences', value: {} });
 });

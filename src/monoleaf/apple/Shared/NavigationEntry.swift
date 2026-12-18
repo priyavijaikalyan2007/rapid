@@ -20,6 +20,7 @@ struct NavigationEntry: Identifiable, Decodable
     var parent: String?
     var blockID: String
     var sectionNumber: String?
+    var displayLabel: String?
 
     /// The renderer omits automatic labels for document titles and authored numeric prefixes.
     var sectionLabel: String?
@@ -29,7 +30,7 @@ struct NavigationEntry: Identifiable, Decodable
         {
             return nil
         }
-        return "§ " + sectionNumber
+        return displayLabel ?? ("§ " + sectionNumber)
     }
 
     /// A bounded monospace sample gives every native row the same column without measuring every row.

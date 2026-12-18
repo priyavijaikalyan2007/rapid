@@ -28,6 +28,15 @@ struct InlineExportTests
         ReadingNotes(annotations: annotations, text: text, sourceHash: DocumentStamp.make(source))
     }
 
+    @Test func inlineExportPreservesAuthoredHeadingAndHiddenNumberQuote() throws
+    {
+        let source = "# Book\n\n## 3.2.1 Security Architecture\n\nText.\n"
+        let record = annotation("3.2.1", line: 3)
+        let result = try InlineAnnotationExporter.render(source: source, notes: notes(source, annotations: [record]))
+        #expect(result.hasPrefix("# Book\n\n## 3.2.1 Security Architecture\n"))
+        #expect(try GeneratedReadingSections.clean(result).text == source)
+    }
+
     @Test func inlineAnnotationsFollowTheirSourceBlocksAndNotesRemainAtTheEnd() throws
     {
         let mark = annotation("First source.", line: 3)

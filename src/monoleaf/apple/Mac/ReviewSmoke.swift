@@ -186,12 +186,22 @@ import WebKit
         report["headingQuote"] = annotation.anchors.map(\.quote).joined(separator: "\n")
         report["anchorCount"] = annotation.anchors.count
         report["sourceUnchanged"] = try Data(contentsOf: source) == original
-        trace("annotation export")
+        trace("annotation export with replacement numbers")
+        let saved = session.preferences
+        try await replaceNumbers(session, view: view)
         let notes = try await session.readingNotesForExport()
         let exported = try AnnotationExporter.render(source: String(decoding: original, as: UTF8.self), notes: notes)
+        session.preferences = saved
+        try await waitFor(
+            "document.getElementById('3-three-forms')?.querySelector('mark')?.textContent === '3. Three forms'",
+            view: view
+        )
+        report["originalNumberAfterReplacement"] = exported.contains("## 3. Three forms") &&
+            notes.annotations.first?.anchors.first?.quote == "3. Three forms" && session.documentEpoch == initialEpoch
         report["exportSourceHash"] = notes.sourceHash == DocumentStamp.make(String(decoding: original, as: UTF8.self))
         report["exportSectionAndLine"] = exported.contains("**Source lines:** 8") && exported.contains("Three forms")
-        report["passed"] = accessible && gutter && checksPass(report, typography: false) && checksPass(before) &&
+        report["passed"] = accessible && gutter && report["originalNumberAfterReplacement"] as? Bool == true &&
+            checksPass(report, typography: false) && checksPass(before) &&
             annotation
             .anchors
             .count == 1 &&
@@ -302,6 +312,36 @@ import WebKit
         session.command(["type": "jump", "id": "3-three-forms"])
         try await waitFor("!!document.getElementById('3-three-forms')", view: view)
         return both && independent && contents
+    }
+
+    /// Exercise live replacement, including a highlight that crosses the hidden prefix.
+    private static func replaceNumbers(_ session: ReaderSession, view: WKWebView) async throws
+    {
+        var preferences = session.preferences
+        preferences.showSectionNumbers = true
+        preferences.sections.hide = true
+        preferences.sections.inline = true
+        preferences.sections.scheme = "Mixed hierarchy"
+        session.preferences = preferences
+        try await waitFor(
+            """
+            (() => {
+                const heading = document.getElementById('3-three-forms');
+                return heading?.innerText.trim() === 'A Three forms' &&
+                    heading.querySelector('[hidden] mark')?.textContent === '3. ' &&
+                    heading.querySelector(':scope > mark')?.textContent === 'Three forms';
+            })()
+            """,
+            view: view
+        )
+        guard let heading = session.outline.first(where: {
+                  $0.id == "3-three-forms"
+              }),
+              heading.title == "Three forms", heading.sectionNumber == "A"
+        else
+        {
+            throw ReaderFailure.unavailable
+        }
     }
 
     private static func trace(_ stage: String)

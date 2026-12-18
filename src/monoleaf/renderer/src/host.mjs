@@ -21,7 +21,7 @@ import { paperGeometry, layoutBlocks, pageAt, reconcileViewport, updateViewportS
 import { enhanceContent, refreshImages } from './rich-content.mjs';
 import { applyPalette } from './palette.mjs';
 import { applyTableAppearance, applyCharacterSpacing } from './table-appearance.mjs';
-import { decorateSourceLine, decorateSectionNumber } from './source-lines.mjs';
+import { decorateSourceLine, decorateHeadings } from './source-lines.mjs';
 import { createDocumentSelection } from './selection-controller.mjs';
 import { createSelectionActions } from './selection-actions.mjs';
 
@@ -34,6 +34,8 @@ let metadata = [];
 let knownBlockIDs = new Set();
 let sourceLines = 0;
 let sectionDigits = 0;
+let sectionEntries = new Map();
+let sectionRevision = 0;
 let indexed = false;
 let indexMilliseconds = 0;
 let indexSourceBytes = 0;
@@ -268,7 +270,10 @@ function makeBlock(block, index)
     else { element.innerHTML = sanitizeDocument(window, block.html); }
     if (preferences.showLineNumbers)
     { decorateSourceLine(document, element, { ...block, line: block.displayLine ?? block.line }, sourceLines); }
-    if (preferences.showSectionNumbers) { decorateSectionNumber(document, element, block); }
+    if ((preferences.showSectionNumbers || preferences.sections?.hide) && block.html.includes('<h'))
+    {
+        decorateHeadings(document, element, sectionEntries, preferences.showSectionNumbers, preferences.sections?.inline);
+    }
     return element;
 }
 
@@ -442,7 +447,21 @@ async function load(command)
     const source = await response.text();
     if (sequence !== loadSequence) { return; }
     worker.postMessage({ type: 'load', source, sourceHash: response.headers?.get('X-Monoleaf-Source-Hash') || undefined,
-        references: command.references || {} });
+        references: command.references || {}, sections: preferences.sections, sectionRevision });
+}
+
+function setOutline(entries)
+{
+    outline = entries;
+    sectionEntries = new Map();
+    sectionDigits = 0;
+    for (const entry of entries)
+    {
+        if (entry.kind !== 'heading') { continue; }
+        sectionEntries.set(entry.id, entry);
+        sectionDigits = Math.max(sectionDigits, (entry.displayLabel ?? entry.sectionNumber)?.length || 0);
+    }
+    configureGutter();
 }
 
 function onWorker(data, initial)
@@ -465,6 +484,12 @@ function onWorker(data, initial)
     }
     if (data.type === 'selection-result') { documentSelection.receive(data); }
     if (data.type === 'export-locations') { finishExport(data); }
+    if (data.type === 'sections' && data.revision === sectionRevision)
+    {
+        setOutline(data.outline);
+        emit('sections', { outline });
+        configureLayout();
+    }
     if (data.type === 'index')
     {
         metadata = data.blocks;
@@ -474,9 +499,9 @@ function onWorker(data, initial)
         if (annotations.length) { requestAnnotationResolution(); }
         knownBlockIDs = new Set(metadata.filter(block => !block.generated).flatMap(block => [block.id, block.blockID]));
         sourceLines = data.sourceLines || 0;
-        sectionDigits = metadata.reduce((width, block) => Math.max(width, block.sectionNumber?.length || 0), 0);
-        configureGutter();
-        outline = data.outline;
+        setOutline(data.outline);
+        if (data.sectionRevision !== undefined && data.sectionRevision !== sectionRevision)
+        { refreshSections(); }
         heights = metadata.map(block => block.estimate);
         rebuildOffsets();
         emit('index', { outline, links: data.links, duration: data.duration, sourceBytes: data.sourceBytes, blocks: metadata.length });
@@ -508,9 +533,24 @@ function nextMatch(direction)
     jump(metadata[matches[matchIndex]].id);
 }
 
+function refreshSections()
+{
+    worker?.postMessage({ type: 'sections', revision: sectionRevision, sections: preferences.sections });
+}
+
 function applyPreferences(value)
 {
+    const sectionKey = options => JSON.stringify(options, [
+        'hide', 'detection', 'patterns', 'levels', 'style', 'prefix', 'suffix', 'separator', 'parents',
+        'appendix', 'appendixPrefix', 'inline', 'sectionSign', 'automatic'
+    ]);
+    const changed = sectionKey(preferences.sections) !== sectionKey(value?.sections);
     preferences = value || {};
+    if (changed)
+    {
+        sectionRevision++;
+        if (indexed) { refreshSections(); }
+    }
     linkPreview.configure(preferences.linkPreview);
     const style = document.documentElement.style;
     style.setProperty('--reader-font', cssFontFamily(preferences.fontFamily));
@@ -531,7 +571,7 @@ function applyPreferences(value)
     document.body.classList.toggle('monoleaf-column-banding', !!preferences.columnBanding);
     document.body.classList.toggle('monoleaf-preserve-breaks', !!preferences.preserveLineBreaks);
     document.body.classList.toggle('monoleaf-line-numbers', !!preferences.showLineNumbers);
-    document.body.classList.toggle('monoleaf-section-numbers', !!preferences.showSectionNumbers);
+    document.body.classList.toggle('monoleaf-section-numbers', !!preferences.showSectionNumbers && !preferences.sections?.inline);
     configureGutter();
     applyReaderPalette();
     configureLayout();
@@ -541,7 +581,7 @@ function applyPreferences(value)
 function configureGutter()
 {
     const lines = preferences.showLineNumbers ? Math.max(2, String(sourceLines).length) : 0;
-    const sections = preferences.showSectionNumbers ? sectionDigits + 2 : 0;
+    const sections = preferences.showSectionNumbers && !preferences.sections?.inline ? sectionDigits + 2 : 0;
     document.documentElement.style.setProperty('--gutter-digits', String(Math.min(48, Math.max(2, lines, sections))));
 }
 
@@ -705,7 +745,7 @@ function clearDocument(command)
     loadSequence++; request++;
     worker?.terminate(); worker = null;
     epoch = command.epoch; renderedEpoch = epoch;
-    metadata = []; knownBlockIDs = new Set(); sourceLines = 0; heights = []; outline = []; annotations = []; matches = [];
+    metadata = []; knownBlockIDs = new Set(); sourceLines = 0; heights = []; setOutline([]); annotations = []; matches = [];
     indexed = false; indexMilliseconds = 0; indexSourceBytes = 0;
     cancelPendingAnchor(); readingAnchor = null; pendingAnnotation = null; activeRange = '';
     printing = false; printID = 0; printBlocks = []; printAnchor = null;

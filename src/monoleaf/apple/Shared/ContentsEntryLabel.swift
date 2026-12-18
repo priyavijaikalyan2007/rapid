@@ -10,6 +10,7 @@ struct ContentsEntryLabel: View
 {
     let entry: NavigationEntry
     let gutterSample: String
+    let inline: Bool
 
     var body: some View
     {
@@ -26,7 +27,7 @@ struct ContentsEntryLabel: View
                     .foregroundStyle(.secondary)
                     .accessibilityHidden(true)
             }
-            Text(entry.title)
+            Text(inline && entry.sectionLabel != nil ? (entry.sectionLabel ?? "") + " " + entry.title : entry.title)
                 .padding(.leading, CGFloat(max(0, entry.level - 1) * 10))
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .fixedSize(horizontal: false, vertical: true)

@@ -411,7 +411,7 @@
     "name": "NavigationEntry",
     "table": null,
     "file": "src/monoleaf/apple/Shared/NavigationEntry.swift",
-    "description": "Decoded heading/artifact outline entry with stable ID, title, hierarchy and jump block. Optional sectionNumber uses existing renderer metadata and stays compatible with older index payloads. Only automatic heading labels appear in the aligned Contents gutter.",
+    "description": "Heading or artifact with a stable ID, display title, hierarchy and jump block. The optional displayLabel and sectionNumber fields support both inline and gutter labels.",
     "related": [
       "MonoleafSectionGutter",
       "MonoleafRenderer"
@@ -424,6 +424,16 @@
     "description": "One validated HTTPS Markdown address or UTF-8 file copy. The extension obtains the bytes before the provider releases them and saves only after confirmation.",
     "related": [
       "MonoleafMobileSharing"
+    ]
+  },
+  {
+    "name": "SectionNumbering",
+    "table": null,
+    "file": "src/monoleaf/apple/Core/SectionNumbering.swift",
+    "description": "Saved reader settings for number detection, placement, six custom levels, preset choice and appendix formatting. The preview and renderer share the same level definitions.",
+    "related": [
+      "ReaderPreferences",
+      "MonoleafHeadingDisplay"
     ]
   }
 ]

@@ -145,9 +145,37 @@ Previews do not load images or run diagrams. Image descriptions and diagram sour
 Link previews close when the pointer leaves both the link and the preview controls.
 Settings lists installed monospaced fonts first, then other font families. Saved font choices remain available.
 
-The automatic section-number option in Settings > Reading layout controls both the document and Contents gutters.
-Contents keeps section labels in a separate aligned column while titles wrap. Titles and object rows stay unnumbered.
-Authored numbering and jump targets remain unchanged.
+## Section numbering
+
+Open Settings > Reading layout. The reader and Contents share two independent settings.
+
+| Hide existing section numbers | Show automatic section numbers | Result |
+| --- | --- | --- |
+| Off | Off | Keep the original headings. |
+| On | Off | Hide recognized numbers. |
+| Off | On | Add numbers to headings without recognized numbers. |
+| On | On | Replace recognized numbers and number the remaining sections. |
+
+A single leading H1 is the document title. It stays unnumbered. With several H1 headings, each starts a section.
+Skipped levels do not introduce extra counters. Code blocks, lists without headings and generated notes do not count.
+
+Standard detection recognizes labels such as `IV.`, `(a)`, `§ 4.1` and `Chapter 05:`.
+A bare number such as `1` or `3.14` needs a matching sequence. Conservative detection requires a sequence for all labels.
+Custom adds literal patterns to Standard. Put one pattern on each line. Use `{n}` once for a number, letter or dotted sequence.
+For example, `[Part {n}]` matches `[Part 2.4] Details`. Detection runs on the device without a model.
+Ambiguous headings can remain visible. Turn off hiding to inspect the original text.
+
+Choose Decimal, Alphabetic, Roman, Traditional outline, Legal outline, Mixed hierarchy or Custom.
+For Custom, choose a level and set its format, prefix, suffix and parent separator. Turn off parent numbers for independent labels.
+For example, Mixed hierarchy starts with `A`, `A.I` and `A.I.1`. The preview shows the first number at each level.
+Roman numbers above 3,999 use decimal digits. Choose Gutter or Inline for placement.
+
+Headings such as `Appendix: Logs`, `Annex — Tables` and children of `Appendices` can start an independent sequence.
+Set the appendix prefix and format, or choose Use section scheme to disable special handling.
+
+Display changes leave the Markdown, heading links and annotation positions intact.
+If a highlight covers a hidden number, turn off hiding to see it again. Generated numbers cannot become highlights.
+An annotated copy and explicit Mac exports keep the original section numbers. Mobile exports leave the original file intact.
 
 ## Implementation
 

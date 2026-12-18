@@ -474,6 +474,7 @@ final class ReaderSession: ObservableObject
         case "ready": rendererReady = true
             loadRenderer()
         case "index": indexed(message)
+        case "sections": updateOutline(message)
         case "visible": isLoading = false
             smokeRendered?()
         case "pages":
@@ -520,16 +521,25 @@ final class ReaderSession: ObservableObject
         }
     }
 
+    private func updateOutline(_ data: [String: Any])
+    {
+        guard let entries = data["outline"], let encoded = try? JSONSerialization.data(withJSONObject: entries)
+        else
+        {
+            return
+        }
+        outline = (try? JSONDecoder().decode([NavigationEntry].self, from: encoded)) ?? []
+    }
+
     private func indexed(_ data: [String: Any])
     {
-        guard let rawOutline = data["outline"], let rawLinks = data["links"],
-              let a = try? JSONSerialization.data(withJSONObject: rawOutline),
+        guard let rawLinks = data["links"],
               let b = try? JSONSerialization.data(withJSONObject: rawLinks)
         else
         {
             return
         }
-        outline = (try? JSONDecoder().decode([NavigationEntry].self, from: a)) ?? []
+        updateOutline(data)
         links = (try? JSONDecoder().decode([DocumentLink].self, from: b)) ?? []
         sendAnnotations()
         message = "\(data["blocks"] as? Int ?? 0) blocks · \(Int(data["duration"] as? Double ?? 0)) ms to index"

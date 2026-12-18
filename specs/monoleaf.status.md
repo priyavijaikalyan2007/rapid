@@ -10,7 +10,29 @@ Created: 2026
 
 # Monoleaf status
 
-Updated on 17 December 2026.
+Updated on 18 December 2026.
+
+## Display-only section numbering — 18 December 2026
+
+Issue #162 adds independent controls to hide existing numbers and generate new numbers in Reading layout.
+The reader and Contents use the same local rules. The worker checks heading sequences and explicit prefixes.
+Custom detection accepts literal patterns such as [Part {n}]. Some ambiguous headings retain their original text.
+Six presets and a custom scheme cover six heading levels. Appendices can use a separate counter.
+Generated labels stay outside quotation text. Hidden prefixes retain their original positions for highlight recovery.
+
+Monoleaf passed 280 Swift tests and 214 renderer tests. All four unsigned build destinations passed.
+The Mac WebKit review test replaced the highlighted heading 3. Three forms with A Three forms.
+The export retained the original heading, quotation and section path. The source hash and bytes remained unchanged.
+The test restored the original highlight without reopening the document.
+
+On the first simulator run, three of six checks could not find switches after the form changed.
+Placing both switches above their dependent controls kept them visible. All six checks passed on the rerun.
+Each simulator tested mixed numbering, Contents navigation and persistence across launches.
+A renderer test left a delayed selection callback after teardown. The test now clears the document before disposal.
+
+These checks used a local Mac build and iPhone and iPad simulators. Physical device testing for this feature remains open.
+The earlier physical sharing checks and uploaded build 225 predate numbering changes. App Review remains on hold.
+No new archive, upload, submission or release occurred.
 
 ## Signed mobile candidate 225 — 17 December 2026
 

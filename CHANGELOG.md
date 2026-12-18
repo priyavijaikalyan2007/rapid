@@ -10,6 +10,13 @@ Created: 2026
 
 # Changelog
 
+## 18 December 2026
+
+### Added
+
+- Hide or replace section numbers in Monoleaf on Mac, iPhone and iPad without changing the original Markdown.
+- Choose a numbering preset or customize all six levels and appendix labels in Reading layout.
+
 ## 16 December 2026
 
 ### Changed

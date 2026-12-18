@@ -5,7 +5,8 @@
 // PURPOSE: Keep UTF-16 endpoints when a bounded viewport replaces their DOM nodes.
 import { orderedSelection } from './selection-text.mjs';
 
-const excluded = '.monoleaf-artifact-actions, .monoleaf-line-number, .monoleaf-page-label, [data-math], [data-mermaid], svg, script, style';
+const excluded = '.monoleaf-artifact-actions, .monoleaf-line-number, .monoleaf-inline-number, ' +
+    '.monoleaf-page-label, [data-math], [data-mermaid], svg, script, style';
 const structural = 'section, table, thead, tbody, tfoot, tr, ul, ol, li, blockquote, div';
 
 export function readableNodes(window, root)

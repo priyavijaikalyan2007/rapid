@@ -29,6 +29,16 @@ extension ReaderSession
     func rendererPreferences() -> [String: Any]
     {
         var value = dictionary(preferences)
+        let sections = preferences.sections
+        var options = dictionary(sections)
+        options.removeValue(forKey: "custom")
+        options["levels"] = sections.levels.map
+        {
+            dictionary($0)
+        }
+        options["automatic"] = preferences.showSectionNumbers
+        options["sectionSign"] = sections.scheme == "Decimal"
+        value["sections"] = options
         value["linkPreview"] = dictionary(previewSettings.preferences)
         value["palettes"] = [
             "light": preferences.palette.resolve(dark: false),

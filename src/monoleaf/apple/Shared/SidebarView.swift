@@ -123,8 +123,9 @@ struct SidebarView: View
                 label: {
                     ContentsEntryLabel(
                         entry: entry,
-                        gutterSample: session.preferences.showSectionNumbers
-                            ? session.outlineGutterSample : ""
+                        gutterSample: session.preferences.showSectionNumbers && !session.preferences.sections.inline
+                            ? session.outlineGutterSample : "",
+                        inline: session.preferences.showSectionNumbers && session.preferences.sections.inline
                     )
                 }
                 .buttonStyle(.plain)

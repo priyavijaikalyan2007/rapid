@@ -5,33 +5,20 @@
 // Created: 2026
 // COMPONENT: Display-only section hierarchy
 // PURPOSE: Number original headings once without modifying their source, text or anchor IDs.
-import { generatedLine } from './generated-content.mjs';
-import { sectionNumber as authoredNumber } from './implicit-links.mjs';
+import { sectionOutline } from './section-display.mjs';
 
-/** A sole leading H1 is the document title. Skipped levels compress to the actual heading hierarchy. */
-export function numberSections(tokens, ranges)
+/** Only the display metadata changes. Source paths and original outline entries stay intact. */
+export function numberSections(index, options)
 {
-    const headings = tokens.flatMap((token, index) => token.type === 'heading_open' &&
-        !generatedLine(token.map?.[0] || 0, ranges) ? [{ token, index }] : []);
-    const title = headings[0]?.token.tag === 'h1' && headings.filter(item => item.token.tag === 'h1').length === 1 ?
-        headings[0].token : null;
-    const trail = [];
-    for (const { token, index } of headings)
+    const outline = sectionOutline(index.outline, options);
+    const byBlock = new Map();
+    for (const entry of outline)
     {
-        if (token === title) { continue; }
-        const explicit = authoredNumber(tokens[index + 1]?.content || '');
-        const numbers = nextNumber(trail, Number(token.tag.slice(1)), explicit);
-        token.meta = { ...token.meta, sectionNumber: explicit ? '' : numbers.join('.') };
+        if (entry.kind === 'heading') { byBlock.set(entry.blockID, entry.sectionNumber); }
     }
-}
-
-function nextNumber(trail, level, explicit)
-{
-    let previous;
-    while (trail.at(-1)?.level >= level) { previous = trail.pop(); }
-    let numbers = [...(trail.at(-1)?.numbers || []), (previous?.numbers.at(-1) || 0) + 1];
-    const authored = explicit?.split('.').map(Number);
-    if (authored?.every(value => Number.isSafeInteger(value) && value >= 0)) { numbers = authored; }
-    trail.push({ level, numbers });
-    return numbers;
+    for (const block of index.blocks)
+    {
+        block.sectionNumber = byBlock.get(block.blockID) || '';
+    }
+    return outline;
 }
