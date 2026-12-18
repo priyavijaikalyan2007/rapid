@@ -30,7 +30,15 @@ Placing both switches above their dependent controls kept them visible. All six 
 Each simulator tested mixed numbering, Contents navigation and persistence across launches.
 A renderer test left a delayed selection callback after teardown. The test now clears the document before disposal.
 
-These checks used a local Mac build and iPhone and iPad simulators. Physical device testing for this feature remains open.
+The physical iPad Air ran the three numbering checks in signed Monoleaf QA 1.1.1 build 231.
+The test copy used source 79681ef and separate app, extension and App Group identifiers.
+The renderer stamp included the dirty flag from an unrelated local Mac test scheme. The renderer sources matched the commit.
+The first build could not find the license in the temporary project. Using the normal renderer path fixed the build.
+The first automation session timed out before testing. After retry, mixed numbering and persistence passed.
+The navigation test timed out waiting for the sample heading. The unchanged suite then passed all three tests in 192 seconds.
+Contents displayed C for 9. Authored and A.I for Details. The title stayed unnumbered.
+The iPad check used a synthetic document. The original-number export check ran on Mac.
+Physical iPhone numbering checks remain open.
 The earlier physical sharing checks and uploaded build 225 predate numbering changes. App Review remains on hold.
 No new archive, upload, submission or release occurred.
 

@@ -2386,3 +2386,11 @@ Implemented independent hiding and generation controls under Reading layout. The
 The reader and Contents share a display outline. Original heading IDs, quotation positions and export text remain independent.
 The annotation tests include a number that disappears from view and returns when the original display is restored.
 App Review remains on hold. The uploaded build 225 predates these changes. See specs/monoleaf.status.md and issue #162.
+
+## 18 December 2026 — Verify numbering on the physical iPad
+
+> well ipad is connected and unlocked
+
+Monoleaf QA build 231 ran on the iPad Air. Mixed numbering and persistence across relaunch passed.
+The first navigation check timed out waiting for the sample heading. The unchanged test passed on retry.
+The App Store version and the submission hold remain unchanged.
