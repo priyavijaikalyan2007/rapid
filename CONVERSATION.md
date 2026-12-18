@@ -2414,3 +2414,11 @@ The App Store version and the submission hold remain unchanged.
 Inline is now the default placement. Generated numbers use the heading style in the reader.
 The optional gutter aligns section numbers to the left. The preview and Contents share the same layout.
 Saved placement choices and source line alignment stay intact. See issue #163 and specs/monoleaf.status.md.
+
+## 18 December 2026 — Retry placement checks on the physical iPad
+
+> try ipad again
+
+Monoleaf QA build 232 ran on the iPad Air. The first run passed the placement and preview check.
+All three checks passed together on retry, including Contents navigation and replacement numbering.
+Physical iPhone checks remain open under #164.

@@ -1418,7 +1418,7 @@
     "parent": 162,
     "category": "task",
     "url": "https://github.com/priyavijaikalyan2007/rapid/issues/164",
-    "progress": "Open. The iPad timed out before automation started. Physical iPhone checks are pending.",
+    "progress": "Monoleaf QA build 232 passed the iPad Air checks for inline numbering, Contents navigation, preview and saved placement. Physical iPhone checks remain open.",
     "evidence": "specs/monoleaf.status.md"
   }
 }

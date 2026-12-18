@@ -32,7 +32,13 @@ The repository and source style checks passed. One repository Python test was sk
 
 The separate physical iPad QA project initially lacked a link to the generated renderer.
 After correcting the link, Xcode timed out twice while enabling UI automation. Neither attempt started a test.
-Physical placement checks remain open under #164. The earlier iPad results below cover the prior layout.
+The owner requested another run on the iPad Air. Monoleaf QA 1.1.1 build 232 used the placement changes from 9efd309.
+The separate QA app used a sample document. The renderer stamp included the unrelated local test scheme edit.
+The first run timed out opening the sample. Xcode then lost the switch position during orientation changes.
+The default placement, saved Gutter choice and preview test passed on that run.
+The unchanged retry passed all three tests together in 240.615 seconds. The physical iPhone check remains open under #164.
+The iPad captures show inline A, A.I and A.I.1 in the heading styles. Decimal labels share a left edge in each gutter.
+In the reader, gutter labels sit slightly above the heading text. Xcode clipped the right side of the landscape captures.
 App Review remains on hold. The uploaded build 225 predates these changes.
 
 ## Display-only section numbering — 18 December 2026
