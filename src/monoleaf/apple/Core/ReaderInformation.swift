@@ -170,7 +170,8 @@ struct ReaderInformation: Sendable
             """
             In Reading layout, hide existing numbers, show automatic section numbers, or enable both to replace them. \
             The reader and Contents use the same scheme. A single leading title stays unnumbered. \
-            Skipped heading levels do not create extra numbers.
+            Skipped heading levels do not create extra numbers. Inline numbers use the heading style by default. \
+            Choose Gutter to align numbers along the left edge. The preview shows the selected placement.
 
             Standard detection recognizes common labels and checks sequences for ambiguous numbers. \
             Conservative detection requires a matching sequence. Custom adds patterns such as [Part {n}]. \

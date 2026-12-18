@@ -83,9 +83,10 @@ struct SectionNumberingSettings: View
         .accessibilityIdentifier("section-scheme")
         Picker("Placement", selection: $settings.inline)
         {
-            Text("Gutter").tag(false)
             Text("Inline").tag(true)
+            Text("Gutter").tag(false)
         }
+        .accessibilityIdentifier("section-placement")
         Text("A single leading level-one heading stays unnumbered. The first section below it starts at level 1.")
             .font(.caption).foregroundStyle(.secondary)
     }
@@ -159,16 +160,26 @@ struct SectionNumberingSettings: View
     {
         Section("Numbering preview")
         {
-            let samples = settings.samples
-            ForEach(samples.indices, id: \.self)
+            let numbers = previewNumbers
+            let width = numbers.map(\.count).max() ?? 0
+            let gutter = settings.inline ? "" : NavigationEntry.gutterSample(length: width)
+            ForEach(numbers.indices, id: \.self)
             { index in
-                Text("\(samples[index])  Level \(index + 1)")
-                    .padding(.leading, CGFloat(index) * 10)
-            }
-            if settings.appendix != "off"
-            {
-                Text("\(settings.appendixPrefix)\(settings.appendix)  References")
+                let title = index < SectionNumbering.count ? "Level \(index + 1)" : "References"
+                ContentsEntryLabel(title: title, number: numbers[index], gutterSample: gutter)
+                    .accessibilityElement(children: .ignore)
+                    .accessibilityLabel(numbers[index] + " " + title)
             }
         }
+    }
+
+    private var previewNumbers: [String]
+    {
+        guard settings.appendix != "off"
+        else
+        {
+            return settings.samples
+        }
+        return settings.samples + [settings.appendixPrefix + settings.appendix]
     }
 }

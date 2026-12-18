@@ -51,7 +51,7 @@ struct SectionNumbering: Codable, Equatable, Sendable
     var detection = "standard"
     var patterns = ""
     var scheme = "Decimal"
-    var inline = false
+    var inline = true
     var appendix = "A"
     var appendixPrefix = "Appendix "
     var custom = Array(repeating: SectionLevel(), count: count)
@@ -108,14 +108,15 @@ struct SectionNumbering: Codable, Equatable, Sendable
         }
     }
 
-    /// Each style key is also its first counter. Use the exact same rules as the renderer.
+    /// Each style key is its first counter. Only decimal gutter labels include the section sign.
     var samples: [String]
     {
         let rules = levels
+        let sign = !inline && scheme == "Decimal" ? "§ " : ""
         return rules.enumerated().map
         { index, rule in
             let parts = rule.parents ? rules.prefix(index + 1).map(\.style) : [rule.style]
-            return rule.prefix + parts.joined(separator: rule.separator) + rule.suffix
+            return sign + rule.prefix + parts.joined(separator: rule.separator) + rule.suffix
         }
     }
 

@@ -7,6 +7,7 @@
 // PURPOSE: Keep stable gutter numbering independent of source text, IDs and viewport mounting.
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { JSDOM } from 'jsdom';
 import { parseDocument } from '../src/parser.mjs';
 import { readableNodes } from '../src/document-selection.mjs';
@@ -49,6 +50,20 @@ test('section and source labels share a non-selectable gutter and preserve copy 
     assert.match(root.querySelector('.monoleaf-line-number').textContent, /10/);
     assert.equal(root.querySelector('.monoleaf-section-number').textContent, '§ 1.2');
     assert.equal(readableNodes(window, root).map(node => node.textContent).join(''), 'Intro');
+    window.close();
+});
+
+test('only section labels start at the leading edge of the shared line gutter', () =>
+{
+    const css = readFileSync(new URL('../reader.css', import.meta.url), 'utf8');
+    const { window } = new JSDOM(`<style>${css}</style><section><h2>Intro</h2></section>`);
+    const root = window.document.querySelector('section');
+    const block = { line: 0, sectionNumber: '1.1' };
+    gutter.decorateSourceLine(window.document, root, block, 100);
+    gutter.decorateSectionNumber(window.document, root, block);
+    const style = selector => window.getComputedStyle(root.querySelector(selector));
+    assert.equal(style('.monoleaf-line-number').alignItems, 'flex-end');
+    assert.equal(style('.monoleaf-section-number').alignSelf, 'flex-start');
     window.close();
 });
 

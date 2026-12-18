@@ -2394,3 +2394,23 @@ App Review remains on hold. The uploaded build 225 predates these changes. See s
 Monoleaf QA build 231 ran on the iPad Air. Mixed numbering and persistence across relaunch passed.
 The first navigation check timed out waiting for the sample heading. The unchanged test passed on retry.
 The App Store version and the submission hold remain unchanged.
+
+## 18 December 2026 — Section number placement
+
+> Ah ... a couple of issues I saw while seeing this run: 1) the font/size/color/location of the generated section numbers does not match the document. In fact, I was expecting it would be inline in the displayed document . 2) the way it is displayed in the gutter, it looks right justified so nested sections grow leftward. For example:                1
+>                                                                       1.1
+>                                                                     1.1.1
+>
+> whiel I might have expected:
+>
+>                                                                     1
+>                                                                     1.1
+>                                                                     1.1.1
+>
+> Does that make sense?
+
+> great. go for it.
+
+Inline is now the default placement. Generated numbers use the heading style in the reader.
+The optional gutter aligns section numbers to the left. The preview and Contents share the same layout.
+Saved placement choices and source line alignment stay intact. See issue #163 and specs/monoleaf.status.md.

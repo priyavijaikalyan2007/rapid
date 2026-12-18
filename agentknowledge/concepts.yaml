@@ -692,7 +692,7 @@
   },
   {
     "name": "MonoleafSectionGutter",
-    "definition": "The worker shares a display outline between the reader and Contents. Heading IDs and original quotations stay intact. The reader can show labels in gutters or inline. The title and generated notes stay unnumbered.",
+    "definition": "The worker shares a display outline between the reader and Contents. Generated numbers use the heading style inline by default. The optional gutter aligns section labels to the left. Contents and the preview share a row layout. Heading IDs and original quotations stay intact. The title and generated notes stay unnumbered.",
     "anchor_file": "src/monoleaf/renderer/src/section-numbering.mjs",
     "related": [
       "MonoleafRenderer",

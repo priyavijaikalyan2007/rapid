@@ -430,7 +430,7 @@
     "name": "SectionNumbering",
     "table": null,
     "file": "src/monoleaf/apple/Core/SectionNumbering.swift",
-    "description": "Saved reader settings for number detection, placement, six custom levels, preset choice and appendix formatting. The preview and renderer share the same level definitions.",
+    "description": "Saved reader settings for number detection, placement, six custom levels, preset choice and appendix formatting. Placement defaults to inline for new and legacy settings. Explicit gutter choices persist. The preview and renderer share the same level definitions.",
     "related": [
       "ReaderPreferences",
       "MonoleafHeadingDisplay"

@@ -1402,5 +1402,23 @@
     "url": "https://github.com/priyavijaikalyan2007/rapid/issues/162",
     "progress": "Verified on Mac, both mobile simulators and a physical iPad Air using Monoleaf QA. Physical iPhone numbering checks remain open.",
     "evidence": "specs/monoleaf.status.md"
+  },
+  "section_placement": {
+    "number": 163,
+    "id": 7099784877,
+    "parent": 162,
+    "category": "bug",
+    "url": "https://github.com/priyavijaikalyan2007/rapid/issues/163",
+    "progress": "Inline by default. Optional section gutters align to the left. Physical placement checks continue in #164.",
+    "evidence": "specs/monoleaf.status.md"
+  },
+  "section_placement_devices": {
+    "number": 164,
+    "id": 7103627464,
+    "parent": 162,
+    "category": "task",
+    "url": "https://github.com/priyavijaikalyan2007/rapid/issues/164",
+    "progress": "Open. The iPad timed out before automation started. Physical iPhone checks are pending.",
+    "evidence": "specs/monoleaf.status.md"
   }
 }

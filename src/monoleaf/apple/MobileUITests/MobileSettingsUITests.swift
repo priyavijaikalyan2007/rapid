@@ -73,6 +73,11 @@ final class MobileSettingsUITests: XCTestCase
         }
         chooseOption("section-scheme", choice: "Mixed hierarchy", in: app)
         app.buttons["Done"].tap()
+        XCTAssertTrue(app.webViews.staticTexts["Contents example"].waitForExistence(timeout: 10))
+        let sample = XCTAttachment(screenshot: app.screenshot())
+        sample.name = "Inline numbers in the reader"
+        sample.lifetime = .keepAlways
+        add(sample)
         showContents(in: app)
         let authored = app.buttons["contents-entry-9-authored"]
         XCTAssertTrue(authored.waitForExistence(timeout: 5))
@@ -92,6 +97,10 @@ final class MobileSettingsUITests: XCTestCase
             control.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5)).tap()
         }
         XCTAssertEqual(control.value as? String, value ? "1" : "0")
+        if value
+        {
+            chooseOption("section-placement", choice: "Gutter", in: app)
+        }
         app.buttons["Done"].tap()
     }
 
@@ -215,6 +224,13 @@ final class MobileSettingsUITests: XCTestCase
         XCTAssertEqual(section.value as? String, "0")
         section.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5)).tap()
         XCTAssertEqual(section.value as? String, "1")
+        let placement = app.descendants(matching: .any).matching(identifier: "section-placement").firstMatch
+        reveal(placement, in: app)
+        XCTAssertTrue(
+            placement.label.contains("Inline") || placement.value as? String == "Inline",
+            placement.debugDescription
+        )
+        chooseOption("section-placement", choice: "Gutter", in: app)
         app.terminate()
         app.launch()
         openSettings(in: app)
@@ -222,6 +238,17 @@ final class MobileSettingsUITests: XCTestCase
         reveal(section, in: app)
         XCTAssertEqual(section.value as? String, "1")
         XCTAssertEqual(app.switches["Show source line numbers"].value as? String, "0")
+        reveal(placement, in: app)
+        XCTAssertTrue(
+            placement.label.contains("Gutter") || placement.value as? String == "Gutter",
+            placement.debugDescription
+        )
+        let preview = app.otherElements["§ 1.1 Level 2"]
+        reveal(preview, in: app)
+        let capture = XCTAttachment(screenshot: app.screenshot())
+        capture.name = "Left-aligned gutter preview"
+        capture.lifetime = .keepAlways
+        add(capture)
         app.buttons["Done"].tap()
     }
 

@@ -122,10 +122,11 @@ struct SidebarView: View
                 }
                 label: {
                     ContentsEntryLabel(
-                        entry: entry,
+                        title: entry.title,
+                        number: session.preferences.showSectionNumbers ? entry.sectionLabel : nil,
                         gutterSample: session.preferences.showSectionNumbers && !session.preferences.sections.inline
                             ? session.outlineGutterSample : "",
-                        inline: session.preferences.showSectionNumbers && session.preferences.sections.inline
+                        indent: CGFloat(max(0, entry.level - 1) * 10)
                     )
                 }
                 .buttonStyle(.plain)

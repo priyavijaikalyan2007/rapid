@@ -284,6 +284,8 @@ import WebKit
 
     private static func sectionGutter(_ session: ReaderSession, view: WKWebView) async throws -> Bool
     {
+        let originalPlacement = session.preferences.sections.inline
+        session.preferences.sections.inline = false
         session.preferences.showSectionNumbers = true
         session.updatePreferences()
         session.command(["type": "jump", "id": "author-controlled-subsection"])
@@ -296,6 +298,7 @@ import WebKit
                 const label = block?.querySelector('.monoleaf-section-number');
                 return heading?.textContent === 'Author-controlled subsection' && label?.textContent === '§ 3.1' &&
                     !!block.querySelector('.monoleaf-source-number') &&
+                    label.getBoundingClientRect().left === label.parentElement.getBoundingClientRect().left &&
                     label.getBoundingClientRect().right < heading.getBoundingClientRect().left;
             })()
             """
@@ -307,6 +310,7 @@ import WebKit
             .evaluateJavaScript("!!document.querySelector('.monoleaf-section-number')") as? Bool == true
         let contents = try contentsGutter(session)
         session.preferences.showSectionNumbers = false
+        session.preferences.sections.inline = originalPlacement
         session.preferences.showLineNumbers = true
         session.updatePreferences()
         session.command(["type": "jump", "id": "3-three-forms"])
@@ -327,7 +331,11 @@ import WebKit
             """
             (() => {
                 const heading = document.getElementById('3-three-forms');
-                return heading?.innerText.trim() === 'A Three forms' &&
+                const number = heading?.querySelector('.monoleaf-inline-number');
+                return number && heading.innerText.trim() === 'A Three forms' &&
+                    number.getBoundingClientRect().left === heading.getBoundingClientRect().left &&
+                    ['fontFamily', 'fontSize', 'fontWeight', 'color'].every(
+                        key => getComputedStyle(number)[key] === getComputedStyle(heading)[key]) &&
                     heading.querySelector('[hidden] mark')?.textContent === '3. ' &&
                     heading.querySelector(':scope > mark')?.textContent === 'Three forms';
             })()

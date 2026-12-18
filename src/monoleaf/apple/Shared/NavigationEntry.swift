@@ -40,6 +40,11 @@ struct NavigationEntry: Identifiable, Decodable
         {
             max($0, $1.sectionLabel?.count ?? 0)
         }
-        return String(repeating: "0", count: min(12, count))
+        return gutterSample(length: count)
+    }
+
+    static func gutterSample(length: Int) -> String
+    {
+        String(repeating: "0", count: min(12, length))
     }
 }

@@ -168,7 +168,12 @@ Ambiguous headings can remain visible. Turn off hiding to inspect the original t
 Choose Decimal, Alphabetic, Roman, Traditional outline, Legal outline, Mixed hierarchy or Custom.
 For Custom, choose a level and set its format, prefix, suffix and parent separator. Turn off parent numbers for independent labels.
 For example, Mixed hierarchy starts with `A`, `A.I` and `A.I.1`. The preview shows the first number at each level.
-Roman numbers above 3,999 use decimal digits. Choose Gutter or Inline for placement.
+Roman numbers above 3,999 use decimal digits.
+
+Automatic numbering starts off. When you turn it on, Inline places the number before the heading in the same style.
+Choose Gutter to align section numbers along the left edge in the reader and Contents.
+Source line numbers keep their own alignment. The preview shows the selected placement.
+Monoleaf keeps saved placement choices when you update the app.
 
 Headings such as `Appendix: Logs`, `Annex — Tables` and children of `Appendices` can start an independent sequence.
 Set the appendix prefix and format, or choose Use section scheme to disable special handling.

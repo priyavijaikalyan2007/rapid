@@ -17,6 +17,10 @@ Created: 2026
 - Hide or replace section numbers in Monoleaf on Mac, iPhone and iPad without changing the original Markdown.
 - Choose a numbering preset or customize all six levels and appendix labels in Reading layout.
 
+### Changed
+
+- Monoleaf shows generated numbers inline by default. The optional gutter aligns numbers to the left. Settings previews both placements.
+
 ## 16 December 2026
 
 ### Changed

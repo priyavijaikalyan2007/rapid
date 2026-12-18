@@ -9,11 +9,28 @@ import Testing
 
 struct ReaderPreferencesPersistenceTests
 {
+    @Test func sectionNumbersStartInlineWithoutEnablingNumbering()
+    {
+        let reader = ReaderPreferences()
+        #expect(reader.sections.inline && !reader.showSectionNumbers)
+    }
+
+    @Test func savedGutterRestoresTheDisplayedDecimalPreview() throws
+    {
+        var reader = ReaderPreferences()
+        reader.sections.inline = false
+        let saved = try JSONEncoder().encode(reader)
+        let restored = try JSONDecoder().decode(ReaderPreferences.self, from: saved)
+        #expect(!restored.sections.inline)
+        #expect(restored.sections.samples.prefix(3) == ["§ 1", "§ 1.1", "§ 1.1.1"])
+    }
+
     @Test func numberingMigratesAndRetainsTheCustomScheme() throws
     {
         let old = Data(#"{"showSectionNumbers":true}"#.utf8)
         var reader = try JSONDecoder().decode(ReaderPreferences.self, from: old)
         #expect(reader.showSectionNumbers)
+        #expect(reader.sections.inline)
         #expect(!reader.sections.hide)
         #expect(reader.sections.samples.prefix(3) == ["1", "1.1", "1.1.1"])
         reader.sections.scheme = "Custom"

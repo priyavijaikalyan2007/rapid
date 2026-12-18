@@ -12,6 +12,29 @@ Created: 2026
 
 Updated on 18 December 2026.
 
+## Section number placement — 18 December 2026
+
+Issue #163 follows the iPad review of #162. Automatic numbering stays off until the reader enables it.
+New settings and older settings without a placement use Inline. Saved Gutter choices remain in effect.
+The reader and Contents align optional gutter labels to the left. Source line numbers keep their existing alignment.
+The settings preview uses the same row layout as Contents. The decimal gutter includes the section sign.
+
+The regression tests reproduced the old default, missing preview sign and right alignment before the fix.
+All 282 Swift tests and 215 renderer tests passed. All four unsigned Apple builds passed.
+The Mac WebKit review compared the inline number and heading position, font family, size, weight and color.
+It also checked gutter alignment, highlight recovery, the original quotation and unchanged Markdown during export.
+
+Xcode needed the simulator identifiers to select iOS 26.5. The picker exposed its selection in the label.
+The preview exposed a combined accessibility row. The UI tests now check both controls as iOS presents them.
+All six checks passed across the iPad Pro and iPhone 12 mini simulators. Screenshots show inline headings and left-aligned labels.
+Both simulators retained Gutter after relaunch. Xcode logged a UIKit toolbar warning during the tests.
+The repository and source style checks passed. One repository Python test was skipped.
+
+The separate physical iPad QA project initially lacked a link to the generated renderer.
+After correcting the link, Xcode timed out twice while enabling UI automation. Neither attempt started a test.
+Physical placement checks remain open under #164. The earlier iPad results below cover the prior layout.
+App Review remains on hold. The uploaded build 225 predates these changes.
+
 ## Display-only section numbering — 18 December 2026
 
 Issue #162 adds independent controls to hide existing numbers and generate new numbers in Reading layout.
