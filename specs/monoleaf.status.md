@@ -12,6 +12,18 @@ Created: 2026
 
 Updated on 19 December 2026.
 
+## Corrected local Mac build 1.1.1 (235) — 19 December 2026
+
+Clean source 44f0123d9d5b includes the shared release settings and the Reading Library message fix.
+The regular us.outcrop.MonoMark app uses the Outcrop Inc Developer ID, Apple timestamp, sandbox and hardened runtime.
+The archive and extracted app passed strict signature checks. Intel and Apple silicon symbols matched the executable.
+The ZIP passed its integrity check. The extracted app matched the archive and passed the synthetic Mac review.
+The review confirmed heading placement, the original number after replacement, and unchanged Markdown source.
+
+The app and Monoleaf-1.1.1-235-macOS.zip are in local/release-artifacts/monoleaf/ReleaseCandidate/1.1.1-235/Mac.
+The ZIP SHA-256 is `734119058c260a3a7d76d29a1cc895e03a5cbe21299891e9ffcf5c819af504ee`.
+This candidate supersedes the local 1.1.0 build 235. No installation, notarization, upload or App Review submission occurred.
+
 ## Reading Library startup failure — 19 December 2026
 
 For #166, the library retains the startup error when storage cannot open.
