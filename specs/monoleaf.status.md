@@ -10,7 +10,17 @@ Created: 2026
 
 # Monoleaf status
 
-Updated on 18 December 2026.
+Updated on 19 December 2026.
+
+## Physical iPhone placement verification — 18 December 2026
+
+The iPhone 12 mini ran Monoleaf QA 1.1.1 build 232 for #164. Two authentication attempts ended before any test ran.
+After the owner unlocked the phone, all three checks passed together in 173.450 seconds with zero failures.
+The QA copy used the placement code from 9efd309. Commit 540da3e changed only the iPad verification record.
+The iPhone screenshots show A, A.I and A.I.1 in the heading styles. The title stays unnumbered.
+Contents and the preview align nested numbers to the left. The saved Gutter choice survived relaunch.
+The preview shortens the sixth decimal label with an ellipsis. Xcode also logged the UIKit toolbar warning seen on simulators.
+Both physical devices passed the placement checks. App Review remains on hold.
 
 ## Section number placement — 18 December 2026
 
@@ -36,7 +46,7 @@ The owner requested another run on the iPad Air. Monoleaf QA 1.1.1 build 232 use
 The separate QA app used a sample document. The renderer stamp included the unrelated local test scheme edit.
 The first run timed out opening the sample. Xcode then lost the switch position during orientation changes.
 The default placement, saved Gutter choice and preview test passed on that run.
-The unchanged retry passed all three tests together in 240.615 seconds. The physical iPhone check remains open under #164.
+The unchanged retry passed all three tests together in 240.615 seconds.
 The iPad captures show inline A, A.I and A.I.1 in the heading styles. Decimal labels share a left edge in each gutter.
 In the reader, gutter labels sit slightly above the heading text. Xcode clipped the right side of the landscape captures.
 App Review remains on hold. The uploaded build 225 predates these changes.
@@ -67,7 +77,7 @@ The first automation session timed out before testing. After retry, mixed number
 The navigation test timed out waiting for the sample heading. The unchanged suite then passed all three tests in 192 seconds.
 Contents displayed C for 9. Authored and A.I for Details. The title stayed unnumbered.
 The iPad check used a synthetic document. The original-number export check ran on Mac.
-Physical iPhone numbering checks remain open.
+The later build 232 results above cover the physical iPhone.
 The earlier physical sharing checks and uploaded build 225 predate numbering changes. App Review remains on hold.
 No new archive, upload, submission or release occurred.
 

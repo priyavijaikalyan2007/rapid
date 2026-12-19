@@ -2422,3 +2422,13 @@ Saved placement choices and source line alignment stay intact. See issue #163 an
 Monoleaf QA build 232 ran on the iPad Air. The first run passed the placement and preview check.
 All three checks passed together on retry, including Contents navigation and replacement numbering.
 Physical iPhone checks remain open under #164.
+
+## 18 December 2026 — Verify placement on the physical iPhone
+
+> ok iphoneis connected
+
+> Unlocked and ready
+
+Two authentication attempts ended before testing. Monoleaf QA build 232 then passed all three iPhone 12 mini checks.
+The screenshots show inline heading styles and left-aligned numbers. The sixth decimal preview label uses an ellipsis.
+Both physical devices passed the placement checks. App Review remains on hold.
