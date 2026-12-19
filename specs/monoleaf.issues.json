@@ -1420,5 +1420,14 @@
     "url": "https://github.com/priyavijaikalyan2007/rapid/issues/164",
     "progress": "Monoleaf QA build 232 passed all three checks on both the iPad Air and iPhone 12 mini. The sixth decimal preview label truncates in the narrow gutter.",
     "evidence": "specs/monoleaf.status.md"
+  },
+  "release_version": {
+    "number": 165,
+    "id": 7125130144,
+    "parent": 8,
+    "category": "bug",
+    "url": "https://github.com/priyavijaikalyan2007/rapid/issues/165",
+    "progress": "Shared release settings and pre-sign checks for Mac, mobile and Share.",
+    "evidence": "specs/monoleaf.status.md"
   }
 }

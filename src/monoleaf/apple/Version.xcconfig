@@ -1,0 +1,7 @@
+// SPDX-FileCopyrightText: 2026 Outcrop Inc
+// SPDX-License-Identifier: GPL-3.0-or-later
+// File GUID: b28878cd-7117-450f-b9f6-d689b7876494
+// COMPONENT: Monoleaf release identity
+// PURPOSE: Give all Mac, iPhone, iPad and Share builds the same release and build number.
+MARKETING_VERSION = 1.1.1
+CURRENT_PROJECT_VERSION = 235

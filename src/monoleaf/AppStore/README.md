@@ -151,7 +151,10 @@ See specs/monoleaf.app-store-upload111.json for the upload receipt.
 Use a clean checkout. The unrelated owner-edited UI-test scheme must remain separate.
 The archive command reads the public team ID from config/apple-developer.env and uses Xcode's configured account.
 It validates matching symbols and signatures, then exports locally. It has no upload action.
-The default numeric build is the Git commit count. Set BUILD_NUMBER to a larger unused value when needed.
+Set the version and build once in src/monoleaf/apple/Version.xcconfig for all Monoleaf targets.
+Increase the shared build number before each new distribution build. A supplied BUILD_NUMBER must match.
+For a new version, update both listings in metadata.json and both renderer manifests.
+Run src/monoleaf/tools/check-version before archiving. Xcode repeats the check before signing each product.
 Expected new archive: build/AppStore/Monoleaf-macOS.xcarchive. Expected installer: build/AppStore/Export.
 Signing keys, account credentials, and provisioning profiles remain outside source.
 The earlier Xcode account and agreement blockers are resolved.
@@ -162,7 +165,7 @@ Use metadata.json, STORE-ANSWERS.md, and REVIEW.md. Proposed store answers are n
 Use the restored record under Outcrop Inc with name Monoleaf, bundle ID us.outcrop.MonoMark and its existing SKU monomark-2026.
 The owner selected Monoleaf after Apple rejected the previous name.
 
-Create a new 1.1.0 version under each existing platform in the same record.
+After the submission hold ends, use version 1.1.1 under each existing platform in the same record.
 Keep the existing macOS and iOS platforms. One iOS build supports iPhone and iPad.
 Do not create another app or App Bundle for this update.
 

@@ -2445,3 +2445,12 @@ Both physical devices passed the placement checks. App Review remains on hold.
 
 Prepared the regular Developer ID build 235 from 08d9784. Verified the archive, ZIP and extracted app.
 The extracted app passed the Mac review. The installed copy remains unchanged. No notarization or submission occurred.
+
+## 19 December 2026 — Shared Monoleaf release version
+
+> confused a bit though: you decided to create a 1.1.1-225 build and a 1.1.0-235 build? Shouldnt' all apps follow the smae numbering scheme? I know hta twe did 1.1.1-225 which had hte open in MOnoleaf fixes for ipads & iphones but I would have thought we would then want to continue to build on that to add the new numbering feature? So I would have expected 1.1.1-235 instead. We should be consistent in numbering right?
+
+> yes, do that.
+
+The Mac target retained the earlier version after the mobile patch. All products now inherit 1.1.1 build 235.
+The build checks reject conflicting settings before signing. App Review remains on hold.

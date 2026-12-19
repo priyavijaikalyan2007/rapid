@@ -743,5 +743,11 @@
       "MonoleafAnnotations",
       "MonoleafReaderDefaults"
     ]
+  },
+  {
+    "name": "MonoleafReleaseVersion",
+    "definition": "A single Xcode configuration sets the version and build for Mac, mobile and Share. Each build checks the bundle templates, store drafts and renderer manifests.",
+    "anchor_file": "src/monoleaf/apple/Version.xcconfig",
+    "related": []
   }
 ]

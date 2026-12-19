@@ -3,10 +3,10 @@
 <!-- File GUID: f827d693-8257-4bbd-8720-3c5641598848 -->
 <!-- AGENT: Mac App Store Connect field handoff and screenshot upload order. -->
 
-# Monoleaf 1.1.0 macOS listing handoff
+# Monoleaf 1.1.1 macOS listing handoff
 
-The first 1.0 release is published. Use the existing Monoleaf record, app 6837811940, for this update.
-Create version 1.1.0 under its macOS platform. Do not create another app record or an App Bundle.
+Version 1.1.0 is published. Use the existing Monoleaf record, app 6837811940, for this update.
+Create version 1.1.1 under its macOS platform. Do not create another app record or an App Bundle.
 One iOS build supports both iPhone and iPad. Keep Free pricing, Outcrop Inc publishing and manual release.
 
 ## Fields
@@ -15,8 +15,8 @@ One iOS build supports both iPhone and iPad. Keep Free pricing, Outcrop Inc publ
 | --- | --- |
 | Name | Monoleaf |
 | Subtitle | Markdown, diagrams, and notes |
-| Version | 1.1.0 |
-| Build | Use the verified replacement candidate in specs/monoleaf.update11-completion.json |
+| Version | 1.1.1 |
+| Build | 235, pending Store validation |
 | Bundle identifier | us.outcrop.MonoMark |
 | Publisher | Outcrop Inc |
 | Minimum system | macOS 15.0 |

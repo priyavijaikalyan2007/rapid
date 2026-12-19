@@ -89,7 +89,11 @@ setup() { repository_root="$(cd "$BATS_TEST_DIRNAME/.." && pwd)"; }
     fixture="$BATS_TEST_TMPDIR/system-bash-fixture"
     fake_bin="$BATS_TEST_TMPDIR/fake-xcode-bin"
     mkdir -p "$fixture/src/monoleaf/tools" "$fixture/config" "$fake_bin"
-    cp "$repository_root/src/monoleaf/tools/archive-app-store" "$fixture/src/monoleaf/tools/"
+    for input in tools/{archive-app-store,check-version} apple/{Version.xcconfig,Monoleaf.xcodeproj/project.pbxproj} \
+        apple/{Mac,Mobile,Share}/Info.plist AppStore/metadata.json renderer/{package,package-lock}.json; do
+        mkdir -p "$fixture/src/monoleaf/${input%/*}"
+        cp "$repository_root/src/monoleaf/$input" "$fixture/src/monoleaf/$input"
+    done
     cp "$repository_root/config/apple-developer.env" "$fixture/config/"
     git -C "$fixture" init -q
     git -C "$fixture" add .

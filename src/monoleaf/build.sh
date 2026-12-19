@@ -27,14 +27,7 @@ case "$mode" in
         ;;
 esac
 component_root="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
-build_number="${BUILD_NUMBER:-}"
-if [[ -z "$build_number" ]]; then
-    build_number="$(git -C "$component_root" rev-list --count HEAD 2>/dev/null || printf '1')"
-fi
-if [[ ! "$build_number" =~ ^[1-9][0-9]*$ ]]; then
-    printf '%s\n' 'The build number must be a positive integer. Set BUILD_NUMBER or use a committed checkout.' >&2
-    exit 2
-fi
+build_number="$("$component_root/tools/check-version")"
 export DEVELOPER_DIR="${DEVELOPER_DIR:-/Applications/Xcode.app/Contents/Developer}"
 if [[ ! -d "$component_root/renderer/node_modules" ]]; then
     printf '%s\n' 'Install locked renderer tools with npm ci --prefix src/monoleaf/renderer --ignore-scripts.' >&2

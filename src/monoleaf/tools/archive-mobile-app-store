@@ -26,9 +26,9 @@ if [[ "${1:-}" != --dry-run && -n "$(git -C "$repository_root" status --porcelai
     exit 1
 fi
 team_id="$(awk -F= '$1 == "APPLE_TEAM_ID" {print $2}' "$repository_root/config/apple-developer.env")"
-build_number="${BUILD_NUMBER:-$(git -C "$repository_root" rev-list --count HEAD)}"
-if [[ ! "$team_id" =~ ^[A-Z0-9]{10}$ || ! "$build_number" =~ ^[1-9][0-9]*$ ]]; then
-    printf '%s\n' 'The Apple team identifier or numeric build number is invalid.' >&2
+build_number="$("$component_root/tools/check-version")"
+if [[ ! "$team_id" =~ ^[A-Z0-9]{10}$ ]]; then
+    printf '%s\n' 'The Apple team identifier is invalid.' >&2
     exit 1
 fi
 export DEVELOPER_DIR="${DEVELOPER_DIR:-/Applications/Xcode.app/Contents/Developer}"

@@ -12,6 +12,15 @@ Created: 2026
 
 Updated on 19 December 2026.
 
+## Shared version for all Monoleaf products — 19 December 2026
+
+For #165, the mobile sharing patch and the heading controls now share version 1.1.1 build 235.
+Version.xcconfig controls both Debug and Release. Increase the shared build number once for each new distribution build.
+The archive scripts reject conflicting inputs. An unsigned Xcode build using version 9.9.99 stopped in the version check.
+The full repository suite, source style checks and all Monoleaf builds passed. Native tests passed 282 cases and renderer tests passed 215.
+The built Mac app, iOS simulator and device apps, and both Share extensions reported 1.1.1 build 235.
+These local checks do not establish Store validation. Submission remains on hold.
+
 ## Local Mac build 235 — 19 December 2026
 
 The owner requested a regular signed Mac build for local use. A separate clean checkout of 08d9784aed1a produced Monoleaf 1.1.0 build 235.

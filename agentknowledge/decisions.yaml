@@ -494,5 +494,16 @@
       "src/monoleaf/renderer/src/source-lines.mjs",
       "src/monoleaf/apple/Core/SectionNumbering.swift"
     ]
+  },
+  {
+    "id": "ADR-040",
+    "title": "Share the Monoleaf release version and build across platforms",
+    "date": "2026-12-19",
+    "status": "Accepted",
+    "context": "The mobile patch left Mac on the previous version. Pin both values together so unrelated commits cannot change the number between archives. Reject overrides and inconsistent metadata before signing.",
+    "files": [
+      "src/monoleaf/apple/Version.xcconfig",
+      "src/monoleaf/tools/check-version"
+    ]
   }
 ]

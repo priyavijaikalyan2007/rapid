@@ -10,6 +10,11 @@ Created: 2026
 
 # Changelog
 
+## 19 December 2026
+
+Monoleaf now shares one release version and build number across Mac, iPhone, iPad and the Share extension.
+The build stops before signing if the release settings disagree.
+
 ## 18 December 2026
 
 ### Added

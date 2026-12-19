@@ -17,7 +17,7 @@ One iOS build supports both iPhone and iPad. Keep Free pricing, Outcrop Inc publ
 | Name | Monoleaf |
 | Subtitle | Markdown, diagrams, and notes |
 | Version | 1.1.1 |
-| Build | Use a new build number above 225 for both devices |
+| Build | 235 for both devices, pending Store validation |
 | Bundle identifier | us.outcrop.MonoMark |
 | Publisher | Outcrop Inc |
 | Minimum system | iOS/iPadOS 18.0 |
@@ -27,7 +27,7 @@ One iOS build supports both iPhone and iPad. Keep Free pricing, Outcrop Inc publ
 | Support | https://outcrop.us/support/ |
 | Privacy | https://outcrop.us/privacy/ |
 
-Keep the published iOS description, keywords and promotional text. Use iOS.whatsNew in metadata.json for this update.
+Use the shared description, keywords and promotional text in metadata.json. Use iOS.whatsNew in metadata.json for this update.
 For review, open https://github.com/github/markup/blob/master/README.md in Safari.
 Choose Share > Monoleaf > Add to Monoleaf. Switch to Monoleaf and check the GitHub Markup heading.
 For a saved Markdown file, check Get Info > Always Open With in Files on iOS 26.

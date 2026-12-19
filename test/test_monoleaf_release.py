@@ -120,31 +120,28 @@ class MonoleafReleaseTests(unittest.TestCase):
         self.assertEqual(result.returncode, 2)
         self.assertIn("Usage:", result.stderr)
 
-    def test_mobile_patch_and_share_extension_match_without_changing_mac(self):
-        project = subprocess.run(
-            ["plutil", "-convert", "json", "-o", "-", str(APPLE / "Monoleaf.xcodeproj/project.pbxproj")],
-            capture_output=True, text=True, check=True,
-        )
-        objects = json.loads(project.stdout)["objects"]
+    def test_all_products_inherit_one_release_and_check_it_before_signing(self):
+        objects, _ = self.mobile_configuration()
         draft = json.loads((APPLE.parent / "AppStore/metadata.json").read_text())
-        versions = {"Monoleaf": "1.1.0", "MonoleafMobile": "1.1.1", "MonoleafShare": "1.1.1"}
-        for target_name, version in versions.items():
-            target = next(x for x in objects.values() if x.get("isa") == "PBXNativeTarget"
-                          and x.get("name") == target_name)
+        self.assertTrue(0 < len(draft["iOS"]["whatsNew"]) <= 4000)
+        for name in ("Monoleaf", "MonoleafMobile", "MonoleafShare"):
+            target = next(x for x in objects.values() if x.get("isa") == "PBXNativeTarget" and x["name"] == name)
+            self.assertIn("tools/check-version", objects[target["buildPhases"][0]]["shellScript"])
             for ref in objects[target["buildConfigurationList"]]["buildConfigurations"]:
                 settings = objects[ref]["buildSettings"]
-                self.assertEqual(settings["MARKETING_VERSION"], version)
-                self.assertRegex(settings["CURRENT_PROJECT_VERSION"], r"^[1-9][0-9]*$")
-        self.assertEqual(draft["iOS"]["version"], versions["MonoleafMobile"])
-        self.assertTrue(0 < len(draft["iOS"]["whatsNew"]) <= 4000)
-        mobile = plistlib.loads((APPLE / "Mobile/Info.plist").read_bytes())
-        self.assertEqual(mobile["CFBundleShortVersionString"], "$(MARKETING_VERSION)")
-        self.assertEqual(mobile["CFBundleVersion"], "$(CURRENT_PROJECT_VERSION)")
+                self.assertNotIn("MARKETING_VERSION", settings)
+                self.assertNotIn("CURRENT_PROJECT_VERSION", settings)
+        result = subprocess.run([APPLE.parent / "tools/check-version"], check=True, capture_output=True, text=True)
+        self.assertRegex(result.stdout.strip(), r"^[1-9][0-9]*$")
 
-    def test_listing_and_renderer_match_feature_update(self):
-        draft = json.loads((APPLE.parent / "AppStore/metadata.json").read_text())
-        renderer = json.loads((APPLE.parent / "renderer/package.json").read_text())
-        self.assertEqual([draft["version"], renderer["version"]], ["1.1.0", "1.1.0"])
+    def test_archive_tools_reject_different_release_and_build_before_xcode(self):
+        for tool in ("archive-app-store", "archive-mobile-app-store"):
+            for key, value in (("MARKETING_VERSION", "9.9.99"), ("BUILD_NUMBER", "99999999")):
+                with self.subTest(tool=tool, key=key):
+                    result = subprocess.run([APPLE.parent / "tools" / tool, "--dry-run"],
+                                            env={**os.environ, key: value}, capture_output=True, text=True)
+                    self.assertEqual(result.returncode, 2)
+                    self.assertIn("Version.xcconfig", result.stderr)
 
     def test_store_name_matches_both_native_products_and_renderer(self):
         draft = json.loads((APPLE.parent / "AppStore/metadata.json").read_text())

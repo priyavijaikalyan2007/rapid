@@ -1,0 +1,84 @@
+#!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 Outcrop Inc
+# SPDX-License-Identifier: GPL-3.0-or-later
+# File GUID: fd20451a-3d5a-4cf1-a075-2f0518220cb7
+# COMPONENT: Monoleaf release validation
+# PURPOSE: Reject inconsistent product versions before a build can sign any shipping target.
+# FLOW: Read shared settings -> check inheritance, bundle keys and metadata -> print the build number.
+
+import json
+import os
+from pathlib import Path
+import plistlib
+import re
+import subprocess
+import sys
+
+
+ROOT = Path(__file__).resolve().parents[1]
+APPLE = ROOT / "apple"
+PRODUCTS = {"Monoleaf": "Mac", "MonoleafMobile": "Mobile", "MonoleafShare": "Share"}
+
+
+def release_settings():
+    """Accept only literal settings so Xcode and the archive tools read the same identity."""
+    lines = (APPLE / "Version.xcconfig").read_text().splitlines()
+    settings = [line.strip() for line in lines if line.strip() and not line.strip().startswith("//")]
+    match = re.fullmatch(r"MARKETING_VERSION *= *([0-9]+\.[0-9]+\.[0-9]+)\nCURRENT_PROJECT_VERSION *= *([1-9][0-9]*)",
+                         "\n".join(settings))
+    if not match:
+        raise ValueError("expected a three-part version and a positive build number")
+    version, build = match.groups()
+    for key, expected in (("MARKETING_VERSION", version), ("CURRENT_PROJECT_VERSION", build), ("BUILD_NUMBER", build)):
+        if os.environ.get(key, expected) != expected:
+            raise ValueError(f"{key} disagrees with the release version or build number")
+    return version, build
+
+
+def check_project():
+    """Check every configuration, including targets outside the selected scheme."""
+    project = APPLE / "Monoleaf.xcodeproj/project.pbxproj"
+    raw = subprocess.check_output(["/usr/bin/plutil", "-convert", "json", "-o", "-", str(project)])
+    data = json.loads(raw)
+    objects = data["objects"]
+    root = objects[data["rootObject"]]
+    targets = {objects[key]["name"]: objects[key] for key in root["targets"]}
+    for name in ("project", *PRODUCTS):
+        item = root if name == "project" else targets[name]
+        for ref in objects[item["buildConfigurationList"]]["buildConfigurations"]:
+            config = objects[ref]
+            settings = config["buildSettings"]
+            if any(key.split("[")[0] in ("MARKETING_VERSION", "CURRENT_PROJECT_VERSION") for key in settings):
+                raise ValueError(f"remove the version override in {name} {config['name']}")
+            base = config.get("baseConfigurationReference")
+            if name == "project":
+                if objects.get(base, {}).get("path") != "Version.xcconfig":
+                    raise ValueError("assign the shared configuration to the project")
+            elif base or settings.get("INFOPLIST_FILE") != f"{PRODUCTS[name]}/Info.plist":
+                raise ValueError(f"check the configuration and Info.plist for {name}")
+
+
+def check_metadata(version):
+    """Check the actual bundle templates and all copies shipped to users."""
+    for product in PRODUCTS.values():
+        info = plistlib.loads((APPLE / product / "Info.plist").read_bytes())
+        if (info["CFBundleShortVersionString"], info["CFBundleVersion"]) != (
+                "$(MARKETING_VERSION)", "$(CURRENT_PROJECT_VERSION)"):
+            raise ValueError(f"{product}/Info.plist must inherit both version settings")
+    listing = json.loads((ROOT / "AppStore/metadata.json").read_text())
+    package = json.loads((ROOT / "renderer/package.json").read_text())
+    lock = json.loads((ROOT / "renderer/package-lock.json").read_text())
+    if {listing["version"], listing["iOS"]["version"], package["version"], lock["version"],
+            lock["packages"][""]["version"]} != {version}:
+        raise ValueError("synchronize App Store metadata and renderer manifests")
+
+
+if __name__ == "__main__":
+    try:
+        marketing_version, build_number = release_settings()
+        check_project()
+        check_metadata(marketing_version)
+        print(build_number)
+    except (OSError, ValueError, KeyError, plistlib.InvalidFileException, subprocess.CalledProcessError) as error:
+        print(f"error: Check Monoleaf Version.xcconfig: {error}", file=sys.stderr)
+        sys.exit(2)

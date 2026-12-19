@@ -1,11 +1,11 @@
 <!-- SPDX-FileCopyrightText: 2026 Outcrop Inc -->
 <!-- SPDX-License-Identifier: GPL-3.0-or-later -->
 <!-- File GUID: 347782af-904e-4e5b-b3c0-d23d6a9b2f03 -->
-<!-- AGENT: Submitted App Review workflow and repeatable synthetic-document checks. -->
+<!-- AGENT: Draft App Review workflow and repeatable synthetic-document checks. -->
 
-# App Review notes for build 216
+# App Review notes for build 235
 
-Monoleaf 1.1.0 build 216 is a Markdown viewer for Mac, iPhone and iPad. It requires no account, purchase,
+Monoleaf 1.1.1 build 235 is a Markdown viewer for Mac, iPhone and iPad. It requires no account, purchase,
 subscription or rendering service. It does not edit Markdown source text. The iOS build supports both iPhone and iPad.
 
 Public synthetic examples:
@@ -31,7 +31,8 @@ select the source once in Allow Export. Later exports reuse that explicit grant.
 Copies and separate files retain destination selection. File access can require a new selection after permission expires.
 
 Settings provides fonts, palettes, light/dark/system appearance, automatic reload and optional reference links.
-In Reading layout, enable automatic section numbers to show matching document and Contents gutters.
+In Reading layout, hide existing section numbers or generate numbers by heading level.
+Check the default inline placement and the optional left-aligned gutter. Compare the numbers in Contents.
 A sole title stays unnumbered. Authored numbering is not duplicated. Source text and heading IDs stay unchanged.
 Hover or keyboard-focus a local Markdown link for a rendered, scrollable preamble. Drag its corner or focus the
 resize control and use arrow keys. Navigation settings controls saved preview dimensions. Comments and front matter
