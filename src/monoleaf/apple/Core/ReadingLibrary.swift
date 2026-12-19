@@ -28,10 +28,28 @@ final class ReadingLibrary: ObservableObject
     private var active = false
     private var workspacePath: String?
 
-    init(store: AnnotationStore?, workspaces: WorkspaceLibrary)
+    private var loaded = false
+    var canShowEmptyState: Bool
+    {
+        loaded && !loading && error == nil
+    }
+
+    var canRetry: Bool
+    {
+        store != nil
+    }
+
+    init(store: AnnotationStore?, workspaces: WorkspaceLibrary, startupError: String? = nil)
     {
         self.store = store
         workspaceLibrary = workspaces
+        // A missing store cannot recover through another query. Preserve the startup diagnosis.
+        guard store != nil
+        else
+        {
+            error = startupError ?? "Saved reading data is unavailable. Reopen Monoleaf to try again."
+            return
+        }
         changes = NotificationCenter.default.publisher(for: AnnotationStore.dataChanged)
             .receive(on: RunLoop.main)
             .filter
@@ -63,7 +81,6 @@ final class ReadingLibrary: ObservableObject
         guard let store
         else
         {
-            error = "Saved reading data is unavailable."
             return
         }
         ticket = UUID()
@@ -90,6 +107,7 @@ final class ReadingLibrary: ObservableObject
             moreFiles = filePage.count == 100
             moreWorkspaces = workspacePage.nextOffset != nil
             workspaceOffset = workspacePage.nextOffset ?? rootOffset
+            loaded = true
             loading = false
             error = nil
         }

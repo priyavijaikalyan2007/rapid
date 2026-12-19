@@ -12,6 +12,9 @@ Created: 2026
 
 ## 19 December 2026
 
+The Monoleaf Reading Library now explains a conflict between two reading folders.
+It shows an empty result only after a successful query.
+
 Monoleaf now shares one release version and build number across Mac, iPhone, iPad and the Share extension.
 The build stops before signing if the release settings disagree.
 

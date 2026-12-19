@@ -2454,3 +2454,11 @@ The extracted app passed the Mac review. The installed copy remains unchanged. N
 
 The Mac target retained the earlier version after the mobile patch. All products now inherit 1.1.1 build 235.
 The build checks reject conflicting settings before signing. App Review remains on hold.
+
+## 19 December 2026 — Reading Library after an update
+
+> Interesting. When I open the new Monoleaf, it claims no reading dat is avalble. Does every update lose prior reading data?
+
+When both storage folders exist, Monoleaf protects both and refuses to open either one.
+The library now explains the conflict. It shows an empty result only after a successful query.
+Synthetic tests cover both the error and recovery. No automatic merge or deletion was added.

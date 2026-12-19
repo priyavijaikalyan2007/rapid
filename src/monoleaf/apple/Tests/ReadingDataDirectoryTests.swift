@@ -87,6 +87,33 @@ struct ReadingDataDirectoryTests
             .fileExists(atPath: legacy.appendingPathComponent("Imported Documents/book.md").path))
     }
 
+    @Test func settingAsideARecreatedLegacyFolderRestoresAccessToCurrentRecords() async throws
+    {
+        let support = temporarySupport()
+        defer { try? FileManager.default.removeItem(at: support) }
+        let current = ReadingDataDirectory.canonical(in: support)
+        try FileManager.default.moveItem(at: makeLegacy(in: support), to: current)
+        let saved = try await seedStores(in: current)
+        let legacy = try makeLegacy(in: support)
+        let previous = try await seedStores(in: legacy)
+        #expect(throws: ReadingDataFailure.conflictingLocations)
+        {
+            try ReadingDataDirectory.prepare(in: support)
+        }
+        let backup = support.appendingPathComponent("Legacy backup")
+        try FileManager.default.moveItem(at: legacy, to: backup)
+        let reopened = try ReadingDataDirectory.prepare(in: support)
+        #expect(reopened == current)
+        let history = try HistoryStore(url: reopened.appendingPathComponent("history.sqlite"))
+        #expect(try history.state(id: saved.id) == saved)
+        let annotations = try AnnotationStore(url: reopened.appendingPathComponent("annotations.sqlite"))
+        let notes = try await annotations.load(document: saved.id, path: saved.path)
+        #expect(notes.text == "Synthetic note\nSecond paragraph")
+        #expect(notes.annotations.first?.comment == "Synthetic comment")
+        let archived = try HistoryStore(url: backup.appendingPathComponent("history.sqlite"))
+        #expect(try archived.state(id: previous.id) == previous)
+    }
+
     @Test func failedMetadataMigrationCanResumeAfterTheStoreIsRepaired() throws
     {
         let support = temporarySupport()

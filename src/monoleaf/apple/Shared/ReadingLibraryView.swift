@@ -48,11 +48,14 @@ struct ReadingLibraryView: View
             if let error = library.error
             {
                 Text(error).foregroundStyle(.red).textSelection(.enabled)
-                Button("Retry")
+                if library.canRetry
                 {
-                    Task
+                    Button("Retry")
                     {
-                        await library.refresh()
+                        Task
+                        {
+                            await library.refresh()
+                        }
                     }
                 }
             }
@@ -157,7 +160,7 @@ struct ReadingLibraryView: View
                 }
             }.disabled(library.loading)
         }
-        if !library.loading && (section == "Files" ? library.files.isEmpty : library.workspaces.isEmpty)
+        if library.canShowEmptyState && (section == "Files" ? library.files.isEmpty : library.workspaces.isEmpty)
         {
             Text(library.query.isEmpty ? "No saved reading data yet." : "No matching saved reading data.")
                 .foregroundStyle(.secondary)

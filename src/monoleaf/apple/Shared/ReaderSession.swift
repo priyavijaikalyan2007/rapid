@@ -168,7 +168,7 @@ final class ReaderSession: ObservableObject
             databaseURL: base.appendingPathComponent("annotations.sqlite"), initializationError: failure
         )
         workspaces = workspaceLibrary ?? WorkspaceLibrary.shared
-        library = ReadingLibrary(store: annotations.store, workspaces: workspaces)
+        library = ReadingLibrary(store: annotations.store, workspaces: workspaces, startupError: annotations.error)
         importDirectory = base.appendingPathComponent("Imported Documents")
         settingsDefaults = defaults ?? (temporary ? nil : UserDefaults.standard)
         previewSettings = LinkPreviewSettings(defaults: settingsDefaults)

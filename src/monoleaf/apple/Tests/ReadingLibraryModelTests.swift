@@ -9,6 +9,20 @@ import Testing
 
 @MainActor struct ReadingLibraryModelTests
 {
+    @Test func conflictingFoldersNeverLookLikeAnEmptyLibrary() async
+    {
+        let base = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: base) }
+        let workspaces = WorkspaceLibrary(databaseURL: base.appendingPathComponent("workspaces.sqlite"))
+        let failure = ReadingDataFailure.conflictingLocations.localizedDescription
+        let library = ReadingLibrary(store: nil, workspaces: workspaces, startupError: failure)
+        #expect(library.error == failure)
+        await library.refresh()
+        #expect(library.error == failure)
+        #expect(!library.canShowEmptyState)
+        #expect(!library.canRetry)
+    }
+
     @Test func pagingFilesDoesNotRepeatAnExhaustedWorkspaceList() async throws
     {
         let base = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
@@ -43,6 +57,9 @@ import Testing
         let other = try AnnotationStore(url: url)
         let workspaces = WorkspaceLibrary(databaseURL: base.appendingPathComponent("workspaces.sqlite"))
         let library = ReadingLibrary(store: store, workspaces: workspaces)
+        #expect(!library.canShowEmptyState)
+        await library.refresh()
+        #expect(library.canShowEmptyState && library.files.isEmpty)
         await library.observeFiles(["/books/one.md"])
         #expect(library.badges.isEmpty)
         try await other.writeNotes("A note", format: "plain", expected: "", document: "one", path: "/books/one.md")

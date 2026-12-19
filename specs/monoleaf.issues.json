@@ -1429,5 +1429,14 @@
     "url": "https://github.com/priyavijaikalyan2007/rapid/issues/165",
     "progress": "Shared release settings and pre-sign checks for Mac, mobile and Share.",
     "evidence": "specs/monoleaf.status.md"
+  },
+  "reading_folder_conflict": {
+    "number": 166,
+    "id": 7125511536,
+    "parent": 2,
+    "category": "bug",
+    "url": "https://github.com/priyavijaikalyan2007/rapid/issues/166",
+    "progress": "Preserve the startup error and suppress empty results when the reading stores cannot open.",
+    "evidence": "specs/monoleaf.status.md"
   }
 }

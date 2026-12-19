@@ -12,6 +12,15 @@ Created: 2026
 
 Updated on 19 December 2026.
 
+## Reading Library startup failure — 19 December 2026
+
+For #166, the library retains the startup error when storage cannot open.
+It hides Retry when a query cannot reopen the store. It shows empty results only after a successful query.
+The existing protection against conflicting folders remains in place. The app never chooses between two collections automatically.
+The synthetic test recreates the legacy folder, checks that startup stops, then sets that folder aside.
+It verifies that the current history, notes and annotations remain accessible and the backup retains its history.
+The full repository suite passed, including 284 native Monoleaf tests. The style checks and all Monoleaf builds passed.
+
 ## Shared version for all Monoleaf products — 19 December 2026
 
 For #165, the mobile sharing patch and the heading controls now share version 1.1.1 build 235.
