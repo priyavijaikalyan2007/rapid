@@ -2432,3 +2432,16 @@ Physical iPhone checks remain open under #164.
 Two authentication attempts ended before testing. Monoleaf QA build 232 then passed all three iPhone 12 mini checks.
 The screenshots show inline heading styles and left-aligned numbers. The sixth decimal preview label uses an ellipsis.
 Both physical devices passed the placement checks. App Review remains on hold.
+
+## 19 December 2026 — Signed Mac build for local use
+
+> ok what's next?
+
+> are we ready to submit?
+
+> is there a buid on that I can use on this mac to try?
+
+> no need, just get me a regular signe dbuild I can put into APplication snad use
+
+Prepared the regular Developer ID build 235 from 08d9784. Verified the archive, ZIP and extracted app.
+The extracted app passed the Mac review. The installed copy remains unchanged. No notarization or submission occurred.

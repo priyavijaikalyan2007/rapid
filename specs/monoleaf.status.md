@@ -12,6 +12,19 @@ Created: 2026
 
 Updated on 19 December 2026.
 
+## Local Mac build 235 — 19 December 2026
+
+The owner requested a regular signed Mac build for local use. A separate clean checkout of 08d9784aed1a produced Monoleaf 1.1.0 build 235.
+The app retains the us.outcrop.MonoMark identifier, sandbox and hardened runtime.
+The Outcrop Inc Developer ID signature carries an Apple timestamp. The archive and extracted app passed strict signature checks.
+Both Apple silicon and Intel symbol identifiers match. The ZIP passed its integrity check.
+The extracted app passed the Mac review on Apple silicon, including heading styles, gutter placement and annotation export.
+The test kept the original heading, quotation and source hash. The installed app remained at build 216.
+
+The app and Monoleaf-1.1.0-235-macOS.zip are under local/release-artifacts/monoleaf/ReleaseCandidate/1.1.0-235/Mac.
+The ZIP SHA-256 is `035f6a0e0bff75c324031001fd90ce25516663dbfeb00b288dedba1f822db145`.
+This local build was neither notarized nor submitted. The App Review hold remains in effect.
+
 ## Physical iPhone placement verification — 18 December 2026
 
 The iPhone 12 mini ran Monoleaf QA 1.1.1 build 232 for #164. Two authentication attempts ended before any test ran.
