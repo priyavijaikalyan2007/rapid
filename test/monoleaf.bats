@@ -23,10 +23,9 @@ setup() { repository_root="$(cd "$BATS_TEST_DIRNAME/.." && pwd)"; }
     [ "$status" -eq 2 ]
     [[ "$output" == *"build number"* ]]
 }
-@test "Monoleaf web mode does not run native tools" {
+@test "Monoleaf rejects the retired website mode" {
     run "$repository_root/src/monoleaf/build.sh" web
-    [ "$status" -eq 0 ]
-    [[ "$output" == *"no website"* ]]
+    [ "$status" -eq 2 ]
 }
 @test "Monoleaf cleanup rejects arguments before deletion" {
     run "$repository_root/src/monoleaf/clean.sh" extra

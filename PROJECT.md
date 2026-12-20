@@ -23,7 +23,7 @@ Created: 2026
 | Processing | Apps process files on the device. Keep AI on the device and avoid dependencies on proprietary online services. |
 | Network access | Monoleaf can fetch Markdown and images. CropPrint can download licensed fonts and frames. Neither app uploads local files for processing. |
 | Build and test commands | Root build.sh delegates to component builds. Root test.sh validates the repository and selected components. See the command table below. |
-| Architecture | Native Swift applications, a bundled Markdown renderer for Monoleaf, and a separate static website. |
+| Architecture | Native Swift applications and a bundled Markdown renderer for Monoleaf. |
 | Source locations | Recorded in the component profile linked below |
 
 Component selections are in [PROJECT_PROFILE.md](<PROJECT_PROFILE.md>).
@@ -46,13 +46,10 @@ The macOS scheme is CropPrint. The mobile scheme is CropPrint Mobile.
 The owner confirmed publication on 24 October 2026.
 The [App Store listing](https://apps.apple.com/us/app/cropprint/id6808373041) identifies iPhone and iPad.
 
-## Website
+## Public guides and support
 
-The public website is a separate static component under src/web.
-Its source uses JavaScript, HTML, and CSS. Its build uses Node.js standard-library modules.
-Cloudflare Workers Static Assets serves the generated dist directory.
-The existing website uses an external theme and website-only Google Analytics.
-Native application processing and privacy constraints do not describe website analytics.
+The separate [website repository](https://github.com/priyavijaikalyan2007/website) owns outcrop.us.
+The apps link to its public pages. Local builds and tests need no copy of the site.
 
 ## Paused development
 
@@ -67,29 +64,23 @@ For the full repository build, use an Apple silicon Mac running macOS 26 or late
 Existing CropPrint scripts select /Applications/Xcode.app/Contents/Developer when available.
 Repository configuration and search require Python 3.10 or later with SQLite full-text search support.
 Repository shell checks require Bats 1.12 or later.
-The website and Monoleaf renderer require Node.js. Local setup verified Node.js 26.11.1 and Xcode 27.1.
+The Monoleaf renderer requires Node.js and npm. Local setup verified Node.js 26.11.1 and Xcode 27.1.
 These observed versions do not establish the oldest supported development-tool versions.
-Follow the [maintainer setup](CONTRIBUTING.md#maintainer-source-checks) to install both sets of locked dependencies.
+Follow the [maintainer setup](CONTRIBUTING.md#maintainer-source-checks) to install the locked renderer dependencies.
 
 ## Root commands
 
 | Command | Result |
 | --- | --- |
 | ./configure.sh --check | Validates profile selections and instruction routing |
-| ./test.sh | Checks the repository, tests CropPrint, Monoleaf, and the renderer, and validates the website |
+| ./test.sh | Checks the repository and tests CropPrint, Monoleaf and the renderer |
 | ./test.sh repository | Checks profile, knowledge, index helpers, and command contracts |
 | ./test.sh cropprint | Runs CropPrint Mac unit tests |
 | ./test.sh monoleaf | Builds the renderer and runs its tests and the Swift core tests |
-| ./test.sh web | Builds and validates the static website |
-| ./build.sh | Runs each active component build, including app tests, unsigned native builds, and website validation |
+| ./build.sh | Tests and builds both unsigned apps |
 | ./src/monoleaf/build.sh all | Tests Monoleaf and builds unsigned Mac, iPhone, and iPad targets |
 | ./src/cropprint/build.sh all | Tests CropPrint, packages the Mac app, and builds mobile targets |
-| ./build.sh web | Builds and validates only the website |
 | ./package.sh macos | Creates src/cropprint/build/CropPrint-unsigned.zip |
-| ./run.sh web | Starts the existing local website preview |
-| ./smoke.sh web | Checks generated website files and local links |
-| ./deploy.sh --dry-run | Previews the configured website deployment |
-| ./deploy.sh deploy | Publishes the website after an explicit deployment request |
 | ./clean.sh | Removes generated output and local caches for active components |
 
 Use `./build.sh ios` for both apps or the [per-app build commands](README.md#build-from-source) for one app.

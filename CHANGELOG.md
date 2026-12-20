@@ -12,6 +12,10 @@ Created: 2026
 
 ## 20 December 2026
 
+### Changed
+
+Outcrop moved the website to its own repository. Rapid now builds and tests only the active apps and their tools.
+
 ### Fixed
 
 Monoleaf keeps text selection inside the document column and excludes line numbers, section labels and page margins.

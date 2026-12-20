@@ -93,17 +93,6 @@ Keep Source state: planned explicit for absent paths. Do not enable future compo
 - SDK component: none
 - Deployment: native application
 
-### website
-
-- [x] Enabled
-- Source paths: src/web
-- Targets: websites, static-assets
-- Languages: JavaScript, HTML, CSS
-- Platforms: browser
-- SaaS client: no
-- SDK component: none
-- Deployment: Cloudflare Workers Static Assets; see src/web/wrangler.jsonc
-
 ### documentation
 
 - [x] Enabled
@@ -118,7 +107,7 @@ Keep Source state: planned explicit for absent paths. Do not enable future compo
 ### tool
 
 - [x] Enabled
-- Source paths: scripts, configure.sh, build.sh, clean.sh, test.sh, run.sh, package.sh, test, smoke.sh, deploy.sh, .github/workflows/build.yml
+- Source paths: scripts, configure.sh, build.sh, clean.sh, test.sh, package.sh, test, .github/workflows/build.yml
 - Targets: tools
 - Languages: Python, Shell
 - Platforms: macOS

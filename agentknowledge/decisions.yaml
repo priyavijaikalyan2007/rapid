@@ -26,14 +26,15 @@
     "id": "ADR-003",
     "title": "Keep application and website operations component-owned",
     "date": "2026-10-23",
-    "status": "Observed",
-    "context": "Existing root scripts delegate to src/cropprint and src/web. This record reconstructs the current design, not its original rationale.",
+    "status": "Superseded",
+    "context": "Rapid originally delegated to the app and website scripts. ADR-041 separates their repositories.",
     "files": [
       "build.sh",
       "src/cropprint/build.sh",
-      "src/web/build.sh"
+      "specs/website.status.md"
     ],
-    "date_basis": "Recorded during repository setup; not an inferred historical decision date."
+    "date_basis": "Recorded during repository setup; not an inferred historical decision date.",
+    "superseded_by": "ADR-041"
   },
   {
     "id": "ADR-004",
@@ -172,13 +173,11 @@
     "title": "Make source conventions repeatable before product builds",
     "date": "2026-10-24",
     "status": "Accepted",
-    "context": "The owner asked that future edits conform to the audited instructions. Check in editor, SwiftFormat and ESLint rules, require installed tools for read-only checks, and run those checks in the existing build workflow. Keep behavior tests separate. Pin the patched Undici 7.30.1 transitive dependency until Wrangler updates its requirement.",
+    "context": "The owner asked that future edits conform to the audited instructions. Check in editor, SwiftFormat and ESLint rules, require installed tools for read-only checks, and run those checks in the existing build workflow. Keep behavior tests separate. Pin the patched Undici 7.30.1 transitive dependency until Wrangler updates its requirement. Website lint and dependency checks moved with the site under ADR-041.",
     "files": [
       "scripts/check-source-style.sh",
       "src/.editorconfig",
       "src/.swiftformat",
-      "src/web/eslint.config.mjs",
-      "src/web/package.json",
       ".github/workflows/build.yml"
     ]
   },
@@ -504,6 +503,20 @@
     "files": [
       "src/monoleaf/apple/Version.xcconfig",
       "src/monoleaf/tools/check-version"
+    ]
+  },
+  {
+    "id": "ADR-041",
+    "title": "Keep outcrop.us in its own repository",
+    "date": "2026-12-20",
+    "status": "Accepted",
+    "context": "The owner wants to maintain the company site separately from the Apple apps. The site owns its icons and screenshot checks. Rapid retains the applications, public support URLs and historical release records.",
+    "files": [
+      "PROJECT_PROFILE.md",
+      "build.sh",
+      "test.sh",
+      ".github/workflows/build.yml",
+      "specs/website.status.md"
     ]
   }
 ]

@@ -7,22 +7,18 @@
 # FLOW: Validate mode -> build local renderer -> test or compile native targets.
 set -euo pipefail
 if [[ $# -gt 1 ]]; then
-    printf '%s\n' 'Usage: build.sh [all|test|macos|ios|web]' >&2
+    printf '%s\n' 'Usage: build.sh [all|test|macos|ios]' >&2
     exit 2
 fi
 mode="${1:-all}"
 case "$mode" in
     all | test | macos | ios) ;;
-    web)
-        printf '%s\n' 'Monoleaf has no website build.'
-        exit 0
-        ;;
     --help | -h)
-        printf '%s\n' 'Usage: build.sh [all|test|macos|ios|web]'
+        printf '%s\n' 'Usage: build.sh [all|test|macos|ios]'
         exit 0
         ;;
     *)
-        printf '%s\n' 'Usage: build.sh [all|test|macos|ios|web]' >&2
+        printf '%s\n' 'Usage: build.sh [all|test|macos|ios]' >&2
         exit 2
         ;;
 esac

@@ -8,7 +8,7 @@
 
 # COMPONENT: Repository validation entry point
 # PURPOSE: Run repository checks and selected component tests without publishing.
-# RELATES: test/, configure.sh, src/cropprint/build.sh, src/web/build.sh
+# RELATES: test/, configure.sh, src/cropprint/build.sh, src/monoleaf/build.sh
 # FLOW: Validate selection -> check profile -> test repository and components.
 
 set -euo pipefail
@@ -16,7 +16,7 @@ repository_root="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 
 usage()
 {
-    printf '%s\n' 'Usage: ./test.sh [all|repository|cropprint|monoleaf|web]' \
+    printf '%s\n' 'Usage: ./test.sh [all|repository|cropprint|monoleaf]' \
         'Default: all. Repository checks require Python 3.10+ and Bats 1.12+.'
 }
 
@@ -58,7 +58,7 @@ validate_arguments()
         return 2
     fi
     case "${1:-all}" in
-        all | repository | cropprint | monoleaf | web | --help | -h) ;;
+        all | repository | cropprint | monoleaf | --help | -h) ;;
         *)
             usage >&2
             return 2
@@ -87,9 +87,6 @@ main()
     # fi
     if [[ "$mode" == monoleaf || ("$mode" == all && -x "$repository_root/src/monoleaf/build.sh") ]]; then
         "$repository_root/src/monoleaf/build.sh" test
-    fi
-    if [[ "$mode" == all || "$mode" == web ]]; then
-        "$repository_root/src/web/build.sh" test
     fi
     printf '%s\n' "Repository $mode checks passed."
 }

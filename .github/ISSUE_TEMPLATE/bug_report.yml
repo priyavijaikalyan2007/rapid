@@ -1,5 +1,5 @@
 name: Bug report
-description: Report a repeatable problem in an Outcrop application or website.
+description: Report a repeatable problem in an Outcrop application.
 title: "[Bug]: "
 labels:
   - bug

@@ -18,18 +18,18 @@ setup()
     export CALL_LOG="$fixture/calls"
     export BATS_BIN="$fixture/bin/bats"
     export PATH="$fixture/bin:$PATH"
-    for operation in build clean test run package smoke deploy; do
+    for operation in build clean test package; do
         if [[ -f "$repository_root/$operation.sh" ]]; then
             cp "$repository_root/$operation.sh" "$fixture/$operation.sh"
         fi
     done
     for target in configure.sh src/cropprint/build.sh src/cropprint/scripts/package-unsigned.sh \
-        src/web/build.sh src/web/preview.sh src/web/deploy.sh src/monoleaf/build.sh src/cropprint/clean.sh \
+        src/web/build.sh src/web/clean.sh src/monoleaf/build.sh src/cropprint/clean.sh \
         src/composure/build.sh src/composure/clean.sh bin/python3 bin/bats; do
         cat > "$fixture/$target" <<'STUB'
 #!/usr/bin/env bash
 case "$0" in
-    */src/composure/*) echo "Unexpected paused component" >> "$CALL_LOG"; exit 99 ;;
+    */src/composure/*|*/src/web/*) echo "Unexpected component" >> "$CALL_LOG"; exit 99 ;;
 esac
 printf '%s' "${0##*/}" >> "$CALL_LOG"
 printf ' <%s>' "$@" >> "$CALL_LOG"
@@ -40,16 +40,24 @@ STUB
     done
 }
 
-@test "website tests run the component test mode from another directory" {
-    run bash "$fixture/test.sh" web
-    [[ "$status" -eq 0 ]]
-    [[ "$(cat "$CALL_LOG")" == $'configure.sh <--check>\nbuild.sh <test>' ]]
+@test "retired website modes cannot start a component" {
+    for operation in build test; do
+        run bash "$fixture/$operation.sh" web
+        [[ "$status" -eq 2 ]]
+        [[ ! -e "$CALL_LOG" ]]
+    done
+}
+
+@test "root scripts and CI have no website commands" {
+    # The configurator can create an empty run script during a later setup.
+    run grep -En 'src/web/|src/web$|wrangler' "$repository_root"/*.sh "$repository_root/.github/workflows/build.yml"
+    [[ "$status" -eq 1 ]]
 }
 
 @test "default tests validate repository contracts and only active components" {
     run bash "$fixture/test.sh"
     [[ "$status" -eq 0 ]]
-    [[ "$(cat "$CALL_LOG")" == *$'build.sh <test>\nbuild.sh <test>\nbuild.sh <test>' ]]
+    [[ "$(cat "$CALL_LOG")" == *$'build.sh <test>\nbuild.sh <test>' ]]
     [[ "$(cat "$CALL_LOG")" == *'python3 <-m> <unittest>'* ]]
     [[ "$(cat "$CALL_LOG")" == *'bats <'* ]]
 }
@@ -70,7 +78,7 @@ STUB
     [[ ! -e "$CALL_LOG" ]]
 }
 
-@test "root builds skip the paused component in every shared mode" {
+@test "root builds skip the paused component and a leftover website in every shared mode" {
     for mode in all test macos ios; do
         run /bin/bash "$fixture/build.sh" "$mode"
         [[ "$status" -eq 0 ]]
@@ -80,12 +88,13 @@ STUB
     done
 }
 
-@test "root cleanup leaves the paused component and its files alone" {
-    touch "$fixture/src/composure/.DS_Store" "$fixture/src/cropprint/.DS_Store"
+@test "root cleanup preserves paused and external files" {
+    touch "$fixture/src/web/.DS_Store" "$fixture/src/composure/.DS_Store" "$fixture/src/cropprint/.DS_Store"
     run /bin/bash "$fixture/clean.sh"
     [[ "$status" -eq 0 ]]
     [[ "$(cat "$CALL_LOG")" == "clean.sh <>" ]]
     [[ -f "$fixture/src/composure/.DS_Store" ]]
+    [[ -f "$fixture/src/web/.DS_Store" ]]
     [[ ! -e "$fixture/src/cropprint/.DS_Store" ]]
 }
 
@@ -96,20 +105,8 @@ STUB
 }
 
 @test "test failures preserve their exit status" {
-    run env STUB_STATUS=7 bash "$fixture/test.sh" web
+    run env STUB_STATUS=7 bash "$fixture/test.sh" cropprint
     [[ "$status" -eq 7 ]]
-}
-
-@test "run website delegates to the local preview" {
-    run bash "$fixture/run.sh" web
-    [[ "$status" -eq 0 ]]
-    [[ "$(cat "$CALL_LOG")" == 'preview.sh <>' ]]
-}
-
-@test "run without a component does not launch anything" {
-    run bash "$fixture/run.sh"
-    [[ "$status" -eq 2 ]]
-    [[ ! -e "$CALL_LOG" ]]
 }
 
 @test "unsigned packaging uses only the macOS development packager" {
@@ -124,26 +121,8 @@ STUB
     [[ ! -e "$CALL_LOG" ]]
 }
 
-@test "deployment requires an explicit mode" {
-    run bash "$fixture/deploy.sh"
-    [[ "$status" -eq 2 ]]
-    [[ ! -e "$CALL_LOG" ]]
-}
-
-@test "deployment dry run delegates the exact flag" {
-    run bash "$fixture/deploy.sh" --dry-run
-    [[ "$status" -eq 0 ]]
-    [[ "$(cat "$CALL_LOG")" == 'deploy.sh <--dry-run>' ]]
-}
-
-@test "website smoke check runs local generated-site validation" {
-    run bash "$fixture/smoke.sh" web
-    [[ "$status" -eq 0 ]]
-    [[ "$(cat "$CALL_LOG")" == 'build.sh <test>' ]]
-}
-
 @test "help for each command has no component side effects" {
-    for operation in test run package smoke deploy; do
+    for operation in build clean test package; do
         run bash "$fixture/$operation.sh" --help
         [[ "$status" -eq 0 ]]
     done
@@ -151,8 +130,8 @@ STUB
 }
 
 @test "extra arguments cannot reach a component" {
-    for operation in test run package smoke deploy; do
-        run bash "$fixture/$operation.sh" web unexpected
+    for operation in build clean test package; do
+        run bash "$fixture/$operation.sh" test unexpected
         [[ "$status" -eq 2 ]]
     done
     [[ ! -e "$CALL_LOG" ]]

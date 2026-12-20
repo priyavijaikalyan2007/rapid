@@ -13,7 +13,8 @@ Created: 2026
 For a new checkout, follow the [current prerequisites](PROJECT.md#development-prerequisites)
 and [maintainer instructions](CONTRIBUTING.md#maintainer-source-checks).
 For individual app builds, see the [root README](README.md#build-from-source).
-The checklist below records the original setup. Later releases and deployments have separate [status records](specs/README.md).
+On 20 December 2026, the website moved to its [own repository](specs/website.status.md).
+The website commands below are historical. The checklist records the original setup. Later releases and deployments have separate [status records](specs/README.md).
 
 Setup reviewed and completed locally on 23 October 2026.
 This record separates completed setup from release and deployment work.

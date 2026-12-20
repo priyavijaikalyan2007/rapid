@@ -24,10 +24,8 @@
 *.ipa
 *.xcresult
 
-# Web dependencies and build outputs
+# Monoleaf renderer dependencies
 **/node_modules/
-src/web/dist/
-src/web/.wrangler/
 
 # Packaged applications and installers
 *.zip

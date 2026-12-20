@@ -2477,3 +2477,12 @@ Verified both reading layouts, copy and annotations. All Monoleaf products use 1
 
 Submitted build 236 for macOS and iOS, including iPadOS. Apple listed both submissions as Waiting for Review.
 Both use manual release. Xcode Organizer validated the mobile build after the upload reported an analyzer warning.
+
+## 20 December 2026 — Separate Outcrop website
+
+> great. now, we have this outcrop website under the src/web folder which has so far been tied to the apple device apps we have been production. I think it is time to separate that website out and make it its own standalone repository. I have created a new repositroy fro this with its own instructions. Update this repo so that the website is now under ~/Work/pvk2007/website/ with the source fro the website placed under ~/Work/pvk2007/website/src/web/. Write a note in that repository about what the website does etc which I can use to set that repository up and integrate the website code in. Update this repository to no longer build or include the website code.
+
+Moved the site to the website repository in local commit 527edde. WEBSITE_HANDOFF.md covers setup and integration.
+A clean clone produced the same output apart from footer build metadata.
+Removed website operations from Rapid and verified the active tests and unsigned Mac and mobile builds.
+The move left hosting and app support URLs unchanged.

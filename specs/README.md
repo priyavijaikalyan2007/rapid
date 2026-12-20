@@ -20,7 +20,7 @@ Created: 2026
 | Monoleaf Contents numbers | [Verified sidebar gutter](monoleaf.contents-gutter.json), [signed Mac test build 216](monoleaf.contents-gutter-candidate216.json) | [Plan](monoleaf.contents-gutter.plan.md) |
 | Monoleaf hover previews | [Verified rendering and sizing](monoleaf.hover-preview.json), [signed Mac test build 214](monoleaf.hover-preview-candidate214.json) | [Plan](monoleaf.hover-preview.plan.md) |
 | Monoleaf | [Open work and verification](monoleaf.issue-audit.md) | [Product contract](monoleaf.product.md) and [status history](monoleaf.status.md) |
-| Public website | [Website status](website.status.md) | [Website guide](../src/web/README.md) |
+| Public website | [Website status](website.status.md) | [Website repository](https://github.com/priyavijaikalyan2007/website) |
 
 See the [manual check guide](monoleaf.manual-release-checks.md) for Monoleaf test procedures.
 The [earlier release candidate](monoleaf.release-candidate.json) is a historical snapshot.

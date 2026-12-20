@@ -10,6 +10,18 @@ Created: 2026
 
 # Website status
 
+## Repository move on 20 December 2026
+
+The [website repository](https://github.com/priyavijaikalyan2007/website) now owns the site.
+Its local commit `527edde` imports Rapid revision `62e12b8`. See WEBSITE_HANDOFF.md in that repository.
+The website includes copies of both app icons and the expected hashes of the four mobile screenshots.
+The source, configuration, generator, URL checks and deployment tools live under its src/web directory.
+
+A fresh clone of the website commit passed 60 Node tests and validated seven pages.
+All 28 generated files matched the previous build apart from the Git revision and timestamp in the page footers.
+The component also passed ESLint and three Bats checks. The move did not change Cloudflare settings.
+Earlier records below describe the site before the move.
+
 ## Public site on 13 December 2026
 
 The [catalog](https://outcrop.us/) links to [Monoleaf](https://outcrop.us/apps/monoleaf/)

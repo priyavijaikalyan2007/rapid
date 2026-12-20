@@ -10,35 +10,27 @@
 set -euo pipefail
 
 repository_root="$(cd "$(dirname "$0")" && pwd)"
-mode="${1:-all}"
+if [[ $# -eq 1 && ("$1" == --help || "$1" == -h) ]]; then
+    printf '%s\n' 'Usage: ./build.sh [all|test|macos|ios]'
+    exit 0
+fi
+if [[ $# -gt 1 || ! "${1:-all}" =~ ^(all|test|macos|ios)$ ]]; then
+    printf '%s\n' 'Usage: ./build.sh [all|test|macos|ios]' >&2
+    exit 2
+fi
+
+# Composure is paused. Only the two active apps use the older flat layout.
 shopt -s nullglob
-app_builders=("$repository_root"/src/*/build.sh "$repository_root"/src/app/*/build.sh)
-
-if [[ ${#app_builders[@]} -eq 0 ]]; then
-  echo "No application build scripts were found under $repository_root/src."
-  exit 1
-fi
-
-if [[ "$mode" == "web" ]]; then
-  web_builder="$repository_root/src/web/build.sh"
-  if [[ ! -x "$web_builder" ]]; then
-    echo "The website build script was not found: $web_builder" >&2
-    exit 1
-  fi
-
-  "$web_builder" web
-  echo "Repository web build complete."
-  exit 0
-fi
-
+app_builders=("$repository_root"/src/{cropprint,monoleaf}/build.sh "$repository_root"/src/app/*/build.sh)
+built=false
 for builder in "${app_builders[@]}"; do
-  app_directory="$(dirname "$builder")"
-  # Composure is paused. Exclude its automatically discovered builder in every mode.
-  if [[ "$app_directory" == "$repository_root/src/composure" ]]; then
-    continue
-  fi
-  echo "Building $(basename "$app_directory")"
-  "$builder" "$@"
+    [[ -f "$builder" ]] || continue
+    echo "Building $(basename "$(dirname "$builder")")"
+    "$builder" "$@"
+    built=true
 done
-
+if [[ "$built" == false ]]; then
+    echo "No application build scripts were found under $repository_root/src." >&2
+    exit 1
+fi
 echo "Repository build complete."

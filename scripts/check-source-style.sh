@@ -51,7 +51,7 @@ main()
     # Composure is paused. Exclude its Swift and shell sources from shared checks.
     "$swift_formatter" src/cropprint src/monoleaf/apple \
         --config src/.swiftformat --cache ignore --lint --quiet
-    local sources=(src/cropprint/*.sh src/cropprint/scripts/*.sh src/web/*.sh
+    local sources=(src/cropprint/*.sh src/cropprint/scripts/*.sh
         src/monoleaf/build.sh src/monoleaf/clean.sh scripts/check-source-style.sh)
     "$shell_checker" -x "${sources[@]}"
     "$shell_formatter" -d -i 4 -ci -fn "${sources[@]}"

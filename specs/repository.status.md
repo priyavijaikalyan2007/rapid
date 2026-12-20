@@ -10,6 +10,18 @@ Created: 2026
 
 # Repository status
 
+## Website separation on 20 December 2026
+
+Rapid builds and tests CropPrint and Monoleaf. The [website record](website.status.md) identifies the standalone source.
+The repository profile, CI, shell scripts and style checks no longer require a website checkout.
+Root command tests use a leftover website directory to check that builds and cleanup skip it.
+
+The local profile and style checks passed. The full test run passed 44 Bats checks and 47 Python checks.
+The optional Monoleaf screenshot test requires an explicit capture app and was skipped.
+CropPrint tests, 217 renderer tests and 284 Monoleaf core tests passed.
+Both unsigned Mac builds and both mobile builds passed for the simulator and device targets.
+Composure remained paused.
+
 ## Composure pause on 16 December 2026
 
 The owner paused Composure. Shared commands skip its builds, tests, cleanup, and style checks.
@@ -25,7 +37,7 @@ These results exclude the earlier Composure test failure.
 ## Current documentation
 
 Use the [app catalog and build instructions](../README.md) for Monoleaf and CropPrint.
-The [project facts](../PROJECT.md) describe the active build for both apps and the website.
+The [project facts](../PROJECT.md) describe the active build for both apps.
 See [website status](website.status.md) for the public catalog and deployment record.
 
 ## Original setup on 23 October 2026

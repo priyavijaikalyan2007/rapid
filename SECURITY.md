@@ -32,7 +32,8 @@ Include affected versions, reproduction steps, impact, and relevant environment 
 ## Scope and response
 
 This policy covers all application source in this repository, including Monoleaf and CropPrint.
-It also covers the Outcrop website, specifications, build scripts, and release tools.
+It also covers specifications, build scripts, and release tools.
+We continue to accept private reports about outcrop.us through the contacts above.
 Report upstream dependency defects to the dependency maintainer and explain any impact on this repository.
 
 Outcrop Inc owns triage and assigns maintainers as needed.

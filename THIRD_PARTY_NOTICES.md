@@ -26,11 +26,6 @@ All project-owned material follows GPL-3.0-or-later under the root LICENSE.
 The repository-index scripts were copied from that same instruction library.
 They retain their upstream MIT notices. Project-specific index changes are part of this GPL-licensed repository.
 
-The website uses external theme assets, Bootstrap, Bootstrap Icons, and Google Fonts.
-See [the website notices](src/web/THIRD_PARTY_NOTICES.md) for their attribution and license terms.
-Development dependencies retain the license records in src/web/package-lock.json and their installed package notices.
-Those dependency licenses do not change to GPL merely because the project uses GPL.
-
 CropPrint's optional remote fonts and frames carry per-resource creator, source, and license fields.
 See [the catalog model](src/cropprint/CropPrint/Models/RemoteResource.swift) and the in-app Attributions view.
 These resources retain their own licenses and attribution requirements.

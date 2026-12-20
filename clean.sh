@@ -18,27 +18,15 @@ fi
 
 repository_root="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 shopt -s nullglob
-app_cleaners=("$repository_root"/src/*/clean.sh "$repository_root"/src/app/*/clean.sh)
-
-if [[ ${#app_cleaners[@]} -eq 0 ]]; then
-    echo "No application clean scripts were found under $repository_root/src."
-    exit 0
-fi
-
+# Composure is paused. Keep cleanup inside active application directories.
+app_cleaners=("$repository_root"/src/{cropprint,monoleaf}/clean.sh "$repository_root"/src/app/*/clean.sh)
 for cleaner in "${app_cleaners[@]}"; do
+    [[ -f "$cleaner" ]] || continue
     app_directory="$(dirname -- "$cleaner")"
-    # Composure is paused. Keep its generated files intact.
-    if [[ "$app_directory" == "$repository_root/src/composure" ]]; then
-        continue
-    fi
     echo "Cleaning $(basename -- "$app_directory")"
     "$cleaner"
+    find "$app_directory" -name '.DS_Store' -type f -exec rm -f -- {} +
 done
 
-# Use a fixed relative pattern so brackets in the checkout path cannot defeat the exclusion.
-(
-    cd "$repository_root/src"
-    find . -path './composure' -prune -o -name '.DS_Store' -type f -exec rm -f -- {} +
-)
-rm -f -- "$repository_root/.DS_Store"
+rm -f -- "$repository_root/src/.DS_Store" "$repository_root/.DS_Store"
 echo "Repository cleanup complete."

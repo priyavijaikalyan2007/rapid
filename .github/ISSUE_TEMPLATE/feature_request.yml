@@ -1,5 +1,5 @@
 name: Feature request
-description: Request a change to an Outcrop application or website.
+description: Request a change to an Outcrop application.
 title: "[Feature]: "
 labels:
   - enhancement
@@ -10,7 +10,7 @@ body:
       label: Product
       options:
         - CropPrint
-        - Outcrop website
+        - Monoleaf
     validations:
       required: true
   - type: textarea

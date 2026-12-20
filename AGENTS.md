@@ -46,7 +46,6 @@ Enabled target and language guides. Read only those affected by the task:
 - [static-assets/STATIC_ASSETS.md](instructions/static-assets/STATIC_ASSETS.md)
 - [swift/SWIFT.md](instructions/swift/SWIFT.md)
 - [tools/TOOLS.md](instructions/tools/TOOLS.md)
-- [website/WEBSITES.md](instructions/website/WEBSITES.md)
 
 For AI or ML work, also read [AIML_SECURITY.md](instructions/AIML_SECURITY.md).
 For credentials or sensitive data, read [SECRET_HANDLING.md](instructions/SECRET_HANDLING.md).

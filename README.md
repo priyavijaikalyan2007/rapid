@@ -65,7 +65,7 @@ npm ci --prefix src/monoleaf/renderer --ignore-scripts
 | Build for iPhone and iPad | `./src/monoleaf/build.sh ios` | `./src/cropprint/build.sh ios` |
 
 See [project setup](PROJECT.md#development-prerequisites) for repository-wide prerequisites and commands.
-The [website guide](src/web/README.md) covers the catalog, support pages, and local preview.
+Outcrop maintains the catalog, guides and support pages in a separate [website repository](https://github.com/priyavijaikalyan2007/website).
 
 ## License and contributions
 

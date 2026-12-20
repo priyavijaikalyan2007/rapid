@@ -112,26 +112,13 @@ Also test Open Recent, drag and drop, Finder Open With, exports, print sheets, r
 
 ## Privacy and support pages
 
-The public website is under `src/web`. It contains the application catalog, privacy policy, terms, and support page.
+Outcrop Inc maintains the following pages in the separate [website repository](https://github.com/priyavijaikalyan2007/website).
+Keep the public addresses in App Store Connect unchanged when moving the source.
 
-The publisher is Outcrop Inc, a Washington company. The website sends all public support requests to GitHub Issues.
+- [Privacy policy](https://outcrop.us/privacy/)
+- [Support](https://outcrop.us/support/)
 
-Use these addresses after the custom domains are active:
-
-- `https://outcrop.us/privacy/`
-- `https://outcrop.us/support/`
-
-The `www.outcrop.us` hostname serves the same website. Use the root-domain addresses for the App Store product page.
-
-Publish the website after you add the domain to Cloudflare:
-
-1. Add `outcrop.us` to the Cloudflare account.
-2. Confirm that no conflicting records use the two website hostnames.
-3. Configure the Cloudflare GitHub secrets.
-4. Enable the website publishing repository variable.
-5. Push the website changes to `main`.
-6. Open both public addresses.
-7. Confirm that each page loads without authentication.
+Before submission, open both pages without signing in. Coordinate any content updates in the website repository.
 
 Apple requires a public privacy policy address. Do not submit the application while this address returns an error.
 

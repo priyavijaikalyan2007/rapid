@@ -41,7 +41,7 @@ For Monoleaf, expose user-facing behavior choices as settings when users can rea
 The owner explicitly requires independent opt-in restoration of Mac window position and size. Both default off.
 
 Use on-device processing and AI. Optional licensed resource downloads do not authorize uploads of user content.
-The website's existing external theme and website-only analytics remain separate from native application behavior.
+The company website belongs to the separate website repository. Keep its operations independent of Rapid.
 
 ## Work tracking
 
@@ -59,7 +59,7 @@ This instruction replaces the shared workflow's default to commit without pushin
 For now, commit and push verified work directly to main, as authorized by the owner on 11 December 2026.
 Do not create a pull request unless the owner requests one or a repository rule requires one.
 
-Use ./test.sh for repository checks, CropPrint tests, Monoleaf tests, and website validation.
+Use ./test.sh for repository checks and the CropPrint and Monoleaf tests.
 Keep Composure out of automatic script and test discovery, including local and hosted checks.
 CropPrint retains its mobile build and release scope.
 Use ./test.sh repository when the task only changes repository tooling or knowledge files.
@@ -70,10 +70,7 @@ Keep the local search database and downloaded developer tools under ignored loca
 The installed index supports build, rebuild, clear, status, and search. It does not implement update.
 
 Use ./package.sh macos for the unsigned development ZIP.
-Use ./run.sh web for the website preview. Select native schemes and devices in Xcode.
-Use ./smoke.sh web for local generated-site checks. This command does not inspect the deployed website.
-Use ./deploy.sh --dry-run only when a deployment preview is requested.
-An actual deployment requires an explicit deployment request and the deploy argument.
+Select native schemes and devices in Xcode.
 App Store archives, uploads, submissions, and releases use the separate gates in PUBLISHING.md.
 
 ## Ownership and licensing

@@ -82,8 +82,8 @@
   },
   {
     "name": "OutcropWebsite",
-    "definition": "Static application catalog, support, privacy, and terms website.",
-    "anchor_file": "src/web/README.md",
+    "definition": "External website repository. Static application catalog, support, privacy, and terms website.",
+    "anchor_file": "specs/website.status.md",
     "related": [
       "WebsiteBuild",
       "CropPrint"
@@ -91,8 +91,8 @@
   },
   {
     "name": "WebsiteBuild",
-    "definition": "Builds escaped templates and app icons into ignored dist output and validates local links, availability, and published App Store actions.",
-    "anchor_file": "src/web/scripts/build-site.mjs",
+    "definition": "External website repository. Builds escaped templates and app icons into ignored dist output and validates local links, availability, and published App Store actions.",
+    "anchor_file": "specs/website.status.md",
     "related": [
       "OutcropWebsite"
     ]
@@ -189,8 +189,8 @@
   },
   {
     "name": "WebsiteConfiguration",
-    "definition": "Validates addresses, unique destinations, path boundaries, and real calendar dates before website output changes.",
-    "anchor_file": "src/web/scripts/site-config.mjs",
+    "definition": "External website repository. Validates addresses, unique destinations, path boundaries, and real calendar dates before website output changes.",
+    "anchor_file": "specs/website.status.md",
     "related": [
       "WebsiteBuild"
     ]
@@ -206,11 +206,10 @@
   },
   {
     "name": "SourceConventions",
-    "definition": "Checked-in editor rules and read-only Swift, shell, and JavaScript validation before product builds.",
+    "definition": "Editor settings and read-only Swift and shell checks for active apps.",
     "anchor_file": "scripts/check-source-style.sh",
     "related": [
       "CropPrint",
-      "WebsiteBuild",
       "RepositoryConfiguration"
     ]
   },
@@ -650,8 +649,8 @@
   },
   {
     "name": "WebsiteArtifactURLs",
-    "definition": "Pure URL/CSP validation compares complete discovery destinations and effective root delivery records. Browser first-directive and multiple-policy restrictions are preserved. Generated artifact tests reject lookalike hosts and nested attacker URLs.",
-    "anchor_file": "src/web/scripts/artifact-urls.mjs",
+    "definition": "External website repository. Pure URL/CSP validation compares complete discovery destinations and effective root delivery records. Browser first-directive and multiple-policy restrictions are preserved. Generated artifact tests reject lookalike hosts and nested attacker URLs.",
+    "anchor_file": "specs/website.status.md",
     "related": []
   },
   {

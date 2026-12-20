@@ -6,22 +6,21 @@
 # Created: 2026
 # COMPONENT: Component script boundary tests
 # PURPOSE: Reject invalid arguments before build, cleanup, or publishing side effects.
-# RELATES: src/cropprint/scripts/, src/web/
+# RELATES: src/cropprint/scripts/
 # FLOW: Isolated fixture -> command arguments -> status and side-effect assertions.
 
 setup()
 {
     repository_root="$(cd "$BATS_TEST_DIRNAME/.." && pwd)"
     fixture="$BATS_TEST_TMPDIR/source repository"
-    mkdir -p "$fixture/src/cropprint/scripts" "$fixture/src/web" "$fixture/config" "$fixture/bin"
+    mkdir -p "$fixture/src/cropprint/scripts" "$fixture/config" "$fixture/bin"
     cp "$repository_root"/src/cropprint/*.sh "$fixture/src/cropprint/"
     cp "$repository_root"/src/cropprint/scripts/*.sh "$fixture/src/cropprint/scripts/"
-    cp "$repository_root"/src/web/*.sh "$fixture/src/web/"
     cp "$repository_root/config/apple-developer.env" "$fixture/config/"
     printf '%s\n' '1.0.0' > "$fixture/src/cropprint/VERSION"
     export CALL_LOG="$fixture/calls"
     component_test_path="$fixture/bin:$PATH"
-    for command_name in git xcodebuild xcrun ditto node npx open sips rm find; do
+    for command_name in git xcodebuild xcrun ditto open sips rm find; do
         cat > "$fixture/bin/$command_name" <<'STUB'
 #!/usr/bin/env bash
 printf '%s\n' "${0##*/}" >> "$CALL_LOG"
@@ -68,18 +67,8 @@ STUB
 }
 
 @test "component cleanup rejects arguments before deleting files" {
-    for component in cropprint web; do
-        run env PATH="$component_test_path" bash "$fixture/src/$component/clean.sh" unexpected
-        [[ "$status" -eq 2 ]]
-    done
-    [[ ! -e "$CALL_LOG" ]]
-}
-
-@test "website commands reject extra arguments before starting build or deployment tools" {
-    for operation in build deploy preview; do
-        run env PATH="$component_test_path" bash "$fixture/src/web/$operation.sh" web unexpected
-        [[ "$status" -eq 2 ]]
-    done
+    run env PATH="$component_test_path" bash "$fixture/src/cropprint/clean.sh" unexpected
+    [[ "$status" -eq 2 ]]
     [[ ! -e "$CALL_LOG" ]]
 }
 
@@ -106,10 +95,4 @@ PLIST
 PLIST
     run bash -c 'source "$1"; validate_archive_identity "$2" current 1.0.0 1' _ "$fixture/src/cropprint/scripts/script-support.sh" "$archive"
     [[ "$status" -eq 0 ]]
-}
-
-@test "component website deployment requires an explicit mode before starting any tool" {
-    run env PATH="$component_test_path" bash "$fixture/src/web/deploy.sh"
-    [[ "$status" -eq 2 ]]
-    [[ ! -e "$CALL_LOG" ]]
 }
