@@ -26,6 +26,16 @@ All 217 renderer and 284 Swift tests passed. Repository checks, source style and
 The Mac app, simulator and device apps, and their Share extensions reported 1.1.1 build 236.
 Physical devices were not tested for this change. App Review remains on hold.
 
+## Signed Mac build 1.1.1 (236) — 20 December 2026
+
+Clean source c9d51adf8606 produced the universal Mac app. The Outcrop Inc Developer ID signature includes an Apple timestamp.
+The archived and extracted apps passed strict signature verification. Both architectures matched their debug symbols.
+The extracted app matched the archive and passed the Mac review, including native selection, copying and annotation recovery.
+
+The app, ZIP and synthetic WebKit comparisons are in local/release-artifacts/monoleaf/ReleaseCandidate/1.1.1-236/Mac.
+The SHA-256 of Monoleaf-1.1.1-236-macOS.zip is `a0937458567c98b8885246b6b2a215f0d3782205be9f49bb5b236be455cdc5d1`.
+No installation, notarization, upload or submission occurred.
+
 ## Corrected local Mac build 1.1.1 (235) — 19 December 2026
 
 Clean source 44f0123d9d5b includes the shared release settings and the Reading Library message fix.
