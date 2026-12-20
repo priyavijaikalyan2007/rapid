@@ -53,6 +53,27 @@ test('section and source labels share a non-selectable gutter and preserve copy 
     window.close();
 });
 
+test('the screen layout isolates selection paint between blocks and pages', () =>
+{
+    const css = readFileSync(new URL('../reader.css', import.meta.url), 'utf8');
+    const { window } = new JSDOM(`<style>${css}</style><main id="monoleaf-document">
+        <div class="monoleaf-spacer"></div><div class="monoleaf-page">
+        <div class="monoleaf-page-label">Page 1</div><section class="monoleaf-block"><p>Text</p></section>
+        </div></main>`);
+    const style = selector => window.getComputedStyle(window.document.querySelector(selector));
+    for (const container of ['#monoleaf-document', '.monoleaf-page'])
+    {
+        assert.equal(style(container).display, 'flex');
+        assert.equal(style(container).flexDirection, 'column');
+    }
+    for (const item of ['.monoleaf-block', '.monoleaf-spacer', '.monoleaf-page'])
+    {
+        assert.equal(style(item).flexShrink, '0');
+    }
+    assert.equal(style('.monoleaf-page-label').userSelect, 'none');
+    window.close();
+});
+
 test('only section labels start at the leading edge of the shared line gutter', () =>
 {
     const css = readFileSync(new URL('../reader.css', import.meta.url), 'utf8');

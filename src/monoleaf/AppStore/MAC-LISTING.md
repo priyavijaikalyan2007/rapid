@@ -16,7 +16,7 @@ One iOS build supports both iPhone and iPad. Keep Free pricing, Outcrop Inc publ
 | Name | Monoleaf |
 | Subtitle | Markdown, diagrams, and notes |
 | Version | 1.1.1 |
-| Build | 235, pending Store validation |
+| Build | 236, pending Store validation |
 | Bundle identifier | us.outcrop.MonoMark |
 | Publisher | Outcrop Inc |
 | Minimum system | macOS 15.0 |

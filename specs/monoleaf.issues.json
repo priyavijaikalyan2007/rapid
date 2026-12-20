@@ -1438,5 +1438,14 @@
     "url": "https://github.com/priyavijaikalyan2007/rapid/issues/166",
     "progress": "Preserve the startup error and suppress empty results when the reading stores cannot open.",
     "evidence": "specs/monoleaf.status.md"
+  },
+  "selection_margins": {
+    "number": 167,
+    "id": 7132164000,
+    "parent": 2,
+    "category": "bug",
+    "url": "https://github.com/priyavijaikalyan2007/rapid/issues/167",
+    "progress": "Verified selection boundaries in Mac WebKit, including generated labels, page gaps, copying and annotation quotes.",
+    "evidence": "specs/monoleaf.status.md"
   }
 }

@@ -2462,3 +2462,11 @@ The build checks reject conflicting settings before signing. App Review remains 
 When both storage folders exist, Monoleaf protects both and refuses to open either one.
 The library now explains the conflict. It shows an empty result only after a successful query.
 Synthetic tests cover both the error and recovery. No automatic merge or deletion was added.
+
+## 20 December 2026 — Document selection boundaries
+
+> Ok. Good. That seems to work very well. One final bug: when I select text, I see that the gutters and sides are also getting selected. Shouldn't only the visible document frame content be selected? See ~/Pictures/monoleaf-select.png for what I mean.
+
+Reproduced the issue in Mac WebKit using synthetic paragraphs and a list.
+The screen layout now confines selection to the document content. Generated labels and controls stay outside native selection.
+Verified both reading layouts, copy and annotations. All Monoleaf products use 1.1.1 build 236.

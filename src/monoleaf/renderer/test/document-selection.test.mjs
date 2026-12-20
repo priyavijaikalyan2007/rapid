@@ -6,6 +6,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { JSDOM } from 'jsdom';
+import { decorateSourceLine, decorateSectionNumber } from '../src/source-lines.mjs';
 import { parseDocument } from '../src/parser.mjs';
 import { selectionResult } from '../src/selection-text.mjs';
 import { DocumentSelection, readableNodes } from '../src/document-selection.mjs';
@@ -19,6 +20,31 @@ test('search and selection text match rendered inline, list, and table text', ()
         root.innerHTML = block.html;
         assert.equal(block.text, readableNodes(window, root).map(node => node.textContent).join(''));
     }
+    window.close();
+});
+
+test('a selection across a numbered list and heading copies and quotes only document text', () =>
+{
+    const { blocks } = parseDocument('Start here.\n\n- First\n- Second\n\n## Topic\n\nLast paragraph.');
+    const { window } = new JSDOM('<main></main>');
+    const root = window.document.querySelector('main');
+    for (const [index, block] of blocks.entries())
+    {
+        const section = window.document.createElement('section');
+        section.className = 'monoleaf-block';
+        section.dataset.block = String(index);
+        section.innerHTML = block.html;
+        decorateSourceLine(window.document, section, block, 1000);
+        if (section.querySelector('h2')) { decorateSectionNumber(window.document, section, { sectionNumber: 'A.I' }); }
+        root.append(section);
+    }
+    const selection = new DocumentSelection(window, root);
+    const [start, end] = root.querySelectorAll('p');
+    window.getSelection().setBaseAndExtent(start.firstChild, 6, end.firstChild, 4);
+    selection.capture();
+    assert.equal(selectionResult(blocks, selection.range, 'copy').text, 'here.\n\nFirst\nSecond\n\nTopic\n\nLast');
+    const { anchors } = selectionResult(blocks, selection.range, 'anchors');
+    assert.deepEqual(anchors.map(item => item.quote), ['here.', 'FirstSecond', 'Topic', 'Last']);
     window.close();
 });
 

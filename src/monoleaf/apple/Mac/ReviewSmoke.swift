@@ -296,7 +296,12 @@ import WebKit
                 const heading = document.getElementById('author-controlled-subsection');
                 const block = heading?.closest('section');
                 const label = block?.querySelector('.monoleaf-section-number');
-                return heading?.textContent === 'Author-controlled subsection' && label?.textContent === '§ 3.1' &&
+                if (!block || !label) { return false; }
+                const selection = window.getSelection();
+                selection.selectAllChildren(block);
+                const selected = selection.toString().trim();
+                selection.removeAllRanges();
+                return selected === 'Author-controlled subsection' && label.textContent === '§ 3.1' &&
                     !!block.querySelector('.monoleaf-source-number') &&
                     label.getBoundingClientRect().left === label.parentElement.getBoundingClientRect().left &&
                     label.getBoundingClientRect().right < heading.getBoundingClientRect().left;

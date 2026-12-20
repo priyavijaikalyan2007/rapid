@@ -25,7 +25,7 @@ Keep the private CropPrint review contact in App Store Connect. Do not copy priv
 | Primary category | Productivity |
 | Secondary category | Utilities |
 | Price | Free |
-| Version and build | 1.1.1, planned build 235 |
+| Version and build | 1.1.1, planned build 236 |
 | Minimum systems | macOS 15.0, iOS/iPadOS 18.0 |
 | Login or demo account | None required |
 | Purchases, subscriptions, advertising | None |

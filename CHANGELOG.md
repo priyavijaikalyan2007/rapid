@@ -10,6 +10,12 @@ Created: 2026
 
 # Changelog
 
+## 20 December 2026
+
+### Fixed
+
+Monoleaf keeps text selection inside the document column and excludes line numbers, section labels and page margins.
+
 ## 19 December 2026
 
 The Monoleaf Reading Library now explains a conflict between two reading folders.

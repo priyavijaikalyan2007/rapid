@@ -4,4 +4,4 @@
 // COMPONENT: Monoleaf release identity
 // PURPOSE: Give all Mac, iPhone, iPad and Share builds the same release and build number.
 MARKETING_VERSION = 1.1.1
-CURRENT_PROJECT_VERSION = 235
+CURRENT_PROJECT_VERSION = 236

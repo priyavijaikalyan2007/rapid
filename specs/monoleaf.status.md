@@ -10,7 +10,21 @@ Created: 2026
 
 # Monoleaf status
 
-Updated on 19 December 2026.
+Updated on 20 December 2026.
+
+## Document selection — 20 December 2026
+
+For #167, a Mac WebKit window reproduced selection shading over both margins and generated labels.
+The screen layout stacks blocks and pages independently. It preserves measured heights and the existing print layout.
+WebKit excludes the generated labels and artifact controls from native selection.
+The app still uses original source positions for annotations and copy.
+
+Synthetic tests selected text across paragraphs and a list in both directions. They covered Pageless and Pages views.
+The unselected and selected WebKit images had identical margins and gutters. The gap between pages also stayed unchanged.
+The Mac review verified native heading selection, long selections, partial and full copy, and unchanged Markdown.
+All 217 renderer and 284 Swift tests passed. Repository checks, source style and Mac and mobile builds passed.
+The Mac app, simulator and device apps, and their Share extensions reported 1.1.1 build 236.
+Physical devices were not tested for this change. App Review remains on hold.
 
 ## Corrected local Mac build 1.1.1 (235) — 19 December 2026
 

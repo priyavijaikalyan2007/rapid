@@ -8,6 +8,13 @@
 body { margin: 0; padding: 28px 32px; background: Canvas; color: CanvasText; font-family: var(--reader-font), SFMono-Regular, Menlo, monospace; font-size: var(--body-size); line-height: var(--line-height); overflow-anchor: none; }
 #monoleaf-document { max-width: var(--page-width); margin: auto; outline-offset: 5px; }
 .monoleaf-block { display: flow-root; min-height: 24px; padding-bottom: 12px; }
+/* WebKit fills gaps between selected blocks out to the enclosing margins.
+ * Stack independent items on screen. Keep measured page and spacer heights intact. */
+@media screen
+{
+    #monoleaf-document, .monoleaf-page { display: flex; flex-direction: column; }
+    .monoleaf-page, .monoleaf-block, .monoleaf-spacer { flex: none; }
+}
 .monoleaf-preserve-breaks .monoleaf-softbreak { white-space: pre-line; }
 .monoleaf-line-numbers, .monoleaf-section-numbers { --gutter-width: min(30vw, calc(var(--gutter-digits, 2) * 1ch + 18px)); }
 .monoleaf-line-numbers .monoleaf-block, .monoleaf-section-numbers .monoleaf-block
@@ -27,10 +34,15 @@ body { margin: 0; padding: 28px 32px; background: Canvas; color: CanvasText; fon
     color: GrayText;
     font: 12px/1.65 ui-monospace, monospace;
     font-variant-numeric: tabular-nums;
-    user-select: none;
 }
 .monoleaf-line-number > span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.monoleaf-inline-number { user-select: none; -webkit-user-select: none; overflow-wrap: anywhere; }
+/* Keep generated labels and controls out of native selections that cross blocks. */
+.monoleaf-line-number, .monoleaf-inline-number, .monoleaf-page-label, .monoleaf-artifact-actions
+{
+    -webkit-user-select: none;
+    user-select: none;
+}
+.monoleaf-inline-number { overflow-wrap: anywhere; }
 .monoleaf-authored-number[hidden] { display: none; }
 .monoleaf-section-number { align-self: flex-start; font-weight: 600; color: var(--palette-caption, CanvasText); }
 @media print { .monoleaf-line-number { display: none; } .monoleaf-line-numbers .monoleaf-block, .monoleaf-section-numbers .monoleaf-block { padding-left: 0; } }
@@ -88,7 +100,7 @@ table { font-family: var(--table-font, var(--reader-font)), monospace; }
 figcaption { font-family: var(--caption-font, var(--reader-font)), monospace; font-size: var(--caption-size); }
 .monoleaf-artifact { position: relative; }
 .monoleaf-artifact-equation { display: inline-block; }
-.monoleaf-artifact-actions { display: flex; justify-content: flex-end; gap: 3px; padding: 2px; user-select: none; }
+.monoleaf-artifact-actions { display: flex; justify-content: flex-end; gap: 3px; padding: 2px; }
 .monoleaf-artifact-actions button { width: 26px; height: 26px; padding: 4px; color: CanvasText; background: Canvas; border: 1px solid GrayText; border-radius: 4px; cursor: pointer; }
 .monoleaf-artifact-actions svg { width: 100%; height: 100%; }
 .monoleaf-artifact-equation > .monoleaf-artifact-actions { display: none; position: absolute; bottom: 100%; right: 0; }
@@ -120,7 +132,7 @@ body.monoleaf-paged
 .monoleaf-paged #monoleaf-stage { position: relative; margin: 0 auto; overflow: clip; }
 .monoleaf-paged #monoleaf-document { position: absolute; top: 0; left: 0; transform-origin: top left; }
 .monoleaf-page { position: relative; box-sizing: border-box; margin: 0 auto; background: Canvas; box-shadow: 0 1px 6px #0004; border-radius: 2px; }
-.monoleaf-page-label { position: absolute; top: 7px; right: 12px; color: GrayText; font: 11px/1.2 -apple-system, sans-serif; user-select: none; }
+.monoleaf-page-label { position: absolute; top: 7px; right: 12px; color: GrayText; font: 11px/1.2 -apple-system, sans-serif; }
 @media print { body.monoleaf-paged { background: white; color: black; } .monoleaf-page-label { display: none; } #monoleaf-document { max-width: none; } }
 @media print
 {
