@@ -1447,5 +1447,14 @@
     "url": "https://github.com/priyavijaikalyan2007/rapid/issues/167",
     "progress": "Verified selection boundaries in Mac WebKit, including generated labels, page gaps, copying and annotation quotes.",
     "evidence": "specs/monoleaf.status.md"
+  },
+  "release111": {
+    "number": 168,
+    "id": 7135819439,
+    "parent": 8,
+    "category": "release",
+    "url": "https://github.com/priyavijaikalyan2007/rapid/issues/168",
+    "progress": "Apple lists iOS and macOS 1.1.1 build 236 as Waiting for Review. Manual release remains pending.",
+    "evidence": "specs/monoleaf.submission236.json"
   }
 }

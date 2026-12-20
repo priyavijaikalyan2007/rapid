@@ -1,5 +1,5 @@
 {
-  "status": "Monoleaf 1.1.0 build 216 is published. Version 1.1.1 is a draft for Mac, iPhone and iPad.",
+  "status": "Version 1.1.0 is published. Apple lists 1.1.1 build 236 as Waiting for Review for both platforms. Release is manual.",
   "name": "Monoleaf",
   "subtitle": "Markdown, diagrams, and notes",
   "bundleIdentifier": "us.outcrop.MonoMark",
@@ -15,7 +15,7 @@
   "version": "1.1.1",
   "iOS": {
     "version": "1.1.1",
-    "whatsNew": "Share a Markdown file or public Markdown link directly to Monoleaf on iPhone and iPad. You can share a GitHub file page without copying its raw URL. Choose Add to Monoleaf, then switch to Monoleaf to read it. In Files, you can also choose Monoleaf under Always Open With for Markdown files on supported systems.\n\nKeep the original heading numbers, hide them, or choose a numbering style for each heading level. Generated numbers appear inline by default. You can also place them in a left-aligned gutter. These display settings leave the Markdown file unchanged."
+    "whatsNew": "Share a Markdown file or public Markdown link directly to Monoleaf on iPhone and iPad. You can share a GitHub file page without copying its raw URL. Choose Add to Monoleaf, then switch to Monoleaf to read it. In Files, you can also choose Monoleaf under Always Open With for Markdown files on supported systems.\n\nKeep the original heading numbers, hide them, or choose a numbering style for each heading level. Generated numbers appear inline by default. You can also place them in a left-aligned gutter. These display settings leave the Markdown file unchanged.\n\nText selections now stay inside the document column. Monoleaf also explains when a conflict between reading folders prevents it from opening your library."
   },
   "minimumMacOS": "15.0",
   "privacyPolicyURL": "https://outcrop.us/privacy/",
@@ -47,5 +47,5 @@
     "iOS"
   ],
   "minimumIOS": "18.0",
-  "whatsNew": "Keep the original heading numbers, hide them, or choose a numbering style for each heading level. Generated numbers appear inline by default. You can also place them in a left-aligned gutter. These display settings leave the Markdown file unchanged."
+  "whatsNew": "Keep the original heading numbers, hide them, or choose a numbering style for each heading level. Generated numbers appear inline by default. You can also place them in a left-aligned gutter. These display settings leave the Markdown file unchanged.\n\nText selections now stay inside the document column. Monoleaf also explains when a conflict between reading folders prevents it from opening your library."
 }

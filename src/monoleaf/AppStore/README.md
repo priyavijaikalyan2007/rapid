@@ -3,7 +3,13 @@
 <!-- File GUID: 6212aed3-8c22-4bfb-9a3a-d3f78110eed2 -->
 <!-- AGENT: Platform release handoffs, account prerequisites, and local archive/export instructions. -->
 
-# Monoleaf 1.1.0 published release
+# Monoleaf 1.1.1 in App Review
+
+On 20 December 2026, Apple accepted build 236 for review on macOS and iOS, including iPadOS.
+Both submissions showed Waiting for Review. The owner controls manual release after approval.
+See [the submission record](../../../specs/monoleaf.submission236.json) and [App Review](https://appstoreconnect.apple.com/apps/6837811940/distribution/reviewsubmissions).
+
+## Monoleaf 1.1.0 published release
 
 Monoleaf 1.1.0 is published for Mac, iPhone and iPad. The owner confirms approval and distribution
 on 13 December 2026. Current Apple lookup confirms version 1.1.0, Outcrop Inc and Free. The previously
@@ -165,12 +171,12 @@ Use metadata.json, STORE-ANSWERS.md, and REVIEW.md. Proposed store answers are n
 Use the restored record under Outcrop Inc with name Monoleaf, bundle ID us.outcrop.MonoMark and its existing SKU monomark-2026.
 The owner selected Monoleaf after Apple rejected the previous name.
 
-After the submission hold ends, use version 1.1.1 under each existing platform in the same record.
+Version 1.1.1 uses both existing platforms in the same record.
 Keep the existing macOS and iOS platforms. One iOS build supports iPhone and iPad.
 Do not create another app or App Bundle for this update.
 
 Apple requires the platform targets to share the bundle ID for universal purchase.
-The mobile target uses us.outcrop.MonoMark and the Outcrop signing team. Its first store release is published. Issue #107 tracks the next update. Remaining physical/provider coverage is separate in #24/#28/#89/#90.
+The mobile target uses us.outcrop.MonoMark and the Outcrop signing team. Its first store release is published. Issue #168 tracks the 1.1.1 review and release. Remaining physical/provider coverage is separate in #24/#28/#89/#90.
 Use [the mobile listing handoff](MOBILE-LISTING.md) for the separate iOS draft.
 Run tools/archive-mobile-app-store from a clean checkout for a local iOS archive and export. The command does not upload.
 The submitted Mac build 111 remains unchanged.
@@ -201,7 +207,7 @@ Keep these gates open until executed:
 - Safari share-picker selection under #94. Direct Shortcuts action execution passes.
 - VoiceOver, additional physical displays, Intel and minimum-macOS runtime under #28.
 - Reference-machine resource budgets and calibrated energy under #14.
-- Updated store version, listing, privacy, contact, and selected testing under #107.
+- Apple review and manual release of build 236 under #168.
 
 The owner has no second display or another supported Mac available. Those hardware checks remain unexecuted.
 The current update covers both platforms. Keep unexecuted physical acceptance visible in #28.

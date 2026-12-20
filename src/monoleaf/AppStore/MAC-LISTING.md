@@ -6,7 +6,7 @@
 # Monoleaf 1.1.1 macOS listing handoff
 
 Version 1.1.0 is published. Use the existing Monoleaf record, app 6837811940, for this update.
-Create version 1.1.1 under its macOS platform. Do not create another app record or an App Bundle.
+On 20 December 2026, Apple listed macOS 1.1.1 build 236 as Waiting for Review.
 One iOS build supports both iPhone and iPad. Keep Free pricing, Outcrop Inc publishing and manual release.
 
 ## Fields
@@ -16,7 +16,7 @@ One iOS build supports both iPhone and iPad. Keep Free pricing, Outcrop Inc publ
 | Name | Monoleaf |
 | Subtitle | Markdown, diagrams, and notes |
 | Version | 1.1.1 |
-| Build | 236, pending Store validation |
+| Build | 236, submitted |
 | Bundle identifier | us.outcrop.MonoMark |
 | Publisher | Outcrop Inc |
 | Minimum system | macOS 15.0 |
@@ -38,7 +38,7 @@ Use the selected candidate’s Mac/Screenshots directory and manifest. The first
 The other views show dark math/diagrams, a comment, and Notes beside code.
 
 The final candidate receipt records source, numeric build, signatures, symbols, exact-artifact checks and remaining acceptance.
-No 1.1 upload or submission is recorded by this draft. Upload and review submission remain separate operations.
+The submission retained four screenshots. See specs/monoleaf.submission236.json.
 
 ## Historical evidence
 

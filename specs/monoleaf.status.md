@@ -12,6 +12,13 @@ Created: 2026
 
 Updated on 20 December 2026.
 
+## App Store submission — 20 December 2026
+
+The owner authorized submission for Mac, iPhone and iPad. Both platform submissions used 1.1.1 build 236 from clean source c9d51adf8606.
+Apple listed both submissions as Waiting for Review. Both use manual release. Issue #168 tracks the review and release.
+The iOS upload reported an analyzer warning. A separate Xcode Organizer validation passed all checks.
+See [the submission record](monoleaf.submission236.json) for evidence and limits. Earlier holds describe prior decisions.
+
 ## Document selection — 20 December 2026
 
 For #167, a Mac WebKit window reproduced selection shading over both margins and generated labels.

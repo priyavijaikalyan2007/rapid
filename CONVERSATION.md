@@ -2470,3 +2470,10 @@ Synthetic tests cover both the error and recovery. No automatic merge or deletio
 Reproduced the issue in Mac WebKit using synthetic paragraphs and a list.
 The screen layout now confines selection to the document content. Generated labels and controls stay outside native selection.
 Verified both reading layouts, copy and annotations. All Monoleaf products use 1.1.1 build 236.
+
+## 20 December 2026 — Monoleaf 1.1.1 submission
+
+> looks great. go ahead nad submit to the app store.
+
+Submitted build 236 for macOS and iOS, including iPadOS. Apple listed both submissions as Waiting for Review.
+Both use manual release. Xcode Organizer validated the mobile build after the upload reported an analyzer warning.

@@ -1,0 +1,46 @@
+{
+  "date": "2026-12-20",
+  "timeZone": "Asia/Kolkata",
+  "version": "1.1.1",
+  "build": 236,
+  "appID": "6837811940",
+  "bundleID": "us.outcrop.MonoMark",
+  "sourceCommit": "c9d51adf8606756728bf917fd7ff96e424806ca1",
+  "sourceClean": true,
+  "reviewQueue": "https://appstoreconnect.apple.com/apps/6837811940/distribution/reviewsubmissions",
+  "evidence": "App Store Connect confirmed one submitted item per platform. Both rows showed Waiting for Review.",
+  "release": "Manual",
+  "released": false,
+  "localDirectory": "local/release-artifacts/monoleaf/ReleaseCandidate/1.1.1-236",
+  "verification": "The signed apps and Share extension passed signature checks. Both local exports contain the same source revision. The checksums identify the local exports. Xcode uploaded separately from the same archives.",
+  "macOS": {
+    "submittedAt": "16:42",
+    "status": "Waiting for Review",
+    "archive": "Mac/AppStore/Monoleaf-macOS.xcarchive",
+    "export": "Mac/AppStore/Export/Monoleaf.pkg",
+    "localSHA256": "1359d2a438f81afab95a672fa807820681eedc6b136d40f3ac94ca4b7903be26",
+    "screenshotsRetained": 4,
+    "architectures": [
+      "arm64",
+      "x86_64"
+    ]
+  },
+  "iOS": {
+    "submittedAt": "16:43",
+    "status": "Waiting for Review",
+    "devices": [
+      "iPhone",
+      "iPad"
+    ],
+    "archive": "Mobile/Monoleaf-iOS.xcarchive",
+    "export": "Mobile/AppStore/Monoleaf.ipa",
+    "localSHA256": "4e655a9685a716efd776213ab260785150c6dff25b47cc5c70751d99ecd66e51",
+    "screenshotsRetained": {
+      "iPhone": 2,
+      "iPad": 2
+    },
+    "extension": "us.outcrop.MonoMark.Share",
+    "validation": "Xcode reported an analyzer ZIP upload failure and skipped validation during upload. Organizer subsequently confirmed that 1.1.1 (236) passed all validation checks. Apple processed the app and accepted the submission.",
+    "limits": "Build 236 was not run on physical iPhone or iPad hardware."
+  }
+}
