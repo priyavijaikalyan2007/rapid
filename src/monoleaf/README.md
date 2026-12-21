@@ -16,7 +16,7 @@ The app does not provide a Markdown source editor.
 Get Monoleaf on the App Store for [Mac](https://apps.apple.com/us/app/monoleaf/id6837811940?platform=mac),
 [iPhone](https://apps.apple.com/us/app/monoleaf/id6837811940?platform=iphone), or
 [iPad](https://apps.apple.com/us/app/monoleaf/id6837811940?platform=ipad).
-See the [user guide](https://outcrop.us/apps/monoleaf/) and [published 1.1.0 release record](AppStore/README.md).
+See the [user guide](https://outcrop.us/apps/monoleaf/) and [published 1.1.1 release record](AppStore/README.md).
 
 ## Reading and navigation
 

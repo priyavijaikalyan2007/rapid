@@ -2486,3 +2486,10 @@ Moved the site to the website repository in local commit 527edde. WEBSITE_HANDOF
 A clean clone produced the same output apart from footer build metadata.
 Removed website operations from Rapid and verified the active tests and unsigned Mac and mobile builds.
 The move left hosting and app support URLs unchanged.
+
+## 21 December 2026 — Monoleaf 1.1.1 release
+
+> the 1.1.1 build 236 version of Monoleaf app is now live on the app store. You can close the tracking issue.
+
+Closed issue #168 as completed and linked the submission and test records.
+Recorded the owner confirmation and Apple's public version in specs/monoleaf.publication111.json.

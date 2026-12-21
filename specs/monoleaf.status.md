@@ -10,12 +10,18 @@ Created: 2026
 
 # Monoleaf status
 
-Updated on 20 December 2026.
+Updated on 21 December 2026.
+
+## App Store release — 21 December 2026
+
+On 21 December 2026, the owner confirmed that Monoleaf 1.1.1 build 236 is live on the App Store.
+[Issue #168](https://github.com/priyavijaikalyan2007/rapid/issues/168#issuecomment-7919576389) closed as completed.
+See the [publication record](monoleaf.publication111.json) for the public version and verification limits.
 
 ## App Store submission — 20 December 2026
 
 The owner authorized submission for Mac, iPhone and iPad. Both platform submissions used 1.1.1 build 236 from clean source c9d51adf8606.
-Apple listed both submissions as Waiting for Review. Both use manual release. Issue #168 tracks the review and release.
+Apple listed both submissions as Waiting for Review. Both used manual release.
 The iOS upload reported an analyzer warning. A separate Xcode Organizer validation passed all checks.
 See [the submission record](monoleaf.submission236.json) for evidence and limits. Earlier holds describe prior decisions.
 

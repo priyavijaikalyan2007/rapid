@@ -36,7 +36,8 @@ Licensing choices and attribution scope are recorded in the root LICENSE and THI
 The Mac app supports Apple silicon and Intel. It uses a bundled WebKit renderer and local SQLite reading history.
 The owner confirmed publication on 8 December 2026 and distribution of version 1.1.0 on 13 December 2026.
 See the [App Store listing](https://apps.apple.com/us/app/monoleaf/id6837811940) and
-[release record](specs/monoleaf.publication110.json). Direct distribution remains separate.
+[1.1.0 release record](specs/monoleaf.publication110.json).
+On 21 December 2026, the owner confirmed [publication of 1.1.1 build 236](specs/monoleaf.publication111.json). Direct distribution remains separate.
 
 [CropPrint](src/cropprint/README.md) crops photos and creates print sheets.
 Its Xcode targets support macOS 14 or later and iOS or iPadOS 17 or later.

@@ -6,8 +6,8 @@
 # Proposed App Store answers
 
 These are draft engineering answers for the 1.1.1 update on Mac, iPhone and iPad.
-Version 1.1.0 is published. Both 1.1.1 Store archives require validation.
-Use the replacement candidate receipt for the selected numeric build. Final saved store answers remain unverified.
+On 21 December 2026, the owner confirmed that Monoleaf 1.1.1 build 236 is live on the App Store.
+See the [publication record](../../../specs/monoleaf.publication111.json). Final saved store answers remain unverified.
 Use the existing app record, Free price, Outcrop Inc publisher and manual release.
 Keep the private CropPrint review contact in App Store Connect. Do not copy private contact details into source.
 
@@ -25,7 +25,7 @@ Keep the private CropPrint review contact in App Store Connect. Do not copy priv
 | Primary category | Productivity |
 | Secondary category | Utilities |
 | Price | Free |
-| Version and build | 1.1.1, planned build 236 |
+| Version and build | 1.1.1, build 236 |
 | Minimum systems | macOS 15.0, iOS/iPadOS 18.0 |
 | Login or demo account | None required |
 | Purchases, subscriptions, advertising | None |

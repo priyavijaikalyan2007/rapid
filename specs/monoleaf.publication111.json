@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-21",
+  "issue": 168,
+  "closure": "https://github.com/priyavijaikalyan2007/rapid/issues/168#issuecomment-7919576389",
+  "ownerConfirmed": "Monoleaf 1.1.1 build 236 is live on the App Store.",
+  "appStore": {
+    "url": "https://apps.apple.com/us/app/monoleaf/id6837811940",
+    "publicVersion": "1.1.1",
+    "publisher": "Outcrop Inc",
+    "releaseDateUTC": "2026-12-20T21:12:49Z",
+    "lookupURLs": [
+      "https://itunes.apple.com/lookup?id=6837811940&country=us&entity=software",
+      "https://itunes.apple.com/lookup?id=6837811940&country=us&entity=macSoftware"
+    ],
+    "previouslyVerifiedSubmittedBuild": 236,
+    "submissionEvidence": "specs/monoleaf.submission236.json",
+    "limits": "Both queries returned the same software record. It identifies the public version but gives no separate Mac result or build number."
+  }
+}

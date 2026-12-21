@@ -1454,7 +1454,8 @@
     "parent": 8,
     "category": "release",
     "url": "https://github.com/priyavijaikalyan2007/rapid/issues/168",
-    "progress": "Apple lists iOS and macOS 1.1.1 build 236 as Waiting for Review. Manual release remains pending.",
-    "evidence": "specs/monoleaf.submission236.json"
+    "progress": "closed",
+    "closure": "On 21 December 2026, the owner confirmed that Monoleaf 1.1.1 build 236 is live on the App Store.",
+    "evidence": "specs/monoleaf.publication111.json"
   }
 }
