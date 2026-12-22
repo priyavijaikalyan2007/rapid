@@ -78,6 +78,16 @@ function locate(blocks, anchor, knownBlockIDs)
     if (!preferred.length && knownBlockIDs?.has(blockID)) { return null; }
     for (const block of preferred.length ? preferred : blocks)
     {
+        if (Number.isSafeInteger(anchor.resolvedStart))
+        {
+            // A recovered list offset belongs only to this worker revision. Recheck the exact rendered quotation.
+            const start = anchor.resolvedStart;
+            if (block.element.id === anchor.resolvedBlockID && block.text.startsWith(anchor.quote, start))
+            {
+                matches.push({ ...block, start, end: start + anchor.quote.length });
+            }
+            continue;
+        }
         for (let start = block.text.indexOf(anchor.quote); start >= 0; start = block.text.indexOf(anchor.quote, start + 1))
         {
             if (!block.text.slice(0, start).endsWith(anchor.prefix) ||
@@ -123,17 +133,20 @@ export function renderAnnotations(window, root, annotations, knownBlockIDs)
     }
     const blocks = [...root.querySelectorAll(blocksSelector)].map(element =>
         ({ element, text: textNodes(window, element).map(node => node.textContent).join('') }));
+    const mounted = new Set(blocks.map(block => block.element.id));
     const result = { attached: [], unresolved: [] };
     for (const annotation of annotations)
     {
         // Earlier versions saved trailing layout newlines and empty table anchors. Retain their visible quotation.
         const anchors = annotation.anchors.filter(anchor => anchor.quote.trim());
-        const matches = anchors.map(anchor => locate(blocks, anchor, knownBlockIDs) || locate(blocks, { ...anchor,
+        if (anchors.some(anchor => anchor.resolution === 'pending')) { continue; }
+        // The worker checks the whole file. Only a known, uniquely resolved block can be safely skipped here.
+        const visible = anchors.filter(({ resolvedBlockID: id }) => !id || mounted.has(id) || !knownBlockIDs?.has(id));
+        const matches = visible.map(anchor => locate(blocks, anchor, knownBlockIDs) || locate(blocks, { ...anchor,
             quote: anchor.quote.replace(/^\n+|\n+$/g, ''), prefix: anchor.prefix.replace(/\n+$/g, ''),
             suffix: anchor.suffix.replace(/^\n+/g, '') }, knownBlockIDs));
-        const visible = anchors.every(anchor => typeof anchor.resolvedBlockID === 'string') ? matches.filter(Boolean) : matches;
-        if (!visible.length || visible.some(match => !match)) { result.unresolved.push(annotation.id); continue; }
-        visible.forEach(match => decorate(window, match, annotation));
+        if (!anchors.length || matches.some(match => !match)) { result.unresolved.push(annotation.id); continue; }
+        matches.forEach(match => decorate(window, match, annotation));
         result.attached.push(annotation.id);
     }
     return result;

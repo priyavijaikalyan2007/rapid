@@ -491,7 +491,7 @@
   },
   {
     "name": "MonoleafQuoteRecovery",
-    "definition": "Worker-owned canonical text resolves unique quote context across unloaded blocks. Temporary destinations drive highlights, navigation, and current export locations without mutating saved anchors. Obsolete revisions cancel and quote cache entries stay bounded.",
+    "definition": "Worker-owned canonical text resolves unique quote context across unloaded blocks. Only confirmed failures trigger inspector warnings. Tight list items isolate authored spaces from layout. Older list context can recover a unique exact quote at the original source range. Temporary destinations drive highlights, navigation, and current export locations without mutating saved anchors. Obsolete revisions cancel and quote cache entries stay bounded.",
     "anchor_file": "src/monoleaf/renderer/src/anchor-resolution.mjs",
     "related": [
       "MonoleafAnnotations",

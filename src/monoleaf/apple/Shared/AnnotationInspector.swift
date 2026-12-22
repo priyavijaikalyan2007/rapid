@@ -149,7 +149,7 @@ struct AnnotationInspector: View
                                 annotation: annotation,
                                 number: numbers[annotation.id] ?? 1,
                                 focusRequested: controller.commentFocusID == annotation.id,
-                                attached: controller.visibleIDs.contains(annotation.id),
+                                unresolved: controller.unresolvedIDs.contains(annotation.id),
                                 appearance: session.preferences.inspectorAppearance,
                                 attribution: session.attributionSettings,
                                 expanded: Binding(

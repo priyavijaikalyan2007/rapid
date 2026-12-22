@@ -10,7 +10,7 @@ struct AnnotationRow: View
     let annotation: ReadingAnnotation
     var number: Int
     var focusRequested = false
-    var attached: Bool
+    var unresolved: Bool
     let appearance: InspectorAppearance
     let attribution: AnnotationAttributionSettings
     @Binding var expanded: Bool
@@ -30,9 +30,9 @@ struct AnnotationRow: View
             VStack(alignment: .leading, spacing: 8)
             {
                 quotedText
-                if !attached
+                if unresolved
                 {
-                    Text("Not attached in the current view. Locate the quotation to check its source.")
+                    Text("Monoleaf could not match this quotation to a single passage in the document.")
                         .font(.caption).foregroundStyle(.secondary)
                 }
                 comment

@@ -39,7 +39,8 @@ final class AnnotationController: ObservableObject
     @Published var selectedID: String?
     @Published var commentFocusID: String?
     @Published var color = "yellow"
-    @Published var visibleIDs: Set<String> = []
+    /// Only confirmed failures need a warning. New comments await a whole-document check.
+    @Published var unresolvedIDs: Set<String> = []
     @Published var inspectorTab = "Annotations"
     {
         didSet
@@ -141,6 +142,7 @@ final class AnnotationController: ObservableObject
         self.path = path
         generation = UUID()
         selection = []
+        unresolvedIDs = []
         selectedID = nil
         commentFocusID = nil
         records = []
@@ -190,7 +192,7 @@ final class AnnotationController: ObservableObject
         queuedText = ""
         selection = []
         selectedID = nil
-        visibleIDs = []
+        unresolvedIDs = []
         collapsedIDs = []
         annotationQuery = ""
         noteQuery = ""

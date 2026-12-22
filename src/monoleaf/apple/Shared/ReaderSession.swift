@@ -512,7 +512,12 @@ final class ReaderSession: ObservableObject
             showSidebar = false
             #endif
             annotations.addSelection(focusComment: message["focusComment"] as? Bool ?? false)
-        case "annotationStatus": annotations.visibleIDs = Set((message["attached"] as? [String] ?? []).prefix(20000))
+        case "annotationStatus":
+            let unresolved = Set((message["unresolved"] as? [String] ?? []).prefix(20000))
+            if annotations.unresolvedIDs != unresolved
+            {
+                annotations.unresolvedIDs = unresolved
+            }
         case "annotationSelected": annotations.selectAnnotation(message["id"] as? String ?? "")
         case "status": self.message = String((message["message"] as? String ?? "").prefix(500))
             isLoading = false

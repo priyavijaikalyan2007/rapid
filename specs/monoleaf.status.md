@@ -10,7 +10,26 @@ Created: 2026
 
 # Monoleaf status
 
-Updated on 21 December 2026.
+Updated on 22 December 2026.
+
+## Consecutive comments — 22 December 2026
+
+[Bug #169](https://github.com/priyavijaikalyan2007/rapid/issues/169) followed the 1.1.1 release.
+In a test document, the first highlight appeared but the next two disappeared in a formatted list.
+The reader omitted spaces between formatted words and included layout newlines before nested items.
+The selection and the document index now use the same text. The sidebar warns only about confirmed failures.
+An offscreen passage can stay attached while the reader displays another part of the file.
+
+For older list comments, recovery requires one exact quotation in the original list and source line range.
+Only spaces and line breaks can differ in the surrounding text. Recovery leaves the saved quotation and Markdown intact.
+The app still leaves ambiguous and deleted passages unresolved.
+
+Mac WebKit verified three comments, including one on a formatted list and one on a distant paragraph.
+The test checked the highlights, reload, navigation, export lines 1, 3 and 201, and unchanged Markdown.
+The repository checks, source style, 224 renderer tests, 284 Swift tests and unsigned Mac and mobile builds passed.
+The Mac, simulator and iOS device builds contained the same renderer scripts.
+Xcode reported an outdated CoreSimulator installation. Mobile runtime behavior and the owner's file remain unverified.
+The App Store version has not changed.
 
 ## App Store release — 21 December 2026
 

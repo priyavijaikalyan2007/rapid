@@ -2493,3 +2493,14 @@ The move left hosting and app support URLs unchanged.
 
 Closed issue #168 as completed and linked the submission and test records.
 Recorded the owner confirmation and Apple's public version in specs/monoleaf.publication111.json.
+
+## 22 December 2026 — Monoleaf comment attachment
+
+> ouch. i found a new bug after this release when commenting on a file. The first comment attaches correctly. However, the second & subsequent comments are always marked unattached. So something is seriously wrong.
+
+> The highlight is missing
+
+Tracked #169 under #5. Reproduced missing highlights in formatted lists and false warnings for offscreen comments.
+Aligned selection text and document indexing. Added recovery checks for older list comments.
+The native Mac test verified three comments, reload, navigation and export locations on a synthetic file.
+The owner’s file and mobile runtime remain unverified. No release or installation occurred.

@@ -1457,5 +1457,14 @@
     "progress": "closed",
     "closure": "On 21 December 2026, the owner confirmed that Monoleaf 1.1.1 build 236 is live on the App Store.",
     "evidence": "specs/monoleaf.publication111.json"
+  },
+  "consecutive_comments": {
+    "number": 169,
+    "id": 7189456714,
+    "parent": 5,
+    "category": "bug",
+    "url": "https://github.com/priyavijaikalyan2007/rapid/issues/169",
+    "progress": "Verified consecutive comments, formatted and nested lists, offscreen matches, reload and export locations.",
+    "evidence": "specs/monoleaf.status.md"
   }
 }

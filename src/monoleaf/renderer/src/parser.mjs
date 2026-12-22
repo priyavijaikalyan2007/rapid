@@ -85,6 +85,15 @@ export function indexDocument(source, referenceOptions = {})
     md.utils.assign = Object.assign;
     md.utils.has = (object, key) => Object.hasOwn(object, key);
     md.use(emoji);
+    // Tight lists omit paragraph tags. Isolate authored spaces from the layout newline before a nested list.
+    for (const name of ['paragraph_open', 'paragraph_close'])
+    {
+        md.renderer.rules[name] = (tokens, index, options, environment, renderer) =>
+        {
+            if (!tokens[index].hidden) { return renderer.renderToken(tokens, index, options); }
+            return name === 'paragraph_open' ? '<span>' : '</span>';
+        };
+    }
     md.renderer.rules.softbreak = () => '<span class="monoleaf-softbreak">\n</span>';
     md.inline.ruler.before('html_inline', 'document_comment_inline', state =>
     {

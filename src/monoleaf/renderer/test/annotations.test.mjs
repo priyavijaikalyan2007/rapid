@@ -6,7 +6,112 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { JSDOM } from 'jsdom';
-import { captureSelection, renderAnnotations, scrollToAnnotation } from '../src/annotations.mjs';
+import {
+    captureSelection, renderAnnotations, resolveAnnotationLocations, scrollToAnnotation
+} from '../src/annotations.mjs';
+import { resolveAnnotations } from '../src/anchor-resolution.mjs';
+import { indexDocument } from '../src/parser.mjs';
+
+test('a saved list comment with a dropped space highlights and exports without changing the quotation', async () =>
+{
+    const { blocks } = indexDocument('- First **second** *third*');
+    const window = fixture('<section class="monoleaf-block" id="block-0" data-source-line="1" ' +
+        `data-source-end-line="1">${blocks[0].html}</section>`);
+    const root = window.document.querySelector('main');
+    const anchor = { quote: 'third', blockID: 'block-0', start: 12, prefix: 'First second', suffix: '',
+        location: { line: 1, endLine: 1, section: '' } };
+    const resolved = await resolveAnnotations(blocks, [{ id: 'old', anchors: [structuredClone(anchor)] }]);
+    renderAnnotations(window, root, resolved);
+    const exported = resolveAnnotationLocations(window, root, resolved)[0].anchors[0];
+    assert.deepEqual([root.querySelector('em mark')?.textContent, exported.location, exported.prefix],
+        ['third', anchor.location, anchor.prefix]);
+    window.close();
+});
+
+test('three comments in one paragraph keep their own marks as earlier highlights split the text', async () =>
+{
+    const { blocks } = indexDocument('One two three.');
+    const window = fixture(`<section class="monoleaf-block" id="block-0">${blocks[0].html}</section>`);
+    const root = window.document.querySelector('main');
+    const notes = [];
+    for (const word of ['One', 'two', 'three'])
+    {
+        const node = root.querySelector('p').lastChild;
+        const start = node.data.indexOf(word);
+        window.getSelection().setBaseAndExtent(node, start, node, start + word.length);
+        notes.push({ id: word, comment: word, anchors: captureSelection(window, root) });
+        renderAnnotations(window, root, await resolveAnnotations(blocks, notes));
+    }
+    const marks = [...root.querySelectorAll('mark')].map(mark => [mark.title, mark.textContent]);
+    assert.deepEqual(marks, [['One', 'One'], ['two', 'two'], ['three', 'three']]);
+    window.close();
+});
+
+test('legacy list recovery needs one exact quote in the original list with matching context', async () =>
+{
+    const source = '- First\n  - Child\n  - **second**';
+    const anchor = { quote: 'second', blockID: 'block-0', start: 11, prefix: 'First\nChild', suffix: '',
+        location: { line: 1, endLine: 3, section: '' } };
+    const results = [];
+    for (const text of [source, source + '\n\nsecond', source.replace('First', 'Other'), '# Intro\n\n' + source])
+    {
+        const { blocks } = indexDocument(text);
+        const [note] = await resolveAnnotations(blocks, [{ id: 'old', anchors: [anchor] }]);
+        results.push(note.anchors[0].resolvedBlockID);
+    }
+    assert.deepEqual(results, ['block-0', null, null, null]);
+});
+
+for (const item of ['First **second** *third*', 'First\n  - **second**\n  - *third*'])
+{
+    test(`successive comments keep their marks in a list containing ${JSON.stringify(item)}`, async () =>
+    {
+        const { blocks } = indexDocument('Opening.\n\n- ' + item);
+        const window = fixture(blocks.map(block =>
+            `<section class="monoleaf-block" id="${block.blockID}">${block.html}</section>`).join(''));
+        const root = window.document.querySelector('main');
+        const notes = [];
+        for (const selector of ['p', 'strong', 'em'])
+        {
+            window.getSelection().selectAllChildren(root.querySelector(selector));
+            notes.push({ id: selector, comment: selector, anchors: captureSelection(window, root) });
+            renderAnnotations(window, root, await resolveAnnotations(blocks, notes));
+        }
+        const marks = [...root.querySelectorAll('mark')].map(mark => [mark.title, mark.textContent]);
+        assert.deepEqual(marks, [['p', 'Opening.'], ['strong', 'second'], ['em', 'third']]);
+        window.close();
+    });
+}
+
+test('checking a new comment does not report a missing quotation', () =>
+{
+    const window = fixture();
+    const anchor = { quote: 'sentence', resolvedBlockID: null, resolution: 'pending' };
+    const result = renderAnnotations(window, window.document, [{ id: 'new', anchors: [anchor] }]);
+    assert.deepEqual(result.unresolved, []);
+    window.close();
+});
+
+test('the inspector keeps all three comments attached when only the first passage is mounted', async () =>
+{
+    const { blocks } = indexDocument('First passage.\n\nSecond passage.\n\nThird passage.');
+    const window = fixture('');
+    const root = window.document.querySelector('main');
+    const notes = [];
+    const known = new Set(blocks.map(block => block.blockID));
+    for (const block of blocks)
+    {
+        root.innerHTML = `<section class="monoleaf-block" id="${block.blockID}">${block.html}</section>`;
+        window.getSelection().selectAllChildren(root.querySelector('p'));
+        notes.push({ id: block.id, comment: 'Review', anchors: captureSelection(window, root) });
+        renderAnnotations(window, root, await resolveAnnotations(blocks, notes), known);
+    }
+    root.innerHTML = `<section class="monoleaf-block" id="block-0">${blocks[0].html}</section>`;
+    const restored = await resolveAnnotations(blocks, structuredClone(notes));
+    const result = renderAnnotations(window, root, restored, known);
+    assert.deepEqual(result.attached, notes.map(note => note.id));
+    window.close();
+});
 
 test('annotation navigation centers the marked passage in the viewport', () => {
     const window = fixture('<mark data-annotation="center">A passage</mark>');
@@ -21,7 +126,6 @@ test('annotation navigation centers the marked passage in the viewport', () => {
 });
 
 test('export locations resolve legacy heading quotations without mounting a visible document', async () => {
-    const { resolveAnnotationLocations } = await import('../src/annotations.mjs');
     const window = fixture('<section class="monoleaf-block" id="block-0" data-anchor="heading" ' +
         'data-source-line="8" data-source-end-line="8" data-section="3. Queries"><h2>Heading</h2></section>');
     const notes = [{ id: 'legacy', anchors: [{ blockID: 'heading', quote: 'Heading\n', prefix: '', suffix: '' }] }];

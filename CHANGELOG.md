@@ -10,6 +10,12 @@ Created: 2026
 
 # Changelog
 
+## 22 December 2026
+
+### Fixed
+
+Monoleaf keeps highlights in formatted lists and stops reporting comments as unattached while checking them or scrolling.
+
 ## 20 December 2026
 
 ### Changed
