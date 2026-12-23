@@ -10,7 +10,22 @@ Created: 2026
 
 # Monoleaf status
 
-Updated on 22 December 2026.
+Updated on 23 December 2026.
+
+## Signed Mac test build 237 — 23 December 2026
+
+Monoleaf 1.1.1 build 237 includes the comment fix from 77f08456208a.
+The clean local test checkout at 22ceaa2d7804 changes only the build number.
+The app keeps the installed app's identity and reading data. Quit the installed app before testing.
+
+The archive and extracted app passed strict signature checks. Both architectures matched their debug symbols.
+The Outcrop Inc Developer ID signature includes an Apple timestamp, the sandbox and the hardened runtime.
+The extracted app passed the Mac review, including consecutive comments, reload, navigation and export locations.
+The test used synthetic files. The installed copy and App Store release remain unchanged.
+
+The app and review results are in `local/release-artifacts/monoleaf/ReleaseCandidate/1.1.1-237/Mac/`.
+The SHA-256 of `Monoleaf-1.1.1-237-macOS-test.zip` is `ad4ca654b158e2797b08ebeea898218ddb28faf044acb6cfe708179d6b320817`.
+This local test build was neither notarized nor uploaded.
 
 ## Consecutive comments — 22 December 2026
 

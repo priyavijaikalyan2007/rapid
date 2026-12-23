@@ -2504,3 +2504,11 @@ Tracked #169 under #5. Reproduced missing highlights in formatted lists and fals
 Aligned selection text and document indexing. Added recovery checks for older list comments.
 The native Mac test verified three comments, reload, navigation and export locations on a synthetic file.
 The owner’s file and mobile runtime remain unverified. No release or installation occurred.
+
+## 23 December 2026 — Signed Mac test build
+
+> is there a signed build I can test on my mac?
+
+The installed build 236 predates the comment fix. Prepared Monoleaf 1.1.1 build 237 in an isolated checkout.
+Verified the Outcrop signature, ZIP, debug symbols and extracted app's Mac review for #169.
+The test copy shares the installed app's reading data. No installation, notarization or upload occurred.
