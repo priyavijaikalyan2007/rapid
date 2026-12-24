@@ -1,7 +1,7 @@
 {
   "date": "2026-12-24",
   "timeZone": "Asia/Kolkata",
-  "status": "Signed local exports. No upload or submission.",
+  "status": "Signed local exports. See specs/monoleaf.upload238.json for the subsequent App Store Connect uploads.",
   "issue": 170,
   "version": "1.1.2",
   "build": 238,
@@ -57,7 +57,7 @@
     "limits": "The tests ran on Debug simulators. Physical devices and the processed TestFlight build remain untested for 238."
   },
   "remaining": [
-    "Obtain upload approval. Validate both archives through Apple and verify processing and TestFlight.",
+    "Test the processed builds through TestFlight.",
     "Check the existing screenshots, privacy and compliance answers, free price and manual release on both platforms.",
     "Confirm both build attachments and obtain approval before submission. Track distribution separately."
   ]

@@ -2529,3 +2529,13 @@ Recorded the remaining checks in specs/monoleaf.candidate238.json. Nothing was u
 Verified Xcode setup. The signed Mac archive passed its third consecutive lifecycle rerun.
 Three standard annotation tests and a separate formatted list test passed on both mobile simulators.
 Checked the screenshots after relaunch and verified the original signed package checksums.
+
+> yes go ahead.
+
+The owner approved the Mac and universal iOS uploads for validation and TestFlight.
+Verified the package checksums, signatures, provisioning and source before upload.
+Apple rejected the first Mac package because some files were readable only by root.
+Xcode used standard file permissions on the retry from the same archive. Both uploads succeeded.
+App Store Connect showed Monoleaf 1.1.2 build 238 processing on both platforms.
+Apple then marked both uploads Complete. TestFlight showed Ready to Submit on both platforms.
+Neither build had testers assigned. No tester invitations, review submissions or releases occurred.

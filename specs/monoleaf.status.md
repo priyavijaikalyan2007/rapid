@@ -29,7 +29,12 @@ After Xcode setup, three annotation tests passed on each 26.5 simulator from cle
 A fourth test used a separate Debug fixture with the formatted list from the App Review notes.
 Both simulators restored all three comments after relaunch. The iPhone and iPad screenshots showed all three highlights.
 These checks used simulators. Build 238 has no physical device results yet.
-Apple validation, upload, TestFlight, screenshot review and submission remain pending.
+
+Apple processed [both uploads](monoleaf.upload238.json) on 24 December 2026.
+The first Mac upload failed because Xcode packaged some files with root-only access.
+The retry from the same archive succeeded with standard file permissions.
+TestFlight shows **Ready to Submit** for build 238 on both platforms.
+Neither build has a tester or group assigned. TestFlight testing, listing checks and App Review remain pending.
 
 ## Signed Mac test build 237 — 23 December 2026
 

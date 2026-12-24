@@ -1,0 +1,37 @@
+{
+  "date": "2026-12-24",
+  "timeZone": "Asia/Kolkata",
+  "issue": 170,
+  "publisher": "Outcrop Inc",
+  "name": "Monoleaf",
+  "appID": "6837811940",
+  "bundleID": "us.outcrop.MonoMark",
+  "version": "1.1.2",
+  "build": 238,
+  "sourceCommit": "23f8b91e035cee6826cef1484281cf431a1bc126",
+  "candidate": "specs/monoleaf.candidate238.json",
+  "method": "Xcode 27.3 exported both verified archives directly to App Store Connect. Automatic version changes were disabled. The candidate checksums identify the local exports.",
+  "macOS": {
+    "archive": "Mac/Monoleaf-macOS.xcarchive",
+    "retry": "Apple rejected root-only file permissions during the first attempt. Xcode inherited a restrictive file mask. The same archive succeeded with the normal 0022 mask and a private log directory.",
+    "uploadedAt": "15:37:58",
+    "uploadSucceeded": true,
+    "processing": "Complete",
+    "testFlightStatus": "Ready to Submit",
+    "testFlight": "https://appstoreconnect.apple.com/apps/6837811940/testflight/macos/9afde070-1377-421a-8cd0-bc8005af767f"
+  },
+  "iOS": {
+    "devices": ["iPhone", "iPad"],
+    "archive": "Mobile/Monoleaf-iOS.xcarchive",
+    "uploadedAt": "15:37:27",
+    "uploadSucceeded": true,
+    "processing": "Complete",
+    "testFlightStatus": "Ready to Submit",
+    "testFlight": "https://appstoreconnect.apple.com/apps/6837811940/testflight/ios/e3c213b3-fc7c-473c-8dbc-9e12386e57fa"
+  },
+  "verification": "Both successful Xcode uploads reported no export warnings. TestFlight showed version 1.1.2 build 238 with zero groups and zero individual testers on each platform.",
+  "testersInvited": false,
+  "testedThroughTestFlight": false,
+  "submittedForAppReview": false,
+  "released": false
+}
