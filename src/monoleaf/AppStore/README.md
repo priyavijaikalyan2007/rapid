@@ -3,7 +3,14 @@
 <!-- File GUID: 6212aed3-8c22-4bfb-9a3a-d3f78110eed2 -->
 <!-- AGENT: Platform release handoffs, account prerequisites, and local archive/export instructions. -->
 
-# Monoleaf 1.1.1 published release
+# Monoleaf 1.1.2 release preparation
+
+Build 238 includes the [comment fix](https://github.com/priyavijaikalyan2007/rapid/issues/169) tested on Mac in build 237.
+Use the existing macOS and iOS records. The iOS build covers iPhone and iPad.
+See [release tracking](https://github.com/priyavijaikalyan2007/rapid/issues/170) for progress.
+Use [the listing draft](metadata.json) and [review notes](REVIEW.md) for this update.
+
+## Monoleaf 1.1.1 published release
 
 On 21 December 2026, the owner confirmed that Monoleaf 1.1.1 build 236 is live on the App Store.
 See the [publication record](../../../specs/monoleaf.publication111.json) and [closed issue #168](https://github.com/priyavijaikalyan2007/rapid/issues/168#issuecomment-7919576389).
@@ -174,7 +181,7 @@ Use metadata.json, STORE-ANSWERS.md, and REVIEW.md. Proposed store answers are n
 Use the restored record under Outcrop Inc with name Monoleaf, bundle ID us.outcrop.MonoMark and its existing SKU monomark-2026.
 The owner selected Monoleaf after Apple rejected the previous name.
 
-Version 1.1.1 uses both existing platforms in the same record.
+Version 1.1.2 uses both existing platforms in the same record.
 Keep the existing macOS and iOS platforms. One iOS build supports iPhone and iPad.
 Do not create another app or App Bundle for this update.
 
@@ -182,7 +189,6 @@ Apple requires the platform targets to share the bundle ID for universal purchas
 The mobile target uses us.outcrop.MonoMark and the Outcrop signing team. Its first store release is published. Remaining physical/provider coverage is separate in #24/#28/#89/#90.
 Use [the mobile listing handoff](MOBILE-LISTING.md) for the separate iOS draft.
 Run tools/archive-mobile-app-store from a clean checkout for a local iOS archive and export. The command does not upload.
-The submitted Mac build 111 remains unchanged.
 
 Keep the price Free and release mode manual. Use Productivity and Utilities as the proposed categories.
 Reuse CropPrint's authorized private review contact directly in App Store Connect. Keep contact details outside source.

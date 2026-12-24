@@ -10,7 +10,16 @@ Created: 2026
 
 # Monoleaf status
 
-Updated on 23 December 2026.
+Updated on 24 December 2026.
+
+## App Store preparation for 1.1.2 — 24 December 2026
+
+The owner verified the comment fix in Mac test build 237. [Issue #170](https://github.com/priyavijaikalyan2007/rapid/issues/170)
+tracks build 238 for Mac, iPhone and iPad. Both apps and the Share extension use the shared version.
+The listing drafts keep the existing free price and manual release. The review notes include a formatted list example.
+Repository checks, 224 renderer tests, 284 Swift tests, source style and four unsigned builds passed.
+The renderer runtime audit reported zero vulnerabilities. The public support and privacy pages returned HTTP 200.
+Apple listed 1.1.1 from Outcrop Inc. Local preparation does not change the published release.
 
 ## Signed Mac test build 237 — 23 December 2026
 

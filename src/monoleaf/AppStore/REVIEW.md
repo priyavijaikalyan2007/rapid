@@ -3,12 +3,28 @@
 <!-- File GUID: 347782af-904e-4e5b-b3c0-d23d6a9b2f03 -->
 <!-- AGENT: Draft App Review workflow and repeatable synthetic-document checks. -->
 
-# App Review notes for build 236
+# App Review notes for build 238
 
-Monoleaf 1.1.1 build 236 is a Markdown viewer for Mac, iPhone and iPad. It requires no account, purchase,
+Monoleaf 1.1.2 build 238 is a Markdown viewer for Mac, iPhone and iPad. It requires no account, purchase,
 subscription or rendering service. It does not edit Markdown source text. The iOS build supports both iPhone and iPad.
 
-Public synthetic examples:
+This update fixes missing highlights in formatted lists and incorrect warnings when a passage scrolls out of view.
+To test it, use a Markdown file containing the following lines.
+
+```markdown
+Opening sentence.
+
+- First **second** *third*
+  - Nested item
+```
+
+1. Select “Opening sentence” and add a comment.
+2. Add separate comments to “second” and “third”.
+3. Close and reopen the file.
+4. Select each comment in the sidebar and check that it points to the correct highlight.
+
+## Other examples
+
 - https://raw.githubusercontent.com/priyavijaikalyan2007/rapid/main/src/monoleaf/AppStore/Fixtures/Welcome.md
 - https://raw.githubusercontent.com/priyavijaikalyan2007/rapid/main/src/monoleaf/AppStore/Fixtures/Guide.md
 

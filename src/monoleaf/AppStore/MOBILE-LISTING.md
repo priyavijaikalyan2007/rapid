@@ -3,7 +3,7 @@
 <!-- File GUID: c4aed39b-ad7b-49d7-a9de-2e4c98a8be97 -->
 <!-- AGENT: iPhone and iPad listing draft and release handoff. -->
 
-# Monoleaf 1.1.1 iOS, including iPadOS listing handoff
+# Monoleaf 1.1.2 iOS, including iPadOS listing handoff
 
 On 21 December 2026, the owner confirmed that Monoleaf 1.1.1 build 236 is live on the App Store.
 See the [publication record](../../../specs/monoleaf.publication111.json) for app 6837811940.
@@ -14,8 +14,8 @@ See the [publication record](../../../specs/monoleaf.publication111.json) for ap
 | --- | --- |
 | Name | Monoleaf |
 | Subtitle | Markdown, diagrams, and notes |
-| Version | 1.1.1 |
-| Build | 236 for both devices, published |
+| Version | 1.1.2 |
+| Build | 238 for both devices, candidate |
 | Bundle identifier | us.outcrop.MonoMark |
 | Publisher | Outcrop Inc |
 | Minimum system | iOS/iPadOS 18.0 |
@@ -35,13 +35,9 @@ The uploaded build supplies the compiled AppIcon. A separate icon upload is not 
 
 ## Screenshots and validation
 
-The public first release uses the assets recorded in specs/monoleaf.mobile-store-assets133.json.
-Compare them with the replacement Release Simulator reader/Notes captures before reusing them.
-Simulator checks do not establish physical-device acceptance. Keep the two kinds of evidence distinct.
-
-Xcode Organizer confirmed validation and upload of 1.1.1 build 225. No submission or release occurred.
-See specs/monoleaf.mobile-release-candidate225.json for the signed archive and separate device checks.
-The submission retained two screenshots per device class. See specs/monoleaf.submission236.json for the replacement build.
+Plan to reuse the two iPhone and two iPad screenshots from [build 236](../../../specs/monoleaf.submission236.json).
+Confirm the screenshots still match the reader and annotation views before submission.
+Track validation and release in [issue #170](https://github.com/priyavijaikalyan2007/rapid/issues/170).
 
 ## Historical evidence
 

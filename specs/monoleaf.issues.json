@@ -1466,5 +1466,14 @@
     "url": "https://github.com/priyavijaikalyan2007/rapid/issues/169",
     "progress": "Verified consecutive comments, formatted and nested lists, offscreen matches, reload and export locations.",
     "evidence": "specs/monoleaf.status.md"
+  },
+  "release112": {
+    "number": 170,
+    "id": 7237152483,
+    "parent": 8,
+    "category": "release",
+    "url": "https://github.com/priyavijaikalyan2007/rapid/issues/170",
+    "progress": "Preparing 1.1.2 build 238 for macOS and universal iOS. The owner verified #169 in Mac test build 237.",
+    "evidence": "specs/monoleaf.status.md"
   }
 }

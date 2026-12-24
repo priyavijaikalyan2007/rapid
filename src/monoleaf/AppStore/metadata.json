@@ -1,5 +1,5 @@
 {
-  "status": "On 21 December 2026, the owner confirmed that Monoleaf 1.1.1 build 236 is live on the App Store.",
+  "status": "Local draft for Monoleaf 1.1.2 build 238. Version 1.1.1 build 236 remains the published release.",
   "name": "Monoleaf",
   "subtitle": "Markdown, diagrams, and notes",
   "bundleIdentifier": "us.outcrop.MonoMark",
@@ -12,10 +12,10 @@
   "primaryCategory": "Productivity",
   "secondaryCategory": "Utilities",
   "price": "Free",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "iOS": {
-    "version": "1.1.1",
-    "whatsNew": "Share a Markdown file or public Markdown link directly to Monoleaf on iPhone and iPad. You can share a GitHub file page without copying its raw URL. Choose Add to Monoleaf, then switch to Monoleaf to read it. In Files, you can also choose Monoleaf under Always Open With for Markdown files on supported systems.\n\nKeep the original heading numbers, hide them, or choose a numbering style for each heading level. Generated numbers appear inline by default. You can also place them in a left-aligned gutter. These display settings leave the Markdown file unchanged.\n\nText selections now stay inside the document column. Monoleaf also explains when a conflict between reading folders prevents it from opening your library."
+    "version": "1.1.2",
+    "whatsNew": "Fixed an issue that could make highlights disappear when you added comments to formatted or nested lists. The sidebar now keeps comments attached when you scroll past the highlighted text. Monoleaf can also reconnect some older list comments when the quoted text has a unique match."
   },
   "minimumMacOS": "15.0",
   "privacyPolicyURL": "https://outcrop.us/privacy/",
@@ -36,8 +36,9 @@
   "reviewContact": null,
   "releaseMode": "manual",
   "pending": [
-    "Separate direct-download notarization/distribution remains under65",
-    "Independent provider, hardware, accessibility and reference-machine follow-ups stay open"
+    "Verify both builds in App Store Connect and TestFlight before submission.",
+    "Confirm screenshots and manual release for both platforms.",
+    "Track direct downloads separately in #65."
   ],
   "publisher": "Outcrop Inc",
   "reviewContactSource": "Reuse existing CropPrint private App Review contact; do not store details here",
@@ -47,5 +48,5 @@
     "iOS"
   ],
   "minimumIOS": "18.0",
-  "whatsNew": "Keep the original heading numbers, hide them, or choose a numbering style for each heading level. Generated numbers appear inline by default. You can also place them in a left-aligned gutter. These display settings leave the Markdown file unchanged.\n\nText selections now stay inside the document column. Monoleaf also explains when a conflict between reading folders prevents it from opening your library."
+  "whatsNew": "Fixed an issue that could make highlights disappear when you added comments to formatted or nested lists. The sidebar now keeps comments attached when you scroll past the highlighted text. Monoleaf can also reconnect some older list comments when the quoted text has a unique match."
 }

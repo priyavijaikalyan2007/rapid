@@ -2512,3 +2512,10 @@ The owner’s file and mobile runtime remain unverified. No release or installat
 The installed build 236 predates the comment fix. Prepared Monoleaf 1.1.1 build 237 in an isolated checkout.
 Verified the Outcrop signature, ZIP, debug symbols and extracted app's Mac review for #169.
 The test copy shares the installed app's reading data. No installation, notarization or upload occurred.
+
+## 24 December 2026 — Monoleaf 1.1.2 preparation
+
+> everything works. can you start preparing the update for the app store please?
+
+Recorded Mac test acceptance and opened #170 under #8. Set version 1.1.2 build 238 across platforms.
+Updated both listing drafts and reviewer instructions. Verified repository checks and unsigned builds before signing.

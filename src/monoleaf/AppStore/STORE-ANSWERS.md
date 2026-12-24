@@ -5,7 +5,7 @@
 
 # Proposed App Store answers
 
-These are draft engineering answers for the 1.1.1 update on Mac, iPhone and iPad.
+These are draft engineering answers for the 1.1.2 update on Mac, iPhone and iPad.
 On 21 December 2026, the owner confirmed that Monoleaf 1.1.1 build 236 is live on the App Store.
 See the [publication record](../../../specs/monoleaf.publication111.json). Final saved store answers remain unverified.
 Use the existing app record, Free price, Outcrop Inc publisher and manual release.
@@ -25,7 +25,7 @@ Keep the private CropPrint review contact in App Store Connect. Do not copy priv
 | Primary category | Productivity |
 | Secondary category | Utilities |
 | Price | Free |
-| Version and build | 1.1.1, build 236 |
+| Version and build | 1.1.2, build 238 |
 | Minimum systems | macOS 15.0, iOS/iPadOS 18.0 |
 | Login or demo account | None required |
 | Purchases, subscriptions, advertising | None |
@@ -77,7 +77,7 @@ Record the calculated global and regional ratings after completing the live form
 
 ## Encryption export declaration
 
-The source sets ITSAppUsesNonExemptEncryption to false for both platforms. Verify that value in the exact signed 1.1.1 archives and exports. Remote transfers use the operating system’s HTTPS implementation. No custom encryption feature was added.
+The source sets ITSAppUsesNonExemptEncryption to false for both platforms. Verify that value in the exact signed 1.1.2 archives and exports. Remote transfers use the operating system’s HTTPS implementation. No custom encryption feature was added.
 The source uses SHA-256 for identities and source checks. It does not implement a custom document-encryption service.
 System frameworks provide any operating-system encryption or transport behavior.
 The final organization response must match the actual build and the questions Apple presents.

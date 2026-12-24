@@ -3,7 +3,7 @@
 <!-- File GUID: f827d693-8257-4bbd-8720-3c5641598848 -->
 <!-- AGENT: Mac App Store Connect field handoff and screenshot upload order. -->
 
-# Monoleaf 1.1.1 macOS listing handoff
+# Monoleaf 1.1.2 macOS listing handoff
 
 On 21 December 2026, the owner confirmed that Monoleaf 1.1.1 build 236 is live on the App Store.
 See the [publication record](../../../specs/monoleaf.publication111.json) for app 6837811940.
@@ -14,8 +14,8 @@ See the [publication record](../../../specs/monoleaf.publication111.json) for ap
 | --- | --- |
 | Name | Monoleaf |
 | Subtitle | Markdown, diagrams, and notes |
-| Version | 1.1.1 |
-| Build | 236, published |
+| Version | 1.1.2 |
+| Build | 238, candidate |
 | Bundle identifier | us.outcrop.MonoMark |
 | Publisher | Outcrop Inc |
 | Minimum system | macOS 15.0 |
@@ -32,12 +32,9 @@ The uploaded build supplies the compiled AppIcon. A separate icon upload is not 
 
 ## Screenshots and validation
 
-The replacement Mac capture contains four opaque 2560 by 1600 PNGs from the signed app and public fixtures.
-Use the selected candidate’s Mac/Screenshots directory and manifest. The first view shows reading and a table.
-The other views show dark math/diagrams, a comment, and Notes beside code.
-
-The final candidate receipt records source, numeric build, signatures, symbols, exact-artifact checks and remaining acceptance.
-The submission retained four screenshots. See specs/monoleaf.submission236.json.
+Plan to reuse the four Mac screenshots from [build 236](../../../specs/monoleaf.submission236.json).
+Confirm the screenshots still match the reader and annotation views before submission.
+Track validation and release in [issue #170](https://github.com/priyavijaikalyan2007/rapid/issues/170).
 
 ## Historical evidence
 
