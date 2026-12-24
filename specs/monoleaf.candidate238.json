@@ -1,0 +1,56 @@
+{
+  "date": "2026-12-24",
+  "timeZone": "Asia/Kolkata",
+  "status": "Signed local exports. No upload or submission.",
+  "issue": 170,
+  "version": "1.1.2",
+  "build": 238,
+  "appID": "6837811940",
+  "bundleID": "us.outcrop.MonoMark",
+  "sourceCommit": "23f8b91e035cee6826cef1484281cf431a1bc126",
+  "sourceClean": true,
+  "localDirectory": "local/release-artifacts/monoleaf/ReleaseCandidate/1.1.2-238",
+  "listing": "src/monoleaf/AppStore/metadata.json",
+  "reviewNotes": "src/monoleaf/AppStore/REVIEW.md",
+  "verification": [
+    "Repository checks, source style, 224 renderer tests, 284 Swift tests and four unsigned builds passed.",
+    "The renderer runtime audit found no known vulnerabilities.",
+    "Both signed archives and both exports passed strict signature, team, version, architecture and debug symbol checks.",
+    "Both apps contain the correct source revision, privacy manifests and nonexempt encryption declarations.",
+    "Both exports contain byte-identical host.js and worker.js files from Mac test build 237."
+  ],
+  "macOS": {
+    "archive": "Mac/Monoleaf-macOS.xcarchive",
+    "export": "Mac/Export/Monoleaf.pkg",
+    "localSHA256": "318880be3ac7adda2364e1c45cb336cd0e02c0f7c0ada7d84aacdbdb3ee859f3",
+    "architectures": ["arm64", "x86_64"],
+    "checks": [
+      "The installer signature and sandbox entitlement passed.",
+      "The signed archive passed review, export, artifact copying, presentation and settings checks across two processes.",
+      "Consecutive comments stayed attached after reload. Offscreen comments resolved. Ambiguous and deleted quotes stayed unattached.",
+      "The native screenshot test verified four opaque RGB images at 2560 by 1600."
+    ],
+    "lifecycle": {
+      "firstAttempt": "Only startCanBeSelectedAgain failed in Mac/lifecycle.json.",
+      "retests": ["Mac/lifecycle-2.json", "Mac/lifecycle-3.json"],
+      "result": "Both complete reruns passed on the unchanged archive. The cause of the first failure remains unknown."
+    }
+  },
+  "iOS": {
+    "archive": "Mobile/Monoleaf-iOS.xcarchive",
+    "export": "Mobile/Export/Monoleaf.ipa",
+    "localSHA256": "e5a58b227a71b4ab58922c73720f3849f3cf31e27d2da74ef0f247332d934971",
+    "devices": ["iPhone", "iPad"],
+    "architectures": ["arm64"],
+    "extension": "us.outcrop.MonoMark.Share",
+    "checks": "IPA integrity, both distribution profiles, the shared app group and disabled debugging passed.",
+    "limits": "No mobile runtime tests for this build. Xcode requires CoreSimulator 1215.3. The installed version is 1174.21.0."
+  },
+  "remaining": [
+    "Complete Xcode component setup and run the iPhone and iPad comment checks.",
+    "Recheck Start tab selection during Mac acceptance.",
+    "Obtain upload approval. Validate both archives through Apple and verify processing and TestFlight.",
+    "Check the existing screenshots, privacy and compliance answers, free price and manual release on both platforms.",
+    "Confirm both build attachments and obtain approval before submission. Track distribution separately."
+  ]
+}

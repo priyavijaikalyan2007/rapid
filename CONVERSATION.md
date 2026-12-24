@@ -2519,3 +2519,7 @@ The test copy shares the installed app's reading data. No installation, notariza
 
 Recorded Mac test acceptance and opened #170 under #8. Set version 1.1.2 build 238 across platforms.
 Updated both listing drafts and reviewer instructions. Verified repository checks and unsigned builds before signing.
+Prepared local Mac and universal iOS archives and signed exports from clean commit 23f8b91.
+Verified that both exports contain the renderer scripts tested in build 237. Mac comment checks passed.
+Start selection failed once and passed twice. Xcode needs newer components for mobile tests.
+Recorded the remaining checks in specs/monoleaf.candidate238.json. Nothing was uploaded or submitted to Apple.

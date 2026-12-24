@@ -21,6 +21,13 @@ Repository checks, 224 renderer tests, 284 Swift tests, source style and four un
 The renderer runtime audit reported zero vulnerabilities. The public support and privacy pages returned HTTP 200.
 Apple listed 1.1.1 from Outcrop Inc. Local preparation does not change the published release.
 
+The [build 238 record](monoleaf.candidate238.json) lists the signed archives, local exports and checksums.
+Both platforms use clean source 23f8b91. Both exports contain the same renderer scripts as Mac test build 237.
+The Mac archive passed the comment, export, copy, settings, presentation and screenshot checks.
+The first lifecycle run failed to select Start again. Both full reruns passed without code changes.
+Recheck Start during acceptance. Xcode needs newer simulator components before mobile runtime checks can run.
+Apple validation, upload, TestFlight, screenshot review and submission remain pending.
+
 ## Signed Mac test build 237 — 23 December 2026
 
 Monoleaf 1.1.1 build 237 includes the comment fix from 77f08456208a.

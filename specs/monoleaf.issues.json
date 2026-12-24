@@ -1473,7 +1473,7 @@
     "parent": 8,
     "category": "release",
     "url": "https://github.com/priyavijaikalyan2007/rapid/issues/170",
-    "progress": "Preparing 1.1.2 build 238 for macOS and universal iOS. The owner verified #169 in Mac test build 237.",
-    "evidence": "specs/monoleaf.status.md"
+    "progress": "Signed and checked both local 1.1.2 build 238 exports. Mobile runtime tests and Apple validation remain pending. Recheck Mac Start selection before submission.",
+    "evidence": "specs/monoleaf.candidate238.json"
   }
 }
