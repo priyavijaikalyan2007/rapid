@@ -2539,3 +2539,9 @@ Xcode used standard file permissions on the retry from the same archive. Both up
 App Store Connect showed Monoleaf 1.1.2 build 238 processing on both platforms.
 Apple then marked both uploads Complete. TestFlight showed Ready to Submit on both platforms.
 Neither build had testers assigned. No tester invitations, review submissions or releases occurred.
+
+> submit for review since these are just small bug fixes
+
+Submitted Monoleaf 1.1.2 build 238 for Mac, iPhone and iPad without a separate TestFlight round.
+Both versions retain the existing screenshots and use the new release notes and review steps.
+App Store Connect confirmed one item per platform. Both show Waiting for Review and require manual release.

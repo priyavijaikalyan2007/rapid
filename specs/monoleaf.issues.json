@@ -1473,7 +1473,7 @@
     "parent": 8,
     "category": "release",
     "url": "https://github.com/priyavijaikalyan2007/rapid/issues/170",
-    "progress": "Apple processed both 1.1.2 build 238 uploads. TestFlight shows Ready to Submit for macOS and iOS. No testers are assigned. TestFlight testing, listing checks, App Review and release remain pending.",
-    "evidence": "specs/monoleaf.upload238.json"
+    "progress": "Submitted 1.1.2 build 238 for macOS and universal iOS. Both show Waiting for Review. Apple approval and manual release remain pending.",
+    "evidence": "specs/monoleaf.submission238.json"
   }
 }

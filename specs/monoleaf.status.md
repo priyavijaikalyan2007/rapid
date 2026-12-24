@@ -12,7 +12,11 @@ Created: 2026
 
 Updated on 24 December 2026.
 
-## App Store preparation for 1.1.2 — 24 December 2026
+## App Review for 1.1.2 — 24 December 2026
+
+App Store Connect confirmed [both submissions](monoleaf.submission238.json) for Monoleaf 1.1.2 build 238.
+Both platforms show Waiting for Review. Each requires manual release after approval.
+The listings retain four Mac, two iPhone and two iPad screenshots.
 
 The owner verified the comment fix in Mac test build 237. [Issue #170](https://github.com/priyavijaikalyan2007/rapid/issues/170)
 tracks build 238 for Mac, iPhone and iPad. Both apps and the Share extension use the shared version.
@@ -33,8 +37,7 @@ These checks used simulators. Build 238 has no physical device results yet.
 Apple processed [both uploads](monoleaf.upload238.json) on 24 December 2026.
 The first Mac upload failed because Xcode packaged some files with root-only access.
 The retry from the same archive succeeded with standard file permissions.
-TestFlight shows **Ready to Submit** for build 238 on both platforms.
-Neither build has a tester or group assigned. TestFlight testing, listing checks and App Review remain pending.
+TestFlight showed Ready to Submit on both platforms. The owner requested submission without a separate TestFlight round.
 
 ## Signed Mac test build 237 — 23 December 2026
 

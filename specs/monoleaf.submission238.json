@@ -1,0 +1,33 @@
+{
+  "date": "2026-12-24",
+  "timeZone": "Asia/Kolkata",
+  "issue": 170,
+  "publisher": "Outcrop Inc",
+  "name": "Monoleaf",
+  "version": "1.1.2",
+  "build": 238,
+  "appID": "6837811940",
+  "bundleID": "us.outcrop.MonoMark",
+  "sourceCommit": "23f8b91e035cee6826cef1484281cf431a1bc126",
+  "uploads": "specs/monoleaf.upload238.json",
+  "reviewQueue": "https://appstoreconnect.apple.com/apps/6837811940/distribution/reviewsubmissions",
+  "evidence": "App Store Connect confirmed one item submitted per platform. Both version links then showed Waiting for Review.",
+  "release": "Manual",
+  "released": false,
+  "macOS": {
+    "buildID": "9afde070-1377-421a-8cd0-bc8005af767f",
+    "status": "Waiting for Review",
+    "screenshotsRetained": 4
+  },
+  "iOS": {
+    "buildID": "e3c213b3-fc7c-473c-8dbc-9e12386e57fa",
+    "devices": ["iPhone", "iPad"],
+    "status": "Waiting for Review",
+    "screenshotsRetained": {
+      "iPhone": 2,
+      "iPad": 2
+    }
+  },
+  "listing": "Both versions use the annotation fixes from the listing draft and include the three-comment example in the reviewer instructions.",
+  "testing": "The owner requested submission without another TestFlight round. The signed Mac archive and mobile simulators passed the comment checks. No physical mobile test is recorded for build 238."
+}

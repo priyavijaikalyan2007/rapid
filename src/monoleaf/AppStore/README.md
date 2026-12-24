@@ -3,7 +3,10 @@
 <!-- File GUID: 6212aed3-8c22-4bfb-9a3a-d3f78110eed2 -->
 <!-- AGENT: Platform release handoffs, account prerequisites, and local archive/export instructions. -->
 
-# Monoleaf 1.1.2 release preparation
+# Monoleaf 1.1.2 App Review
+
+On 24 December 2026, App Store Connect showed Waiting for Review for macOS and universal iOS.
+Both submissions use build 238 and manual release. See the [submission record](../../../specs/monoleaf.submission238.json).
 
 Build 238 includes the [comment fix](https://github.com/priyavijaikalyan2007/rapid/issues/169) tested on Mac in build 237.
 Use the existing macOS and iOS records. The iOS build covers iPhone and iPad.
