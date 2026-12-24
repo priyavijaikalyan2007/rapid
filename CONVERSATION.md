@@ -2523,3 +2523,9 @@ Prepared local Mac and universal iOS archives and signed exports from clean comm
 Verified that both exports contain the renderer scripts tested in build 237. Mac comment checks passed.
 Start selection failed once and passed twice. Xcode needs newer components for mobile tests.
 Recorded the remaining checks in specs/monoleaf.candidate238.json. Nothing was uploaded or submitted to Apple.
+
+> done with xcode.
+
+Verified Xcode setup. The signed Mac archive passed its third consecutive lifecycle rerun.
+Three standard annotation tests and a separate formatted list test passed on both mobile simulators.
+Checked the screenshots after relaunch and verified the original signed package checksums.

@@ -32,8 +32,8 @@
     ],
     "lifecycle": {
       "firstAttempt": "Only startCanBeSelectedAgain failed in Mac/lifecycle.json.",
-      "retests": ["Mac/lifecycle-2.json", "Mac/lifecycle-3.json"],
-      "result": "Both complete reruns passed on the unchanged archive. The cause of the first failure remains unknown."
+      "retests": ["Mac/lifecycle-2.json", "Mac/lifecycle-3.json", "Mac/lifecycle-4.json"],
+      "result": "Three complete reruns passed on the unchanged archive. The cause of the first failure remains unknown."
     }
   },
   "iOS": {
@@ -44,11 +44,19 @@
     "architectures": ["arm64"],
     "extension": "us.outcrop.MonoMark.Share",
     "checks": "IPA integrity, both distribution profiles, the shared app group and disabled debugging passed.",
-    "limits": "No mobile runtime tests for this build. Xcode requires CoreSimulator 1215.3. The installed version is 1174.21.0."
+    "simulatorChecks": {
+      "environment": "Xcode 27.3 passed first-launch checks. Both simulators used the 26.5 runtime.",
+      "devices": ["iPhone 17 Pro Max", "iPad Pro 13-inch (M5)"],
+      "standard": "Mobile/Comments.xcresult",
+      "standardResult": "All three tests passed on each simulator from clean source 23f8b91. They covered multiline comments, relaunch, resizing, collapse, clearing and undo.",
+      "listRegression": "Mobile/List-2.xcresult",
+      "listResult": "The separate test restored all three comments by ID after relaunch on each simulator. No attachment warning appeared.",
+      "visualCheck": "Both screenshots showed highlights on Opening, bold second and italic third. The iPhone used dark mode and the iPad used light mode.",
+      "scope": "The separate local checkout changed only the Debug example text and UI test. Both simulator builds used host.js and worker.js identical to the signed IPA."
+    },
+    "limits": "The tests ran on Debug simulators. Physical devices and the processed TestFlight build remain untested for 238."
   },
   "remaining": [
-    "Complete Xcode component setup and run the iPhone and iPad comment checks.",
-    "Recheck Start tab selection during Mac acceptance.",
     "Obtain upload approval. Validate both archives through Apple and verify processing and TestFlight.",
     "Check the existing screenshots, privacy and compliance answers, free price and manual release on both platforms.",
     "Confirm both build attachments and obtain approval before submission. Track distribution separately."

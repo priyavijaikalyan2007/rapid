@@ -24,8 +24,11 @@ Apple listed 1.1.1 from Outcrop Inc. Local preparation does not change the publi
 The [build 238 record](monoleaf.candidate238.json) lists the signed archives, local exports and checksums.
 Both platforms use clean source 23f8b91. Both exports contain the same renderer scripts as Mac test build 237.
 The Mac archive passed the comment, export, copy, settings, presentation and screenshot checks.
-The first lifecycle run failed to select Start again. Both full reruns passed without code changes.
-Recheck Start during acceptance. Xcode needs newer simulator components before mobile runtime checks can run.
+The first lifecycle run failed to select Start again. Three full reruns passed without code changes.
+After Xcode setup, three annotation tests passed on each 26.5 simulator from clean source 23f8b91.
+A fourth test used a separate Debug fixture with the formatted list from the App Review notes.
+Both simulators restored all three comments after relaunch. The iPhone and iPad screenshots showed all three highlights.
+These checks used simulators. Build 238 has no physical device results yet.
 Apple validation, upload, TestFlight, screenshot review and submission remain pending.
 
 ## Signed Mac test build 237 — 23 December 2026
