@@ -25,6 +25,14 @@ The Mac relaunch check opened a second document, saved the Contents tab and adde
 A new process listed both folders and reopened the second document on the Contents tab.
 Unsigned Mac and mobile builds passed. The mobile checks covered compilation for simulators and devices.
 
+The separate Mac test build 239 uses fix 371c9ed. Its local checkout d4255f3 changes only the build number.
+The universal archive and extracted copy passed strict signature checks. Both use the Outcrop Inc Developer ID.
+The extracted app passed the restart check. The first lifecycle run returned no report. The repeat passed.
+The test app shares its reading data with the installed copy. Quit the installed app before testing.
+The ZIP is in `local/release-artifacts/monoleaf/ReleaseCandidate/1.1.2-239/Mac/`.
+Its SHA-256 is `2d897bcb92967afef03243d11e162a38dc32474d69ddc6d817cdf7330e4b7d18`.
+The test build has no notarization ticket or App Store submission.
+
 ## App Review for 1.1.2 — 24 December 2026
 
 App Store Connect confirmed [both submissions](monoleaf.submission238.json) for Monoleaf 1.1.2 build 238.
