@@ -1,0 +1,71 @@
+1
+00:00:00,280 --> 00:00:03,180
+Coding agents write specs,
+plans, and test cases.
+
+2
+00:00:03,180 --> 00:00:05,400
+Somebody still has to read them.
+
+3
+00:00:06,280 --> 00:00:08,270
+That is why I built Monoleaf,
+
+4
+00:00:08,270 --> 00:00:11,059
+a Markdown reader for
+Mac, iPhone, and iPad.
+
+5
+00:00:12,280 --> 00:00:15,010
+Open a folder. Follow
+a link to another file,
+
+6
+00:00:15,010 --> 00:00:17,613
+then go back to the
+exact spot you left.
+
+7
+00:00:18,280 --> 00:00:19,960
+Jump straight to a table.
+
+8
+00:00:19,960 --> 00:00:22,995
+Read the code, the equations,
+and the diagrams in place.
+
+9
+00:00:24,280 --> 00:00:25,660
+Highlight a sentence
+
+10
+00:00:25,660 --> 00:00:27,373
+and write your question
+right beside it.
+
+11
+00:00:30,280 --> 00:00:32,140
+Your notes stay on your device.
+
+12
+00:00:32,140 --> 00:00:35,827
+When you want to share them, export
+a copy or add them to the file.
+
+13
+00:00:36,280 --> 00:00:38,390
+Choose the fonts and colors you like.
+
+14
+00:00:38,390 --> 00:00:40,675
+Switch to dark mode for
+a late night review.
+
+15
+00:00:42,280 --> 00:00:44,380
+Monoleaf is free and open source.
+
+16
+00:00:44,380 --> 00:00:45,949
+Find it on the App Store.

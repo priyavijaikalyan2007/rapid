@@ -2552,3 +2552,10 @@ App Store Connect confirmed one item per platform. Both show Waiting for Review 
 
 Reproduced the empty workspace list when one folder referred to a document outside that folder.
 Kept the folder and its settings. Added tests for a new process, malformed records and Reading Library pages.
+
+Verified the signed Mac test build 239 after extracting its ZIP. The installed app remains unchanged.
+
+> so each app would have marketing/<app name>/ folder with its materials.
+
+Prepared the Monoleaf launch kit under `marketing/monoleaf/`. The videos use original music, synthetic narration and example screenshots.
+The Product Hunt listing and social posts remain drafts.

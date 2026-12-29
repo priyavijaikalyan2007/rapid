@@ -1,0 +1,25 @@
+1
+00:00:00,280 --> 00:00:03,180
+Coding agents write specs,
+plans, and test cases.
+
+2
+00:00:03,180 --> 00:00:05,400
+Somebody still has to read them.
+
+3
+00:00:06,280 --> 00:00:07,660
+Highlight a sentence
+
+4
+00:00:07,660 --> 00:00:09,373
+and write your question
+right beside it.
+
+5
+00:00:12,280 --> 00:00:14,380
+Monoleaf is free and open source.
+
+6
+00:00:14,380 --> 00:00:15,949
+Find it on the App Store.
