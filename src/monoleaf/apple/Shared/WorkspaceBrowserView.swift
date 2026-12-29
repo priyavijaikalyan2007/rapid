@@ -69,7 +69,7 @@ struct WorkspaceBrowserView: View
                         }
                     }
                 }.padding(1)
-                if library.records.isEmpty
+                if library.records.isEmpty && library.error == nil
                 {
                     ContentUnavailableView(
                         "No Workspaces",

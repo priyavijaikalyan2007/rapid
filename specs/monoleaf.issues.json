@@ -1475,5 +1475,14 @@
     "url": "https://github.com/priyavijaikalyan2007/rapid/issues/170",
     "progress": "Submitted 1.1.2 build 238 for macOS and universal iOS. Both show Waiting for Review. Apple approval and manual release remain pending.",
     "evidence": "specs/monoleaf.submission238.json"
+  },
+  "workspace_history_restart": {
+    "number": 171,
+    "id": 7352223284,
+    "parent": 42,
+    "category": "bug",
+    "url": "https://github.com/priyavijaikalyan2007/rapid/issues/171",
+    "progress": "Verified that stale workspace records no longer hide history after restart.",
+    "evidence": "specs/monoleaf.status.md"
   }
 }

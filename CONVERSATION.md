@@ -2545,3 +2545,10 @@ Neither build had testers assigned. No tester invitations, review submissions or
 Submitted Monoleaf 1.1.2 build 238 for Mac, iPhone and iPad without a separate TestFlight round.
 Both versions retain the existing screenshots and use the new release notes and review steps.
 App Store Connect confirmed one item per platform. Both show Waiting for Review and require manual release.
+
+## 29 December 2026
+
+> The "recent" history is full but the "workspaces" drop down shows nothing.
+
+Reproduced the empty workspace list when one folder referred to a document outside that folder.
+Kept the folder and its settings. Added tests for a new process, malformed records and Reading Library pages.

@@ -25,22 +25,31 @@ extension WorkspaceStore
                 [String(query.prefix(1024)), "100", String(cursor)]
             ).map
             {
-                try decode($0[0])
+                decode($0[0])
             }
             guard !batch.isEmpty
             else
             {
                 return WorkspaceReadingPage(records: result, nextOffset: nil)
             }
-            let summaries = try await annotations.workspaceSummaries(batch)
-            let matched = Dictionary(uniqueKeysWithValues: summaries.map
+            // Keep the original row offsets even when a saved folder cannot be decoded.
+            let summaries = try await annotations.workspaceSummaries(batch.compactMap
             {
-                ($0.id, $0)
+                $0
             })
+            let matched = Dictionary(
+                summaries.map
+                {
+                    ($0.id, $0)
+                },
+                uniquingKeysWith: { first, _ in
+                    first
+                }
+            )
             for record in batch
             {
                 cursor += 1
-                if let summary = matched[record.id]
+                if let record, let summary = matched[record.id]
                 {
                     result.append(summary)
                 }

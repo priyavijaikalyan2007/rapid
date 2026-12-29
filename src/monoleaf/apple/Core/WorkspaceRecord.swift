@@ -60,23 +60,31 @@ struct WorkspaceRecord: Codable, Equatable, Identifiable, Sendable
         return document
     }
 
+    /// A changed symlink can invalidate a previous document without invalidating the folder grant.
+    func hasValidDocument() -> Bool
+    {
+        guard let lastDocument
+        else
+        {
+            return true
+        }
+        let file = URL(fileURLWithPath: lastDocument.path)
+        return lastDocument.path.hasPrefix("/") && DocumentAccess.contains(file, in: folder) &&
+            file.standardizedFileURL.path != folder.standardizedFileURL.path
+    }
+
+    var hasValidFolder: Bool
+    {
+        path.hasPrefix("/") && path.utf8.count <= 16384 && accessedAt.isFinite &&
+            (bookmark?.count ?? 0) <= 1024 * 1024
+    }
+
     func validate() throws
     {
-        guard path.hasPrefix("/"), path.utf8.count <= 16384, accessedAt.isFinite,
-              (bookmark?.count ?? 0) <= 1024 * 1024
+        guard hasValidFolder, hasValidDocument()
         else
         {
             throw WorkspaceFailure.invalidRecord
-        }
-        if let lastDocument
-        {
-            guard lastDocument.path.hasPrefix("/"),
-                  DocumentAccess.contains(URL(fileURLWithPath: lastDocument.path), in: folder),
-                  URL(fileURLWithPath: lastDocument.path).standardizedFileURL != folder.standardizedFileURL
-            else
-            {
-                throw WorkspaceFailure.invalidRecord
-            }
         }
     }
 }

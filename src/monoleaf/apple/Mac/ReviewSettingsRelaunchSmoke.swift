@@ -32,7 +32,10 @@ import Foundation
                 to: source, atomically: true, encoding: .utf8
             )
         }
-        let start = ReaderSession(defaults: defaults, storageDirectory: directory)
+        let database = directory.appendingPathComponent("workspaces.sqlite")
+        let start = ReaderSession(
+            defaults: defaults, storageDirectory: directory, workspaceLibrary: WorkspaceLibrary(databaseURL: database)
+        )
         let document = ReaderSession(defaults: defaults, storageDirectory: directory)
         defer
         {
@@ -101,6 +104,9 @@ import Foundation
             checks["readingPositionAcrossProcessRestart"] = document.state?.zoom == 1.4 &&
                 document.state?.anchor == "settings-recovery"
         }
+        checks["workspaceHistoryAcrossProcessRestart"] = try await workspaceHistory(
+            start, directory: directory, database: database, write: write
+        )
         return [
             "phase": write ? "write" : "verify",
             "checks": checks,
@@ -109,6 +115,62 @@ import Foundation
                 $0
             }
         ]
+    }
+
+    /// Exercise the Start card action in a new process, including a stale sibling in the same database.
+    private static func workspaceHistory(
+        _ start: ReaderSession, directory: URL, database: URL, write: Bool
+    ) async throws -> Bool
+    {
+        let folder = directory.appendingPathComponent("Project", isDirectory: true)
+        let file = folder.appendingPathComponent("Second.md")
+        if write
+        {
+            try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+            for source in [folder.appendingPathComponent("First.md"), file]
+            {
+                try "# Workspace".write(to: source, atomically: true, encoding: .utf8)
+            }
+            start.open(file, folder: folder)
+            try await waitForOpen(start)
+            return try await seedStaleSibling(start, directory: directory, database: database)
+        }
+        await start.workspaces.refresh()
+        guard start.url == nil, start.root == nil, start.workspaces.records.count == 2,
+              let record = start.workspaces.records.first(where: {
+                  $0.path == folder.path
+              })
+        else
+        {
+            return false
+        }
+        start.switchWorkspace(record)
+        try await waitForOpen(start)
+        return DocumentPresentation.isSelected(start.url, file: file) &&
+            DocumentPresentation.isSelected(start.root, file: folder) && start.section == "Contents"
+    }
+
+    private static func seedStaleSibling(_ session: ReaderSession, directory: URL, database: URL) async throws -> Bool
+    {
+        session.section = "Contents"
+        session.rememberWorkspace()
+        for _ in 0 ..< 100
+        {
+            if session.workspaces.records.first?.sidebarLayout?.leftTab == "Contents"
+            {
+                let stale = WorkspaceRecord(
+                    folder: directory.appendingPathComponent("Sibling"),
+                    document: session.state
+                )
+                let payload = String(decoding: try JSONEncoder().encode(stale), as: UTF8.self)
+                try SQLiteDatabase(url: database).execute(
+                    "INSERT INTO workspaces VALUES(?,1,?)", [stale.id, payload]
+                )
+                return true
+            }
+            try await Task.sleep(for: .milliseconds(25))
+        }
+        return false
     }
 
     private static func windowPlacement(

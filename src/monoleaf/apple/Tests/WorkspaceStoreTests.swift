@@ -213,3 +213,62 @@ extension WorkspaceStoreTests
         #expect(ReaderPreferences.forDocument(saved: nil, defaultsData: Data("bad".utf8)) == ReaderPreferences())
     }
 }
+
+extension WorkspaceStoreTests
+{
+    @MainActor @Test func coldLaunchKeepsFoldersWhenOneLastDocumentIsOutsideItsWorkspace() async throws
+    {
+        let base = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: base) }
+        let database = base.appendingPathComponent("workspaces.sqlite")
+        let folder = base.appendingPathComponent("Project")
+        let other = base.appendingPathComponent("Other")
+        let store = try WorkspaceStore(url: database)
+        let document = ReadingState(id: "safe", path: other.appendingPathComponent("Read.md").path, accessedAt: 1)
+        let valid = WorkspaceRecord(folder: other, document: document, accessedAt: 1)
+        try await store.remember(valid)
+        var stale = WorkspaceRecord(folder: folder, bookmark: Data([7]), document: document, accessedAt: 2)
+        stale.sidebarLayout = SidebarLayout(leftTab: "Contents")
+        let payload = String(decoding: try JSONEncoder().encode(stale), as: UTF8.self)
+        let db = try SQLiteDatabase(url: database)
+        try db.execute("INSERT INTO workspaces VALUES(?,2,?)", [stale.id, payload])
+
+        let library = WorkspaceLibrary(databaseURL: database)
+        await library.refresh()
+        #expect(library.error == nil)
+        stale.lastDocument = nil
+        #expect(library.records == [stale, valid])
+        #expect(try await library.find(folder: folder) == stale)
+        #expect(try await library.containing(path: folder.appendingPathComponent("New.md").path) == stale)
+        #expect(try db.execute("SELECT payload FROM workspaces WHERE id=?", [stale.id]) == [[payload]])
+        await library.remember(WorkspaceRecord(folder: folder, accessedAt: 3))
+        #expect(library.records.first?.accessedAt == 3)
+        #expect(library.records.first?.bookmark == stale.bookmark)
+    }
+
+    @Test func unreadableRowsDoNotHideOtherFoldersOrShiftReadingLibraryPages() async throws
+    {
+        let base = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: base) }
+        let database = base.appendingPathComponent("workspaces.sqlite")
+        let store = try WorkspaceStore(url: database)
+        let db = try SQLiteDatabase(url: database)
+        let notes = try AnnotationStore(url: base.appendingPathComponent("notes.sqlite"))
+        for index in 1 ... 2
+        {
+            let folder = base.appendingPathComponent("Folder-\(index)")
+            try await store.remember(WorkspaceRecord(folder: folder, accessedAt: Double(index)))
+            try await notes.writeNotes(
+                "Note", format: "plain", expected: "", document: String(index), path: folder.path + "/Read.md"
+            )
+        }
+        try db.execute("INSERT INTO workspaces VALUES('broken',3,'{')")
+        #expect(try await store.recent().count == 2)
+        let page = try await store.readingPage(using: notes, limit: 1)
+        #expect(page.records.first?.record.title == "Folder-2")
+        let next = try #require(page.nextOffset)
+        #expect(next == 2)
+        let last = try await store.readingPage(using: notes, offset: next, limit: 1)
+        #expect(last.records.first?.record.title == "Folder-1")
+    }
+}

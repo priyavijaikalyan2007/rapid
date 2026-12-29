@@ -65,21 +65,35 @@ actor WorkspaceStore
 
     func recent(limit: Int = 40) throws -> [WorkspaceRecord]
     {
-        try database.execute(
-            "SELECT payload FROM workspaces ORDER BY accessed DESC LIMIT ?",
-            [String(min(200, max(1, limit)))]
-        ).map
+        let count = min(200, max(1, limit))
+        var result: [WorkspaceRecord] = []
+        var offset = 0
+        while result.count < count
         {
-            try decode($0[0])
+            let rows = try database.execute(
+                "SELECT payload FROM workspaces ORDER BY accessed DESC,id LIMIT ? OFFSET ?",
+                [String(count - result.count), String(offset)]
+            )
+            guard !rows.isEmpty
+            else
+            {
+                break
+            }
+            offset += rows.count
+            result += rows.compactMap
+            {
+                decode($0[0])
+            }
         }
+        return result
     }
 
     func find(folder: URL) throws -> WorkspaceRecord?
     {
         let id = WorkspaceRecord(folder: folder).id
-        return try database.execute("SELECT payload FROM workspaces WHERE id=?", [id]).first.map
+        return try database.execute("SELECT payload FROM workspaces WHERE id=?", [id]).first.flatMap
         {
-            try decode($0[0])
+            decode($0[0])
         }
     }
 
@@ -88,9 +102,9 @@ actor WorkspaceStore
         try database.execute("""
             SELECT payload FROM workspaces WHERE substr(?,1,length(id)+1)=id||'/' OR id='/'
             ORDER BY length(id) DESC LIMIT 1
-            """, [path]).first.map
+            """, [path]).first.flatMap
         {
-            try decode($0[0])
+            decode($0[0])
         }
     }
 
@@ -99,15 +113,20 @@ actor WorkspaceStore
         try database.execute("DELETE FROM workspaces WHERE id=?", [id])
     }
 
-    func decode(_ value: String) throws -> WorkspaceRecord
+    /// Isolate bad rows on read. Never rewrite history or weaken validation for new saves.
+    func decode(_ value: String) -> WorkspaceRecord?
     {
-        guard value.utf8.count <= 4 * 1024 * 1024
+        guard value.utf8.count <= 4 * 1024 * 1024,
+              var record = try? JSONDecoder().decode(WorkspaceRecord.self, from: Data(value.utf8)),
+              record.hasValidFolder
         else
         {
-            throw WorkspaceFailure.invalidRecord
+            return nil
         }
-        let record = try JSONDecoder().decode(WorkspaceRecord.self, from: Data(value.utf8))
-        try record.validate()
+        if !record.hasValidDocument()
+        {
+            record.lastDocument = nil
+        }
         return record
     }
 }

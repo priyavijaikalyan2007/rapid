@@ -124,7 +124,11 @@ struct ReaderStartView: View
                             }
                         }
                     }.padding(.vertical, 4)
-                    if workspaces.records.isEmpty
+                    if let error = workspaces.error
+                    {
+                        Text(error).foregroundStyle(.red)
+                    }
+                    else if workspaces.records.isEmpty
                     {
                         Text("Open a folder to start a workspace.").foregroundStyle(.secondary)
                     }

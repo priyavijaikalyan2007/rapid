@@ -10,7 +10,20 @@ Created: 2026
 
 # Monoleaf status
 
-Updated on 24 December 2026.
+Updated on 29 December 2026.
+
+## Workspace history after restart — 29 December 2026
+
+[Bug #171](https://github.com/priyavijaikalyan2007/rapid/issues/171) affected the Workspaces menu and Start.
+One saved document outside its folder caused the whole list to fail. Recent files use a separate store.
+Monoleaf now keeps the folder, access bookmark and sidebar layout. It ignores the invalid document when the folder opens.
+An unreadable record no longer hides other folders or shifts the next page in the Reading Library.
+Loading the list leaves the database unchanged. New saves still require the document to belong to the folder.
+
+Both new tests failed before the fix. All 286 Swift tests and 224 renderer tests passed after the fix.
+The Mac relaunch check opened a second document, saved the Contents tab and added a stale record in a separate test database.
+A new process listed both folders and reopened the second document on the Contents tab.
+Unsigned Mac and mobile builds passed. The mobile checks covered compilation for simulators and devices.
 
 ## App Review for 1.1.2 — 24 December 2026
 
