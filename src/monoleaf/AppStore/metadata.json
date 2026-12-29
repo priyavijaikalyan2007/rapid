@@ -1,5 +1,5 @@
 {
-  "status": "Local draft for Monoleaf 1.1.2 build 238. Version 1.1.1 build 236 remains the published release.",
+  "status": "Listing draft for Monoleaf 1.1.3 build 240. Both platforms show 1.1.2 ready for distribution.",
   "name": "Monoleaf",
   "subtitle": "Markdown, diagrams, and notes",
   "bundleIdentifier": "us.outcrop.MonoMark",
@@ -12,10 +12,10 @@
   "primaryCategory": "Productivity",
   "secondaryCategory": "Utilities",
   "price": "Free",
-  "version": "1.1.2",
+  "version": "1.1.3",
   "iOS": {
-    "version": "1.1.2",
-    "whatsNew": "Fixed an issue that could make highlights disappear when you added comments to formatted or nested lists. The sidebar now keeps comments attached when you scroll past the highlighted text. Monoleaf can also reconnect some older list comments when the quoted text has a unique match."
+    "version": "1.1.3",
+    "whatsNew": "Fixed an issue that could make the Workspaces list appear empty after restarting Monoleaf. If a saved document is no longer in its folder, the workspace stays in the list and keeps its sidebar settings."
   },
   "minimumMacOS": "15.0",
   "privacyPolicyURL": "https://outcrop.us/privacy/",
@@ -48,5 +48,5 @@
     "iOS"
   ],
   "minimumIOS": "18.0",
-  "whatsNew": "Fixed an issue that could make highlights disappear when you added comments to formatted or nested lists. The sidebar now keeps comments attached when you scroll past the highlighted text. Monoleaf can also reconnect some older list comments when the quoted text has a unique match."
+  "whatsNew": "Fixed an issue that could make the Workspaces list appear empty after restarting Monoleaf. If a saved document is no longer in its folder, the workspace stays in the list and keeps its sidebar settings."
 }

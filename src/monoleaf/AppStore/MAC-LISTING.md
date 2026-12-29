@@ -3,10 +3,10 @@
 <!-- File GUID: f827d693-8257-4bbd-8720-3c5641598848 -->
 <!-- AGENT: Mac App Store Connect field handoff and screenshot upload order. -->
 
-# Monoleaf 1.1.2 macOS listing handoff
+# Monoleaf 1.1.3 macOS listing handoff
 
-On 21 December 2026, the owner confirmed that Monoleaf 1.1.1 build 236 is live on the App Store.
-See the [publication record](../../../specs/monoleaf.publication111.json) for app 6837811940.
+App Store Connect shows version 1.1.2 ready for distribution on both platforms.
+See the [previous submission](../../../specs/monoleaf.submission238.json) for app 6837811940.
 
 ## Fields
 
@@ -14,8 +14,8 @@ See the [publication record](../../../specs/monoleaf.publication111.json) for ap
 | --- | --- |
 | Name | Monoleaf |
 | Subtitle | Markdown, diagrams, and notes |
-| Version | 1.1.2 |
-| Build | 238, candidate |
+| Version | 1.1.3 |
+| Build | 240, candidate |
 | Bundle identifier | us.outcrop.MonoMark |
 | Publisher | Outcrop Inc |
 | Minimum system | macOS 15.0 |
@@ -32,9 +32,9 @@ The uploaded build supplies the compiled AppIcon. A separate icon upload is not 
 
 ## Screenshots and validation
 
-Plan to reuse the four Mac screenshots from [build 236](../../../specs/monoleaf.submission236.json).
+Plan to reuse the four Mac screenshots from [build 238](../../../specs/monoleaf.submission238.json).
 Confirm the screenshots still match the reader and annotation views before submission.
-Track validation and release in [issue #170](https://github.com/priyavijaikalyan2007/rapid/issues/170).
+Track validation and release in [issue #172](https://github.com/priyavijaikalyan2007/rapid/issues/172).
 
 ## Historical evidence
 

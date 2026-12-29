@@ -1484,5 +1484,14 @@
     "url": "https://github.com/priyavijaikalyan2007/rapid/issues/171",
     "progress": "Verified that stale workspace records no longer hide history after restart.",
     "evidence": "specs/monoleaf.status.md"
+  },
+  "release113": {
+    "number": 172,
+    "id": 7362117033,
+    "parent": 8,
+    "category": "release",
+    "url": "https://github.com/priyavijaikalyan2007/rapid/issues/172",
+    "progress": "Prepare Monoleaf 1.1.3 build 240 for Mac, iPhone and iPad.",
+    "evidence": "specs/monoleaf.status.md"
   }
 }

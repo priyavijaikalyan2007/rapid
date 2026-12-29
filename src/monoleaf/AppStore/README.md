@@ -3,7 +3,13 @@
 <!-- File GUID: 6212aed3-8c22-4bfb-9a3a-d3f78110eed2 -->
 <!-- AGENT: Platform release handoffs, account prerequisites, and local archive/export instructions. -->
 
-# Monoleaf 1.1.2 App Review
+# Monoleaf 1.1.3 App Review
+
+Build 240 includes the [workspace fix](https://github.com/priyavijaikalyan2007/rapid/issues/171) tested on Mac in build 239.
+Use the [listing](metadata.json) and [review notes](REVIEW.md) for both platforms.
+Track upload, review and manual release under [#172](https://github.com/priyavijaikalyan2007/rapid/issues/172).
+
+## Monoleaf 1.1.2 App Review
 
 On 24 December 2026, App Store Connect showed Waiting for Review for macOS and universal iOS.
 Both submissions use build 238 and manual release. See the [submission record](../../../specs/monoleaf.submission238.json).
@@ -11,7 +17,7 @@ Both submissions use build 238 and manual release. See the [submission record](.
 Build 238 includes the [comment fix](https://github.com/priyavijaikalyan2007/rapid/issues/169) tested on Mac in build 237.
 Use the existing macOS and iOS records. The iOS build covers iPhone and iPad.
 See [release tracking](https://github.com/priyavijaikalyan2007/rapid/issues/170) for progress.
-Use [the listing draft](metadata.json) and [review notes](REVIEW.md) for this update.
+
 
 ## Monoleaf 1.1.1 published release
 
@@ -184,7 +190,7 @@ Use metadata.json, STORE-ANSWERS.md, and REVIEW.md. Proposed store answers are n
 Use the restored record under Outcrop Inc with name Monoleaf, bundle ID us.outcrop.MonoMark and its existing SKU monomark-2026.
 The owner selected Monoleaf after Apple rejected the previous name.
 
-Version 1.1.2 uses both existing platforms in the same record.
+Version 1.1.3 uses both existing platforms in the same record.
 Keep the existing macOS and iOS platforms. One iOS build supports iPhone and iPad.
 Do not create another app or App Bundle for this update.
 

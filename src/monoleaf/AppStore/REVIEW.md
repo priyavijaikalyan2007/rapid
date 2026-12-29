@@ -3,25 +3,18 @@
 <!-- File GUID: 347782af-904e-4e5b-b3c0-d23d6a9b2f03 -->
 <!-- AGENT: Draft App Review workflow and repeatable synthetic-document checks. -->
 
-# App Review notes for build 238
+# App Review notes for build 240
 
-Monoleaf 1.1.2 build 238 is a Markdown viewer for Mac, iPhone and iPad. It requires no account, purchase,
-subscription or rendering service. It does not edit Markdown source text. The iOS build supports both iPhone and iPad.
+Monoleaf 1.1.3 fixes workspace history after a restart. No account or purchase is required.
 
-This update fixes missing highlights in formatted lists and incorrect warnings when a passage scrolls out of view.
-To test it, use a Markdown file containing the following lines.
+1. Open a folder containing two Markdown files.
+2. Open the second file and select Contents in the sidebar.
+3. Quit Monoleaf and reopen it without selecting a file.
+4. Choose the folder from Recent workspaces on Start.
+5. Check that the second file opens again.
+6. Move that file outside the folder and reopen Monoleaf. The workspace should remain available.
 
-```markdown
-Opening sentence.
-
-- First **second** *third*
-  - Nested item
-```
-
-1. Select “Opening sentence” and add a comment.
-2. Add separate comments to “second” and “third”.
-3. Close and reopen the file.
-4. Select each comment in the sidebar and check that it points to the correct highlight.
+The iOS app supports iPhone and iPad. Reading data stays on the device.
 
 ## Other examples
 

@@ -3,10 +3,10 @@
 <!-- File GUID: c4aed39b-ad7b-49d7-a9de-2e4c98a8be97 -->
 <!-- AGENT: iPhone and iPad listing draft and release handoff. -->
 
-# Monoleaf 1.1.2 iOS, including iPadOS listing handoff
+# Monoleaf 1.1.3 iOS, including iPadOS listing handoff
 
-On 21 December 2026, the owner confirmed that Monoleaf 1.1.1 build 236 is live on the App Store.
-See the [publication record](../../../specs/monoleaf.publication111.json) for app 6837811940.
+App Store Connect shows version 1.1.2 ready for distribution on both platforms.
+See the [previous submission](../../../specs/monoleaf.submission238.json) for app 6837811940.
 
 ## Fields
 
@@ -14,8 +14,8 @@ See the [publication record](../../../specs/monoleaf.publication111.json) for ap
 | --- | --- |
 | Name | Monoleaf |
 | Subtitle | Markdown, diagrams, and notes |
-| Version | 1.1.2 |
-| Build | 238 for both devices, candidate |
+| Version | 1.1.3 |
+| Build | 240 for both devices, candidate |
 | Bundle identifier | us.outcrop.MonoMark |
 | Publisher | Outcrop Inc |
 | Minimum system | iOS/iPadOS 18.0 |
@@ -35,9 +35,9 @@ The uploaded build supplies the compiled AppIcon. A separate icon upload is not 
 
 ## Screenshots and validation
 
-Plan to reuse the two iPhone and two iPad screenshots from [build 236](../../../specs/monoleaf.submission236.json).
+Plan to reuse the two iPhone and two iPad screenshots from [build 238](../../../specs/monoleaf.submission238.json).
 Confirm the screenshots still match the reader and annotation views before submission.
-Track validation and release in [issue #170](https://github.com/priyavijaikalyan2007/rapid/issues/170).
+Track validation and release in [issue #172](https://github.com/priyavijaikalyan2007/rapid/issues/172).
 
 ## Historical evidence
 
