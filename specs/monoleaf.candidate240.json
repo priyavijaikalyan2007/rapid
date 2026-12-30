@@ -1,0 +1,46 @@
+{
+  "date": "2026-12-29",
+  "timeZone": "Asia/Kolkata",
+  "issue": 172,
+  "version": "1.1.3",
+  "build": 240,
+  "appID": "6837811940",
+  "bundleID": "us.outcrop.MonoMark",
+  "sourceCommit": "d28bd2f70bd578b88e0d8c24e23ab27dfabb77dc",
+  "sourceClean": true,
+  "localDirectory": "local/release-artifacts/monoleaf/ReleaseCandidate/1.1.3-240",
+  "listing": "src/monoleaf/AppStore/metadata.json",
+  "reviewNotes": "src/monoleaf/AppStore/REVIEW.md",
+  "verification": [
+    "Active repository checks, source style, 224 renderer tests, 286 Swift tests and four unsigned builds passed.",
+    "The runtime dependency audit reported zero known vulnerabilities.",
+    "Xcode 27.3 signed both archives. Debug symbols matched. Both archives and both local exports passed signature, version, architecture, privacy manifest and encryption declaration checks.",
+    "The renderer scripts host.js and worker.js match the owner-tested Mac build 239. No production source changed after that test.",
+    "App Store Connect showed the published Data Not Collected declaration and a USD 0.00 base price. The privacy and support pages responded and named Monoleaf."
+  ],
+  "macOS": {
+    "archive": "Mac/Monoleaf-macOS.xcarchive",
+    "export": "Mac/Export/Monoleaf.pkg",
+    "localSHA256": "821ebf39d24a75f2309dfa87c437e7f1e97b3ae778f2081474cdaa1e5c0fbebb",
+    "architectures": ["arm64", "x86_64"],
+    "checks": "The installer signature, sandbox, two-process workspace and settings checks, review, artifact and presentation tests passed.",
+    "lifecycle": "Only startCanBeSelectedAgain failed on the first run. Both subsequent full runs passed on the same archive. The cause remains unknown. Workspace switching and reopening passed on all three runs."
+  },
+  "iOS": {
+    "archive": "Mobile/Monoleaf-iOS.xcarchive",
+    "export": "Mobile/Export/Monoleaf.ipa",
+    "localSHA256": "9c1a0a289cfb932a9ba97909e7b4357e9f8be295097203d71f03c61a3c6267f9",
+    "devices": ["iPhone", "iPad"],
+    "architectures": ["arm64"],
+    "extension": "us.outcrop.MonoMark.Share",
+    "checks": "The IPA, app and extension signatures, shared group, distribution profiles and disabled debugging passed.",
+    "simulatorChecks": {
+      "devices": ["iPhone 17 Pro Max", "iPad Pro 13-inch (M5)"],
+      "runtime": "26.5",
+      "scope": "A separate Debug checkout persisted its synthetic workspace database and inserted an invalid last-document reference. The shipping archives exclude these fixture changes.",
+      "results": "Both simulators passed the dark-mode workspace picker and the cold launch with two cards and the second document. The iPad first timed out on its initial document. Both tests passed in isolation.",
+      "artifacts": ["Mobile/fixture.patch", "Mobile/Workspace.xcresult", "Mobile/Workspace2.xcresult"]
+    },
+    "limits": "No physical device or installed TestFlight checks for this build."
+  }
+}

@@ -2559,3 +2559,8 @@ Verified the signed Mac test build 239 after extracting its ZIP. The installed a
 
 Prepared the Monoleaf launch kit under `marketing/monoleaf/`. The videos use original music, synthetic narration and example screenshots.
 The Product Hunt listing and social posts remain drafts.
+
+> looks good. can you submit the mac, iphoen & ipad updates to the app store please? given that this is broken in mac, it probably is broken on iphoen and ipad too.
+
+Prepared Monoleaf 1.1.3 build 240 from d28bd2f for macOS and universal iOS. Verified both signed archives and local exports.
+Xcode confirmed both uploads. App Store Connect showed both builds processing. The two drafts use manual release.

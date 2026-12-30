@@ -12,6 +12,18 @@ Created: 2026
 
 Updated on 29 December 2026.
 
+## Monoleaf 1.1.3 build 240 — 29 December 2026
+
+The owner tested build 239 on Mac and requested App Review for Mac, iPhone and iPad.
+[Release #172](https://github.com/priyavijaikalyan2007/rapid/issues/172) tracks the update to the shared workspace reader.
+App Store Connect showed 1.1.2 ready for distribution on both platforms.
+
+The [candidate record](monoleaf.candidate240.json) identifies clean source d28bd2f, the package checksums and the results.
+The signed Mac archive restored both workspaces after restart and reopened the second file on the Contents tab.
+The first lifecycle run failed to select Start again. Two full reruns passed on the same archive.
+The iPhone passed the relaunch and workspace picker checks. The iPad timed out before it opened the first test file.
+Both iPad checks passed in isolation. The mobile tests used simulators and a separate Debug fixture.
+
 ## Workspace history after restart — 29 December 2026
 
 [Bug #171](https://github.com/priyavijaikalyan2007/rapid/issues/171) affected the Workspaces menu and Start.

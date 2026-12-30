@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-29",
+  "timeZone": "Asia/Kolkata",
+  "issue": 172,
+  "publisher": "Outcrop Inc",
+  "name": "Monoleaf",
+  "appID": "6837811940",
+  "bundleID": "us.outcrop.MonoMark",
+  "version": "1.1.3",
+  "build": 240,
+  "sourceCommit": "d28bd2f70bd578b88e0d8c24e23ab27dfabb77dc",
+  "candidate": "specs/monoleaf.candidate240.json",
+  "method": "Xcode 27.3 uploaded the signed archives to App Store Connect. Automatic version changes were disabled.",
+  "macOS": {
+    "archive": "Mac/Monoleaf-macOS.xcarchive",
+    "uploadedAt": "21:00:37",
+    "uploadSucceeded": true,
+    "testFlightStatus": "Ready to Submit",
+    "testFlight": "https://appstoreconnect.apple.com/apps/6837811940/testflight/macos/28a0c810-0fb3-4443-bfeb-dd53a1d32e40"
+  },
+  "iOS": {
+    "devices": ["iPhone", "iPad"],
+    "archive": "Mobile/Monoleaf-iOS.xcarchive",
+    "uploadedAt": "21:00:31",
+    "uploadSucceeded": true,
+    "testFlightStatus": "Ready to Submit",
+    "testFlight": "https://appstoreconnect.apple.com/apps/6837811940/testflight/ios/52cb1c8f-b2ed-4740-8507-6d4c08ddd331"
+  },
+  "testersInvited": false,
+  "testedThroughTestFlight": false
+}
