@@ -10,7 +10,14 @@ Created: 2026
 
 # Monoleaf status
 
-Updated on 29 December 2026.
+Updated on 31 December 2026.
+
+## App Review for Monoleaf 1.1.3 — 31 December 2026
+
+Apple confirmed the [Mac submission](https://appstoreconnect.apple.com/apps/6837811940/distribution/reviewsubmissions/details/e6e77a04-4220-4e01-9959-36283a241912) for build 240.
+The Mac status is Waiting for Review. After approval, the owner must release the Mac version manually.
+App Store Connect showed Ready for Distribution for iOS 1.1.3, which covers iPhone and iPad.
+See the [submission record](monoleaf.submission240.json) for both dates and build identifiers.
 
 ## Monoleaf 1.1.3 build 240 — 29 December 2026
 

@@ -5,6 +5,9 @@
 
 # Monoleaf 1.1.3 App Review
 
+On 31 December 2026, App Store Connect showed Waiting for Review for Mac and Ready for Distribution for iPhone and iPad.
+The Mac version requires manual release after approval. See the [submission record](../../../specs/monoleaf.submission240.json).
+
 Build 240 includes the [workspace fix](https://github.com/priyavijaikalyan2007/rapid/issues/171) tested on Mac in build 239.
 Use the [listing](metadata.json) and [review notes](REVIEW.md) for both platforms.
 Track upload, review and manual release under [#172](https://github.com/priyavijaikalyan2007/rapid/issues/172).

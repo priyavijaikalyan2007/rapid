@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-31",
+  "timeZone": "Asia/Kolkata",
+  "issue": 172,
+  "publisher": "Outcrop Inc",
+  "name": "Monoleaf",
+  "version": "1.1.3",
+  "build": 240,
+  "appID": "6837811940",
+  "bundleID": "us.outcrop.MonoMark",
+  "sourceCommit": "d28bd2f70bd578b88e0d8c24e23ab27dfabb77dc",
+  "uploads": "specs/monoleaf.upload240.json",
+  "reviewQueue": "https://appstoreconnect.apple.com/apps/6837811940/distribution/reviewsubmissions",
+  "release": "Manual",
+  "macOS": {
+    "submitted": "2026-12-31",
+    "buildID": "28a0c810-0fb3-4443-bfeb-dd53a1d32e40",
+    "submission": "https://appstoreconnect.apple.com/apps/6837811940/distribution/reviewsubmissions/details/e6e77a04-4220-4e01-9959-36283a241912",
+    "status": "Waiting for Review",
+    "evidence": "Apple confirmed one item submitted. The macOS submission showed 1.1.3 (240) waiting for review.",
+    "screenshotsRetained": 4
+  },
+  "iOS": {
+    "submitted": "2026-12-29",
+    "buildID": "52cb1c8f-b2ed-4740-8507-6d4c08ddd331",
+    "devices": ["iPhone", "iPad"],
+    "status": "Ready for Distribution",
+    "evidence": "App Store Connect showed Waiting for Review on 29 December and Ready for Distribution on 31 December for iOS 1.1.3.",
+    "screenshotsRetained": {
+      "iPhone": 2,
+      "iPad": 2
+    }
+  },
+  "testing": "The signed Mac archive and both mobile simulators passed the workspace restart checks. No physical device or TestFlight test is recorded for build 240."
+}

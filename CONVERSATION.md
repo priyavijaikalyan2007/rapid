@@ -2564,3 +2564,8 @@ The Product Hunt listing and social posts remain drafts.
 
 Prepared Monoleaf 1.1.3 build 240 from d28bd2f for macOS and universal iOS. Verified both signed archives and local exports.
 Xcode confirmed both uploads. App Store Connect showed both builds processing. The two drafts use manual release.
+
+> can you submit the mac built for review
+
+Submitted Monoleaf 1.1.3 build 240 for Mac on 31 December 2026. Apple confirmed Waiting for Review.
+The iPhone and iPad version submitted on 29 December showed Ready for Distribution. Mac release remains manual.
